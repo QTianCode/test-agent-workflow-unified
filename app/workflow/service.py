@@ -37,7 +37,36 @@ class UnifiedWorkflowService:
         self.requirements_root = Path(requirements_root)
 
     def run_prd_analysis(self, request: ToolRequest) -> Any:
-        return self._not_migrated("prd-analysis")
+        requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
+        title = str(request.inputs.get("title") or "prd-analysis")
+        data = dict(request.inputs.get("asset") or {})
+        asset_id = str(data.pop("id", "") or f"asset-{uuid4().hex[:10]}")
+        asset = Asset(
+            id=asset_id,
+            type="requirement",
+            requirement_id=requirement_id,
+            title=title,
+            data=data,
+        )
+        requirement_store = RequirementStore(self.requirements_root)
+        requirement_dir = requirement_store.ensure_requirement(requirement_id)
+        asset_path = requirement_store.asset_path(
+            requirement_id,
+            "requirement",
+            f"{_safe_filename(title)}.yaml",
+        )
+        asset_path.write_text(
+            yaml.safe_dump(asset.to_dict(), allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
+        tool_run = ToolRunStore(requirement_dir).create(
+            tool="prd-analysis",
+            invocation_mode="standalone",
+            status="awaiting_review",
+            inputs=request.inputs,
+            outputs=[str(asset_path.relative_to(requirement_dir)).replace("\\", "/")],
+        )
+        return ToolAssetResult(asset_id, asset_path, tool_run, "awaiting_review")
 
     def run_testcase_generation(self, request: ToolRequest) -> Any:
         requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
