@@ -79,6 +79,7 @@ def _reconfigure_output(encoding=None):
 
 # 资产 id 前缀 → schema 相对路径（确定性映射，不依赖目录扫描）
 PREFIX_TO_SCHEMA = {
+    "asset-": "schemas/asset.schema.json",
     "REQ-": "schemas/requirement.schema.json",
     "TC-": "schemas/testcase.schema.json",
     "UI-": "schemas/ui-inventory.schema.json",
