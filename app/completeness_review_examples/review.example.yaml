@@ -1,0 +1,17 @@
+# 工具 ④ 用例评审结论输出示例（结构示范，非真实运行结果）
+# 对齐数据模型设计文档 §5.5。verdict 语义：pass=满足 / risk=有隐患 / gap=能力缺失 / not-covered=未定位到实现。
+schemaVersion: testassets.v1
+id: REV-001
+testcaseIds: [TC-001]
+impactId: IMP-001                    # 可选：联动时关联变更评审
+reviewedAt: "2026-08-31T22:30:00+08:00"   # 时间戳须加引号，避免被 YAML 解析成 datetime
+findings:
+  - testcaseId: TC-001
+    verdict: risk                    # pass | risk | gap | not-covered
+    codePath: [order-service/src/query.ts:42]
+    issues:
+      - severity: medium
+        description: 手机号为空时未做前置校验，直接走全表查询
+        evidence: 静态推断
+        confidence: 静态推断           # 静态推断 | 已验证
+summary: 查询主流程可实现，但空值校验与多单命中两条逻辑存在隐患
