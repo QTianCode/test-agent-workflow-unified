@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "review.schema.json",
+  "title": "Review — 用例评审结论",
+  "description": "工具 ④（用例评审代码完成度）产出的评审结论，对齐数据模型设计文档 §5.5。逐条把用例映射到代码路径，诚实标注静态推断 / 已验证。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "testcaseIds", "findings", "summary"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "testassets.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^REV-[0-9]+$"
+    },
+    "testcaseIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^TC-[0-9]+$" }
+    },
+    "impactId": {
+      "type": "string",
+      "pattern": "^IMP-[0-9]+$",
+      "description": "可选：联动时引用变更评审"
+    },
+    "supplementalTestSuggestions": {
+      "type": "array",
+      "description": "可选：代码风险或现有用例缺口对应的补充测试场景建议；默认由工具②生成正式 TC",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scenario", "reason", "priority", "status"],
+        "properties": {
+          "scenario": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+          "relatedTestcaseIds": { "type": "array", "items": { "type": "string", "pattern": "^TC-[0-9]+$" } },
+          "impactIds": { "type": "array", "items": { "type": "string", "pattern": "^IMP-[0-9]+$" } },
+          "codePaths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "status": { "type": "string", "const": "proposed" }
+        }
+      }
+    },
+    "reviewedAt": {
+      "type": "string",
+      "description": "ISO 8601 时间戳"
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["testcaseId", "verdict"],
+        "properties": {
+          "testcaseId": { "type": "string", "pattern": "^TC-[0-9]+$" },
+          "verdict": {
+            "type": "string",
+            "enum": ["pass", "risk", "gap", "not-covered"],
+            "description": "pass=满足 / risk=有隐患 / gap=能力缺失 / not-covered=未定位到实现"
+          },
+          "codePath": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "用例映射到的代码位置（如 order-service/src/query.ts:42）"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["severity", "description"],
+              "properties": {
+                "severity": { "type": "string", "enum": ["high", "medium", "low"] },
+                "description": { "type": "string", "minLength": 1 },
+                "evidence": { "type": "string" },
+                "confidence": {
+                  "type": "string",
+                  "enum": ["静态推断", "已验证"],
+                  "description": "诚实标注验证状态"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "整体评审结论"
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "可选风险画像（评审视角）。旧资产不受影响",
+      "properties": {
+        "businessImpact": { "type": "string", "enum": ["low", "medium", "high"] },
+        "failureProbability": { "type": "string", "enum": ["low", "medium", "high"] },
+        "changeSensitivity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "dataSensitivity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "score": { "type": "integer", "minimum": 1, "maximum": 12, "description": "显式风险分（1-12）；不填时按四维求和" },
+        "rationale": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

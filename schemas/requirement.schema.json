@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "requirement.schema.json",
+  "title": "Requirement — 需求文档",
+  "description": "工具 ①（需求分析）产出的需求文档资产，对齐数据模型设计文档 §5.2。acceptance 为验收标准，是测试用例的直接来源。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "summary", "acceptance", "source"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "testassets.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^REQ-[0-9]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "验收标准，测试用例的直接来源"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "PRD 类型：html / md / docx 等"
+        },
+        "path": { "type": "string", "minLength": 1 },
+        "section": { "type": "string", "description": "章节号（如 3.2）" },
+        "images": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1, "description": "字段数据类型" },
+          "required": { "type": "boolean" },
+          "rules": { "type": "string", "description": "字段校验规则（如 11 位手机号）" }
+        }
+      },
+      "description": "从 PRD 表格提取的字段说明"
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/claim" },
+      "description": "可审计的原文事实、推断或冲突；旧资产可省略"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/conflict" }
+    },
+    "analysis": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "可选风险画像。不填时由 workflow/risk.py 从结构化信号推导，旧资产不受影响",
+      "properties": {
+        "businessImpact": { "type": "string", "enum": ["low", "medium", "high"], "description": "业务影响" },
+        "failureProbability": { "type": "string", "enum": ["low", "medium", "high"], "description": "失效概率" },
+        "changeSensitivity": { "type": "string", "enum": ["low", "medium", "high"], "description": "变更敏感度" },
+        "dataSensitivity": { "type": "string", "enum": ["low", "medium", "high"], "description": "数据敏感度" },
+        "score": { "type": "integer", "minimum": 1, "maximum": 12, "description": "显式风险分（1-12）；不填时按四维求和，显式值优先" },
+        "rationale": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "评分依据" }
+      }
+    }
+  },
+  "definitions": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "page", "source", "quote", "confidence"],
+      "properties": {
+        "type": { "type": "string", "enum": ["text", "image", "inference"] },
+        "page": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "box": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "classification", "evidence", "conflicts_with"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "classification": { "type": "string", "enum": ["fact", "inference", "conflict"] },
+        "evidence": { "type": "array", "items": { "$ref": "#/definitions/evidence" } },
+        "conflicts_with": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "image": { "type": "string", "minLength": 1 },
+        "analysis": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "classification": { "const": "fact" } } },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 1,
+                "anyOf": [
+                  { "contains": { "properties": { "type": { "const": "text" } } } },
+                  { "contains": { "properties": { "type": { "const": "image" } } } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "classification": { "const": "inference" } } },
+          "then": {
+            "required": ["analysis"],
+            "properties": {
+              "analysis": { "type": "string", "minLength": 1 },
+              "evidence": {
+                "minItems": 1,
+                "anyOf": [
+                  { "contains": { "properties": { "type": { "const": "text" } } } },
+                  { "contains": { "properties": { "type": { "const": "image" } } } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "classification": { "const": "conflict" } } },
+          "then": { "properties": { "evidence": { "minItems": 2 } } }
+        }
+      ]
+    },
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conflictId", "left", "right", "status", "impactAssets"],
+      "properties": {
+        "conflictId": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "left": { "$ref": "#/definitions/conflictSide" },
+        "right": { "$ref": "#/definitions/conflictSide" },
+        "status": { "type": "string", "enum": ["open", "suppressed", "resolved"] },
+        "claimIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "impactAssets": { "type": "array", "items": { "type": "string" } },
+        "reason": { "type": "string" }
+      }
+    },
+    "conflictSide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "sourceRef"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "sourceRef": { "type": "string", "minLength": 1 },
+        "claimId": { "type": "string", "minLength": 1 },
+        "page": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

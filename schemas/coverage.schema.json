@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "coverage.schema.json",
+  "title": "Coverage — 覆盖矩阵",
+  "description": "工具 ⑤（UI 自动化）执行后回写的覆盖矩阵，对齐数据模型设计文档 §5.6。attribution 复用 ui-auto-agent 失败归因枚举，与 harness 报告口径一致。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "results"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "testassets.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^COV-[0-9]+$"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["testcaseId", "caseName", "runId", "status"],
+        "properties": {
+          "testcaseId": { "type": "string", "pattern": "^TC-[0-9]+$" },
+          "caseName": { "type": "string", "minLength": 1 },
+          "runId": { "type": "string", "minLength": 1, "description": "报告 runId" },
+          "status": { "type": "string", "enum": ["passed", "failed", "skipped"] },
+          "attribution": {
+            "type": "string",
+            "enum": ["locator", "assertion", "site", "harness", "cancelled", "unknown"],
+            "description": "复用 ui-auto-agent 失败归因枚举，与 harness 报告口径一致"
+          },
+          "failedStep": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "失败步骤定位，让人不打开 harness 原始报告就知道断在哪",
+            "properties": {
+              "index": { "type": ["integer", "null"] },
+              "id": { "type": ["string", "null"] },
+              "title": { "type": ["string", "null"] },
+              "code": { "type": ["string", "null"] }
+            }
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "失败错误。归因来源与缺失证据必须一并记录，否则 unknown 是个死胡同",
+            "properties": {
+              "code": { "type": ["string", "null"] },
+              "message": { "type": ["string", "null"] },
+              "normalizedMessage": { "type": ["string", "null"] },
+              "attributionSource": {
+                "type": "string",
+                "enum": ["harness", "code", "signal", "unknown", "conflict"],
+                "description": "归因结论的来源：采用 harness 报告 / 按错误码映射 / 结构化信号 / 无法判定 / 证据冲突"
+              },
+              "attributionReason": { "type": "string" },
+              "attributionConflicts": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "证据冲突时保留双方原值，不静默采信任一侧"
+              },
+              "missingEvidence": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "unknown 时必须说明缺哪些结构化证据"
+              }
+            }
+          },
+          "retry": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "已发生的重试记录（重试策略本身属于 Harness，本地只记录不执行）",
+            "properties": {
+              "attemptCount": { "type": "integer", "minimum": 1, "description": "真实执行次数 = 失败尝试数 + 1" },
+              "failedAttempts": { "type": "integer", "minimum": 0 },
+              "attempts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "attempt": { "type": ["integer", "null"] },
+                    "code": { "type": ["string", "null"] },
+                    "outcome": { "type": ["string", "null"] },
+                    "reason": { "type": ["string", "null"] }
+                  }
+                }
+              },
+              "recovered": { "type": "boolean" },
+              "owner": { "type": "string", "enum": ["harness"] }
+            },
+            "required": ["attemptCount", "attempts", "recovered"]
+          },
+          "evidence": {
+            "type": "array",
+            "description": "证据引用（截图/快照/diagnostics 等）。路径来自 harness，已脱敏",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": { "type": ["string", "null"] },
+                "description": { "type": ["string", "null"] },
+                "mimeType": { "type": ["string", "null"] },
+                "path": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "environment": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "环境指纹。「上周能过这周不行」经常是浏览器或依赖升级导致的",
+            "properties": {
+              "browser": { "type": ["string", "null"] },
+              "platform": { "type": ["string", "null"] },
+              "nodeVersion": { "type": ["string", "null"] },
+              "scriptVersion": { "type": ["string", "null"] }
+            }
+          },
+          "frame": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "跨 frame 诊断：iframe 取不到内容是最常见的假失败来源",
+            "properties": {
+              "locatorState": { "type": ["string", "null"] },
+              "matchCount": { "type": ["integer", "null"] },
+              "lastSuccessfulStepId": { "type": ["string", "null"] },
+              "failedStepId": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "可选风险画像（执行/覆盖视角）。旧资产不受影响",
+      "properties": {
+        "businessImpact": { "type": "string", "enum": ["low", "medium", "high"] },
+        "failureProbability": { "type": "string", "enum": ["low", "medium", "high"] },
+        "changeSensitivity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "dataSensitivity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "score": { "type": "integer", "minimum": 1, "maximum": 12, "description": "显式风险分（1-12）；不填时按四维求和" },
+        "rationale": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

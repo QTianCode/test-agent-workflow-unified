@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "impact.schema.json",
+  "title": "Impact — 代码变更影响",
+  "description": "工具 ③（代码库评审）产出的结构化资产，对齐数据模型设计文档 §5.4。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "baseBranch",
+    "changeBranch",
+    "changes",
+    "affected",
+    "risks",
+    "testSuggestions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "testassets.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^IMP-[0-9]+$"
+    },
+    "baseBranch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changeBranch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changedAt": {
+      "type": "string",
+      "description": "ISO 8601 时间戳"
+    },
+    "verification": {
+      "type": "string",
+      "enum": ["静态推断", "已验证", "部分验证"],
+      "description": "静态推断=纯静态分析推断；已验证=已运行验证；部分验证=部分验证"
+    },
+    "changes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["area", "files", "logic", "business"],
+        "properties": {
+          "area": { "type": "string", "minLength": 1 },
+          "files": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "logic": { "type": "string" },
+          "business": { "type": "string" }
+        }
+      }
+    },
+    "affected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entry"],
+        "properties": {
+          "entry": { "type": "string", "minLength": 1 },
+          "testcaseIds": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^TC-[0-9]+$" }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["risk", "level"],
+        "properties": {
+          "risk": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string" },
+          "consequence": { "type": "string" },
+          "level": { "type": "string", "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "testSuggestions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

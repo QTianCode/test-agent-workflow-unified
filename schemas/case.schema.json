@@ -1,0 +1,363 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "case-v1.schema.json",
+  "title": "Case — ui-auto-agent case.v1",
+  "description": "本编译器产出的 case.v1 契约。逐字段核对自外部 ui-auto-agent 源码：packages/harness/src/case-schema.ts（CaseDefinitionSchema）、packages/driver-contract/src/{actions,assertions,locator}.ts、packages/harness/src/dry-run.ts、packages/web-driver/src/harness-adapter.ts。校验状态：已与外部契约一致（非临时边界）。因为本 schema 只校验编译器自己的输出，所以刻意采用 additionalProperties:false —— 编译器多写一个字段就应该在这里失败，而不是等 dry-run 才发现。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "name",
+    "title",
+    "description",
+    "platform",
+    "driver",
+    "entry",
+    "requiredInputs",
+    "successAssertions",
+    "status",
+    "steps"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "case.v1" },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "case 标识，必须是 kebab-case；由 testcaseId 小写派生"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "platform": { "type": "string", "enum": ["web", "desktop", "mobile"] },
+    "driver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "browser": { "type": "string", "enum": ["chromium"] }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s/?#]+[^\\s]*$",
+          "description": "必须是绝对 http(s) URL，且不含空白/控制字符。此处只用 pattern 而不是 format:uri —— jsonschema 的 Draft7 默认不校验 format，写上去会给人『已经检查过』的错觉。权威校验在 compiler/actions.py 的 validate_navigation_url（对齐外部 z.string().url()，并额外拒绝 *.example / placeholder / your- 这类编造域名）。"
+        }
+      }
+    },
+    "requiredInputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "secret", "required"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "secret": { "type": "boolean" },
+          "required": { "type": "boolean" },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "successAssertions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/assertion" }
+    },
+    "status": { "type": "string", "enum": ["active", "needs-review", "unstable"] },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/step" }
+    },
+    "retry": { "type": "object" },
+    "evidence": { "type": "object" },
+    "visual": { "type": "object" },
+    "auth": { "type": "object" }
+  },
+  "definitions": {
+    "locator": {
+      "description": "静态 case 可用的语义 locator。外部 CASE_LOCATOR_KINDS 还包含 css/xpath/testId/coord/frame，但本项目约定用例只用语义 locator，编译器不会产出它们；nl 被外部契约排除，因此也不在此列。",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "role"],
+          "properties": {
+            "kind": { "const": "role" },
+            "role": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text"],
+          "properties": {
+            "kind": { "const": "text" },
+            "text": { "type": "string", "minLength": 1 },
+            "exact": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label"],
+          "properties": {
+            "kind": { "const": "label" },
+            "label": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "action": {
+      "description": "编译器产出的动作子集；每个 kind 的形状对齐 harness-adapter 的 actionFrom。",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "url"],
+          "properties": {
+            "kind": { "const": "navigate" },
+            "url": { "type": "string", "pattern": "^https?://[^\\s/?#]+[^\\s]*$" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target"],
+          "properties": {
+            "kind": { "const": "click" },
+            "target": { "$ref": "#/definitions/locator" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target", "checked"],
+          "properties": {
+            "kind": { "const": "toggle" },
+            "target": { "$ref": "#/definitions/locator" },
+            "checked": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target", "value"],
+          "properties": {
+            "kind": { "const": "type" },
+            "target": { "$ref": "#/definitions/locator" },
+            "value": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "name"],
+                  "properties": {
+                    "kind": { "const": "input" },
+                    "name": { "type": "string", "minLength": 1 },
+                    "secret": { "type": "boolean" }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target", "values"],
+          "properties": {
+            "kind": { "const": "select" },
+            "target": { "$ref": "#/definitions/locator" },
+            "values": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target"],
+          "properties": {
+            "kind": { "const": "hover" },
+            "target": { "$ref": "#/definitions/locator" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target", "filePath"],
+          "properties": {
+            "kind": { "const": "upload" },
+            "target": { "$ref": "#/definitions/locator" },
+            "filePath": {
+              "oneOf": [
+                { "type": "string", "minLength": 1 },
+                { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target"],
+          "properties": {
+            "kind": { "const": "download" },
+            "target": { "$ref": "#/definitions/locator" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "condition"],
+          "properties": {
+            "kind": { "const": "wait" },
+            "condition": { "$ref": "#/definitions/waitCondition" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "key"],
+          "properties": {
+            "kind": { "const": "press_key" },
+            "key": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "keys"],
+          "properties": {
+            "kind": { "const": "key_sequence" },
+            "keys": { "type": "array", "minItems": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "direction"],
+          "properties": {
+            "kind": { "const": "navigation_history" },
+            "direction": { "type": "string", "enum": ["back", "forward", "reload"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "dx", "dy"],
+          "properties": {
+            "kind": { "const": "scroll" },
+            "target": { "$ref": "#/definitions/locator" },
+            "dx": { "type": "number" },
+            "dy": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target", "maxScrolls", "stepY"],
+          "properties": {
+            "kind": { "const": "scroll_until_visible" },
+            "target": { "$ref": "#/definitions/locator" },
+            "maxScrolls": { "type": "integer", "minimum": 1 },
+            "stepY": { "type": "number" }
+          }
+        }
+      ]
+    },
+    "waitCondition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "locator"],
+          "properties": {
+            "type": { "const": "locator-visible" },
+            "locator": { "$ref": "#/definitions/locator" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "text"],
+          "properties": {
+            "type": { "const": "text" },
+            "text": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "url"],
+          "properties": {
+            "type": { "const": "url" },
+            "url": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "assertion": {
+      "description": "successAssertions 项。外部 AssertionKind 只有 visible/enabled/text/exists/value/url 六种：hidden 由 visible+expected:false 表达，disabled 由 enabled+expected:false 表达，count 无对应能力。",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "expected"],
+          "properties": {
+            "kind": { "const": "url" },
+            "expected": { "type": "string", "minLength": 1 },
+            "match": { "type": "string", "enum": ["exact", "contains", "glob"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target", "expected"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["visible", "enabled", "exists"] },
+            "target": { "$ref": "#/definitions/locator" },
+            "expected": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target", "expected"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["text", "value"] },
+            "target": { "$ref": "#/definitions/locator" },
+            "expected": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "expected"],
+          "properties": {
+            "kind": { "const": "text" },
+            "expected": { "type": "string", "minLength": 1 }
+          },
+          "description": "无 locator 的 text 断言：Harness 会理解为「存在文本等于 expected 的可见元素」。"
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "annotation", "records", "action"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "annotation": { "type": "string", "minLength": 1 },
+        "records": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "action": { "$ref": "#/definitions/action" }
+      }
+    }
+  }
+}

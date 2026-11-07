@@ -1,0 +1,213 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "testcase.schema.json",
+  "title": "Testcase — 测试用例",
+  "description": "工具 ②（生成测试用例）产出的测试用例资产，对齐数据模型设计文档 §5.3。target 用语义 locator（role/text/label/nl），不写死 css/xpath；精确定位在编译成 case 时由 AI 在 live page 上自助完成。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "priority",
+    "type",
+    "steps",
+    "expectedResult",
+    "expected"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "testassets.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^TC-[0-9]+$"
+    },
+    "reqId": {
+      "type": "string",
+      "pattern": "^REQ-[0-9]+$",
+      "description": "可选：仅联动时才上溯需求（工具独立，单工具用可不填）"
+    },
+    "derivedFrom": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "可选：补充用例的来源追踪",
+      "properties": {
+        "reviewIds": { "type": "array", "items": { "type": "string", "pattern": "^REV-[0-9]+$" } },
+        "impactIds": { "type": "array", "items": { "type": "string", "pattern": "^IMP-[0-9]+$" } }
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"],
+      "description": "P0=紧急；P1=高优先级；P2=中优先级；P3=低优先级"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["functional", "boundary", "negative", "regression"]
+    },
+    "preconditions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "expectedResult": {
+      "type": "string",
+      "minLength": 1,
+      "description": "人读预期结果：自然语言描述执行完步骤后应看到什么（如「订单列表显示目标手机号订单，且可读取首个订单号」）。机读断言见 expected。"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "action", "target"],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "步骤序号，从 1 开始。原字段名 no 与 YAML 1.1 布尔保留字冲突，故改名 step。"
+          },
+          "action": {
+            "type": "string",
+            "enum": ["navigate", "click", "type", "select", "toggle", "wait"],
+            "description": "AOTA ActionKind 子集"
+          },
+          "target": { "$ref": "#/$defs/target" },
+          "value": {
+            "description": "动作输入值，按 kind 分发：input=type 动作（name 为变量名，编译时映射数据）；option=select 动作（value 为选项值）。",
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "name"],
+                "properties": {
+                  "kind": { "type": "string", "const": "input" },
+                  "name": { "type": "string", "minLength": 1 },
+                  "secret": { "type": "boolean", "default": false }
+                },
+                "description": "type 动作的输入值。name=变量名（编译成 case 时映射为数据），secret=敏感值标记（如密码）"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "value"],
+                "properties": {
+                  "kind": { "type": "string", "const": "option" },
+                  "value": { "type": "string", "minLength": 1 }
+                },
+                "description": "select 动作的选项值。如需按选项文本选择，后续在编译层细化"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "expected": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "locator"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["visible", "enabled", "text", "exists", "value", "url"],
+            "description": "复用 AOTA AssertionKind"
+          },
+          "locator": { "$ref": "#/$defs/locator" }
+        }
+      },
+      "description": "机读断言，复用 AOTA AssertionKind。人读预期见 expectedResult。"
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "可选风险画像（用例视角）。旧资产不受影响",
+      "properties": {
+        "businessImpact": { "type": "string", "enum": ["low", "medium", "high"] },
+        "failureProbability": { "type": "string", "enum": ["low", "medium", "high"] },
+        "changeSensitivity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "dataSensitivity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "score": { "type": "integer", "minimum": 1, "maximum": 12, "description": "显式风险分（1-12）；不填时按四维求和" },
+        "rationale": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "automationException": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason"],
+      "description": "高风险用例**有意不自动化**的人工豁免。没有豁免的未覆盖高风险项会被标记，不能用豁免蒙混",
+      "properties": {
+        "status": { "type": "string", "enum": ["exempted"], "description": "唯一合法值：exempted（豁免即显式声明）" },
+        "reason": { "type": "string", "minLength": 1 },
+        "approvedBy": { "type": "string", "minLength": 1 },
+        "approvedAt": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "locator": {
+      "description": "语义 locator（AOTA Locator 子集，排除运行时 ref 与精确 css/xpath）",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "role", "name"],
+          "properties": {
+            "kind": { "type": "string", "const": "role" },
+            "role": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text"],
+          "properties": {
+            "kind": { "type": "string", "const": "text" },
+            "text": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label"],
+          "properties": {
+            "kind": { "type": "string", "const": "label" },
+            "label": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "description"],
+          "properties": {
+            "kind": { "type": "string", "const": "nl" },
+            "description": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "target": {
+      "description": "步骤目标：navigate 动作用 URL；其余动作用语义 locator",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url"],
+          "properties": {
+            "url": { "type": "string", "minLength": 1 }
+          }
+        },
+        { "$ref": "#/$defs/locator" }
+      ]
+    }
+  }
+}
