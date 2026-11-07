@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -9,9 +10,26 @@ import yaml
 
 from .service import ToolRequest, UnifiedWorkflowService
 
+LEGACY_COMMANDS = (
+    "doctor",
+    "init",
+    "demo",
+    "validate",
+    "compile",
+    "status",
+    "run",
+    "approve",
+    "reject",
+    "resume",
+    "rerun",
+    "report",
+    "migrate",
+)
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="workflow")
+    parser.epilog = "兼容命令：" + ", ".join(LEGACY_COMMANDS)
     sub = parser.add_subparsers(dest="command", required=True)
 
     for name, tool in (
@@ -37,6 +55,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "migrate":
+        parser = argparse.ArgumentParser(prog="workflow migrate")
+        parser.add_argument("req_dir")
+        args = parser.parse_args(argv[1:])
+        from app.assets.migration import migrate_requirement
+
+        result = migrate_requirement(args.req_dir)
+        print(json.dumps({"command": "migrate", **result}, ensure_ascii=False, indent=2))
+        return 0
+    if argv and argv[0] in LEGACY_COMMANDS:
+        from .compat.cli import main as legacy_main
+
+        try:
+            return legacy_main(argv)
+        except SystemExit as exc:
+            return int(exc.code or 0)
     args = build_parser().parse_args(argv)
     payload = _load_input(args.input) if getattr(args, "input", None) else {}
     if args.title:

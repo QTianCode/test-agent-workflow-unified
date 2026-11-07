@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ui-inventory.schema.json",
+  "title": "UI Inventory — 页面元素清单",
+  "description": "工具 ①（需求分析）从 PRD 原型图视觉理解产出的页面元素清单，对齐数据模型设计文档 §5.1。桥接需求与自动化：元素名供测试用例生成时引用。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "source", "page", "elements"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "testassets.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^UI-[0-9]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image"],
+      "properties": {
+        "reqId": {
+          "type": "string",
+          "pattern": "^REQ-[0-9]+$",
+          "description": "可选：仅联动时才上溯需求"
+        },
+        "image": { "type": "string", "minLength": 1, "description": "视觉理解的原图路径" }
+      }
+    },
+    "page": {
+      "type": "string",
+      "minLength": 1,
+      "description": "页面名（如 订单列表-v4）"
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "description": "元素类型（如 textbox / button / checkbox / combobox）"
+          },
+          "locatorHint": {
+            "type": ["string", "null"],
+            "description": "编译时由 AI 在 live page 定位的提示，通常为 null"
+          },
+          "notes": { "type": "string" },
+          "text": { "type": "string", "description": "元素可见文本（如按钮文字）" },
+          "evidence": {
+            "type": "array",
+            "items": { "$ref": "#/definitions/evidence" }
+          },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["ready", "partial", "visual_required", "conflict", "not_relevant", "unavailable", "low_confidence"]
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "page", "source", "quote", "confidence"],
+      "properties": {
+        "type": { "type": "string", "enum": ["text", "image", "inference"] },
+        "page": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "box": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  }
+}

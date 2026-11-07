@@ -383,6 +383,8 @@ def compile_directory(
     """
     req_dir = Path(req_dir)
     testcase_dir = req_dir / "testcases"
+    if not testcase_dir.exists():
+        testcase_dir = req_dir / "testcase"
     target_dir = Path(output_dir) if output_dir else req_dir / "automation"
 
     paths: list[Path] = []
