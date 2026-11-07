@@ -1,0 +1,24 @@
+# Unified Test Agent Workflow configuration template.
+# Copy to config.yaml for local use. Never commit secrets or local credentials.
+
+requirementsRoot: requirements
+
+workflow:
+  outputMode: human
+  reusePassedStages: true
+  allowAutoApprove: false
+
+uiAutomation:
+  mode: internal
+  browser: chromium
+  headless: true
+  workspaceRoot: .
+  reportsRoot: requirements
+
+vision:
+  endpoint: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model: qwen3-vl-plus
+  apiKeyEnv: DASHSCOPE_API_KEY
+  timeoutMs: 60000
+  temperature: 0
+  maxTokens: 2048

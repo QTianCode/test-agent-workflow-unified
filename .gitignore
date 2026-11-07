@@ -1,0 +1,31 @@
+# Local configuration and secrets
+config.yaml
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Browser and local runtime state
+.playwright/
+.auth/
+reports/
+requirements/_verification/
+
+# Local editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

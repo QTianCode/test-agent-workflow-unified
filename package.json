@@ -1,0 +1,25 @@
+{
+  "name": "test-agent-workflow-unified",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Internal browser and UI automation runtime for the unified test workflow",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "node --test",
+    "lint": "node --check scripts/*.mjs",
+    "playwright:install": "npx playwright install chromium",
+    "install:locked": "npm ci"
+  },
+  "dependencies": {
+    "playwright": "1.60.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0"
+  },
+  "packageManager": "npm@10.9.2",
+  "lockfile": "package-lock.json"
+}
