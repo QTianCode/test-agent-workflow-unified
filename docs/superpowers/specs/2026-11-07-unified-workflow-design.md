@@ -125,6 +125,108 @@ python -m workflow
 
 向导只负责收集参数和展示进度，业务逻辑全部调用 Workflow Service。
 
+## 工具调用和流程报告
+
+五个工具既可以独立调用，也可以在后续被组合成部分流程或完整流程。
+系统不根据工具未来是否会继续调用来猜测报告类型。
+
+### 工具级报告
+
+每次工具调用都先生成不可变的工具级报告，记录：
+
+- 本次调用的输入；
+- 工具名称和版本；
+- 实际生成的产物；
+- 校验结果；
+- 执行状态；
+- 未执行的内容；
+- 证据和失败原因；
+- `toolRunId`。
+
+单独调用工具 2 时，默认只生成工具级报告：
+
+```text
+requirements/REQ-026/
+├── testcase/
+│   ├── order-detail.yaml
+│   └── testcase-report.md
+└── runs/
+    └── tools/
+        └── testcase-generation/
+            └── TOOLRUN-20261107-001/
+                ├── input.yaml
+                ├── run.yaml
+                └── REPORT.md
+```
+
+工具级报告不因为后续流程建立而被改写。
+
+### 流程级报告
+
+只有用户明确组合多个工具、使用向导创建流程、或调用流程命令时，才创建流程级运行：
+
+```text
+requirements/REQ-026/
+└── runs/
+    └── workflows/
+        └── WORKFLOWRUN-20261107-002/
+            ├── run.yaml
+            └── REPORT.md
+```
+
+流程级报告负责描述工具之间的组合关系、顺序、复用和整体状态。
+
+### 后续追加流程
+
+如果用户先独立调用工具 2，之后才决定继续工具 4 和工具 5，系统创建新的流程运行：
+
+```yaml
+workflowRunId: WORKFLOWRUN-20261107-002
+selectedTools:
+  - testcase_generation
+  - completeness_review
+  - ui_automation
+
+stages:
+  testcase_generation:
+    status: reused
+    sourceToolRunId: TOOLRUN-20261107-001
+  completeness_review:
+    status: awaiting_review
+  ui_automation:
+    status: not_run
+```
+
+流程报告必须说明：
+
+```text
+工具 2 的产物来自此前一次独立调用，本次复用，未重新生成。
+```
+
+工具运行状态和流程阶段状态必须区分：
+
+| 状态 | 含义 |
+|---|---|
+| `not_run` | 用户没有选择或尚未执行 |
+| `reused` | 复用既有工具产物，没有重新执行 |
+| `blocked` | 用户选择了，但输入或环境不足 |
+| `skipped` | 按离线或策略明确跳过 |
+| `passed` | 实际执行并通过 |
+| `failed` | 实际执行失败 |
+| `awaiting_review` | 已生成产物，等待人工审核 |
+
+### 总交付报告
+
+`DELIVERY.md` 不是每次工具调用都自动生成。
+以下情况可以生成总交付报告：
+
+1. 用户明确要求查看当前需求的总交付情况；
+2. 用户明确要求继续后续流程；
+3. 交互式向导创建了流程；
+4. 用户使用流程级 CLI 命令。
+
+总交付报告只汇总已有工具运行和流程运行，不伪造未调用阶段的结果。
+
 ## 兼容性策略
 
 - 旧项目保持不动。
