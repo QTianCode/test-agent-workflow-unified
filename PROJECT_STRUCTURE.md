@@ -77,7 +77,16 @@ app/
     ├── driver/                       # 浏览器驱动和元素操作
     ├── browser/                      # Playwright 和浏览器生命周期
     ├── locator/                      # 语义定位和视觉定位
-    └── protocol/                     # 可选 MCP 兼容层
+    ├── protocol/                     # 可选 MCP 兼容层
+    └── packages/                     # 内部 TypeScript UI Harness 工作区
+        ├── driver-contract/          # 动作、断言、定位和错误契约
+        ├── harness/                   # 流程、重试、报告和证据
+        ├── web-driver/                # Playwright 浏览器驱动
+        ├── security-policy/           # URL、域名、子请求和脱敏策略
+        ├── session-store/             # 浏览器会话存储
+        ├── observability/             # Trace 和执行观测
+        ├── locator-resolver/          # 语义定位解析
+        └── mcp-server/                # 内部 MCP 兼容适配层
 ```
 
 ### `app/workflow/` 的职责
@@ -283,6 +292,9 @@ requirements/REQ-xxx/
 | `requirements/` | 需求输入、资产、报告、运行记录 | 是 |
 | `tests/` | 自动化测试代码 | 否 |
 | `config.yaml` | 本机运行配置 | 否 |
+
+`app/ui_automation/packages/` 是本项目内部源码，不是外部项目路径。
+安装时由 `install.ps1` 或 `install.sh` 在该目录内安装 pnpm 依赖并构建。
 
 最重要的边界是：
 
