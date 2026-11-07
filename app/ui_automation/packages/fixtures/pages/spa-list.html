@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SPA Demo</title>
+</head>
+<body>
+  <nav>
+    <a href="/products" id="nav-products">Products</a>
+  </nav>
+  <div id="view"></div>
+  <script>
+    const products = [
+      "laptop",
+      "phone",
+      "phone case",
+      "phone charger",
+      "tablet",
+      "monitor",
+      "keyboard",
+      "mouse",
+      "headphones",
+      "camera",
+    ];
+
+    function renderList(items) {
+      const list = document.getElementById("product-list");
+      list.innerHTML = items.map((i) => "<li>" + i + "</li>").join("");
+    }
+
+    function renderProducts() {
+      document.getElementById("view").innerHTML =
+        '<h1>Products</h1>' +
+        '<label for="search">Search</label>' +
+        '<input id="search" type="text" placeholder="Search">' +
+        '<ul id="product-list"></ul>';
+      renderList(products);
+      document.getElementById("search").addEventListener("input", (e) => {
+        const q = e.target.value.toLowerCase();
+        renderList(products.filter((p) => p.includes(q)));
+      });
+    }
+
+    function renderHome() {
+      document.getElementById("view").innerHTML =
+        "<h1>Home</h1><p>Welcome to the SPA</p>";
+    }
+
+    if (window.location.pathname === "/products") {
+      renderProducts();
+    } else {
+      renderHome();
+    }
+
+    document.getElementById("nav-products").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.history.pushState({}, "", "/products");
+      renderProducts();
+    });
+
+    window.addEventListener("popstate", () => {
+      if (window.location.pathname === "/products") renderProducts();
+      else renderHome();
+    });
+  </script>
+</body>
+</html>

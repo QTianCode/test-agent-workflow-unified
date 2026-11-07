@@ -1,0 +1,13 @@
+export { PlaywrightDriver } from "./web-driver.js";
+export { WEB_DRIVER_CAPABILITIES } from "./capabilities.js";
+export { PageManager } from "./page-manager.js";
+export type { ScreenshotExtOptions } from "./screenshot-ext.js";
+export { installSubrequestGuard } from "./subrequest-guard.js";
+export { ManualRecorder } from "./recorder.js";
+export type { ManualRecordingOptions } from "./recorder.js";
+export { WebHarnessDriverAdapter } from "./harness-adapter.js";
+export type { AotaWebDriver } from "./harness-adapter.js";
+export { toAppError } from "./playwright-errors.js";
+export { diagnoseFrame, installFrameDiagnostics, recordBlockedSubrequest, summarizeFrameEvidence, summarizePageDiagnostics } from "./frame-diagnostics.js";
+export type { FrameDiagnostic } from "./frame-diagnostics.js";
+export type { PlaywrightErrorContext } from "./playwright-errors.js";

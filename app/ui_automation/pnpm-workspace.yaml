@@ -1,0 +1,3 @@
+packages:
+  - "packages/*"
+  # Reusable MCP stdio client is intentionally part of the workspace.

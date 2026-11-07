@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "m2.v1",
+  "id": "recording-34929b25-a062-4f31-9ce8-5cdb06a6b5c9-script",
+  "name": "replay flow",
+  "source": "manual-recording",
+  "startUrl": "http://localhost:51023/",
+  "inputs": [],
+  "steps": [
+    {
+      "id": "step-1",
+      "action": {
+        "kind": "type",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "textbox",
+              "name": "Username"
+            }
+          ],
+          "fingerprint": {
+            "tag": "input",
+            "type": "text",
+            "ariaLabel": "Username"
+          }
+        },
+        "value": {
+          "kind": "literal",
+          "value": "demouser"
+        }
+      }
+    },
+    {
+      "id": "step-2",
+      "action": {
+        "kind": "click",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "button",
+              "name": "Login"
+            },
+            {
+              "kind": "text",
+              "text": "Login",
+              "exact": true
+            },
+            {
+              "kind": "css",
+              "selector": "#login"
+            }
+          ],
+          "fingerprint": {
+            "tag": "button",
+            "id": "login",
+            "text": "Login"
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "warnings": []
+  }
+}

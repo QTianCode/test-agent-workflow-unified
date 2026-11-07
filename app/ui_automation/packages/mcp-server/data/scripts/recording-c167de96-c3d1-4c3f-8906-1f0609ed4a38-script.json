@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "m2.v1",
+  "id": "recording-c167de96-c3d1-4c3f-8906-1f0609ed4a38-script",
+  "name": "replay flow",
+  "source": "manual-recording",
+  "startUrl": "http://localhost:58919/",
+  "inputs": [
+    {
+      "name": "password_1",
+      "secret": true,
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "action": {
+        "kind": "type",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "textbox",
+              "name": "Username"
+            }
+          ],
+          "fingerprint": {
+            "tag": "input",
+            "type": "text",
+            "ariaLabel": "Username"
+          }
+        },
+        "value": {
+          "kind": "literal",
+          "value": "demouser"
+        }
+      }
+    },
+    {
+      "id": "step-2",
+      "action": {
+        "kind": "type",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "textbox",
+              "name": "Password"
+            }
+          ],
+          "fingerprint": {
+            "tag": "input",
+            "type": "password",
+            "ariaLabel": "Password"
+          }
+        },
+        "value": {
+          "kind": "input",
+          "name": "password_1",
+          "secret": true
+        },
+        "secret": true
+      }
+    },
+    {
+      "id": "step-3",
+      "action": {
+        "kind": "click",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "button",
+              "name": "Login"
+            },
+            {
+              "kind": "text",
+              "text": "Login",
+              "exact": true
+            },
+            {
+              "kind": "css",
+              "selector": "#login"
+            }
+          ],
+          "fingerprint": {
+            "tag": "button",
+            "id": "login",
+            "text": "Login"
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "warnings": []
+  }
+}

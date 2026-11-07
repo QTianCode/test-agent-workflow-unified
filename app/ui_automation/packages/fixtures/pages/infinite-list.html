@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Infinite List</title>
+  <style>
+    #list li { height: 60px; }
+  </style>
+</head>
+<body>
+  <h1>Infinite List</h1>
+  <ul id="list"></ul>
+  <button id="load-all" type="button">Load All</button>
+  <div id="status" role="status" style="margin-top: 8px;"></div>
+  <script>
+    let count = 0;
+    const total = 40;
+
+    function renderItems(n) {
+      const list = document.getElementById("list");
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < n; i++) {
+        count += 1;
+        const li = document.createElement("li");
+        li.textContent = "Item " + count;
+        frag.appendChild(li);
+      }
+      list.appendChild(frag);
+    }
+
+    renderItems(20);
+
+    document.getElementById("load-all").addEventListener("click", () => {
+      renderItems(total - count);
+      document.getElementById("status").textContent = "All items loaded";
+    });
+  </script>
+</body>
+</html>

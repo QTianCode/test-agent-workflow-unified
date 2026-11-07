@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "m2.v1",
+  "id": "recording-76e8a58c-d371-4155-ae5a-0ace54b91b88-script",
+  "name": "parent flow",
+  "source": "manual-recording",
+  "startUrl": "http://localhost:56991/",
+  "inputs": [],
+  "steps": [
+    {
+      "id": "step-1",
+      "action": {
+        "kind": "type",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "textbox",
+              "name": "Username"
+            }
+          ],
+          "fingerprint": {
+            "tag": "input",
+            "type": "text",
+            "ariaLabel": "Username"
+          }
+        },
+        "value": {
+          "kind": "literal",
+          "value": "demouser"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "warnings": []
+  }
+}

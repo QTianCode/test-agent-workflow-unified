@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "m2.v1",
+  "id": "recording-ff71edd6-f3f4-428e-9ecd-fc2f2542dc32-script",
+  "name": "login flow",
+  "source": "manual-recording",
+  "startUrl": "http://localhost:64780/",
+  "inputs": [],
+  "steps": [
+    {
+      "id": "step-1",
+      "action": {
+        "kind": "type",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "textbox",
+              "name": "Username"
+            }
+          ],
+          "fingerprint": {
+            "tag": "input",
+            "type": "text",
+            "ariaLabel": "Username"
+          }
+        },
+        "value": {
+          "kind": "literal",
+          "value": "demouser"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "warnings": []
+  }
+}

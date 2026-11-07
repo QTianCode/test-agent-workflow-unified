@@ -11,7 +11,10 @@
     "test": "node --test",
     "lint": "node --check scripts/*.mjs",
     "playwright:install": "npx playwright install chromium",
-    "install:locked": "npm ci"
+    "install:locked": "npm ci",
+    "ui:install": "pnpm --dir app/ui_automation install --frozen-lockfile",
+    "ui:build": "pnpm --dir app/ui_automation build",
+    "ui:test:fast": "pnpm --dir app/ui_automation test:fast"
   },
   "dependencies": {
     "playwright": "1.60.0"

@@ -1,0 +1,31 @@
+{
+  "name": "@ui-auto-agent/benchmarks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": { "types": "./src/index.ts", "node": "./dist/src/index.js", "default": "./src/index.ts" } },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --maxWorkers=1 --minWorkers=1",
+    "test:m1.1": "vitest run tests/bench.test.ts -t \"tasks 4, 8, and 10\"",
+    "test:test34": "vitest run --maxWorkers=1 --minWorkers=1 tests/test34-admin-entrypoints.e2e.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@ui-auto-agent/automation-script": "workspace:*",
+    "@ui-auto-agent/cli": "workspace:*",
+    "@ui-auto-agent/driver-contract": "workspace:*",
+    "@ui-auto-agent/fixtures": "workspace:*",
+    "@ui-auto-agent/harness": "workspace:*",
+    "@ui-auto-agent/mcp-server": "workspace:*",
+    "@ui-auto-agent/security-policy": "workspace:*",
+    "@ui-auto-agent/web-driver": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}

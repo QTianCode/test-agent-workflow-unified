@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "m2.v1",
+  "id": "recording-55b2d160-a577-4625-9408-c6aecb3db963-script-opt",
+  "name": "optimized replay flow",
+  "source": "ai-optimized",
+  "startUrl": "http://localhost:52957/",
+  "inputs": [],
+  "steps": [
+    {
+      "id": "step-1",
+      "action": {
+        "kind": "type",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "textbox",
+              "name": "Username"
+            }
+          ],
+          "fingerprint": {
+            "tag": "input",
+            "type": "text",
+            "ariaLabel": "Username"
+          }
+        },
+        "value": {
+          "kind": "literal",
+          "value": "demouser"
+        }
+      }
+    },
+    {
+      "id": "step-2",
+      "action": {
+        "kind": "click",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "button",
+              "name": "Login"
+            },
+            {
+              "kind": "text",
+              "text": "Login",
+              "exact": true
+            },
+            {
+              "kind": "css",
+              "selector": "#login"
+            }
+          ],
+          "fingerprint": {
+            "tag": "button",
+            "id": "login",
+            "text": "Login"
+          }
+        }
+      }
+    },
+    {
+      "id": "opt-broken-click",
+      "action": {
+        "kind": "click",
+        "target": {
+          "candidates": [
+            {
+              "kind": "css",
+              "selector": "#definitely-missing"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "warnings": [],
+    "parentScriptId": "recording-55b2d160-a577-4625-9408-c6aecb3db963-script",
+    "diff": {
+      "fromScriptId": "recording-55b2d160-a577-4625-9408-c6aecb3db963-script",
+      "toScriptId": "recording-55b2d160-a577-4625-9408-c6aecb3db963-script-opt",
+      "summary": [
+        "appended broken click for failure-path test"
+      ]
+    }
+  }
+}

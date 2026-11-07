@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shop</title>
+</head>
+<body>
+  <h1>Shop</h1>
+  <div id="products">
+    <div class="product">
+      <span class="name">Laptop</span>
+      <button class="add-to-cart" type="button" data-id="1">Add to Cart</button>
+    </div>
+    <div class="product">
+      <span class="name">Phone</span>
+      <button class="add-to-cart" type="button" data-id="2">Add to Cart</button>
+    </div>
+    <div class="product">
+      <span class="name">Tablet</span>
+      <button class="add-to-cart" type="button" data-id="3">Add to Cart</button>
+    </div>
+  </div>
+  <div id="cart-section" style="margin-top: 16px; display: none;">
+    <h2>Cart</h2>
+    <ul id="cart-items"></ul>
+    <button id="checkout" type="button">Checkout</button>
+  </div>
+  <div id="checkout-form" style="margin-top: 16px; display: none;">
+    <h2>Checkout</h2>
+    <label for="address">Address</label>
+    <input id="address" type="text">
+    <button id="place-order" type="button">Place Order</button>
+  </div>
+  <script>
+    const cart = [];
+
+    document.querySelectorAll(".add-to-cart").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cart.push(btn.getAttribute("data-id"));
+        const items = document.getElementById("cart-items");
+        items.innerHTML = cart.map((id) => "<li>Product " + id + "</li>").join("");
+        document.getElementById("cart-section").style.display = "block";
+      });
+    });
+
+    document.getElementById("checkout").addEventListener("click", () => {
+      document.getElementById("checkout-form").style.display = "block";
+    });
+
+    document.getElementById("place-order").addEventListener("click", () => {
+      window.location.href = "/order/confirmed";
+    });
+  </script>
+</body>
+</html>

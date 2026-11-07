@@ -1,0 +1,21 @@
+{
+  "name": "ui-auto-agent",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Cross-platform UI automation for agents (Web/Desktop/Mobile) via MCP",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:fast": "pnpm --workspace-concurrency=1 --filter @ui-auto-agent/agent-skill --filter @ui-auto-agent/driver-contract --filter @ui-auto-agent/security-policy --filter @ui-auto-agent/automation-script --filter @ui-auto-agent/locator-resolver --filter @ui-auto-agent/observability --filter @ui-auto-agent/session-store test",
+    "test:e2e": "pnpm --workspace-concurrency=1 --filter @ui-auto-agent/web-driver --filter @ui-auto-agent/mcp-server --filter @ui-auto-agent/benchmarks test",
+    "typecheck": "pnpm -r typecheck",
+    "stdio-smoke": "pnpm build && pnpm --filter @ui-auto-agent/mcp-server stdio-smoke"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}

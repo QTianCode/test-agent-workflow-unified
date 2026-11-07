@@ -50,8 +50,8 @@ def test_service_exposes_five_independent_tool_methods() -> None:
         assert callable(getattr(service, method_name))
 
 
-def test_service_rejects_unimplemented_tool_without_faking_success(tmp_path: Path) -> None:
+def test_service_rejects_missing_ui_input_without_faking_success(tmp_path: Path) -> None:
     service = UnifiedWorkflowService(tmp_path)
 
-    with pytest.raises(NotImplementedError, match="not migrated"):
+    with pytest.raises(ValueError, match="requires inputs.testcase"):
         service.run_ui_automation(ToolRequest(requirement_id="REQ-026", inputs={}))

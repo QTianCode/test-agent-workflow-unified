@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "m2.v1",
+  "id": "recording-cd7edcd3-478e-4d89-ab5a-c59239ee79ff-script",
+  "name": "replayable login",
+  "source": "manual-recording",
+  "startUrl": "http://localhost:64780/",
+  "inputs": [],
+  "steps": [
+    {
+      "id": "step-1",
+      "action": {
+        "kind": "type",
+        "target": {
+          "candidates": [
+            {
+              "kind": "role",
+              "role": "textbox",
+              "name": "Username"
+            }
+          ],
+          "fingerprint": {
+            "tag": "input",
+            "type": "text",
+            "ariaLabel": "Username"
+          }
+        },
+        "value": {
+          "kind": "literal",
+          "value": "demouser"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "warnings": []
+  }
+}

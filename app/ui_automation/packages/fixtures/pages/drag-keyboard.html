@@ -1,0 +1,26 @@
+<!doctype html>
+<html><body>
+<div id="drag-source" draggable="true">Drag source</div>
+<div id="drop-target" role="status">Waiting</div>
+<input id="keyboard-target" aria-label="Keyboard target">
+<pre id="keyboard-status">none</pre>
+<script>
+const source = document.getElementById("drag-source");
+const target = document.getElementById("drop-target");
+source.addEventListener("dragstart", (event) => event.dataTransfer.setData("text/plain", "fixture"));
+target.addEventListener("dragover", (event) => event.preventDefault());
+target.addEventListener("drop", (event) => {
+  event.preventDefault();
+  target.textContent = `Dropped:${event.dataTransfer.getData("text/plain")}`;
+});
+const keyboardTarget = document.getElementById("keyboard-target");
+const keyboardStatus = document.getElementById("keyboard-status");
+const events = [];
+for (const type of ["keydown", "keyup"]) {
+  keyboardTarget.addEventListener(type, (event) => {
+    events.push(`${event.key}:${type === "keydown" ? "down" : "up"}`);
+    keyboardStatus.textContent = events.join(",");
+  });
+}
+</script>
+</body></html>

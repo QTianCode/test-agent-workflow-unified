@@ -1,0 +1,2 @@
+import type { BenchmarkTask } from "../types.js";
+export const task11IframeDialog: BenchmarkTask = { id: "11-iframe-dialog", name: "Iframe and Dialog", stage: "Web-v1", description: "定位 iframe 内元素并使用确定的 dialog 策略", fixtureUrl: "http://localhost:3000/iframe", initialState: "frame host", goal: "定位 frame-save", success: { description: "frame status ready", assertions: [{ kind: "exists", locator: { kind: "frame", selector: "iframe", locator: { kind: "css", selector: "#frame-save" } }, expected: true }] } };

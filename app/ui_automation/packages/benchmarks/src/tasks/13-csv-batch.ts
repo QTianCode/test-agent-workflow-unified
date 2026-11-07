@@ -1,0 +1,2 @@
+import type { BenchmarkTask } from "../types.js";
+export const task13CsvBatch: BenchmarkTask = { id: "13-csv-batch", name: "CSV Batch", stage: "Web-v1", description: "串行执行 CSV 行并生成批次报告", fixtureUrl: "http://localhost:3000/fixtures/login.html", initialState: "fixture login", goal: "生成逐行报告", success: { description: "login page", assertions: [{ kind: "url", expected: "http://localhost:3000/fixtures/login.html" }] } };

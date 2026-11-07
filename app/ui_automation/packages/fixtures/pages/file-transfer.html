@@ -1,0 +1,12 @@
+<!doctype html>
+<html><body>
+<input id="upload" aria-label="Upload document" type="file">
+<p id="upload-status" role="status">none</p>
+<a id="download" download="fixture-note.txt" href="data:text/plain;charset=utf-8,fixture-download">Download fixture</a>
+<script>
+document.getElementById("upload").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  document.getElementById("upload-status").textContent = file ? `${file.name}:${await file.text()}` : "none";
+});
+</script>
+</body></html>

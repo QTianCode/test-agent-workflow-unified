@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><title>Recording Contexts</title></head>
+<body style="min-height: 2200px">
+  <h1>Recording Contexts</h1>
+  <label>Keyboard target <input aria-label="Keyboard target"></label>
+  <button id="open-popup" type="button">Open popup</button>
+  <p id="scroll-status">not-scrolled</p>
+  <iframe title="embedded" src="/fixtures/iframe-child.html"></iframe>
+  <script>
+    document.getElementById("open-popup").addEventListener("click", () => {
+      window.open("/popup-login-form.html", "recording-popup");
+    });
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 0) document.getElementById("scroll-status").textContent = "scrolled";
+    });
+  </script>
+</body>
+</html>

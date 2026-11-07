@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Visual grounding calibration</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; position: relative; }
+    .target { position: absolute; display: flex; align-items: center; justify-content: center; background: #333; color: #fff; font: 14px/1 sans-serif; cursor: pointer; border: none; }
+    #top-left { left: 40px; top: 40px; width: 120px; height: 48px; }
+    #center { left: 340px; top: 276px; width: 120px; height: 48px; }
+    #bottom-right { left: 640px; top: 512px; width: 120px; height: 48px; }
+    #icon { left: 40px; top: 300px; width: 48px; height: 48px; border-radius: 50%; background: #f60; color: transparent; }
+    #status { position: absolute; left: 40px; top: 540px; font: 13px/1 monospace; color: #333; }
+    #canvas { position: absolute; left: 560px; top: 40px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <button id="top-left" class="target" type="button" data-center-x="100" data-center-y="64">Top-left</button>
+  <button id="center" class="target" type="button" data-center-x="400" data-center-y="300">Center</button>
+  <button id="bottom-right" class="target" type="button" data-center-x="700" data-center-y="536">Bottom-right</button>
+  <button id="icon" class="target" type="button" aria-label="icon button" data-center-x="64" data-center-y="324"></button>
+  <canvas id="canvas" width="200" height="150"></canvas>
+  <p id="status">idle</p>
+  <script>
+    const status = document.querySelector('#status');
+    for (const id of ['top-left', 'center', 'bottom-right', 'icon']) {
+      document.getElementById(id).addEventListener('click', () => { status.textContent = 'clicked:' + id; });
+    }
+    const ctx = document.getElementById('canvas').getContext('2d');
+    ctx.fillStyle = '#9cf';
+    ctx.fillRect(0, 0, 200, 150);
+    ctx.fillStyle = '#036';
+    ctx.fillRect(80, 50, 40, 40);
+  </script>
+</body>
+</html>

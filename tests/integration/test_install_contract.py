@@ -26,6 +26,8 @@ def test_install_scripts_preserve_config_and_business_outputs() -> None:
         assert "Playwright" in script or "playwright" in script
         assert "config.yaml" in script
         assert "requirements" in script
+        assert "pnpm" in script
+        assert "app/ui_automation" in script or "app\\ui_automation" in script
         assert "overwrite" in script.lower() or "overwriting" in script.lower()
         assert "ui-auto-agent" not in script
         assert "branch-diff-impact-review" not in script

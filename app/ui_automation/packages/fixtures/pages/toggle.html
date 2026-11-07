@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Toggle</title>
+</head>
+<body>
+  <h1>Toggle</h1>
+  <button id="toggle" type="button">Toggle</button>
+  <div id="status" role="status">OFF</div>
+  <script>
+    let on = false;
+    document.getElementById("toggle").addEventListener("click", () => {
+      on = !on;
+      document.getElementById("status").textContent = on ? "ON" : "OFF";
+    });
+  </script>
+</body>
+</html>

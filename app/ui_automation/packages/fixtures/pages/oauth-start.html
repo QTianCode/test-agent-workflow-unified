@@ -1,0 +1,5 @@
+<!doctype html><html><body>
+<h1>OAuth Demo</h1>
+<button id="oauth" onclick="location.href='/oauth/authorize'">Login with OAuth</button>
+<script>window.addEventListener('load',()=>{ if(new URLSearchParams(location.search).has('token')) location.href='/dashboard'; });</script>
+</body></html>

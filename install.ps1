@@ -16,6 +16,7 @@ function Require-Command([string]$Name, [string]$VersionArgument) {
 Require-Command "python" "--version"
 Require-Command "node" "--version"
 Require-Command "npm" "--version"
+Require-Command "pnpm" "--version"
 
 $PythonVersion = (& python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')").Trim()
 $PythonParts = $PythonVersion.Split(".")
@@ -32,6 +33,8 @@ if (Test-Path "package-lock.json") {
     npm install
 }
 npm run playwright:install
+pnpm --dir "app/ui_automation" install --frozen-lockfile
+pnpm --dir "app/ui_automation" build
 
 New-Item -ItemType Directory -Force "requirements" | Out-Null
 if (-not (Test-Path "config.yaml")) {

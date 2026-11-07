@@ -7,6 +7,7 @@ cd "$ROOT"
 command -v python3 >/dev/null || { echo "python3 is required but was not found in PATH." >&2; exit 1; }
 command -v node >/dev/null || { echo "node is required but was not found in PATH." >&2; exit 1; }
 command -v npm >/dev/null || { echo "npm is required but was not found in PATH." >&2; exit 1; }
+command -v pnpm >/dev/null || { echo "pnpm is required but was not found in PATH." >&2; exit 1; }
 
 python3 - <<'PY'
 import sys
@@ -23,6 +24,8 @@ else
   npm install
 fi
 npm run playwright:install
+pnpm --dir app/ui_automation install --frozen-lockfile
+pnpm --dir app/ui_automation build
 
 mkdir -p requirements
 if [[ ! -f config.yaml ]]; then

@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Visual fallback</title></head>
+<body><main><h1>Visual fallback fixture</h1><p id="status">Waiting for visual verification</p><button id="visual-target" type="button">Verify visually</button></main>
+<script>document.querySelector('#visual-target').addEventListener('click',()=>{document.querySelector('#status').textContent='Visual verification passed';});</script>
+</body></html>

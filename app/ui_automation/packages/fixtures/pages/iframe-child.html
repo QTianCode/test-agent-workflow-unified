@@ -1,0 +1,13 @@
+<!doctype html>
+<html><body>
+<button id="frame-save">Save in frame</button><p id="frame-status">ready</p>
+<button id="frame-action">Frame action</button><p id="frame-action-result">not-clicked</p>
+<script>
+document.getElementById("frame-save").addEventListener("click", () => {
+  document.getElementById("frame-status").textContent = "saved";
+});
+document.getElementById("frame-action").addEventListener("click", () => {
+  document.getElementById("frame-action-result").textContent = "frame-action-complete";
+});
+</script>
+</body></html>

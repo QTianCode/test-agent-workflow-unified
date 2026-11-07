@@ -1,0 +1,2 @@
+import type { BenchmarkTask } from "../types.js";
+export const task12FileTransfer: BenchmarkTask = { id: "12-file-transfer", name: "Safe File Transfer", stage: "Web-v1", description: "上传路径和下载 artifact 安全验证", fixtureUrl: "http://localhost:3000/fixtures/login.html", initialState: "fixture", goal: "安全处理文件 artifact", success: { description: "page remains available", assertions: [{ kind: "url", expected: "http://localhost:3000/fixtures/login.html" }] } };
