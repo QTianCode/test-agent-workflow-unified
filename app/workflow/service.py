@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 
 from app.assets.models import Asset
 from app.assets.store import RequirementStore
+from app.code_review.analyzer import analyze_repository
 from app.ui_automation.compiler.compile import compile_testcase
 from app.prd_analysis.prd_normalize import collect_source, extract_tables, html_to_markdown
 from .run_store import ToolRunStore
@@ -134,6 +135,7 @@ class UnifiedWorkflowService:
         requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
         title = str(request.inputs.get("title") or "code-review")
         data = dict(request.inputs.get("asset") or {})
+        supplied_asset = bool(data)
         repo = Path(str(request.inputs.get("repo") or ""))
         base_branch = str(request.inputs.get("baseBranch") or data.get("baseBranch") or "main")
         change_branch = str(
@@ -141,10 +143,33 @@ class UnifiedWorkflowService:
         )
         data.setdefault("baseBranch", base_branch)
         data.setdefault("changeBranch", change_branch)
-        data.setdefault("changes", self._collect_git_changes(repo, base_branch, change_branch))
-        data.setdefault("affected", [])
-        data.setdefault("risks", [])
-        data.setdefault("testSuggestions", [])
+        if not supplied_asset:
+            analysis = analyze_repository(
+                repo,
+                base_branch=base_branch,
+                change_branch=change_branch,
+            )
+            data.update(
+                {
+                    "changes": analysis["changes"],
+                    "affected": [
+                        {
+                            "entry": symbol,
+                            "testcaseIds": [],
+                        }
+                        for symbol in analysis["symbols"]
+                    ],
+                    "risks": analysis["risks"],
+                    "testSuggestions": analysis["testSuggestions"],
+                    "verification": analysis["verification"],
+                    "analysisWarnings": analysis["analysisWarnings"],
+                }
+            )
+        else:
+            data.setdefault("changes", self._collect_git_changes(repo, base_branch, change_branch))
+            data.setdefault("affected", [])
+            data.setdefault("risks", [])
+            data.setdefault("testSuggestions", [])
         asset_id = str(data.pop("id", "") or f"asset-{uuid4().hex[:10]}")
         asset = Asset(
             id=asset_id,
