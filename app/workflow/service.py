@@ -3,14 +3,17 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 import subprocess
+import shutil
 from typing import Any
 from uuid import uuid4
 
 import yaml
+from bs4 import BeautifulSoup
 
 from app.assets.models import Asset
 from app.assets.store import RequirementStore
 from app.ui_automation.compiler.compile import compile_testcase
+from app.prd_analysis.prd_normalize import collect_source, extract_tables, html_to_markdown
 from .run_store import ToolRunStore
 from . import ui_execution
 
@@ -50,6 +53,33 @@ class UnifiedWorkflowService:
         )
         requirement_store = RequirementStore(self.requirements_root)
         requirement_dir = requirement_store.ensure_requirement(requirement_id)
+        source_path = request.inputs.get("sourcePath")
+        if source_path:
+            source = Path(str(source_path))
+            if not source.is_file():
+                raise FileNotFoundError(f"PRD source does not exist: {source}")
+            source_dir = requirement_dir / "source" / "prd"
+            source_dir.mkdir(parents=True, exist_ok=True)
+            copied = source_dir / source.name
+            shutil.copy2(source, copied)
+            soup = BeautifulSoup(
+                source.read_text(encoding="utf-8", errors="ignore"),
+                "lxml",
+            )
+            normalized = html_to_markdown(soup)
+            normalized_path = source_dir / f"{source.stem}.normalized.md"
+            normalized_path.write_text(normalized, encoding="utf-8")
+            fields, _ = extract_tables(soup)
+            source_info = collect_source(soup, copied)
+            data.update(
+                {
+                    "summary": normalized.strip(),
+                    "acceptance": data.get("acceptance") or [],
+                    "fields": fields,
+                    "source": source_info,
+                    "normalizedPath": str(normalized_path.relative_to(requirement_dir)).replace("\\", "/"),
+                }
+            )
         asset_path = requirement_store.asset_path(
             requirement_id,
             "requirement",

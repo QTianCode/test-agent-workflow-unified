@@ -73,7 +73,12 @@ def main(argv: list[str] | None = None) -> int:
         except SystemExit as exc:
             return int(exc.code or 0)
     args = build_parser().parse_args(argv)
-    payload = _load_input(args.input) if getattr(args, "input", None) else {}
+    payload = _load_input(args.input) if getattr(args, "input", None) and args.command != "analyze-prd" else {}
+    if args.command == "analyze-prd" and getattr(args, "input", None):
+        if args.input.suffix.lower() in {".html", ".htm", ".md"}:
+            payload["sourcePath"] = str(args.input)
+        else:
+            payload = _load_input(args.input)
     if args.title:
         payload["title"] = args.title
 
