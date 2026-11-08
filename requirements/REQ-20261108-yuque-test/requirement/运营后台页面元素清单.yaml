@@ -1,0 +1,19 @@
+id: asset-ui-004
+type: ui_inventory
+requirementId: REQ-20261108-yuque-test
+title: 运营后台页面元素清单
+page: 运营后台
+source:
+  kind: axure-yuque
+  image: images/运营后台/u477.png
+  pages:
+  - 运营后台
+  offCanvasImages: []
+elements:
+- name: 运营后台
+  type: page
+  status: visual_required
+  notes: 页面未抽取到可直接转成元素的文字 claim，待核对原图。
+  confidence: 0.0
+claims: []
+analysisStatus: needs_agent_review

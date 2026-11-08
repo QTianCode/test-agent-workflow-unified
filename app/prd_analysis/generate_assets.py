@@ -418,7 +418,7 @@ def _generate_stage(
 
 
 def _load_validator():
-    validator_path = Path(__file__).resolve().parents[1] / "validate.py"
+    validator_path = Path(__file__).resolve().parents[2] / "validate.py"
     spec = importlib.util.spec_from_file_location("prd_validate_cli", validator_path)
     if spec is None or spec.loader is None:
         raise ImportError(f"cannot load validator: {validator_path}")
@@ -434,7 +434,11 @@ def _manifest_asset_ids(manifest: dict[str, Any]) -> set[str]:
     result = set()
     for values in assets.values():
         if isinstance(values, list):
-            result.update(str(value) for value in values if str(value).startswith(("REQ-", "UI-")))
+            result.update(
+                str(value)
+                for value in values
+                if str(value).startswith(("REQ-", "UI-", "asset-"))
+            )
     return result
 
 
@@ -462,7 +466,7 @@ def _asset_paths(req_dir: Path, manifest: dict[str, Any], fixture: dict[str, Any
         except (OSError, yaml.YAMLError):
             continue
         asset_id = str(payload.get("id") or "") if isinstance(payload, dict) else ""
-        if not asset_id.startswith(("REQ-", "UI-")):
+        if not asset_id.startswith(("REQ-", "UI-", "asset-")):
             continue
         if declared and asset_id not in declared:
             continue

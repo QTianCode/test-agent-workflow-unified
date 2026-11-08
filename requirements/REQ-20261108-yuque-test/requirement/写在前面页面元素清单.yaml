@@ -1,0 +1,19 @@
+id: asset-ui-001
+type: ui_inventory
+requirementId: REQ-20261108-yuque-test
+title: 写在前面页面元素清单
+page: 写在前面
+source:
+  kind: axure-yuque
+  image: source/prd/写在前面.html
+  pages:
+  - 写在前面
+  offCanvasImages: []
+elements:
+- name: 写在前面
+  type: page
+  status: partial
+  notes: 页面未抽取到可直接转成元素的文字 claim，待核对原图。
+  confidence: 0.0
+claims: []
+analysisStatus: needs_agent_review

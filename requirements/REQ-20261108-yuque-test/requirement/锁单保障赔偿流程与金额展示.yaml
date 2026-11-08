@@ -1,0 +1,16 @@
+id: asset-req-compensation-flow
+type: requirement
+requirementId: REQ-20261108-yuque-test
+title: 锁单保障赔偿流程与金额展示
+page: c端
+source:
+  kind: axure-yuque
+  path: source/prd.normalized.md
+  pages:
+  - c端
+  - 完结详情总览
+claims: []
+analysis:
+- 本资产由页面事实 claim 聚合生成，业务规则仍需 Agent/产品审核。
+- 未从图片或未证实推断中补写事实型验收条件。
+analysisStatus: needs_agent_review

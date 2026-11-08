@@ -1,0 +1,19 @@
+id: asset-ui-003
+type: ui_inventory
+requirementId: REQ-20261108-yuque-test
+title: 完结详情总览页面元素清单
+page: 完结详情总览
+source:
+  kind: axure-yuque
+  image: source/prd/完结详情总览.html
+  pages:
+  - 完结详情总览
+  offCanvasImages: []
+elements:
+- name: 完结详情总览
+  type: page
+  status: partial
+  notes: 页面未抽取到可直接转成元素的文字 claim，待核对原图。
+  confidence: 0.0
+claims: []
+analysisStatus: needs_agent_review

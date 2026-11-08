@@ -13,7 +13,7 @@ import yaml
 
 
 _MODULE_DIR = Path(__file__).resolve().parent
-ASSET_ID_PREFIXES = ("REQ-", "UI-")
+ASSET_ID_PREFIXES = ("REQ-", "UI-", "asset-")
 _SECTION_SPLIT_RE = re.compile(r"[；;、,，]")
 _BRANCH_RE = re.compile(r"(\d+)\s*个[^，。；;\n]*(分支|枚举)")
 

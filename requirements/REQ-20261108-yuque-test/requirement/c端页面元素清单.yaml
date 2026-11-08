@@ -1,0 +1,20 @@
+id: asset-ui-002
+type: ui_inventory
+requirementId: REQ-20261108-yuque-test
+title: c端页面元素清单
+page: c端
+source:
+  kind: axure-yuque
+  image: images/c端/u4.png
+  pages:
+  - c端
+  offCanvasImages:
+  - images/c端/u4.png
+elements:
+- name: c端
+  type: page
+  status: partial
+  notes: 页面未抽取到可直接转成元素的文字 claim，待核对原图。
+  confidence: 0.0
+claims: []
+analysisStatus: needs_agent_review
