@@ -79,6 +79,7 @@ class UnifiedWorkflowService:
                     "fields": fields,
                     "source": source_info,
                     "normalizedPath": str(normalized_path.relative_to(requirement_dir)).replace("\\", "/"),
+                    "analysisStatus": "needs_agent_review",
                 }
             )
         asset_path = requirement_store.asset_path(
@@ -88,6 +89,46 @@ class UnifiedWorkflowService:
         )
         asset_path.write_text(
             yaml.safe_dump(asset.to_dict(), allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
+        summary_path = requirement_dir / "requirement" / "summary.md"
+        summary_path.write_text(
+            "\n".join(
+                [
+                    f"# {title}",
+                    "",
+                    "## 解析结果",
+                    "",
+                    f"- 需求资产：`{asset_id}`",
+                    f"- 分析状态：`{data.get('analysisStatus', 'needs_agent_review')}`",
+                    f"- 归一化来源：`{data.get('normalizedPath', '未提供')}`",
+                    "",
+                    "## 摘要",
+                    "",
+                    str(data.get("summary") or "待 Agent 进行语义分析"),
+                    "",
+                    "## 说明",
+                    "",
+                    "本文件由确定性 PRD 解析生成；异常、边界、降级、冲突和量化验收标准仍需 Agent 按 PRD 分析规则审核。",
+                    "",
+                ]
+            ),
+            encoding="utf-8",
+        )
+        manifest_path = requirement_dir / "manifest.yaml"
+        manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+        manifest = manifest if isinstance(manifest, dict) else {}
+        manifest.setdefault("reqId", requirement_id)
+        manifest.setdefault("title", title)
+        manifest["assets"] = {
+            **(manifest.get("assets") if isinstance(manifest.get("assets"), dict) else {}),
+            "requirement": [
+                str(asset_path.relative_to(requirement_dir)).replace("\\", "/"),
+                str(summary_path.relative_to(requirement_dir)).replace("\\", "/"),
+            ],
+        }
+        manifest_path.write_text(
+            yaml.safe_dump(manifest, allow_unicode=True, sort_keys=False),
             encoding="utf-8",
         )
         tool_run = ToolRunStore(requirement_dir).create(
