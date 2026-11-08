@@ -120,10 +120,11 @@ async function discoverBrowserPort() {
       const port = parseInt(lines[0]);
       if (port > 0 && port < 65536) {
         const ok = await checkPort(port);
-        if (ok) {
+        const cdpWsPath = ok && await getCdpWebSocketPath(port);
+        if (cdpWsPath) {
           // 第二行是带 UUID 的 WebSocket 路径（如 /devtools/browser/xxx-xxx）
           // 非显式 --remote-debugging-port 启动时，Chrome 可能只接受此路径
-          const wsPath = lines[1] || null;
+          const wsPath = cdpWsPath || lines[1] || null;
           console.log(`[CDP Proxy] 从 ${browserDisplayName()} DevToolsActivePort 发现端口: ${port}${wsPath ? ' (带 wsPath)' : ''}`);
           return { port, wsPath, browser: BROWSER };
         }
@@ -135,9 +136,10 @@ async function discoverBrowserPort() {
   const commonPorts = [9222, 9229, 9333];
   for (const port of commonPorts) {
     const ok = await checkPort(port);
-    if (ok) {
+    const cdpWsPath = ok && await getCdpWebSocketPath(port);
+    if (cdpWsPath) {
       console.log(`[CDP Proxy] 扫描发现 ${browserDisplayName()} 调试端口: ${port}`);
-      return { port, wsPath: null, browser: BROWSER };
+      return { port, wsPath: cdpWsPath, browser: BROWSER };
     }
   }
 
@@ -153,6 +155,19 @@ function checkPort(port) {
     socket.once('connect', () => { clearTimeout(timer); socket.destroy(); resolve(true); });
     socket.once('error', () => { clearTimeout(timer); resolve(false); });
   });
+}
+
+async function getCdpWebSocketPath(port) {
+  try {
+    const response = await fetch(`http://127.0.0.1:${port}/json/version`);
+    if (!response.ok) return false;
+    const payload = await response.json();
+    const url = payload?.webSocketDebuggerUrl;
+    if (typeof url !== 'string' || !url) return false;
+    return url.replace(`ws://127.0.0.1:${port}`, '');
+  } catch {
+    return false;
+  }
 }
 
 function getWebSocketUrl(port, wsPath) {
