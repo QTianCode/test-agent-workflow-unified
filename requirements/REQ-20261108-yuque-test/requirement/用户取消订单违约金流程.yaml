@@ -8,7 +8,166 @@ source:
   path: source/prd.normalized.md
   pages:
   - 完结详情总览
-claims: []
+claims:
+- id: C-037
+  text: 用户无责取消
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 用户无责取消
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-043
+  text: 已付违约金
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 已付违约金
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-046
+  text: 违约金=首期租金¥100.00*30%=¥30.00
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 违约金=首期租金¥100.00*30%=¥30.00
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-047
+  text: 违约金=首期租金¥100.00*100%=¥100.00
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 违约金=首期租金¥100.00*100%=¥100.00
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-050
+  text: 2026.09.04，锁单成功，申请取消需支付违约金
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，锁单成功，申请取消需支付违约金
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-051
+  text: 申请取消订单
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 申请取消订单
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-052
+  text: 2026.09.04，申请取消订单，需支付30%违约金
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，申请取消订单，需支付30%违约金
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-053
+  text: 已支付 ¥30.00
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 已支付 ¥30.00
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-054
+  text: 2026.09.04，已支付违约金，锁单履约完成
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，已支付违约金，锁单履约完成
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-057
+  text: 2026.09.04，申请取消订单，需支付100%违约金
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，申请取消订单，需支付100%违约金
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-058
+  text: 2026.09.04，用户申请取消订单，满足无责取消
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，用户申请取消订单，满足无责取消
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-059
+  text: 平台无责取消/商家无责取消
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台无责取消/商家无责取消
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-068
+  text: 2026.09.04，平台/商家取消订单，满足无责取消
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，平台/商家取消订单，满足无责取消
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+acceptance:
+- 用户无责取消
+- 已付违约金
+- 违约金=首期租金¥100.00*30%=¥30.00
+- 违约金=首期租金¥100.00*100%=¥100.00
+- 2026.09.04，锁单成功，申请取消需支付违约金
+- 申请取消订单
+- 2026.09.04，申请取消订单，需支付30%违约金
+- 已支付 ¥30.00
+- 2026.09.04，已支付违约金，锁单履约完成
+- 2026.09.04，申请取消订单，需支付100%违约金
+- 2026.09.04，用户申请取消订单，满足无责取消
+- 平台无责取消/商家无责取消
+- 2026.09.04，平台/商家取消订单，满足无责取消
+summary: 用户取消订单违约金流程：已确认事实包括：用户无责取消；已付违约金；违约金=首期租金¥100.00*30%=¥30.00；违约金=首期租金¥100.00*100%=¥100.00；2026.09.04，锁单成功，申请取消需支付违约金；申请取消订单；2026.09.04，申请取消订单，需支付30%违约金；已支付
+  ¥30.00。其余规则待 Agent 审核。
 analysis:
 - 本资产由页面事实 claim 聚合生成，业务规则仍需 Agent/产品审核。
 - 未从图片或未证实推断中补写事实型验收条件。

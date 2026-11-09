@@ -9,7 +9,386 @@ source:
   pages:
   - c端
   - 完结详情总览
-claims: []
+claims:
+- id: C-010
+  text: 已获赔偿 ¥ 0.30
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 已获赔偿 ¥ 0.30
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 已获赔偿 ¥ 0.30
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-011
+  text: 赔偿金 = 首期租金 ¥1.00*30%=¥0.30
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 赔偿金 = 首期租金 ¥1.00*30%=¥0.30
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 赔偿金 = 首期租金 ¥1.00*30%=¥0.30
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-012
+  text: 锁单成功 赔偿保障生效
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 锁单成功 赔偿保障生效
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 锁单成功 赔偿保障生效
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-013
+  text: 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-015
+  text: 2026.10.28，订单被关闭，平台需支付30%赔偿金
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 2026.10.28，订单被关闭，平台需支付30%赔偿金
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.10.28，订单被关闭，平台需支付30%赔偿金
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-016
+  text: 赔偿受理中
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 赔偿受理中
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 赔偿受理中
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-017
+  text: 2026.10.28，平台正在处理赔偿，预计24小时内审核完成
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 2026.10.28，平台正在处理赔偿，预计24小时内审核完成
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.10.28，平台正在处理赔偿，预计24小时内审核完成
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-018
+  text: 平台已赔偿 ¥0.30
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 平台已赔偿 ¥0.30
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台已赔偿 ¥0.30
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-019
+  text: 2026.10.28，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 2026.10.28，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.10.28，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-022
+  text: 赔偿转账已取消
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 赔偿转账已取消
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 赔偿转账已取消
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-026
+  text: 预计可获赔偿 ¥ 0.30
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 预计可获赔偿 ¥ 0.30
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-027
+  text: 已获赔偿 ¥ 1.00
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 已获赔偿 ¥ 1.00
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 已获赔偿 ¥ 1.00
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-028
+  text: 赔偿金=首期租金¥1.00*100%=¥1.00
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 赔偿金=首期租金¥1.00*100%=¥1.00
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 赔偿金=首期租金¥1.00*100%=¥1.00
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-030
+  text: 2026.10.28，订单已超时，平台需支付100%赔偿金
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 2026.10.28，订单已超时，平台需支付100%赔偿金
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.10.28，订单已超时，平台需支付100%赔偿金
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-031
+  text: 平台已赔偿 ¥1.00
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 平台已赔偿 ¥1.00
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台已赔偿 ¥1.00
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-034
+  text: 预计可获赔偿 ¥ 1.00
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 预计可获赔偿 ¥ 1.00
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-061
+  text: 已获赔偿
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 已获赔偿
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-062
+  text: 赔偿金=首期租金¥100.00*30%=¥30.00
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 赔偿金=首期租金¥100.00*30%=¥30.00
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-063
+  text: 【弹窗：锁单成功 赔偿保障生效】
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 【弹窗：锁单成功 赔偿保障生效】
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-064
+  text: 2026.09.04，锁单成功，订单被取消或未按时送达可获赔偿金
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，锁单成功，订单被取消或未按时送达可获赔偿金
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-065
+  text: 2026.09.04，订单被关闭，平台需支付30%赔偿金
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，订单被关闭，平台需支付30%赔偿金
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-066
+  text: 平台已赔偿 ¥30.00
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台已赔偿 ¥30.00
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-067
+  text: 2026.09.04，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-072
+  text: 赔偿金=首期租金¥100.00*100%=¥100.00
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 赔偿金=首期租金¥100.00*100%=¥100.00
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-075
+  text: 2026.09.04，订单已超时，平台需支付100%赔偿金
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，订单已超时，平台需支付100%赔偿金
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-076
+  text: 平台已赔偿 ¥100.00
+  classification: fact
+  evidence:
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台已赔偿 ¥100.00
+    confidence: 1.0
+  conflicts_with: []
+  page: 完结详情总览
+acceptance:
+- 已获赔偿 ¥ 0.30
+- 赔偿金 = 首期租金 ¥1.00*30%=¥0.30
+- 锁单成功 赔偿保障生效
+- 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+- 2026.10.28，订单被关闭，平台需支付30%赔偿金
+- 赔偿受理中
+- 2026.10.28，平台正在处理赔偿，预计24小时内审核完成
+- 平台已赔偿 ¥0.30
+- 2026.10.28，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+- 赔偿转账已取消
+- 预计可获赔偿 ¥ 0.30
+- 已获赔偿 ¥ 1.00
+- 赔偿金=首期租金¥1.00*100%=¥1.00
+- 2026.10.28，订单已超时，平台需支付100%赔偿金
+- 平台已赔偿 ¥1.00
+- 预计可获赔偿 ¥ 1.00
+- 已获赔偿
+- 赔偿金=首期租金¥100.00*30%=¥30.00
+- 【弹窗：锁单成功 赔偿保障生效】
+- 2026.09.04，锁单成功，订单被取消或未按时送达可获赔偿金
+summary: 锁单保障赔偿流程与金额展示：已确认事实包括：已获赔偿 ¥ 0.30；赔偿金 = 首期租金 ¥1.00*30%=¥0.30；锁单成功 赔偿保障生效；2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金；2026.10.28，订单被关闭，平台需支付30%赔偿金；赔偿受理中；2026.10.28，平台正在处理赔偿，预计24小时内审核完成；平台已赔偿
+  ¥0.30。其余规则待 Agent 审核。
 analysis:
 - 本资产由页面事实 claim 聚合生成，业务规则仍需 Agent/产品审核。
 - 未从图片或未证实推断中补写事实型验收条件。

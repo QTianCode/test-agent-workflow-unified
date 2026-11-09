@@ -10,10 +10,90 @@ source:
   - 运营后台
   offCanvasImages: []
 elements:
-- name: 运营后台
-  type: page
+- name: 锁单状态增加“履约中”
+  type: text
+  text: 锁单状态增加“履约中”
   status: visual_required
-  notes: 页面未抽取到可直接转成元素的文字 claim，待核对原图。
-  confidence: 0.0
-claims: []
+  evidence: &id001
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: 锁单状态增加“履约中”
+    confidence: 1.0
+  confidence: 1.0
+- name: 仅商家有责取消/未按时送达会进入履约中
+  type: text
+  text: 仅商家有责取消/未按时送达会进入履约中
+  status: visual_required
+  evidence: &id002
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: 仅商家有责取消/未按时送达会进入履约中
+    confidence: 1.0
+  confidence: 1.0
+- name: “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/
+  type: text
+  text: “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/
+  status: visual_required
+  evidence: &id003
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/
+    confidence: 1.0
+  confidence: 1.0
+- name: 已锁单
+  type: text
+  text: 已锁单
+  status: visual_required
+  evidence: &id004
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: 已锁单
+    confidence: 1.0
+  confidence: 1.0
+- name: 已解锁
+  type: text
+  text: 已解锁
+  status: visual_required
+  evidence: &id005
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: 已解锁
+    confidence: 1.0
+  confidence: 1.0
+claims:
+- id: C-078
+  text: 锁单状态增加“履约中”
+  classification: fact
+  evidence: *id001
+  conflicts_with: []
+  page: 运营后台
+- id: C-079
+  text: 仅商家有责取消/未按时送达会进入履约中
+  classification: fact
+  evidence: *id002
+  conflicts_with: []
+  page: 运营后台
+- id: C-080
+  text: “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/
+  classification: fact
+  evidence: *id003
+  conflicts_with: []
+  page: 运营后台
+- id: C-081
+  text: 已锁单
+  classification: fact
+  evidence: *id004
+  conflicts_with: []
+  page: 运营后台
+- id: C-082
+  text: 已解锁
+  classification: fact
+  evidence: *id005
+  conflicts_with: []
+  page: 运营后台
 analysisStatus: needs_agent_review

@@ -10,10 +10,39 @@ source:
   - 写在前面
   offCanvasImages: []
 elements:
-- name: 写在前面
-  type: page
-  status: partial
-  notes: 页面未抽取到可直接转成元素的文字 claim，待核对原图。
-  confidence: 0.0
-claims: []
+- name: 用户端
+  type: text
+  text: 用户端
+  status: ready
+  evidence: &id001
+  - type: text
+    page: 写在前面
+    source: source/prd/写在前面.normalized.md
+    quote: 用户端
+    confidence: 1.0
+  confidence: 1.0
+- name: 商家端
+  type: text
+  text: 商家端
+  status: ready
+  evidence: &id002
+  - type: text
+    page: 写在前面
+    source: source/prd/写在前面.normalized.md
+    quote: 商家端
+    confidence: 1.0
+  confidence: 1.0
+claims:
+- id: C-035
+  text: 用户端
+  classification: fact
+  evidence: *id001
+  conflicts_with: []
+  page: 写在前面
+- id: C-036
+  text: 商家端
+  classification: fact
+  evidence: *id002
+  conflicts_with: []
+  page: 写在前面
 analysisStatus: needs_agent_review

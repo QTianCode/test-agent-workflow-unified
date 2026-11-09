@@ -28,7 +28,16 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
             "asset-req-fulfillment-status",
             "履约中状态与锁单履约生命周期",
             ["写在前面", "运营后台", "c端"],
-            ("履约中", "已完结", "商家有责取消", "未按时送达"),
+            (
+                "履约中",
+                "已完结",
+                "商家有责取消",
+                "未按时送达",
+                "申诉完成",
+                "申诉期结束",
+                "完结详情",
+                "触发打款",
+            ),
         ),
         (
             "asset-req-compensation-flow",
@@ -49,6 +58,7 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
             claim for claim in all_claims
             if claim.get("page") in page_names and any(keyword in str(claim.get("text")) for keyword in keywords)
         ]
+        claims = _dedupe_claims(claims)
         source_pages = page_names
         asset = {
             "id": asset_id,
@@ -62,6 +72,8 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
                 "pages": source_pages,
             },
             "claims": claims,
+            "acceptance": _acceptance_from_claims(claims),
+            "summary": _summary_from_claims(title, claims),
             "analysis": [
                 "本资产由页面事实 claim 聚合生成，业务规则仍需 Agent/产品审核。",
                 "未从图片或未证实推断中补写事实型验收条件。",
@@ -155,8 +167,74 @@ def _load_claims(source_dir: Path) -> list[dict[str, Any]]:
         page = path.name.removesuffix(".facts.yaml")
         for item in payload.get("claims") or []:
             if isinstance(item, dict):
-                claims.append({**item, "page": item.get("page") or page})
-    return claims
+                item_page = item.get("page") or page
+                if not item_page and item.get("evidence"):
+                    first_evidence = item["evidence"][0]
+                    if isinstance(first_evidence, dict):
+                        item_page = first_evidence.get("page") or page
+                claims.append({**item, "page": item_page})
+    # facts.yaml from older capture runs may contain only source elements.
+    # Rebuild text claims from normalized pages so REQ generation never silently
+    # drops evidence that fact_model can still recover.
+    try:
+        from .fact_model import extract_claims
+    except ImportError:
+        from fact_model import extract_claims
+    recovered = extract_claims(source_dir.parent.parent, visual_results=[]).get("claims") or []
+    for item in recovered:
+        if not isinstance(item, dict):
+            continue
+        if not item.get("page"):
+            evidence = item.get("evidence") or []
+            if evidence and isinstance(evidence[0], dict):
+                item = {**item, "page": evidence[0].get("page")}
+        claims.append(item)
+    return _dedupe_claims(claims)
+
+
+def _dedupe_claims(claims: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    result: dict[str, dict[str, Any]] = {}
+    for claim in claims:
+        claim_id = str(claim.get("id") or "")
+        if not claim_id:
+            continue
+        existing = result.get(claim_id)
+        if existing is None:
+            result[claim_id] = dict(claim)
+            continue
+        evidence = list(existing.get("evidence") or [])
+        for item in claim.get("evidence") or []:
+            if item not in evidence:
+                evidence.append(item)
+        existing["evidence"] = evidence
+    return list(result.values())
+
+
+def _acceptance_from_claims(claims: list[dict[str, Any]]) -> list[str]:
+    """Promote only explicit fact claims; do not infer missing transitions."""
+    values: list[str] = []
+    for claim in claims:
+        if claim.get("classification") != "fact":
+            continue
+        text = str(claim.get("text") or "").strip()
+        if not text or text.startswith("[图片"):
+            continue
+        if text not in values:
+            values.append(text)
+    return values[:20]
+
+
+def _summary_from_claims(title: str, claims: list[dict[str, Any]]) -> str:
+    facts = [
+        str(claim.get("text") or "").strip()
+        for claim in claims
+        if claim.get("classification") == "fact"
+        and str(claim.get("text") or "").strip()
+        and not str(claim.get("text") or "").startswith("[图片")
+    ]
+    if not facts:
+        return f"{title}：待 Agent 基于 claim 和证据补充需求摘要。"
+    return f"{title}：已确认事实包括：" + "；".join(facts[:8]) + "。其余规则待 Agent 审核。"
 
 
 def _claims_by_page(claims: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
@@ -192,7 +270,7 @@ def _summary(root: Path, assets: list[dict[str, Any]]) -> str:
         "",
         "## 交互流程",
         "",
-        "锁单成功后进入履约中；根据取消、按时送达、未按时送达和平台处理结果进入不同完结状态。",
+        "交互流程仅按已抽取事实 claim 汇总：锁单成功表示保障生效；商家有责取消或未按时送达进入履约中；其他状态分支及完结条件以对应 claim 和待确认项为准。",
         "",
         "## 数据设计",
         "",
