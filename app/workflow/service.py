@@ -13,8 +13,11 @@ from bs4 import BeautifulSoup
 from app.assets.models import Asset
 from app.assets.store import RequirementStore
 from app.code_review.analyzer import analyze_repository
+from app.testcase_generation.generator import generate_cases
+from app.completeness_review.analyzer import analyze_testcases
 from app.ui_automation.compiler.compile import compile_testcase
 from app.prd_analysis.prd_normalize import collect_source, extract_tables, html_to_markdown
+from app.prd_analysis.semantic_assets import build_semantic_assets
 from .run_store import ToolRunStore
 from . import ui_execution
 
@@ -55,6 +58,33 @@ class UnifiedWorkflowService:
         requirement_store = RequirementStore(self.requirements_root)
         requirement_dir = requirement_store.ensure_requirement(requirement_id)
         source_path = request.inputs.get("sourcePath")
+        if not source_path and (requirement_dir / "source" / "prd.pages.yaml").is_file():
+            generated = build_semantic_assets(requirement_dir)
+            generated_paths = [
+                str(path.relative_to(requirement_dir)).replace("\\", "/")
+                for path in (requirement_dir / "requirement").glob("*.yaml")
+            ]
+            summary = requirement_dir / "requirement" / "需求分析汇总.md"
+            if summary.is_file():
+                generated_paths.append(str(summary.relative_to(requirement_dir)).replace("\\", "/"))
+            first_asset = next((path for path in (requirement_dir / "requirement").glob("*.yaml")), None)
+            if first_asset is None:
+                raise ValueError("semantic asset generation produced no requirement asset")
+            first_payload = yaml.safe_load(first_asset.read_text(encoding="utf-8")) or {}
+            tool_run = ToolRunStore(requirement_dir).create(
+                tool="prd-analysis",
+                invocation_mode="standalone",
+                status="awaiting_review",
+                inputs=request.inputs,
+                outputs=generated_paths,
+            )
+            return ToolAssetResult(
+                str(first_payload.get("id") or first_asset.stem),
+                first_asset,
+                tool_run,
+                "awaiting_review",
+                "REQ/UI assets generated from captured PRD facts; Agent review required",
+            )
         if source_path:
             source = Path(str(source_path))
             if not source.is_file():
@@ -144,6 +174,58 @@ class UnifiedWorkflowService:
         requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
         title = str(request.inputs.get("title") or "generated-testcase")
         data = dict(request.inputs.get("asset") or {})
+        generated_cases = []
+        if not data and request.inputs.get("requirementAsset"):
+            generated_cases = generate_cases(dict(request.inputs["requirementAsset"]))
+            data = generated_cases[0] if generated_cases else {}
+        if generated_cases:
+            requirement_store = RequirementStore(self.requirements_root)
+            requirement_dir = requirement_store.ensure_requirement(requirement_id)
+            written_paths: list[str] = []
+            for generated in generated_cases:
+                generated_title = str(generated.get("title") or title)
+                generated_path = requirement_store.asset_path(
+                    requirement_id,
+                    "testcase",
+                    f"{_safe_filename(generated_title)}.yaml",
+                )
+                generated_path.write_text(
+                    yaml.safe_dump(generated, allow_unicode=True, sort_keys=False),
+                    encoding="utf-8",
+                )
+                written_paths.append(
+                    str(generated_path.relative_to(requirement_dir)).replace("\\", "/")
+                )
+            summary_path = requirement_dir / "testcase" / "测试用例设计汇总.md"
+            summary_path.write_text(
+                "# 测试用例设计汇总\n\n"
+                "本批用例由确定性场景模板生成，均标记为 `needs_agent_review`，"
+                "需 Agent 补充步骤、locator 和可执行断言。\n\n"
+                + "\n".join(f"- `{path}`" for path in written_paths)
+                + "\n",
+                encoding="utf-8",
+            )
+            tool_run = ToolRunStore(requirement_dir).create(
+                tool="testcase-generation",
+                invocation_mode="standalone",
+                status="awaiting_review",
+                inputs=request.inputs,
+                outputs=written_paths + [
+                    str(summary_path.relative_to(requirement_dir)).replace("\\", "/")
+                ],
+            )
+            first = generated_cases[0]
+            return ToolAssetResult(
+                str(first["id"]),
+                requirement_store.asset_path(
+                    requirement_id,
+                    "testcase",
+                    f"{_safe_filename(str(first.get('title') or title))}.yaml",
+                ),
+                tool_run,
+                "awaiting_review",
+            )
+
         asset_id = str(data.pop("id", "") or f"asset-{uuid4().hex[:10]}")
         asset = Asset(
             id=asset_id,
@@ -243,6 +325,19 @@ class UnifiedWorkflowService:
         requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
         title = str(request.inputs.get("title") or "completeness-review")
         data = dict(request.inputs.get("asset") or {})
+        if not data and request.inputs.get("testcases") is not None:
+            analysis = analyze_testcases(
+                request.inputs.get("repo") or ".",
+                list(request.inputs.get("testcases") or []),
+            )
+            data = {
+                **analysis,
+                "testcaseIds": [
+                    str(item.get("id"))
+                    for item in request.inputs.get("testcases") or []
+                    if isinstance(item, dict) and item.get("id")
+                ],
+            }
         testcase_ids = list(data.get("testcaseIds") or [])
         asset_id = str(data.pop("id", "") or f"asset-{uuid4().hex[:10]}")
         data["sourceAssetIds"] = testcase_ids
