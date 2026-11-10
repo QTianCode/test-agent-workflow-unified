@@ -74,12 +74,12 @@ ASSET_STAGE = {
 
 # 各阶段输入指纹里要参与的 Skill/Prompt 版本标记
 SKILL_MARKERS: dict[str, str] = {
-    "prd_analysis": "1-prd-analysis/SKILL.md",
-    "testcase_generation": "2-testcase-gen/SKILL.md",
-    "code_review": "3-code-review/SKILL.md",
-    "completeness_review": "4-code-completeness/SKILL.md",
-    "ui_automation": "5-ui-automation/SKILL.md",
-    "coverage": "5-ui-automation/SKILL.md",
+    "prd_analysis": "agent/skills/prd-analysis/SKILL.md",
+    "testcase_generation": "agent/skills/testcase-generation/SKILL.md",
+    "code_review": "agent/skills/code-review/SKILL.md",
+    "completeness_review": "agent/skills/completeness-review/SKILL.md",
+    "ui_automation": "agent/skills/ui-automation/SKILL.md",
+    "coverage": "agent/skills/ui-automation/SKILL.md",
 }
 
 
@@ -204,6 +204,21 @@ def _skill_hash(marker: str | None) -> str | None:
     return fingerprints.file_sha256(ROOT / marker)
 
 
+def _tree_sha256_any(
+    req_dir: Path,
+    dirnames: tuple[str, ...],
+    *,
+    includes: tuple[str, ...],
+) -> str:
+    """对同名多目录（新/旧约定）求指纹：存在的目录全部参与，都不存在时按首个目录记缺失。"""
+    found = [name for name in dirnames if (req_dir / name).exists()]
+    if not found:
+        return fingerprints.tree_sha256(req_dir / dirnames[0], includes=includes)
+    return "|".join(
+        fingerprints.tree_sha256(req_dir / name, includes=includes) for name in found
+    )
+
+
 def stage_input_hash(
     stage_name: str,
     req_dir: Path,
@@ -224,15 +239,20 @@ def stage_input_hash(
             req_dir / "requirement", includes=("*.yaml", "*.md")
         )
     elif stage_name == "compile":
-        parts["testcases"] = fingerprints.tree_sha256(req_dir / "testcases", includes=("*.yaml",))
+        parts["testcases"] = _tree_sha256_any(
+            req_dir, ("testcases", "testcase"), includes=("*.yaml", "*.md")
+        )
         parts["compilerVersion"] = compiler_version
     elif stage_name in ("ui_automation", "coverage"):
         parts["automation"] = fingerprints.tree_sha256(
-            req_dir / "automation", includes=("case-*.yaml",)
+            req_dir / "automation",
+            includes=("case-*.yaml", "cases/case-*.yaml", "cases/*.yaml"),
         )
         parts["config"] = fingerprints.config_fingerprint(config)
     elif stage_name in ("code_review", "completeness_review"):
-        parts["testcases"] = fingerprints.tree_sha256(req_dir / "testcases", includes=("*.yaml",))
+        parts["testcases"] = _tree_sha256_any(
+            req_dir, ("testcases", "testcase"), includes=("*.yaml", "*.md")
+        )
 
     parts["skill"] = _skill_hash(SKILL_MARKERS.get(stage_name))
     return fingerprints.input_fingerprint(parts)["hash"]
@@ -269,7 +289,7 @@ def _load_prd_gate() -> Any:
     global _prd_gate_cache
     if _prd_gate_cache is not None:
         return _prd_gate_cache
-    path = ROOT / "1-prd-analysis" / "prd_gate.py"
+    path = ROOT / "app" / "prd_analysis" / "prd_gate.py"
     if not path.exists():
         return None
     spec = importlib.util.spec_from_file_location("workflow_prd_gate", path)

@@ -40,6 +40,63 @@ class ToolAssetResult:
     message: str = ""
 
 
+# 资产类型 → manifest.assets 的键名。沿用旧 manifest 的键，
+# 这样 ``workflow status`` / ``workflow report`` / DELIVERY.md 都能直接读到。
+MANIFEST_ASSET_KEYS: dict[str, str] = {
+    "requirement": "requirement",
+    "ui_inventory": "requirement",
+    "testcase": "testcases",
+    "code_review": "impact",
+    "completeness_review": "review",
+    "review": "review",
+    "case": "automation",
+    "coverage": "coverage",
+}
+
+
+def register_manifest_assets(
+    requirement_dir: Path,
+    asset_type: str,
+    relative_paths: list[str],
+    *,
+    requirement_id: str = "",
+    title: str = "",
+) -> None:
+    """把产物路径登记进 ``manifest.yaml`` 的 ``assets``，幂等且不覆盖其它类型。
+
+    旧编排层（status/report/DELIVERY）只认 manifest 里的资产清单；
+    只写文件不登记，新管线产物在旧编排层里就等于不存在。
+    """
+    key = MANIFEST_ASSET_KEYS.get(asset_type)
+    if key is None:
+        return
+    manifest_path = requirement_dir / "manifest.yaml"
+    payload: dict[str, Any] = {}
+    if manifest_path.is_file():
+        try:
+            loaded = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+        except yaml.YAMLError:
+            loaded = None
+        payload = loaded if isinstance(loaded, dict) else {}
+    if requirement_id:
+        payload.setdefault("reqId", requirement_id)
+    if title:
+        payload.setdefault("title", title)
+    assets = payload.get("assets") if isinstance(payload.get("assets"), dict) else {}
+    assets = dict(assets)
+    existing = [str(item) for item in (assets.get(key) or [])]
+    for path in relative_paths:
+        if path not in existing:
+            existing.append(path)
+    assets[key] = existing
+    payload["assets"] = assets
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        yaml.safe_dump(payload, allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
+
+
 def _testcase_draft_summary(cases: list[dict[str, Any]]) -> str:
     """工具② 的汇总骨架：只给章节与提示，内容由 Agent 撰写。"""
     lines = [
@@ -323,21 +380,15 @@ class UnifiedWorkflowService:
             ),
             encoding="utf-8",
         )
-        manifest_path = requirement_dir / "manifest.yaml"
-        manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-        manifest = manifest if isinstance(manifest, dict) else {}
-        manifest.setdefault("reqId", requirement_id)
-        manifest.setdefault("title", title)
-        manifest["assets"] = {
-            **(manifest.get("assets") if isinstance(manifest.get("assets"), dict) else {}),
-            "requirement": [
+        register_manifest_assets(
+            requirement_dir,
+            "requirement",
+            [
                 str(asset_path.relative_to(requirement_dir)).replace("\\", "/"),
                 str(summary_path.relative_to(requirement_dir)).replace("\\", "/"),
             ],
-        }
-        manifest_path.write_text(
-            yaml.safe_dump(manifest, allow_unicode=True, sort_keys=False),
-            encoding="utf-8",
+            requirement_id=requirement_id,
+            title=title,
         )
         tool_run = ToolRunStore(requirement_dir).create(
             tool="prd-analysis",
@@ -385,6 +436,13 @@ class UnifiedWorkflowService:
             summary_path.write_text(
                 _testcase_draft_summary(generated_cases), encoding="utf-8"
             )
+            register_manifest_assets(
+                requirement_dir,
+                "testcase",
+                written_paths,
+                requirement_id=requirement_id,
+                title=title,
+            )
             tool_run = ToolRunStore(requirement_dir).create(
                 tool="testcase-generation",
                 invocation_mode="standalone",
@@ -426,6 +484,13 @@ class UnifiedWorkflowService:
         asset_path.write_text(
             yaml.safe_dump(asset.to_dict(), allow_unicode=True, sort_keys=False),
             encoding="utf-8",
+        )
+        register_manifest_assets(
+            requirement_dir,
+            "testcase",
+            [str(asset_path.relative_to(requirement_dir)).replace("\\", "/")],
+            requirement_id=requirement_id,
+            title=title,
         )
         tool_run = ToolRunStore(requirement_dir).create(
             tool="testcase-generation",
@@ -502,6 +567,13 @@ class UnifiedWorkflowService:
         draft_dir.mkdir(parents=True, exist_ok=True)
         draft_path = draft_dir / "代码评审汇总.draft.md"
         draft_path.write_text(_impact_draft_summary(asset.to_dict()), encoding="utf-8")
+        register_manifest_assets(
+            requirement_dir,
+            "code_review",
+            [str(asset_path.relative_to(requirement_dir)).replace("\\", "/")],
+            requirement_id=requirement_id,
+            title=title,
+        )
         tool_run = ToolRunStore(requirement_dir).create(
             tool="code-review",
             invocation_mode="standalone",
@@ -578,6 +650,13 @@ class UnifiedWorkflowService:
         draft_path.write_text(
             _review_draft_summary(asset.to_dict()), encoding="utf-8"
         )
+        register_manifest_assets(
+            requirement_dir,
+            "completeness_review",
+            [str(asset_path.relative_to(requirement_dir)).replace("\\", "/")],
+            requirement_id=requirement_id,
+            title=title,
+        )
         tool_run = ToolRunStore(requirement_dir).create(
             tool="completeness-review",
             invocation_mode="standalone",
@@ -643,6 +722,12 @@ class UnifiedWorkflowService:
                 status="blocked",
                 inputs=request.inputs,
                 outputs=[str(report_path.relative_to(requirement_dir)).replace("\\", "/")],
+            )
+            register_manifest_assets(
+                requirement_dir,
+                "case",
+                [str(report_path.relative_to(requirement_dir)).replace("\\", "/")],
+                requirement_id=requirement_id,
             )
             return ToolAssetResult(
                 testcase_id,
@@ -736,6 +821,15 @@ class UnifiedWorkflowService:
                 str(case_path.relative_to(requirement_dir)).replace("\\", "/"),
                 str(compile_report_path.relative_to(requirement_dir)).replace("\\", "/"),
             ],
+        )
+        register_manifest_assets(
+            requirement_dir,
+            "case",
+            [
+                str(case_path.relative_to(requirement_dir)).replace("\\", "/"),
+                str(compile_report_path.relative_to(requirement_dir)).replace("\\", "/"),
+            ],
+            requirement_id=requirement_id,
         )
         return ToolAssetResult(
             compiled.caseName,

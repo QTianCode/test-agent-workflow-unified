@@ -74,7 +74,7 @@ STAGES: tuple[Stage, ...] = (
         depends_on=("source_check",),
         outputs=("requirement/*.yaml", "requirement/*.md"),
         guidance=(
-            "按 1-prd-analysis/SKILL.md 完成：PRD 归一化 → 生成 REQ/UI 资产 → 过 schema 与质量门禁；"
+            "按 agent/skills/prd-analysis/SKILL.md 完成：PRD 归一化 → 生成 REQ/UI 资产 → 过 schema 与质量门禁；"
             "编排器只观测产物与门禁结论，不代替这一步"
         ),
     ),
@@ -83,15 +83,17 @@ STAGES: tuple[Stage, ...] = (
         kind=KIND_AGENT,
         title="生成测试用例（TC）",
         depends_on=("prd_analysis",),
-        outputs=("testcases/*.yaml", "testcases/*.md"),
-        guidance="按 2-testcase-gen/SKILL.md 从 REQ 生成 TC 资产（含正向/异常/边界）",
+        # 新管线写 testcase/，旧管线写 testcases/；两种目录都要能观测到
+        outputs=("testcase/*.yaml", "testcase/*.md", "testcases/*.yaml", "testcases/*.md"),
+        guidance="按 agent/skills/testcase-generation/SKILL.md 从 REQ 生成 TC 资产（含正向/异常/边界）",
     ),
     Stage(
         name="compile",
         kind=KIND_EXECUTABLE,
         title="编译 case.v1",
         depends_on=("testcase_generation",),
-        outputs=("automation/case-*.yaml",),
+        # workflow compile 写 automation/case-*.yaml；工具⑤ 服务写 automation/cases/
+        outputs=("automation/case-*.yaml", "automation/cases/*.yaml"),
     ),
     Stage(
         name="code_review",
@@ -99,8 +101,9 @@ STAGES: tuple[Stage, ...] = (
         title="代码库评审（IMP）",
         depends_on=("testcase_generation",),
         optional=True,
-        outputs=("impact/*.yaml",),
-        guidance="按 3-code-review/SKILL.md 生成 IMP；属于可选分支，不阻塞默认路径",
+        # 旧目录 impact/IMP-*.yaml；新管线写 review/code-review*.yaml
+        outputs=("impact/*.yaml", "review/code-review*.yaml", "review/IMP-*.yaml"),
+        guidance="按 agent/skills/code-review/SKILL.md 生成 IMP；属于可选分支，不阻塞默认路径",
     ),
     Stage(
         name="completeness_review",
@@ -108,8 +111,9 @@ STAGES: tuple[Stage, ...] = (
         title="用例评审代码完成度（REV）",
         depends_on=("testcase_generation",),
         optional=True,
-        outputs=("review/*.yaml",),
-        guidance="按 4-code-completeness/SKILL.md 生成 REV；属于可选分支，不阻塞默认路径",
+        # 旧目录 review/REV-*.yaml；新管线写 review/completeness*.yaml
+        outputs=("review/REV-*.yaml", "review/completeness*.yaml", "review/*完成度*.yaml"),
+        guidance="按 agent/skills/completeness-review/SKILL.md 生成 REV；属于可选分支，不阻塞默认路径",
     ),
     Stage(
         name="ui_automation",
@@ -119,7 +123,10 @@ STAGES: tuple[Stage, ...] = (
         offline_capable=False,
         requires=("ui_auto_agent", "node"),
         outputs=("automation/report-*", "coverage/*.yaml"),
-        guidance="在 config.yaml 配置 uiAutoAgent（mcp 或 local）并启动 ui-auto-agent，或显式使用 --offline 跳过",
+        guidance=(
+            "在 config.yaml 配置 uiAutomation.mode=internal（默认，使用本仓库内化 Harness），"
+            "或配置 uiAutoAgent（mcp/local）接入外部 ui-auto-agent；也可显式使用 --offline 跳过"
+        ),
     ),
     Stage(
         name="coverage",
@@ -129,7 +136,7 @@ STAGES: tuple[Stage, ...] = (
         offline_capable=False,
         requires=("ui_auto_agent", "node"),
         outputs=("coverage/*.yaml",),
-        guidance="覆盖矩阵由 ui-auto-agent 的报告回写；未真实执行时不得伪造",
+        guidance="覆盖矩阵由 UI Harness 的执行报告回写；未真实执行时不得伪造",
     ),
 )
 
