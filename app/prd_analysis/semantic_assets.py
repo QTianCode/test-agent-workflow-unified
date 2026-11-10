@@ -6,6 +6,92 @@ from typing import Any
 import yaml
 
 
+TOPIC_SPECS = {
+    "asset-req-fulfillment-status": {
+        "title": "履约中状态与锁单履约生命周期",
+        "keywords": (
+            "履约中",
+            "已完结",
+            "商家有责取消",
+            "未按时送达",
+            "申诉完成",
+            "申诉期结束",
+            "完结详情",
+            "触发打款",
+        ),
+        "risk": {
+            "businessImpact": "high",
+            "failureProbability": "medium",
+            "changeSensitivity": "high",
+            "dataSensitivity": "medium",
+            "rationale": [
+                "状态流转和赔偿打款直接影响用户权益。",
+                "责任判定与申诉完成之间存在异步状态窗口。",
+            ],
+        },
+        "openQuestions": [
+            "申诉期的具体时长、起止时间和超时处理规则待确认。",
+            "赔偿打款失败、重复触发和补偿重试规则待确认。",
+            "责任判定结果的来源字段和人工修改权限待确认。",
+        ],
+    },
+    "asset-req-compensation-flow": {
+        "title": "锁单保障赔偿流程与金额展示",
+        "keywords": (
+            "赔偿",
+            "平台已赔偿",
+            "赔偿受理中",
+            "赔偿转账已取消",
+            "赔偿金",
+            "到账",
+            "审核",
+        ),
+        "risk": {
+            "businessImpact": "high",
+            "failureProbability": "medium",
+            "changeSensitivity": "high",
+            "dataSensitivity": "high",
+            "rationale": [
+                "赔偿金额和到账状态属于资金敏感信息。",
+                "审核、转账和取消之间存在异步状态窗口。",
+            ],
+        },
+        "openQuestions": [
+            "赔偿金额的实际字段、精度和舍入规则待确认。",
+            "审核失败、转账失败和重复回调的处理规则待确认。",
+            "赔偿转账取消后的申诉入口和人工处理方式待确认。",
+        ],
+    },
+    "asset-req-cancellation-penalty": {
+        "title": "用户取消订单违约金流程",
+        "keywords": (
+            "违约金",
+            "申请取消订单",
+            "已支付",
+            "无责取消",
+            "有责取消",
+            "发货前",
+            "发货后",
+        ),
+        "risk": {
+            "businessImpact": "high",
+            "failureProbability": "medium",
+            "changeSensitivity": "high",
+            "dataSensitivity": "high",
+            "rationale": [
+                "取消责任和违约金展示直接影响用户支付权益。",
+                "发货前后责任分支可能影响不同金额口径。",
+            ],
+        },
+        "openQuestions": [
+            "用户有责取消的责任判定字段和人工修正权限待确认。",
+            "违约金比例、金额精度和舍入规则待确认。",
+            "退款、违约金和赔偿同时存在时的优先级待确认。",
+        ],
+    },
+}
+
+
 def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
     """Generate conservative REQ/UI-style canonical assets from extracted facts.
 
@@ -19,52 +105,31 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
 
     pages_payload = _load(root / "source" / "prd.pages.yaml")
     pages = pages_payload if isinstance(pages_payload, list) else pages_payload.get("pages") or []
-    all_claims = _load_claims(source_dir)
+    all_claims = load_claims(source_dir)
     page_claims = _claims_by_page(all_claims)
     assets: list[dict[str, Any]] = []
 
     groups = [
-        (
-            "asset-req-fulfillment-status",
-            "履约中状态与锁单履约生命周期",
-            ["写在前面", "运营后台", "c端"],
-            (
-                "履约中",
-                "已完结",
-                "商家有责取消",
-                "未按时送达",
-                "申诉完成",
-                "申诉期结束",
-                "完结详情",
-                "触发打款",
-            ),
-        ),
-        (
-            "asset-req-compensation-flow",
-            "锁单保障赔偿流程与金额展示",
-            ["c端", "完结详情总览"],
-            ("赔偿", "平台已赔偿", "赔偿受理中", "赔偿转账已取消", "赔偿金"),
-        ),
-        (
-            "asset-req-cancellation-penalty",
-            "用户取消订单违约金流程",
-            ["完结详情总览"],
-            ("违约金", "申请取消订单", "已支付", "无责取消"),
-        ),
+        ("asset-req-fulfillment-status", ["写在前面", "运营后台", "c端"]),
+        ("asset-req-compensation-flow", ["c端", "完结详情总览"]),
+        ("asset-req-cancellation-penalty", ["完结详情总览"]),
     ]
 
-    for asset_id, title, page_names, keywords in groups:
+    for asset_id, page_names in groups:
+        spec = TOPIC_SPECS[asset_id]
         claims = [
             claim for claim in all_claims
-            if claim.get("page") in page_names and any(keyword in str(claim.get("text")) for keyword in keywords)
+            if claim.get("page") in page_names
+            and any(keyword in str(claim.get("text")) for keyword in spec["keywords"])
         ]
         claims = _dedupe_claims(claims)
         source_pages = page_names
+        analysis = _analysis_from_claims(claims)
         asset = {
             "id": asset_id,
             "type": "requirement",
             "requirementId": _req_id(root),
-            "title": title,
+            "title": spec["title"],
             "page": page_names[0],
             "source": {
                 "kind": "axure-yuque",
@@ -73,11 +138,11 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
             },
             "claims": claims,
             "acceptance": _acceptance_from_claims(claims),
-            "summary": _summary_from_claims(title, claims),
-            "analysis": [
-                "本资产由页面事实 claim 聚合生成，业务规则仍需 Agent/产品审核。",
-                "未从图片或未证实推断中补写事实型验收条件。",
-            ],
+            "summary": _summary_from_claims(spec["title"], claims),
+            "scenarios": _scenarios_from_claims(claims, asset_id),
+            "risk": _risk_for_topic(asset_id, claims),
+            "analysis": analysis,
+            "openQuestions": _open_questions_from_claims(claims, asset_id),
             "analysisStatus": "needs_agent_review",
         }
         _write_asset(requirement_dir, asset)
@@ -90,8 +155,8 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
         off_canvas = list(page.get("offCanvasImages") or [])
         elements = [
             {
-                "name": claim["text"],
-                "type": "text",
+                "name": _element_name(str(claim["text"])),
+                "type": _element_type(str(claim["text"])),
                 "text": claim["text"],
                 "status": "visual_required" if image_refs and not off_canvas else "ready",
                 "evidence": claim.get("evidence") or [],
@@ -157,10 +222,22 @@ def _load(path: Path) -> Any:
 
 def _req_id(root: Path) -> str:
     manifest = _load(root / "manifest.yaml")
-    return str(manifest.get("reqId") or root.name)
+    value = str(manifest.get("reqId") or root.name)
+    if value.startswith(("REQ-", "RUN-")):
+        prefix, suffix = value.split("-", 1)
+        safe_suffix = "".join(
+            char if char.isalnum() or char in "-_" else "-"
+            for char in suffix
+        )
+        return f"{prefix}-{safe_suffix.strip('-')}"
+    safe_value = "".join(
+        char if char.isalnum() or char in "-_" else "-"
+        for char in value
+    )
+    return f"REQ-{safe_value.strip('-')}"
 
 
-def _load_claims(source_dir: Path) -> list[dict[str, Any]]:
+def load_claims(source_dir: Path) -> list[dict[str, Any]]:
     claims: list[dict[str, Any]] = []
     for path in sorted(source_dir.glob("*.facts.yaml")):
         payload = _load(path)
@@ -190,6 +267,10 @@ def _load_claims(source_dir: Path) -> list[dict[str, Any]]:
                 item = {**item, "page": evidence[0].get("page")}
         claims.append(item)
     return _dedupe_claims(claims)
+
+
+# 兼容既有调用方（含测试）：旧名字继续指向同一函数。
+_load_claims = load_claims
 
 
 def _dedupe_claims(claims: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -224,6 +305,128 @@ def _acceptance_from_claims(claims: list[dict[str, Any]]) -> list[str]:
     return values[:20]
 
 
+def _scenarios_from_claims(
+    claims: list[dict[str, Any]], topic: str
+) -> list[dict[str, Any]]:
+    scenarios: list[dict[str, Any]] = []
+    for claim in claims:
+        text = str(claim.get("text") or "").strip()
+        if not text or text.startswith("[图片"):
+            continue
+        scenario_type = _scenario_type(text, topic)
+        scenarios.append(
+            {
+                "type": scenario_type,
+                "description": text,
+                "sourceClaimIds": [str(claim.get("id"))],
+                "status": "needs_agent_review",
+            }
+        )
+    existing = {item["type"] for item in scenarios}
+    claim_ids = [str(claim.get("id")) for claim in claims if claim.get("id")]
+    for scenario_type, description in (
+        ("functional", "按已确认页面事实验证正常状态和展示"),
+        ("negative", "按已确认责任、取消或未满足条件验证异常分支"),
+        ("boundary", "按已确认金额、比例、日期、时限或前后条件验证边界"),
+        ("degradation", "按已确认异议、取消、异步处理或未明确规则验证降级"),
+    ):
+        if scenario_type not in existing:
+            scenarios.append(
+                {
+                    "type": scenario_type,
+                    "description": description,
+                    "sourceClaimIds": claim_ids,
+                    "status": "needs_agent_review",
+                }
+            )
+    return scenarios
+
+
+def _scenario_type(text: str, topic: str) -> str:
+    if any(token in text for token in ("异议", "取消", "失败", "缺失", "未按时", "无责", "有责")):
+        return "negative"
+    if any(token in text for token in ("%", "¥", "元", "小时", "工作日", "前", "后", "仅")):
+        return "boundary"
+    if any(token in text for token in ("受理中", "审核", "转账", "申诉期", "待确认", "异步")):
+        return "degradation"
+    return "functional"
+
+
+def _analysis_from_claims(claims: list[dict[str, Any]]) -> list[str]:
+    analysis = [
+        "本资产由页面事实 claim 聚合生成，业务规则仍需 Agent/产品审核。",
+        "未从图片或未证实推断中补写事实型验收条件。",
+    ]
+    texts = [str(claim.get("text") or "") for claim in claims]
+    if any(token in text for text in texts for token in ("¥", "%", "赔偿金", "违约金")):
+        analysis.append("金额和比例来自原型示例，属于展示口径；是否为固定业务规则待确认。")
+    if any(token in text for text in texts for token in ("小时", "工作日", "日期", "2026.")):
+        examples = [
+            text for text in texts
+            if any(token in text for token in ("小时", "工作日", "日期", "2026."))
+        ][:3]
+        analysis.append(
+            f"原型示例（{'；'.join(examples)}）是否为固定 SLA 或业务日期待确认。"
+        )
+    if any(token in text for text in texts for token in ("受理中", "审核", "转账", "申诉")):
+        analysis.append("页面体现异步处理节点，失败、重试和重复触发规则待确认。")
+    return analysis
+
+
+def _open_questions_from_claims(
+    claims: list[dict[str, Any]], topic: str
+) -> list[str]:
+    texts = " ".join(str(claim.get("text") or "") for claim in claims)
+    questions = list(TOPIC_SPECS[topic]["openQuestions"])
+    if not any(token in texts for token in ("%", "¥", "金额", "赔偿金", "违约金")):
+        questions.append("金额或比例未在当前事实中完整确认，需补充业务口径。")
+    return questions
+
+
+def _risk_for_topic(topic: str, claims: list[dict[str, Any]]) -> dict[str, Any]:
+    spec = TOPIC_SPECS[topic]["risk"]
+    risk = dict(spec)
+    risk["score"] = sum(
+        {"low": 1, "medium": 2, "high": 3}[risk[key]]
+        for key in ("businessImpact", "failureProbability", "changeSensitivity", "dataSensitivity")
+    )
+    risk["rationale"] = list(risk["rationale"])
+    if not claims:
+        risk["failureProbability"] = "high"
+        risk["score"] = sum(
+            {"low": 1, "medium": 2, "high": 3}[risk[key]]
+            for key in ("businessImpact", "failureProbability", "changeSensitivity", "dataSensitivity")
+        )
+        risk["rationale"].append("当前主题缺少明确 claim，交付前必须补充需求证据。")
+    return risk
+
+
+def _element_type(text: str) -> str:
+    if "弹窗" in text or text.startswith("【") and "】" in text:
+        return "dialog"
+    if text in {"我知道了", "确认", "取消", "关闭", "提交"} or text.endswith("按钮"):
+        return "button"
+    if any(token in text for token in ("履约中", "已完结", "已完成", "已解锁", "已锁单")):
+        return "status"
+    if any(token in text for token in ("受理中", "审核", "到账", "处理")):
+        return "timeline"
+    if any(token in text for token in ("¥", "%", "金额", "工作日", "小时")):
+        return "metric"
+    return "text"
+
+
+def _element_name(text: str) -> str:
+    element_type = _element_type(text)
+    labels = {
+        "dialog": "弹窗",
+        "button": "按钮",
+        "status": "状态",
+        "timeline": "处理节点",
+        "metric": "金额/时限指标",
+    }
+    return f"{labels[element_type]}：{text}" if element_type != "text" else text
+
+
 def _summary_from_claims(title: str, claims: list[dict[str, Any]]) -> str:
     facts = [
         str(claim.get("text") or "").strip()
@@ -255,6 +458,34 @@ def _write_asset(directory: Path, asset: dict[str, Any]) -> None:
 
 def _summary(root: Path, assets: list[dict[str, Any]]) -> str:
     pages = _load(root / "source" / "prd.pages.yaml").get("pages") or []
+    requirement_assets = [asset for asset in assets if asset["type"] == "requirement"]
+    scenarios = [
+        scenario
+        for asset in requirement_assets
+        for scenario in asset.get("scenarios") or []
+    ]
+    state_terms = [
+        claim["text"]
+        for asset in requirement_assets
+        for claim in asset.get("claims") or []
+        if any(token in str(claim.get("text")) for token in ("履约中", "已完结", "申诉", "触发打款"))
+    ]
+    data_terms = [
+        claim["text"]
+        for asset in requirement_assets
+        for claim in asset.get("claims") or []
+        if any(token in str(claim.get("text")) for token in ("¥", "%", "小时", "工作日", "金额", "赔偿金", "违约金"))
+    ]
+    risks = [
+        rationale
+        for asset in requirement_assets
+        for rationale in (asset.get("risk") or {}).get("rationale") or []
+    ]
+    open_questions = [
+        question
+        for asset in requirement_assets
+        for question in asset.get("openQuestions") or []
+    ]
     lines = [
         "# 需求分析汇总",
         "",
@@ -270,36 +501,41 @@ def _summary(root: Path, assets: list[dict[str, Any]]) -> str:
         "",
         "## 交互流程",
         "",
-        "交互流程仅按已抽取事实 claim 汇总：锁单成功表示保障生效；商家有责取消或未按时送达进入履约中；其他状态分支及完结条件以对应 claim 和待确认项为准。",
+        "以下流程由页面事实 claim 归纳，具体业务状态机仍需审核：",
         "",
-        "## 数据设计",
+        " -> ".join(dict.fromkeys(state_terms)) if state_terms else "暂无足够事实 claim，待 Agent 审核。",
         "",
-        "当前页面未抽取结构化字段表；金额、日期、状态和赔偿比例以 claim 证据为准。",
-        "",
-        "## 异常场景",
-        "",
-        "- 赔偿转账取消。",
-        "- 锁单违约存在异议。",
-        "- 订单按时送达与未按时送达分支。",
-        "",
-        "## 验收标准",
-        "",
-        "待 Agent 根据全部 claim、原型图和业务口径补充可执行验收条件。",
-        "",
-        "## 技术风险",
-        "",
-        "- 金额计算和赔偿比例需要核对精度、舍入和实际支付口径。",
-        "- 状态流转需要核对平台、商家和用户责任边界。",
-        "",
-        "## 待确认",
-        "",
-        "- 赔偿金额计算的实际字段、精度和舍入规则。",
-        "- 24 小时审核和 1-3 个工作日到账是否为固定 SLA。",
-        "- 平台/商家责任判定及异议处理的完整状态机。",
-        "",
-        "## 页面与资产",
+        "## 场景矩阵",
         "",
     ]
+    for scenario_type, label in (
+        ("functional", "正常场景"),
+        ("negative", "异常场景"),
+        ("boundary", "边界场景"),
+        ("degradation", "降级场景"),
+    ):
+        items = [item["description"] for item in scenarios if item["type"] == scenario_type]
+        lines.append(f"### {label}")
+        lines.extend(f"- {item}" for item in dict.fromkeys(items))
+        if not items:
+            lines.append("- 待 Agent 审核")
+        lines.append("")
+    lines.extend(
+        [
+            "## 数据设计",
+            "",
+            "以下金额、比例、日期和时限均是原型中出现的事实或示例，是否为固定业务规则待确认：",
+            "",
+        ]
+    )
+    lines.extend(f"- {item}" for item in dict.fromkeys(data_terms))
+    if not data_terms:
+        lines.append("- 当前页面未抽取结构化数据字段。")
+    lines.extend(["", "## 验收标准", "", "各需求资产的 `acceptance` 已由明确事实 claim 聚合生成，仍需 Agent/产品审核后作为正式验收口径。", "", "## 技术风险", ""])
+    lines.extend(f"- {item}" for item in dict.fromkeys(risks))
+    lines.extend(["", "## 待确认", ""])
+    lines.extend(f"- {item}" for item in dict.fromkeys(open_questions))
+    lines.extend(["", "## 页面与资产", ""])
     lines.extend(f"- {page.get('title') or page.get('page')}" for page in pages)
     lines.extend(f"- `{asset['id']}`：{asset['title']}" for asset in assets)
     lines.extend(
