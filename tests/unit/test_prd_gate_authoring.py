@@ -88,3 +88,53 @@ def test_authoring_mode_detected_from_analysis_status(tmp_path: Path) -> None:
 
     assert collect_requirement_inputs(agent_dir)["authoring_mode"] == "agent"
     assert collect_requirement_inputs(legacy_dir)["authoring_mode"] == "legacy"
+
+
+def test_draft_status_blocks_delivery(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-DRAFT"
+    _write_requirement(req_dir, status="draft")
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        "# 需求分析汇总\n## 需求背景\n已完成\n", encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "draft_residue" in kinds
+    assert result["status"] == "blocked"
+
+
+def test_missing_final_report_blocks_delivery(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-NOFINAL"
+    _write_requirement(req_dir, status="agent_authored")
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "draft_residue" in kinds
+
+
+def test_draft_marker_inside_final_report_blocks_delivery(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-MARKER"
+    _write_requirement(req_dir, status="agent_authored")
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        "# 需求分析汇总\n## 需求背景\nTODO: 待补\n", encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "draft_residue" in kinds
+
+
+def test_empty_acceptance_blocks_delivery(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-EMPTY"
+    _write_requirement(req_dir, status="agent_authored")
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        "# 需求分析汇总\n## 需求背景\n已完成\n", encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "acceptance_empty" in kinds

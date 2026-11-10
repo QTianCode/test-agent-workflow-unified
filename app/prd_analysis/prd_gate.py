@@ -69,6 +69,55 @@ def normalize_page_name(value: Any) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+DRAFT_MARKERS = ("DRAFT", "TODO", "待 Agent", "待Agent")
+
+
+def _requirement_assets(asset_list: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [item for item in asset_list if item.get("type") == "requirement"] or asset_list
+
+
+def _draft_residue_issue(
+    requirement_assets: list[dict[str, Any]], summary_text: str
+) -> dict[str, Any] | None:
+    items = [
+        str(asset.get("id"))
+        for asset in requirement_assets
+        if str(asset.get("analysisStatus") or "") == "draft"
+    ]
+    if not summary_text.strip():
+        items.append("requirement/需求分析汇总.md 缺失")
+    else:
+        markers = [marker for marker in DRAFT_MARKERS if marker in summary_text]
+        if markers:
+            items.append("终稿仍含草稿标记：" + "、".join(markers))
+    if not items:
+        return None
+    return {
+        "kind": "draft_residue",
+        "severity": "blocking",
+        "message": "工具① 未完成：资产仍为 draft，或终稿缺失/含草稿标记",
+        "items": items,
+    }
+
+
+def _acceptance_empty_issue(
+    requirement_assets: list[dict[str, Any]]
+) -> dict[str, Any] | None:
+    items = [
+        str(asset.get("id"))
+        for asset in requirement_assets
+        if not (asset.get("acceptance") or [])
+    ]
+    if not items:
+        return None
+    return {
+        "kind": "acceptance_empty",
+        "severity": "blocking",
+        "message": "requirement 资产缺少验收标准（acceptance 为空）",
+        "items": items,
+    }
+
+
 def evaluate_quality(
     *,
     pages: Iterable[str],
@@ -178,6 +227,19 @@ def evaluate_quality(
             "message": "汇总 Markdown 未覆盖全部资产 ID",
             "items": sorted(missing_summary),
         })
+
+    authoring_issues: list[dict[str, Any]] = []
+    authoring_metrics: dict[str, Any] = {}
+    if mode == "agent":
+        req_assets = _requirement_assets(asset_list)
+        for finder in (
+            lambda: _draft_residue_issue(req_assets, summary_text),
+            lambda: _acceptance_empty_issue(req_assets),
+        ):
+            found = finder()
+            if found:
+                authoring_issues.append(found)
+        issues.extend(authoring_issues)
 
     if advisory_unsourced:
         advisories.append({
