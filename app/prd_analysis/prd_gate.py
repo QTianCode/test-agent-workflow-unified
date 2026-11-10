@@ -17,6 +17,32 @@ ASSET_ID_PREFIXES = ("REQ-", "UI-", "asset-")
 _SECTION_SPLIT_RE = re.compile(r"[；;、,，]")
 _BRANCH_RE = re.compile(r"(\d+)\s*个[^，。；;\n]*(分支|枚举)")
 
+GATE_DEFAULTS: dict[str, Any] = {
+    "anchoringThreshold": 0.8,
+    "minOpenQuestions": 3,
+    "claimIdPattern": r"^C-\d{3,}$",
+}
+AUTHORING_MODES = ("agent", "legacy")
+
+
+def load_gate_config(root: Path | None = None) -> dict[str, Any]:
+    """读 ``config.yaml`` 的 ``qualityGate`` 段；缺失或损坏时返回默认值。"""
+    config = dict(GATE_DEFAULTS)
+    base = Path(root) if root is not None else _MODULE_DIR.parents[1]
+    path = base / "config.yaml"
+    if not path.is_file():
+        return config
+    try:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return config
+    section = payload.get("qualityGate") if isinstance(payload, dict) else None
+    if isinstance(section, dict):
+        for key, value in section.items():
+            if key in config and value is not None:
+                config[key] = value
+    return config
+
 # SKILL.md「人读 MD 推荐章节」的校对契约：任一别名出现即视为该章节存在。
 REQUIRED_SUMMARY_CHAPTERS = {
     "需求背景": ("需求背景", "背景", "目标"),
@@ -50,11 +76,15 @@ def evaluate_quality(
     assets: Iterable[dict[str, Any]],
     summary_text: str,
     claims: Iterable[dict[str, Any]],
+    gate_config: dict[str, Any] | None = None,
+    authoring_mode: str = "legacy",
 ) -> dict[str, Any]:
     """Evaluate page mapping, evidence references and summary completeness.
 
     ``issues`` 只装阻断项，保持既有契约；非阻断的观察项放在 ``advisories``。
     """
+    config = {**GATE_DEFAULTS, **(gate_config or {})}
+    mode = authoring_mode if authoring_mode in AUTHORING_MODES else "legacy"
     page_set = {str(item) for item in pages if str(item)}
     mapped_set = {str(item) for item in mapped_pages if str(item)}
     asset_list = [item for item in assets if isinstance(item, dict)]
@@ -334,12 +364,30 @@ def collect_requirement_inputs(req_dir: Path | str) -> dict[str, Any]:
         asset_claims = _asset_claims(payload)
         assets.append({
             "id": asset_id,
+            "type": str(payload.get("type") or ""),
             "claims": [str(item.get("id")) for item in asset_claims],
             "sourceRefs": _asset_source_refs(payload),
             "factItems": _asset_fact_items(payload),
             "hasFactDeclarations": bool(payload.get("acceptance") or payload.get("fields")),
             "fieldsCount": len(payload.get("fields") or []),
             "elementsCount": len(payload.get("elements") or []),
+            "analysisStatus": str(payload.get("analysisStatus") or ""),
+            "acceptance": [
+                str(item) for item in payload.get("acceptance") or [] if isinstance(item, str)
+            ],
+            "acceptanceRefs": [
+                [str(ref) for ref in refs]
+                for refs in payload.get("acceptanceRefs") or []
+                if isinstance(refs, list)
+            ],
+            "scenarios": [
+                item for item in payload.get("scenarios") or [] if isinstance(item, dict)
+            ],
+            "openQuestions": [str(item) for item in payload.get("openQuestions") or []],
+            "riskRationale": [
+                str(item)
+                for item in ((payload.get("risk") or {}).get("rationale") or [])
+            ],
         })
         mapped_pages.extend(_asset_pages(payload))
         for claim in asset_claims:
@@ -354,6 +402,8 @@ def collect_requirement_inputs(req_dir: Path | str) -> dict[str, Any]:
             seen_claim_ids.add(claim_id)
             claims.append(claim)
 
+    authoring_mode = "agent" if any(item.get("analysisStatus") for item in assets) else "legacy"
+
     return {
         "reqDir": str(root).replace("\\", "/"),
         "pages": pages,
@@ -361,6 +411,7 @@ def collect_requirement_inputs(req_dir: Path | str) -> dict[str, Any]:
         "assets": assets,
         "claims": claims,
         "summary_text": _summary_text(root),
+        "authoring_mode": authoring_mode,
         "stats": {
             "fields": sum(int(item.get("fieldsCount") or 0) for item in assets),
             "elements": sum(int(item.get("elementsCount") or 0) for item in assets),
@@ -378,6 +429,8 @@ def evaluate_requirement_dir(req_dir: Path | str) -> dict[str, Any]:
         assets=inputs["assets"],
         summary_text=inputs["summary_text"],
         claims=inputs["claims"],
+        gate_config=load_gate_config(),
+        authoring_mode=inputs["authoring_mode"],
     )
 
 
