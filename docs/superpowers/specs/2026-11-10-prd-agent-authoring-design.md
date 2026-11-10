@@ -96,7 +96,8 @@ legacy_baseline    迁移前存量目录，新规则仅告警（见 §6.4）
   "reqId": "REQ-20261110-lock_order_test",
   "generatedAt": "2026-11-10T12:00:00+08:00",
   "factsHash": "sha256:...",
-  "fetchStats": {"pages": 4, "assets": 113, "failed": 5, "missingHtmlRefs": 0},
+  "fetchStats": {"pages": 4, "claims": 58, "images": 3, "offCanvasImages": 1,
+                 "indexUrl": "https://axure.nlark.com/...", "fetchedAt": "2026-11-10T11:17:01+08:00"},
   "pages": [{"title": "c端", "claimCount": 38, "imageRefs": ["..."], "offCanvasImages": ["..."]}],
   "claims": [
     {"id": "C-002", "text": "…", "page": "c端", "classification": "fact",
@@ -106,7 +107,7 @@ legacy_baseline    迁移前存量目录，新规则仅告警（见 §6.4）
 }
 ```
 
-- `fetchStats` 承接旧项目报告开头的抓取统计（"4 个页面、113 个资源、5 个失败"），新项目当前完全缺失该信息。
+- `fetchStats` 的字段以 `source/prd.pages.yaml` 实际记录为限（`pages`、`claims`、`images`、`offCanvasImages`、`indexUrl`、`fetchedAt`）。旧项目报告里的"113 个资源、5 个失败、missing_html_refs"在本项目没有任何地方记录，不编造这些数字。
 - `factsHash` 为该需求 `source/` 内容哈希，用作重跑缓存键。
 - 该文件纳入 `.gitignore`（瞬态、可重建）；门禁不得依赖其存在。
 
@@ -207,7 +208,9 @@ qualityGate:
 
 ### 5.4 存量目录降级
 
-`analysisStatus: legacy_baseline` 的目录（迁移前存量）跳过 §5.1 新增项，降级为 advisory。用途：
+**判定方式**：目录下所有 requirement 资产都**没有** `analysisStatus` 字段时，判为 legacy。不写入任何标记字段，存量文件保持原样。
+
+legacy 目录跳过 §5.1 新增项，降级为 advisory。用途：
 
 - CI 不因存量产物变红；
 - 三个存量目录保留为**反例样本库**，单元测试直接把它们的真实碎片（`【弹窗：锁单保障履约中 >】`、`履约中`）喂给碎片规则，断言必须触发。
@@ -226,10 +229,10 @@ qualityGate:
 
 ## 7. 兼容性与迁移
 
-- 现有三个需求目录（`requirements/order_lock`、`REQ-20261110-lock_order_test`、`REQ-20261108-yuque-test`）**保留不动**，标记 `legacy_baseline`，作为改造前基线。
+- 现有三个需求目录（`requirements/order_lock`、`REQ-20261110-lock_order_test`、`REQ-20261108-yuque-test`）**保留不动**：不改内容、不加标记字段。门禁按 §5.4 的"无 `analysisStatus`"规则自动识别为 legacy。
 - `ToolRun`、`manifest.yaml`、`runs/` 结构不变；`service.run_prd_analysis` 仍产出 `awaiting_review`，但额外产出 DRAFT 与 `draft` 状态。
 - 下游工具②继续消费 `claims`（list of dict）与 `acceptance`（list of str），字段语义不变；`acceptanceRefs` 为新增可选字段，工具②忽略。
-- 旧资产（无 `analysisStatus`）按 `legacy_baseline` 处理，不迁移、不改 ID。
+- 旧资产（无 `analysisStatus`）按 legacy 处理，不迁移、不改 ID。
 
 ## 8. 测试策略
 
