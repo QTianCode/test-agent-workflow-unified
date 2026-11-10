@@ -1,0 +1,48 @@
+id: asset-ui-001
+type: ui_inventory
+requirementId: REQ-20261110-lock_order_test
+title: 写在前面页面元素清单
+page: 写在前面
+source:
+  kind: axure-yuque
+  image: source/prd/写在前面.html
+  pages:
+  - 写在前面
+  offCanvasImages: []
+elements:
+- name: 用户端
+  type: text
+  text: 用户端
+  status: ready
+  evidence: &id001
+  - type: text
+    page: 写在前面
+    source: source/prd/写在前面.normalized.md
+    quote: 用户端
+    confidence: 1.0
+  confidence: 1.0
+- name: 商家端
+  type: text
+  text: 商家端
+  status: ready
+  evidence: &id002
+  - type: text
+    page: 写在前面
+    source: source/prd/写在前面.normalized.md
+    quote: 商家端
+    confidence: 1.0
+  confidence: 1.0
+claims:
+- id: C-035
+  text: 用户端
+  classification: fact
+  evidence: *id001
+  conflicts_with: []
+  page: 写在前面
+- id: C-036
+  text: 商家端
+  classification: fact
+  evidence: *id002
+  conflicts_with: []
+  page: 写在前面
+analysisStatus: needs_agent_review

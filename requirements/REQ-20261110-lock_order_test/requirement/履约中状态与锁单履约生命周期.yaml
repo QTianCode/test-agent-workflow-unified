@@ -1,0 +1,262 @@
+id: asset-req-fulfillment-status
+type: requirement
+requirementId: REQ-20261110-lock_order_test
+title: 履约中状态与锁单履约生命周期
+page: 写在前面
+source:
+  kind: axure-yuque
+  path: source/prd.normalized.md
+  pages:
+  - 写在前面
+  - 运营后台
+  - c端
+claims:
+- id: C-002
+  text: 【弹窗：锁单保障履约中 >】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 【弹窗：锁单保障履约中 >】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-003
+  text: 锁单保障履约中 >
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 锁单保障履约中 >
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-006
+  text: 履约中
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 履约中
+    confidence: 1.0
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: 履约中
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-007
+  text: 已完结
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 已完结
+    confidence: 1.0
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: 已完结
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-013
+  text: 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-024
+  text: 【弹窗：锁单保障履约中】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 【弹窗：锁单保障履约中】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-025
+  text: 锁单保障履约中
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 锁单保障履约中
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-029
+  text: 订单未按时送达
+  classification: fact
+  evidence:
+  - type: text
+    page: c端
+    source: source/prd/c端.normalized.md
+    quote: 订单未按时送达
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 订单未按时送达
+    confidence: 1.0
+  conflicts_with: []
+  page: c端
+- id: C-078
+  text: 锁单状态增加“履约中”
+  classification: fact
+  evidence:
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: 锁单状态增加“履约中”
+    confidence: 1.0
+  conflicts_with: []
+  page: 运营后台
+- id: C-079
+  text: 仅商家有责取消/未按时送达会进入履约中
+  classification: fact
+  evidence:
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: 仅商家有责取消/未按时送达会进入履约中
+    confidence: 1.0
+  conflicts_with: []
+  page: 运营后台
+- id: C-080
+  text: “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/
+  classification: fact
+  evidence:
+  - type: text
+    page: 运营后台
+    source: source/prd/运营后台.normalized.md
+    quote: “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/
+    confidence: 1.0
+  conflicts_with: []
+  page: 运营后台
+acceptance:
+- 【弹窗：锁单保障履约中 >】
+- 锁单保障履约中 >
+- 履约中
+- 已完结
+- 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+- 【弹窗：锁单保障履约中】
+- 锁单保障履约中
+- 订单未按时送达
+- 锁单状态增加“履约中”
+- 仅商家有责取消/未按时送达会进入履约中
+- “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/
+summary: 履约中状态与锁单履约生命周期：已确认事实包括：【弹窗：锁单保障履约中 >】；锁单保障履约中 >；履约中；已完结；2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金；【弹窗：锁单保障履约中】；锁单保障履约中；订单未按时送达。其余规则待
+  Agent 审核。
+scenarios:
+- type: functional
+  description: 【弹窗：锁单保障履约中 >】
+  sourceClaimIds:
+  - C-002
+  status: needs_agent_review
+- type: functional
+  description: 锁单保障履约中 >
+  sourceClaimIds:
+  - C-003
+  status: needs_agent_review
+- type: functional
+  description: 履约中
+  sourceClaimIds:
+  - C-006
+  status: needs_agent_review
+- type: functional
+  description: 已完结
+  sourceClaimIds:
+  - C-007
+  status: needs_agent_review
+- type: negative
+  description: 2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金
+  sourceClaimIds:
+  - C-013
+  status: needs_agent_review
+- type: functional
+  description: 【弹窗：锁单保障履约中】
+  sourceClaimIds:
+  - C-024
+  status: needs_agent_review
+- type: functional
+  description: 锁单保障履约中
+  sourceClaimIds:
+  - C-025
+  status: needs_agent_review
+- type: negative
+  description: 订单未按时送达
+  sourceClaimIds:
+  - C-029
+  status: needs_agent_review
+- type: functional
+  description: 锁单状态增加“履约中”
+  sourceClaimIds:
+  - C-078
+  status: needs_agent_review
+- type: negative
+  description: 仅商家有责取消/未按时送达会进入履约中
+  sourceClaimIds:
+  - C-079
+  status: needs_agent_review
+- type: functional
+  description: “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/
+  sourceClaimIds:
+  - C-080
+  status: needs_agent_review
+- type: boundary
+  description: 按已确认金额、比例、日期、时限或前后条件验证边界
+  sourceClaimIds: &id001
+  - C-002
+  - C-003
+  - C-006
+  - C-007
+  - C-013
+  - C-024
+  - C-025
+  - C-029
+  - C-078
+  - C-079
+  - C-080
+  status: needs_agent_review
+- type: degradation
+  description: 按已确认异议、取消、异步处理或未明确规则验证降级
+  sourceClaimIds: *id001
+  status: needs_agent_review
+risk:
+  businessImpact: high
+  failureProbability: medium
+  changeSensitivity: high
+  dataSensitivity: medium
+  rationale:
+  - 状态流转和赔偿打款直接影响用户权益。
+  - 责任判定与申诉完成之间存在异步状态窗口。
+  score: 10
+analysis:
+- 本资产由页面事实 claim 聚合生成，业务规则仍需 Agent/产品审核。
+- 未从图片或未证实推断中补写事实型验收条件。
+- 金额和比例来自原型示例，属于展示口径；是否为固定业务规则待确认。
+- 原型示例（2026.10.28，锁单成功，订单被取消或未按时送达可获赔偿金）是否为固定 SLA 或业务日期待确认。
+openQuestions:
+- 申诉期的具体时长、起止时间和超时处理规则待确认。
+- 赔偿打款失败、重复触发和补偿重试规则待确认。
+- 责任判定结果的来源字段和人工修改权限待确认。
+analysisStatus: needs_agent_review
