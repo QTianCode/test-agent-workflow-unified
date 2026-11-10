@@ -1,0 +1,38 @@
+schemaVersion: testassets.v1
+id: REQ-900
+title: 示例：订单查询
+summary: 按手机号查询订单列表；手机号格式非法时给出提示且不发起查询。
+acceptance:
+  - 输入 11 位手机号并点击查询，列表展示该手机号名下订单
+  - 手机号格式非法时提示"手机号格式不正确"，且不发起查询
+  - 查询无结果时展示空态文案"暂无订单"
+source:
+  kind: html
+  path: source/order-query.html
+  section: 订单查询
+fields:
+  - name: 手机号
+    type: string
+    required: true
+    rules: 11 位数字
+claims:
+  - id: CLM-900-001
+    text: 手机号输入框限制 11 位数字
+    classification: fact
+    evidence:
+      - type: text
+        page: 订单查询
+        source: source/order-query.html#页面元素
+        quote: 请输入 11 位手机号
+        confidence: 0.95
+    conflicts_with: []
+  - id: CLM-900-002
+    text: 手机号格式非法时提示"手机号格式不正确"并终止查询
+    classification: fact
+    evidence:
+      - type: text
+        page: 订单查询
+        source: source/order-query.html#业务规则
+        quote: 格式非法时提示"手机号格式不正确"，且不发起查询
+        confidence: 0.95
+    conflicts_with: []

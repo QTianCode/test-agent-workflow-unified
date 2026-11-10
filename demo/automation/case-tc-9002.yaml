@@ -1,0 +1,56 @@
+schemaVersion: case.v1
+name: tc-9002
+title: 手机号格式非法时提示（异常）
+description: 页面提示"手机号格式不正确"，且不发起查询请求
+platform: web
+driver:
+  kind: playwright
+  browser: chromium
+entry:
+  url: http://localhost:8080/order-query.html
+requiredInputs:
+- name: phone_invalid
+  secret: false
+  required: true
+successAssertions:
+- kind: visible
+  target:
+    kind: text
+    text: 手机号格式不正确
+  expected: true
+status: active
+steps:
+- id: step-1-navigate
+  title: 步骤 1：打开页面
+  annotation: 打开 http://localhost:8080/order-query.html，记录导航结果
+  records:
+  - target_url
+  - final_url
+  - navigation_status
+  action:
+    kind: navigate
+    url: http://localhost:8080/order-query.html
+- id: step-2-type
+  title: 步骤 2：输入
+  annotation: 输入，记录执行状态
+  records:
+  - input_status
+  action:
+    kind: type
+    target:
+      kind: label
+      label: 手机号
+    value:
+      kind: input
+      name: phone_invalid
+- id: step-3-click
+  title: 步骤 3：点击
+  annotation: 点击，记录执行状态
+  records:
+  - submit_status
+  action:
+    kind: click
+    target:
+      kind: role
+      role: button
+      name: 查询

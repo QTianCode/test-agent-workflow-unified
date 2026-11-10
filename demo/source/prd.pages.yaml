@@ -1,0 +1,5 @@
+# 离线 Demo 的 PRD 页面清单。
+# 真实需求由 1-prd-analysis/prd_fetch.py + prd_normalize.py 产出同名文件。
+pages:
+  - title: 订单查询
+    url: order-query.html

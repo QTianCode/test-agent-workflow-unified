@@ -1,0 +1,33 @@
+schemaVersion: testassets.v1
+id: TC-9001
+reqId: REQ-900
+title: 按手机号查询订单（正向）
+priority: P1
+type: functional
+preconditions:
+  - 已打开订单查询页面
+steps:
+  - step: 1
+    action: navigate
+    target:
+      url: http://localhost:8080/order-query.html
+  - step: 2
+    action: type
+    target:
+      kind: label
+      label: 手机号
+    value:
+      kind: input
+      name: phone
+  - step: 3
+    action: click
+    target:
+      kind: role
+      role: button
+      name: 查询
+expected:
+  - kind: visible
+    locator:
+      kind: text
+      text: 订单列表
+expectedResult: 订单列表展示该手机号名下订单，且可读取首个订单号

@@ -3,6 +3,7 @@ config.yaml
 .env
 .env.*
 !.env.example
+*.secret.yaml
 
 # Python
 __pycache__/
@@ -16,13 +17,18 @@ venv/
 # Node
 node_modules/
 dist/
-coverage/
+*.tsbuildinfo
+app/ui_automation/**/coverage/
 
 # Browser and local runtime state
 .playwright/
 .auth/
-reports/
+ui-automation/
 requirements/_verification/
+
+# 离线 Demo 的机器相关运行记录（绝对路径 + 时间戳）；
+# Demo 的资产与 DELIVERY.md 本身入库，便于不跑命令也能读到产物形态。
+demo/.run/
 
 # Local editor and OS files
 .vscode/
@@ -30,5 +36,5 @@ requirements/_verification/
 Thumbs.db
 Desktop.ini
 
-# ���ߢ� ��˲̬�ݸ壨֤�ݰ���Ǽܣ���������
+# 工具① 的瞬态草稿（证据包与骨架，不交付）
 requirements/**/.draft/

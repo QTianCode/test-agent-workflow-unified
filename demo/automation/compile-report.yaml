@@ -1,0 +1,24 @@
+schemaVersion: compile-report.v1
+contractVersion: case.v1
+compilerVersion: case-compiler/1
+summary:
+  total: 2
+  compiled: 2
+  needsReview: 0
+  failed: 0
+testcases:
+- testcaseId: TC-9001
+  reqId: REQ-900
+  caseName: tc-9001
+  casePath: automation/case-tc-9001.yaml
+  status: ok
+  sourcePath: testcases/TC-9001-按手机号查询订单.yaml
+  issues: []
+- testcaseId: TC-9002
+  reqId: REQ-900
+  caseName: tc-9002
+  casePath: automation/case-tc-9002.yaml
+  status: ok
+  sourcePath: testcases/TC-9002-手机号格式非法时提示.yaml
+  issues: []
+failures: []

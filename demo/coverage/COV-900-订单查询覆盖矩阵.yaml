@@ -1,0 +1,11 @@
+schemaVersion: testassets.v1
+id: COV-900
+results:
+  - testcaseId: TC-9001
+    caseName: tc-9001
+    runId: RUN-DEMO-OFFLINE-1
+    status: passed
+  - testcaseId: TC-9002
+    caseName: tc-9002
+    runId: RUN-DEMO-OFFLINE-1
+    status: passed

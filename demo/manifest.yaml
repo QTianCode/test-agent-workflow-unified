@@ -1,0 +1,25 @@
+reqId: REQ-900
+title: 示例：订单查询
+tools:
+- workflow-demo
+modules:
+- offline-demo
+assets:
+  source:
+  - source/prd.pages.yaml
+  - source/order-query.html
+  - source/prototype/order-query.svg
+  requirement:
+  - REQ-900
+  - UI-900
+  testcases:
+  - TC-9001
+  - TC-9002
+  automation:
+  - case-tc-9001.yaml
+  - case-tc-9002.yaml
+  coverage:
+  - COV-900
+demo:
+  offline: true
+  runId: RUN-DEMO-OFFLINE-1

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <rect width="320" height="180" fill="#ffffff" />
+  <text x="16" y="32" font-size="14" fill="#333333">订单查询</text>
+  <rect x="16" y="48" width="200" height="28" fill="none" stroke="#999999" />
+  <text x="24" y="67" font-size="12" fill="#999999">请输入 11 位手机号</text>
+  <rect x="228" y="48" width="64" height="28" fill="#f0f0f0" stroke="#999999" />
+  <text x="248" y="67" font-size="12" fill="#333333">查询</text>
+  <rect x="16" y="92" width="276" height="72" fill="none" stroke="#cccccc" />
+  <text x="24" y="112" font-size="12" fill="#666666">订单列表</text>
+</svg>

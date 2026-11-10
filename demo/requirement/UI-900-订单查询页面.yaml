@@ -1,0 +1,43 @@
+schemaVersion: testassets.v1
+id: UI-900
+source:
+  reqId: REQ-900
+  image: source/prototype/order-query.svg
+page: 订单查询
+elements:
+  - name: 手机号输入框
+    type: textbox
+    locatorHint: null
+    text: 请输入 11 位手机号
+    confidence: 0.95
+    status: ready
+    evidence:
+      - type: text
+        page: 订单查询
+        source: source/order-query.html#页面元素
+        quote: 手机号输入框：请输入 11 位手机号
+        confidence: 0.95
+  - name: 查询按钮
+    type: button
+    locatorHint: null
+    text: 查询
+    confidence: 0.95
+    status: ready
+    evidence:
+      - type: text
+        page: 订单查询
+        source: source/order-query.html#页面元素
+        quote: 查询按钮：查询
+        confidence: 0.95
+  - name: 订单列表
+    type: table
+    locatorHint: null
+    confidence: 0.9
+    status: ready
+    evidence:
+      - type: image
+        page: 订单查询
+        source: source/prototype/order-query.svg
+        quote: 订单列表区域
+        confidence: 0.9
+        box: [0.05, 0.51, 0.91, 0.4]
