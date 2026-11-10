@@ -1,5 +1,5 @@
 ---
-name: 4-code-completeness
+name: completeness-review
 description: 用例评审代码完成度工具：按测试用例逐条核对代码实现，评审实现是否满足用例、存在哪些逻辑问题。
 ---
 

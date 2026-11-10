@@ -8,6 +8,16 @@ workflow:
   reusePassedStages: true
   allowAutoApprove: false
 
+# ── 工具①：语雀 / Axure PRD 抓取 ──────────────────────────────────────────────
+# 依赖：Chrome/Edge 已登录语雀并开启远程调试（chrome://inspect/#remote-debugging），
+# Node.js >= 22。镜像脚本在本仓库 app/prd_analysis/vendor/ 内，无外部路径依赖。
+prdFetch:
+  browser: auto              # auto | chrome | edge（语雀登录态在哪个浏览器就填哪个）
+  cdpProxyPort: 3456         # CDP 代理端口，冲突时换端口
+  # node: "C:/path/to/node.exe"   # 可选：Node 不在 PATH 时显式指定
+
+# ── 工具⑤：默认使用仓库内化 Harness（推荐）────────────────────────────────────
+# 安装：install.ps1 / install.sh 会在 app/ui_automation 内安装 pnpm 依赖并构建。
 uiAutomation:
   mode: internal
   browser: chromium
@@ -15,6 +25,21 @@ uiAutomation:
   workspaceRoot: .
   reportsRoot: requirements
 
+# ── 工具⑤：兼容旧的外部 ui-auto-agent（mode=internal 时不读取本段）─────────────
+# 只有需要复用外部 Harness 时才把 uiAutomation.mode 改为 external，
+# 并把 <ui-auto-agent> 换成你本机该项目的实际路径（模板不写死外部源码路径）。
+uiAutoAgent:
+  mode: mcp                  # mcp（推荐，协议级解耦）| local（直连工作区）
+  mcp:
+    command: node
+    args:
+      - "<ui-auto-agent>/packages/mcp-server/dist/src/index.js"
+    env:
+      URL_ALLOWLIST: "localhost,rrzuji.com"
+  workspaceRoot: "<ui-auto-agent>"
+
+# ── 原型图视觉理解（可选）────────────────────────────────────────────────────
+# 未配置 apiKey 时视觉能力降级为文本驱动，不影响其余四工具。
 vision:
   endpoint: https://dashscope.aliyuncs.com/compatible-mode/v1
   model: qwen3-vl-plus
@@ -23,6 +48,7 @@ vision:
   temperature: 0
   maxTokens: 2048
 
+# ── 交付质量门禁阈值 ─────────────────────────────────────────────────────────
 qualityGate:
   anchoringThreshold: 0.8
   minOpenQuestions: 3

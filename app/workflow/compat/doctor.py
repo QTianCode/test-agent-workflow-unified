@@ -604,9 +604,32 @@ def build_template(target: Path, repo_root: Path) -> tuple[str, Path]:
 # group(1) 保留 key 与缩进，group(2) 保留行尾注释与对齐。
 OVERRIDE_PATTERNS: dict[str, str] = {
     "requirementsRoot": r"(?m)^(requirementsRoot:\s*)\S+(.*)$",
-    "uiAutoAgent.mode": r"(?m)^([ \t]+mode:\s*)\S+(.*)$",
-    "prdFetch.browser": r"(?m)^([ \t]+browser:\s*)\S+(.*)$",
 }
+
+# 段内键：统一项目的模板里 `mode` / `browser` 会在多个段出现
+# （uiAutomation / uiAutoAgent / prdFetch），只按缩进匹配会命中多次而被整条跳过。
+# 因此先定位所属 section，再只在段内替换。
+SECTION_OVERRIDES: dict[str, tuple[str, str]] = {
+    "uiAutoAgent.mode": ("uiAutoAgent", "mode"),
+    "prdFetch.browser": ("prdFetch", "browser"),
+}
+
+
+def _apply_section_override(text: str, section: str, key: str, value: str) -> tuple[str, bool]:
+    """在 ``section:`` 段内替换 ``key`` 的值；段或字段不存在时返回 (原文, False)。"""
+    header = re.search(rf"(?m)^{re.escape(section)}:[ \t]*(?:#.*)?$", text)
+    if header is None:
+        return text, False
+    match = re.compile(
+        rf"(?m)^[ \t]+{re.escape(key)}:[ \t]*(\S+)([^\n]*)"
+    ).search(text, header.end())
+    if match is None:
+        return text, False
+    # 命中必须仍在同一段内：中间若出现新的顶层 key，说明该段没有这个字段。
+    if re.search(r"(?m)^[^\s#][^\n]*:", text[header.end():match.start()]):
+        return text, False
+    start, end = match.span(1)
+    return text[:start] + value + text[end:], True
 
 
 def apply_overrides(text: str, overrides: dict[str, str]) -> tuple[str, dict[str, str]]:
@@ -618,6 +641,12 @@ def apply_overrides(text: str, overrides: dict[str, str]) -> tuple[str, dict[str
     applied: dict[str, str] = {}
     for key, value in overrides.items():
         if not value:
+            continue
+        section = SECTION_OVERRIDES.get(key)
+        if section is not None:
+            text, ok = _apply_section_override(text, section[0], section[1], value)
+            if ok:
+                applied[key] = value
             continue
         pattern = OVERRIDE_PATTERNS.get(key)
         if pattern is None:
