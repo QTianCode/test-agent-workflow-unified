@@ -60,6 +60,9 @@ python -m workflow
 requirements/REQ-xxx/
 ```
 
+新建需求时只指定名称 suffix，例如 `order_lock`；统一入口会自动生成
+`REQ-YYYYMMDD-order_lock`。已有完整 `REQ-*` ID 仅用于引用已有需求目录。
+
 ```text
 requirement/       # PRD 分析
 testcase/          # 测试用例
@@ -94,6 +97,23 @@ case compiler
 
 项目运行时不需要 `D:\ui-auto-agent` 或用户级外部 Skill 路径。
 视觉模型 API、测试站点、账号和浏览器属于运行环境配置，仍需按实际环境提供。
+
+## 工具① 交付门禁
+
+工具① 分两步：代码先产出证据包与 DRAFT 骨架，Agent 再按
+`agent/skills/prd-analysis/SKILL.md` 写终稿并填写资产内容。门禁只判"Agent 写的东西合不合格"：
+
+```powershell
+python validate.py --req-dir requirements/<REQ>
+```
+
+退出码 `0` 表示通过，`1` 表示存在阻断项。本地自查与 CI 使用同一条命令。
+
+阻断项（会让 CI 变红）：draft 残留、验收标准为空、结论未锚定、引用不存在的 claim、
+结论是原文碎片或原文搬运。告警项（不阻断）：章节缺失、场景覆盖不足、待确认项过少、
+溯源仅到资产级。
+
+存量需求目录按 legacy 处理——同样审查，但只出告警，不阻断交付。
 
 ## 证据边界
 

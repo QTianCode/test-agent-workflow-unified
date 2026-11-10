@@ -29,3 +29,6 @@ requirements/_verification/
 .idea/
 Thumbs.db
 Desktop.ini
+
+# 工具① 的瞬态草稿（证据包与骨架，不交付）
+requirements/**/.draft/
