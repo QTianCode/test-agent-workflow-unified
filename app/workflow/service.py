@@ -39,6 +39,18 @@ class ToolAssetResult:
     message: str = ""
 
 
+def _authoring_status(requirements_root: Path, requirement_id: str) -> str:
+    manifest = Path(requirements_root) / requirement_id / "manifest.yaml"
+    if not manifest.is_file():
+        return ""
+    payload = yaml.safe_load(manifest.read_text(encoding="utf-8")) or {}
+    if not isinstance(payload, dict):
+        return ""
+    fidelity = payload.get("fidelity")
+    fidelity = fidelity if isinstance(fidelity, dict) else {}
+    return str(fidelity.get("analysisStatus") or "")
+
+
 class UnifiedWorkflowService:
     """Stable service boundary shared by Agent, CLI, and the wizard."""
 
@@ -182,6 +194,11 @@ class UnifiedWorkflowService:
 
     def run_testcase_generation(self, request: ToolRequest) -> Any:
         requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
+        if _authoring_status(self.requirements_root, requirement_id) == "draft":
+            raise ValueError(
+                f"{requirement_id} 的需求分析仍为 draft：请先按 prd-analysis SKILL 完成 "
+                "requirement/需求分析汇总.md，并把 analysisStatus 改为 agent_authored"
+            )
         title = str(request.inputs.get("title") or "generated-testcase")
         data = dict(request.inputs.get("asset") or {})
         generated_cases = []
