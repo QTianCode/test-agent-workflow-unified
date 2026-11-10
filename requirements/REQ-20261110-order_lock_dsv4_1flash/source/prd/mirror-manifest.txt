@@ -1,0 +1,20 @@
+index_url=https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+pages=4
+downloaded=113
+failed=5
+missing_html_refs=0
+
+[pages]
+写在前面.html
+c端.html
+完结详情总览.html
+运营后台.html
+
+[failed]
+plugins/handoff/styles/handoff.css -> HTTP 404 Not Found
+plugins/handoff/styles/codemirror.css -> HTTP 404 Not Found
+resources/css/PIE.htc -> HTTP 404 Not Found
+plugins/sitemap/styles/images/folder_open.png -> HTTP 404 Not Found
+plugins/sitemap/styles/images/folder_open.svg -> HTTP 404 Not Found
+
+[missing_html_refs]

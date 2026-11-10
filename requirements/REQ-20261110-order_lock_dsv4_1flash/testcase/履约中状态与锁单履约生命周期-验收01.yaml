@@ -1,0 +1,43 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-001
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-fulfillment-status
+title: 履约中状态与锁单履约生命周期-验收01
+scenarioType: functional
+priority: P1
+expectedResult: 锁单详情页同时出现「履约中」与「已完结」状态标识，且履约中表示锁单保障尚未完成
+steps:
+- step: 1
+  action: open
+  target:
+    kind: nl
+    description: 用户端锁单详情页
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 锁单保障履约中入口
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 履约中
+- kind: visible
+  locator:
+    kind: text
+    text: 已完结
+acceptanceIndex: 0
+acceptanceText: 用户端锁单状态必须包含「履约中」与「已完结」，且履约中表示锁单保障尚未完成
+acceptanceRefs:
+- C-006
+- C-007
+- C-036
+sourceClaimIds:
+- C-006
+- C-007
+- C-036
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

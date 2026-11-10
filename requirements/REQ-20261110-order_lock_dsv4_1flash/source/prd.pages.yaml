@@ -1,0 +1,34 @@
+reqId: REQ-20261110-order_lock_dsv4_1flash
+source:
+  kind: axure-yuque
+  indexUrl: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+fetchedAt: '2026-11-10T14:27:15+08:00'
+pages:
+- page: 写在前面.html
+  title: 写在前面
+  normalized: prd/写在前面.normalized.md
+  facts: prd/写在前面.facts.yaml
+  fields: 0
+  images: []
+- page: c端.html
+  title: c端
+  normalized: prd/c端.normalized.md
+  facts: prd/c端.facts.yaml
+  fields: 0
+  images:
+  - images/c端/u4.png
+  offCanvasImages:
+  - images/c端/u4.png
+- page: 完结详情总览.html
+  title: 完结详情总览
+  normalized: prd/完结详情总览.normalized.md
+  facts: prd/完结详情总览.facts.yaml
+  fields: 0
+  images: []
+- page: 运营后台.html
+  title: 运营后台
+  normalized: prd/运营后台.normalized.md
+  facts: prd/运营后台.facts.yaml
+  fields: 0
+  images:
+  - images/运营后台/u477.png

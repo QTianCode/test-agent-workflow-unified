@@ -1,0 +1,39 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-003
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-fulfillment-status
+title: 履约中状态与锁单履约生命周期-验收03
+scenarioType: functional
+priority: P1
+expectedResult: 申诉期结束后锁单状态变为已完结，并展示对应的完结详情
+steps:
+- step: 1
+  action: open
+  target:
+    kind: nl
+    description: 用户端锁单详情页
+- step: 2
+  action: call
+  target:
+    kind: nl
+    description: 模拟申诉期结束并刷新锁单状态
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 已完结
+- kind: visible
+  locator:
+    kind: nl
+    description: 完结详情区域
+acceptanceIndex: 2
+acceptanceText: 申诉完成或申诉期结束后，系统必须写入「已完结」并生成对应完结详情
+acceptanceRefs:
+- C-040
+sourceClaimIds:
+- C-040
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

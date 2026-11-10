@@ -1,0 +1,36 @@
+reqId: REQ-20261110-order_lock_dsv4_1flash
+title: ''
+createdAt: '2026-11-10T14:27:15+08:00'
+tools:
+- 1-prd-analysis
+assets:
+  source:
+  - prd/
+  - prd.normalized.md
+  - prd.pages.yaml
+  requirement:
+  - requirement/履约中状态与锁单履约生命周期.yaml
+  - requirement/锁单保障赔偿流程与金额展示.yaml
+  - requirement/用户取消订单违约金流程.yaml
+  - requirement/未归类页面事实.yaml
+  - requirement/写在前面页面元素清单.yaml
+  - requirement/c端页面元素清单.yaml
+  - requirement/完结详情总览页面元素清单.yaml
+  - requirement/运营后台页面元素清单.yaml
+  testcases: []
+  impact: []
+  review: []
+  automation: []
+  coverage: []
+fidelity:
+  pipeline:
+  - fetch
+  - axure_facts
+  - visual_extract
+  - semantic_validate
+  - generate
+  - schema_validate
+  - delivery_summary
+  assets: {}
+  conflicts: []
+  analysisStatus: agent_authored

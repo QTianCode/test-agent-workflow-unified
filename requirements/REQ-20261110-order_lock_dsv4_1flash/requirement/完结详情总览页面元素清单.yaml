@@ -1,0 +1,784 @@
+id: asset-ui-003
+type: ui_inventory
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+title: 完结详情总览页面元素清单
+page: 完结详情总览
+source:
+  kind: axure-yuque
+  image: source/prd/完结详情总览.html
+  pages:
+  - 完结详情总览
+  offCanvasImages: []
+elements:
+- name: 用户无责取消
+  type: text
+  text: 用户无责取消
+  status: ready
+  evidence: &id001
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 用户无责取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 用户有责取消
+  type: text
+  text: 用户有责取消
+  status: ready
+  evidence: &id002
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 用户有责取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 发货后
+  type: text
+  text: 发货后
+  status: ready
+  evidence: &id003
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 发货后
+    confidence: 1.0
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.html
+    quote: 发货后
+    confidence: 1.0
+  confidence: 1.0
+- name: （发货后）
+  type: text
+  text: （发货后）
+  status: ready
+  evidence: &id004
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: （发货后）
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：¥ 30.00】
+  type: dialog
+  text: 【弹窗：¥ 30.00】
+  status: ready
+  evidence: &id005
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 【弹窗：¥ 30.00】
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：¥ 30.00
+  type: metric
+  text: ¥ 30.00
+  status: ready
+  evidence: &id006
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: ¥ 30.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 已付违约金
+  type: text
+  text: 已付违约金
+  status: ready
+  evidence: &id007
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 已付违约金
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：¥ 100.00】
+  type: dialog
+  text: 【弹窗：¥ 100.00】
+  status: ready
+  evidence: &id008
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 【弹窗：¥ 100.00】
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：¥ 100.00
+  type: metric
+  text: ¥ 100.00
+  status: ready
+  evidence: &id009
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: ¥ 100.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：违约金=首期租金¥100.00*30%=¥30.00
+  type: metric
+  text: 违约金=首期租金¥100.00*30%=¥30.00
+  status: ready
+  evidence: &id010
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 违约金=首期租金¥100.00*30%=¥30.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：违约金=首期租金¥100.00*100%=¥100.00
+  type: metric
+  text: 违约金=首期租金¥100.00*100%=¥100.00
+  status: ready
+  evidence: &id011
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 违约金=首期租金¥100.00*100%=¥100.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：锁单成功 取消约束生效】
+  type: dialog
+  text: 【弹窗：锁单成功 取消约束生效】
+  status: ready
+  evidence: &id012
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 【弹窗：锁单成功 取消约束生效】
+    confidence: 1.0
+  confidence: 1.0
+- name: 锁单成功 取消约束生效
+  type: text
+  text: 锁单成功 取消约束生效
+  status: ready
+  evidence: &id013
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 锁单成功 取消约束生效
+    confidence: 1.0
+  confidence: 1.0
+- name: 2026.09.04，锁单成功，申请取消需支付违约金
+  type: text
+  text: 2026.09.04，锁单成功，申请取消需支付违约金
+  status: ready
+  evidence: &id014
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，锁单成功，申请取消需支付违约金
+    confidence: 1.0
+  confidence: 1.0
+- name: 申请取消订单
+  type: text
+  text: 申请取消订单
+  status: ready
+  evidence: &id015
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 申请取消订单
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：2026.09.04，申请取消订单，需支付30%违约金
+  type: metric
+  text: 2026.09.04，申请取消订单，需支付30%违约金
+  status: ready
+  evidence: &id016
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，申请取消订单，需支付30%违约金
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：已支付 ¥30.00
+  type: metric
+  text: 已支付 ¥30.00
+  status: ready
+  evidence: &id017
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 已支付 ¥30.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 2026.09.04，已支付违约金，锁单履约完成
+  type: text
+  text: 2026.09.04，已支付违约金，锁单履约完成
+  status: ready
+  evidence: &id018
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，已支付违约金，锁单履约完成
+    confidence: 1.0
+  confidence: 1.0
+- name: 订单已发货
+  type: text
+  text: 订单已发货
+  status: ready
+  evidence: &id019
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 订单已发货
+    confidence: 1.0
+  confidence: 1.0
+- name: 2026.09.04，订单发货
+  type: text
+  text: 2026.09.04，订单发货
+  status: ready
+  evidence: &id020
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，订单发货
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：2026.09.04，申请取消订单，需支付100%违约金
+  type: metric
+  text: 2026.09.04，申请取消订单，需支付100%违约金
+  status: ready
+  evidence: &id021
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，申请取消订单，需支付100%违约金
+    confidence: 1.0
+  confidence: 1.0
+- name: 2026.09.04，用户申请取消订单，满足无责取消
+  type: text
+  text: 2026.09.04，用户申请取消订单，满足无责取消
+  status: ready
+  evidence: &id022
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，用户申请取消订单，满足无责取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 平台无责取消/商家无责取消
+  type: text
+  text: 平台无责取消/商家无责取消
+  status: ready
+  evidence: &id023
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台无责取消/商家无责取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 平台有责取消/商家有责取消
+  type: text
+  text: 平台有责取消/商家有责取消
+  status: ready
+  evidence: &id024
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台有责取消/商家有责取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 已获赔偿
+  type: text
+  text: 已获赔偿
+  status: ready
+  evidence: &id025
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 已获赔偿
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：赔偿金=首期租金¥100.00*30%=¥30.00
+  type: metric
+  text: 赔偿金=首期租金¥100.00*30%=¥30.00
+  status: ready
+  evidence: &id026
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 赔偿金=首期租金¥100.00*30%=¥30.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：锁单成功 赔偿保障生效】
+  type: dialog
+  text: 【弹窗：锁单成功 赔偿保障生效】
+  status: ready
+  evidence: &id027
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 【弹窗：锁单成功 赔偿保障生效】
+    confidence: 1.0
+  confidence: 1.0
+- name: 2026.09.04，锁单成功，订单被取消或未按时送达可获赔偿金
+  type: text
+  text: 2026.09.04，锁单成功，订单被取消或未按时送达可获赔偿金
+  status: ready
+  evidence: &id028
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，锁单成功，订单被取消或未按时送达可获赔偿金
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：2026.09.04，订单被关闭，平台需支付30%赔偿金
+  type: metric
+  text: 2026.09.04，订单被关闭，平台需支付30%赔偿金
+  status: ready
+  evidence: &id029
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，订单被关闭，平台需支付30%赔偿金
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：平台已赔偿 ¥30.00
+  type: metric
+  text: 平台已赔偿 ¥30.00
+  status: ready
+  evidence: &id030
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台已赔偿 ¥30.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 处理节点：2026.09.04，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+  type: timeline
+  text: 2026.09.04，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+  status: ready
+  evidence: &id031
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+    confidence: 1.0
+  confidence: 1.0
+- name: 2026.09.04，平台/商家取消订单，满足无责取消
+  type: text
+  text: 2026.09.04，平台/商家取消订单，满足无责取消
+  status: ready
+  evidence: &id032
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，平台/商家取消订单，满足无责取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 商家有责取消
+  type: text
+  text: 商家有责取消
+  status: ready
+  evidence: &id033
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 商家有责取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 状态：1、先进入锁单履约中
+  type: status
+  text: 1、先进入锁单履约中
+  status: ready
+  evidence: &id034
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 1、先进入锁单履约中
+    confidence: 1.0
+  confidence: 1.0
+- name: 2、等待商家端写入有责取消/无责取消
+  type: text
+  text: 2、等待商家端写入有责取消/无责取消
+  status: ready
+  evidence: &id035
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2、等待商家端写入有责取消/无责取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 3、进入锁单完结
+  type: text
+  text: 3、进入锁单完结
+  status: ready
+  evidence: &id036
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 3、进入锁单完结
+    confidence: 1.0
+  confidence: 1.0
+- name: 按时送达
+  type: text
+  text: 按时送达
+  status: ready
+  evidence: &id037
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 按时送达
+    confidence: 1.0
+  confidence: 1.0
+- name: 未按时送达
+  type: text
+  text: 未按时送达
+  status: ready
+  evidence: &id038
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 未按时送达
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：赔偿金=首期租金¥100.00*100%=¥100.00
+  type: metric
+  text: 赔偿金=首期租金¥100.00*100%=¥100.00
+  status: ready
+  evidence: &id039
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 赔偿金=首期租金¥100.00*100%=¥100.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 订单已按时送达
+  type: text
+  text: 订单已按时送达
+  status: ready
+  evidence: &id040
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 订单已按时送达
+    confidence: 1.0
+  confidence: 1.0
+- name: 2026.09.04，订单已按时送达，锁单履约完成
+  type: text
+  text: 2026.09.04，订单已按时送达，锁单履约完成
+  status: ready
+  evidence: &id041
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，订单已按时送达，锁单履约完成
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：2026.09.04，订单已超时，平台需支付100%赔偿金
+  type: metric
+  text: 2026.09.04，订单已超时，平台需支付100%赔偿金
+  status: ready
+  evidence: &id042
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2026.09.04，订单已超时，平台需支付100%赔偿金
+    confidence: 1.0
+  confidence: 1.0
+- name: 金额/时限指标：平台已赔偿 ¥100.00
+  type: metric
+  text: 平台已赔偿 ¥100.00
+  status: ready
+  evidence: &id043
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 平台已赔偿 ¥100.00
+    confidence: 1.0
+  confidence: 1.0
+- name: 未按时送单
+  type: text
+  text: 未按时送单
+  status: ready
+  evidence: &id044
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 未按时送单
+    confidence: 1.0
+  confidence: 1.0
+- name: 2、等待商家端写入按时送单/未按时送达
+  type: text
+  text: 2、等待商家端写入按时送单/未按时送达
+  status: ready
+  evidence: &id045
+  - type: text
+    page: 完结详情总览
+    source: source/prd/完结详情总览.normalized.md
+    quote: 2、等待商家端写入按时送单/未按时送达
+    confidence: 1.0
+  confidence: 1.0
+claims:
+- id: C-042
+  text: 用户无责取消
+  classification: fact
+  evidence: *id001
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-043
+  text: 用户有责取消
+  classification: fact
+  evidence: *id002
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-044
+  text: 发货后
+  classification: fact
+  evidence: *id003
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-045
+  text: （发货后）
+  classification: fact
+  evidence: *id004
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-046
+  text: 【弹窗：¥ 30.00】
+  classification: fact
+  evidence: *id005
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-047
+  text: ¥ 30.00
+  classification: fact
+  evidence: *id006
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-048
+  text: 已付违约金
+  classification: fact
+  evidence: *id007
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-049
+  text: 【弹窗：¥ 100.00】
+  classification: fact
+  evidence: *id008
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-050
+  text: ¥ 100.00
+  classification: fact
+  evidence: *id009
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-051
+  text: 违约金=首期租金¥100.00*30%=¥30.00
+  classification: fact
+  evidence: *id010
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-052
+  text: 违约金=首期租金¥100.00*100%=¥100.00
+  classification: fact
+  evidence: *id011
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-053
+  text: 【弹窗：锁单成功 取消约束生效】
+  classification: fact
+  evidence: *id012
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-054
+  text: 锁单成功 取消约束生效
+  classification: fact
+  evidence: *id013
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-055
+  text: 2026.09.04，锁单成功，申请取消需支付违约金
+  classification: fact
+  evidence: *id014
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-056
+  text: 申请取消订单
+  classification: fact
+  evidence: *id015
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-057
+  text: 2026.09.04，申请取消订单，需支付30%违约金
+  classification: fact
+  evidence: *id016
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-058
+  text: 已支付 ¥30.00
+  classification: fact
+  evidence: *id017
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-059
+  text: 2026.09.04，已支付违约金，锁单履约完成
+  classification: fact
+  evidence: *id018
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-060
+  text: 订单已发货
+  classification: fact
+  evidence: *id019
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-061
+  text: 2026.09.04，订单发货
+  classification: fact
+  evidence: *id020
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-062
+  text: 2026.09.04，申请取消订单，需支付100%违约金
+  classification: fact
+  evidence: *id021
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-063
+  text: 2026.09.04，用户申请取消订单，满足无责取消
+  classification: fact
+  evidence: *id022
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-064
+  text: 平台无责取消/商家无责取消
+  classification: fact
+  evidence: *id023
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-065
+  text: 平台有责取消/商家有责取消
+  classification: fact
+  evidence: *id024
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-066
+  text: 已获赔偿
+  classification: fact
+  evidence: *id025
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-067
+  text: 赔偿金=首期租金¥100.00*30%=¥30.00
+  classification: fact
+  evidence: *id026
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-068
+  text: 【弹窗：锁单成功 赔偿保障生效】
+  classification: fact
+  evidence: *id027
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-069
+  text: 2026.09.04，锁单成功，订单被取消或未按时送达可获赔偿金
+  classification: fact
+  evidence: *id028
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-070
+  text: 2026.09.04，订单被关闭，平台需支付30%赔偿金
+  classification: fact
+  evidence: *id029
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-071
+  text: 平台已赔偿 ¥30.00
+  classification: fact
+  evidence: *id030
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-072
+  text: 2026.09.04，平台已通过转账完成赔偿，锁单履约完成（赔偿到账可能会有延迟，预计1-3个工作日内到账）
+  classification: fact
+  evidence: *id031
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-073
+  text: 2026.09.04，平台/商家取消订单，满足无责取消
+  classification: fact
+  evidence: *id032
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-074
+  text: 商家有责取消
+  classification: fact
+  evidence: *id033
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-075
+  text: 1、先进入锁单履约中
+  classification: fact
+  evidence: *id034
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-076
+  text: 2、等待商家端写入有责取消/无责取消
+  classification: fact
+  evidence: *id035
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-077
+  text: 3、进入锁单完结
+  classification: fact
+  evidence: *id036
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-078
+  text: 按时送达
+  classification: fact
+  evidence: *id037
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-079
+  text: 未按时送达
+  classification: fact
+  evidence: *id038
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-080
+  text: 赔偿金=首期租金¥100.00*100%=¥100.00
+  classification: fact
+  evidence: *id039
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-081
+  text: 订单已按时送达
+  classification: fact
+  evidence: *id040
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-082
+  text: 2026.09.04，订单已按时送达，锁单履约完成
+  classification: fact
+  evidence: *id041
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-083
+  text: 2026.09.04，订单已超时，平台需支付100%赔偿金
+  classification: fact
+  evidence: *id042
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-084
+  text: 平台已赔偿 ¥100.00
+  classification: fact
+  evidence: *id043
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-085
+  text: 未按时送单
+  classification: fact
+  evidence: *id044
+  conflicts_with: []
+  page: 完结详情总览
+- id: C-086
+  text: 2、等待商家端写入按时送单/未按时送达
+  classification: fact
+  evidence: *id045
+  conflicts_with: []
+  page: 完结详情总览
+analysisStatus: needs_agent_review

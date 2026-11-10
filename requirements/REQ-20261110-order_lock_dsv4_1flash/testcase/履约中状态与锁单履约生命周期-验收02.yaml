@@ -1,0 +1,43 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-002
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-fulfillment-status
+title: 履约中状态与锁单履约生命周期-验收02
+scenarioType: negative
+priority: P1
+expectedResult: 商家有责取消后锁单停留在履约中，不得直接展示已完结
+steps:
+- step: 1
+  action: open
+  target:
+    kind: nl
+    description: 用户端锁单详情页
+- step: 2
+  action: call
+  target:
+    kind: nl
+    description: 模拟商家有责取消并刷新锁单状态
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 履约中
+- kind: hidden
+  locator:
+    kind: text
+    text: 已完结
+acceptanceIndex: 1
+acceptanceText: 商家有责取消或未按时送达时，锁单必须先进入「履约中」，不得直接进入「已完结」
+acceptanceRefs:
+- C-039
+- C-029
+- C-088
+sourceClaimIds:
+- C-039
+- C-029
+- C-088
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

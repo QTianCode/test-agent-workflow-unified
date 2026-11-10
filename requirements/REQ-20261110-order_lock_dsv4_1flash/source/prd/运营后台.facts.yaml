@@ -1,0 +1,51 @@
+claims: []
+sources:
+- sourceRef: source/prd/运营后台/u478
+  page: 运营后台
+  scriptId: u478
+  type: vectorShape
+  x: 761
+  y: 72
+  w: 500
+  h: 75
+  text: '锁单状态增加“履约中”
+
+    仅商家有责取消/未按时送达会进入履约中
+
+    “履约中”为未完成态，因此锁单完结详情、违约方等字段均为/'
+  image: ''
+  layer: default
+  state: default
+- sourceRef: source/prd/运营后台/u479
+  page: 运营后台
+  scriptId: u479
+  type: vectorShape
+  x: 726
+  y: 207
+  w: 275
+  h: 136
+  text: '已锁单
+
+    已解锁
+
+    履约中
+
+    已完结'
+  image: ''
+  layer: default
+  state: default
+- sourceRef: source/prd/运营后台/u477
+  page: 运营后台
+  scriptId: u477
+  type: imageBox
+  x: null
+  y: null
+  w: 1440
+  h: 800
+  text: ''
+  image: source/prd/images/运营后台/u477.png
+  layer: default
+  state: default
+images:
+- source/prd/images/运营后台/u477.png
+conflicts: []
