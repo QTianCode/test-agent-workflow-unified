@@ -1,0 +1,42 @@
+# 工具 ② 测试用例输出示例（结构示范，非真实运行结果）
+# 场景：test34 后台按收货手机号查询订单，对齐数据模型设计文档 §5.3。
+# 说明：target 用语义 locator（role/text/label/nl），不写死 css/xpath；
+#       expectedResult 为人读预期，expected 为机读断言（复用 AOTA AssertionKind）。
+schemaVersion: testassets.v1
+id: TC-001
+reqId: REQ-001                    # 可选：仅联动时才上溯需求
+title: 按收货手机号查询订单并读取首个订单号
+priority: P0                      # P0=紧急；P1=高优先级；P2=中优先级；P3=低优先级
+type: functional                  # functional | boundary | negative | regression
+preconditions:
+  - 已登录 test34 后台
+  - 已勾选隐私协议
+expectedResult: 订单列表显示收货手机号 13535920789 对应的订单，且能读取首个订单号
+steps:
+  - step: 1
+    action: navigate
+    target: { url: https://test34-admin.rrzuji.com/site/login }
+  - step: 2
+    action: type
+    target: { kind: role, role: textbox, name: 请输入手机号码 }
+    value: { kind: input, name: phone }
+  - step: 3
+    action: type
+    target: { kind: role, role: textbox, name: 请输入密码 }
+    value: { kind: input, name: password, secret: true }
+  - step: 4
+    action: click
+    target: { kind: role, role: checkbox, name: 隐私协议 }
+  - step: 5
+    action: click
+    target: { kind: role, role: button, name: 登录 }
+  - step: 6
+    action: type
+    target: { kind: nl, description: 收货手机号输入框 }
+    value: { kind: input, name: query_phone }
+  - step: 7
+    action: click
+    target: { kind: nl, description: 查询按钮 }
+expected:
+  - kind: visible
+    locator: { kind: text, text: 订单号： }

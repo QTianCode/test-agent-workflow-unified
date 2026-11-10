@@ -32,12 +32,12 @@ description: 测试用例生成工具：把已审核通过的需求文档（REQ-
 
 当输入包含 `supplementalTestSuggestions` 时，仅针对建议场景生成新增或明确要求修订的 `TC-`，保留已有用例，不重编号、不删除；新增用例可用 `derivedFrom.reviewIds` 和 `derivedFrom.impactIds` 追踪来源。
 
-## 输出（写入 `requirements/<REQ-xxx>/testcases/`）
+## 输出（写入 `requirements/<REQ-xxx>/testcase/`）
 
 | 分类 | 文件 | 说明 |
 |---|---|---|
-| `testcases/` | `TC-xxx-中文标题.yaml` | 测试用例，`reqId` 上溯需求 |
-| `testcases/` | `TC-xxx-中文标题-汇总.md` | 完整测试设计主报告 |
+| `testcase/` | `<需求标题>-<场景>.yaml` | 测试用例资产（`id: asset-tc-*`），`requirementId` 上溯需求 |
+| `testcase/` | `测试用例设计汇总.md` | 完整测试设计主报告 |
 
 ## 输出契约
 
@@ -75,6 +75,26 @@ description: 测试用例生成工具：把已审核通过的需求文档（REQ-
 
 - 不编造业务规则；不确定的地方必须标"待确认"，宁可记"未记录"也不杜撰。
 - 不允许只写正常流程用例；异常/边界/降级用例是审查重点。
+
+## 本项目落地方式（骨架 → 撰写 → 门禁）
+
+工具② 的产物分两步产生，不要跳过第一步直接手写：
+
+1. **代码产骨架**：`python -m workflow generate-testcases --requirement-id <REQ> --input <含 requirementAsset 的 yaml>`
+   会按该需求资产的 `acceptance` 逐条产出用例骨架，落在 `testcase/`，字段为
+   `expectedResult: ""`、`steps: []`、`expected: []`、`analysisStatus: draft`。
+   骨架自带 `acceptanceIndex` / `acceptanceText` / `acceptanceRefs`，指明它对应哪条验收。
+2. **Agent 撰写**：逐条补齐 `scenarioType`、`priority`、`steps`（语义 locator）、
+   `expected`（机读断言）、`expectedResult`（一句可判定的预期），然后把 `analysisStatus`
+   改为 `agent_authored`。同时写 `testcase/测试用例设计汇总.md`，含场景矩阵、REQ→TC 追踪、覆盖统计。
+3. **跑门禁**：`python validate.py --req-dir requirements/<REQ>`，修到退出码 0。
+
+门禁红线（阻断）：用例仍为 draft、`steps`/`expected`/`expectedResult` 为空、
+用例无法反查验收条目、`expectedResult` 是 claim 原文拼接、负向+边界占比 < 20%、
+验收含「仅/前置/满足/校验」限定词却没有负向用例、缺少汇总 MD。
+告警（不阻断）：验收覆盖未达 100%、汇总缺推荐章节。
+
+`testcase/.draft/` 下是代码生成的骨架汇总，不是交付物。
 
 ## 归属
 

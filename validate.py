@@ -36,6 +36,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 SEMANTIC_VALIDATOR_PATH = ROOT / "app" / "prd_analysis" / "semantic_validate.py"
 PRD_GATE_PATH = ROOT / "app" / "prd_analysis" / "prd_gate.py"
+TESTCASE_GATE_PATH = ROOT / "app" / "testcase_generation" / "testcase_gate.py"
 
 # 输出符号：--ascii（或控制台不支持 UTF-8）时改用 ASCII，
 # 避免 Windows GBK 代码页因 ✓/✗ 抛 UnicodeEncodeError。
@@ -131,12 +132,27 @@ def load_prd_gate():
     return module
 
 
+def load_testcase_gate():
+    """Load the testcase quality gate module (steps/expected/acceptance mapping)."""
+    spec = importlib.util.spec_from_file_location("testcase_quality_gate", TESTCASE_GATE_PATH)
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def requirement_asset_paths(req_dir):
-    """列出需求目录下的资产 YAML（优先 requirement/ 子目录）。"""
+    """列出需求目录下的资产 YAML（requirement/ 与 testcase/ 都要校验）。"""
     req_dir = Path(req_dir)
-    requirement_dir = req_dir / "requirement"
-    base = requirement_dir if requirement_dir.exists() else req_dir
-    return sorted(set(base.rglob("*.yaml")) | set(base.rglob("*.yml")))
+    paths = []
+    for name in ("requirement", "testcase"):
+        base = req_dir / name
+        if base.exists():
+            paths.extend(sorted(set(base.rglob("*.yaml")) | set(base.rglob("*.yml"))))
+    if paths:
+        return paths
+    return sorted(set(req_dir.rglob("*.yaml")) | set(req_dir.rglob("*.yml")))
 
 
 def validate_requirement_dir_result(req_dir, schema_name=None, ascii_mode=False):
@@ -193,11 +209,47 @@ def validate_requirement_dir_result(req_dir, schema_name=None, ascii_mode=False)
         if gate_ok:
             lines.append(f"  {sym['pass']} 页面覆盖、证据、汇总与源完整（无阻断项）")
 
+    lines.append("")
+    lines.append("=== 用例质量门禁 ===")
+    testcase_ok = True
+    testcase_payload = {"status": "unknown", "metrics": {}, "issues": [], "advisories": []}
+    testcase_gate = load_testcase_gate()
+    if testcase_gate is None:
+        testcase_ok = False
+        lines.append(f"  {sym['fail']} 无法加载 testcase_gate.py")
+    else:
+        testcase_result = testcase_gate.evaluate_requirement_dir(req_dir)
+        testcase_payload = {
+            "status": testcase_result.get("status", "unknown"),
+            "metrics": testcase_result.get("metrics") or {},
+            "issues": testcase_result.get("issues") or [],
+            "advisories": testcase_result.get("advisories") or [],
+        }
+        if testcase_result.get("skipped"):
+            lines.append("  · 目录内没有用例资产，跳过")
+        else:
+            testcase_ok = testcase_result["status"] == "ready"
+            lines.append(f"  status: {testcase_result['status']}")
+            lines.append(
+                f"  metrics: {json.dumps(testcase_result['metrics'], ensure_ascii=False)}"
+            )
+            for issue in testcase_result["issues"]:
+                lines.append(f"  {sym['fail']} [{issue['kind']}] {issue['message']}")
+                for item in issue.get("items") or []:
+                    lines.append(f"      - {item}")
+            for advisory in testcase_result.get("advisories") or []:
+                lines.append(f"  {sym['warn']} [{advisory['kind']}] {advisory['message']}")
+                for item in advisory.get("items") or []:
+                    lines.append(f"      - {item}")
+            if testcase_ok:
+                lines.append(f"  {sym['pass']} 用例步骤、断言与验收覆盖完整（无阻断项）")
+
     return {
-        "ok": schema_ok and gate_ok,
+        "ok": schema_ok and gate_ok and testcase_ok,
         "reqDir": str(req_dir),
         "schema": {"ok": schema_ok, "assetsSeen": seen_assets},
         "gate": gate_payload,
+        "testcaseGate": testcase_payload,
         "lines": lines,
     }
 
