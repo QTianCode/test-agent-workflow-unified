@@ -31,15 +31,13 @@ def test_semantic_assets_preserve_dynamic_claims_and_flow_conditions(tmp_path: P
     )
 
     result = build_semantic_assets(req_dir)
-    req_assets = [
-        asset for asset in result["assets"] if asset["type"] == "requirement"
-    ]
-    lifecycle = next(
-        asset for asset in req_assets if "履约" in asset["title"]
-    )
+    req_assets = [asset for asset in result["assets"] if asset["type"] == "requirement"]
+    lifecycle = next(asset for asset in req_assets if "履约" in asset["title"])
 
     assert lifecycle["claims"]
-    assert lifecycle["acceptance"]
-    assert any("商家有责取消" in item for item in lifecycle["acceptance"])
-    assert any("未按时送达" in item for item in lifecycle["acceptance"])
-    assert "锁单成功后进入履约中" not in result["summary"].read_text(encoding="utf-8")
+    claim_texts = {claim["text"] for claim in lifecycle["claims"]}
+    assert any("商家有责取消" in text for text in claim_texts)
+    assert any("未按时送达" in text for text in claim_texts)
+    assert lifecycle["acceptance"] == []
+    assert lifecycle["scenarios"] == []
+    assert lifecycle["analysisStatus"] == "draft"

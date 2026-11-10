@@ -92,6 +92,64 @@ TOPIC_SPECS = {
 }
 
 
+_RISK_KEYS = (
+    "businessImpact",
+    "failureProbability",
+    "changeSensitivity",
+    "dataSensitivity",
+)
+_GENERAL_RISK = {
+    "businessImpact": "medium",
+    "failureProbability": "medium",
+    "changeSensitivity": "medium",
+    "dataSensitivity": "low",
+}
+
+
+def _base_risk(topic: str) -> dict[str, Any]:
+    """只给风险四维初值；rationale 必须由 Agent 依据 claim 撰写。"""
+    spec = TOPIC_SPECS.get(topic, {}).get("risk") or _GENERAL_RISK
+    risk = {key: spec[key] for key in _RISK_KEYS}
+    risk["rationale"] = []
+    risk["score"] = sum(
+        {"low": 1, "medium": 2, "high": 3}[risk[key]] for key in _RISK_KEYS
+    )
+    return risk
+
+
+def _shell_asset(
+    *,
+    asset_id: str,
+    title: str,
+    req_id: str,
+    page_names: list[str],
+    claims: list[dict[str, Any]],
+    source_path: str,
+) -> dict[str, Any]:
+    """只产出资产外壳：内容字段留空，等待 Agent 按 SKILL.md 填写。"""
+    return {
+        "id": asset_id,
+        "type": "requirement",
+        "requirementId": req_id,
+        "title": title,
+        "page": page_names[0] if page_names else "",
+        "source": {"kind": "axure-yuque", "path": source_path, "pages": page_names},
+        "claims": claims,
+        "acceptance": [],
+        "acceptanceRefs": [],
+        "scenarios": [],
+        "risk": _base_risk(asset_id),
+        "openQuestions": [],
+        "analysisStatus": "draft",
+        "pendingAgent": [
+            "acceptance",
+            "scenarios",
+            "risk.rationale",
+            "openQuestions",
+        ],
+    }
+
+
 def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
     """Generate conservative REQ/UI-style canonical assets from extracted facts.
 
@@ -115,6 +173,7 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
         ("asset-req-cancellation-penalty", ["完结详情总览"]),
     ]
 
+    req_id = _req_id(root)
     for asset_id, page_names in groups:
         spec = TOPIC_SPECS[asset_id]
         claims = [
@@ -123,30 +182,34 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
             and any(keyword in str(claim.get("text")) for keyword in spec["keywords"])
         ]
         claims = _dedupe_claims(claims)
-        source_pages = page_names
-        analysis = _analysis_from_claims(claims)
-        asset = {
-            "id": asset_id,
-            "type": "requirement",
-            "requirementId": _req_id(root),
-            "title": spec["title"],
-            "page": page_names[0],
-            "source": {
-                "kind": "axure-yuque",
-                "path": "source/prd.normalized.md",
-                "pages": source_pages,
-            },
-            "claims": claims,
-            "acceptance": _acceptance_from_claims(claims),
-            "summary": _summary_from_claims(spec["title"], claims),
-            "scenarios": _scenarios_from_claims(claims, asset_id),
-            "risk": _risk_for_topic(asset_id, claims),
-            "analysis": analysis,
-            "openQuestions": _open_questions_from_claims(claims, asset_id),
-            "analysisStatus": "needs_agent_review",
-        }
+        asset = _shell_asset(
+            asset_id=asset_id,
+            title=spec["title"],
+            req_id=req_id,
+            page_names=page_names,
+            claims=claims,
+            source_path="source/prd.normalized.md",
+        )
         _write_asset(requirement_dir, asset)
         assets.append(asset)
+
+    assigned = {
+        str(claim.get("id"))
+        for asset in assets
+        for claim in asset.get("claims") or []
+    }
+    remaining = [claim for claim in all_claims if str(claim.get("id")) not in assigned]
+    if remaining:
+        general = _shell_asset(
+            asset_id="asset-req-general",
+            title="未归类页面事实",
+            req_id=req_id,
+            page_names=sorted({str(claim.get("page") or "") for claim in remaining}),
+            claims=_dedupe_claims(remaining),
+            source_path="source/prd.normalized.md",
+        )
+        _write_asset(requirement_dir, general)
+        assets.append(general)
 
     for index, page in enumerate(pages, 1):
         page_name = str(page.get("title") or page.get("page") or "") if isinstance(page, dict) else str(page)
@@ -194,24 +257,25 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
         _write_asset(requirement_dir, asset)
         assets.append(asset)
 
-    summary = requirement_dir / "需求分析汇总.md"
-    summary.write_text(_summary(root, assets), encoding="utf-8")
     manifest_path = root / "manifest.yaml"
     manifest = _load(manifest_path)
     manifest = manifest if isinstance(manifest, dict) else {}
-    manifest["reqId"] = _req_id(root)
-    manifest["title"] = "履约中与锁单保障流程"
+    manifest["reqId"] = req_id
+    manifest.setdefault("title", root.name)
     manifest["assets"] = {
         **(manifest.get("assets") if isinstance(manifest.get("assets"), dict) else {}),
         "requirement": [
-            f"requirement/{_filename(asset['title'])}.yaml"
-            for asset in assets
-        ] + [f"requirement/{summary.name}"],
+            f"requirement/{_filename(asset['title'])}.yaml" for asset in assets
+        ],
     }
-    manifest.setdefault("fidelity", {})
-    manifest["fidelity"]["analysisStatus"] = "needs_agent_review"
-    manifest_path.write_text(yaml.safe_dump(manifest, allow_unicode=True, sort_keys=False), encoding="utf-8")
-    return {"assets": assets, "summary": summary, "manifest": manifest_path}
+    manifest["fidelity"] = {
+        **(manifest.get("fidelity") if isinstance(manifest.get("fidelity"), dict) else {}),
+        "analysisStatus": "draft",
+    }
+    manifest_path.write_text(
+        yaml.safe_dump(manifest, allow_unicode=True, sort_keys=False), encoding="utf-8"
+    )
+    return {"assets": assets, "manifest": manifest_path}
 
 
 def _load(path: Path) -> Any:
@@ -291,114 +355,16 @@ def _dedupe_claims(claims: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return list(result.values())
 
 
-def _acceptance_from_claims(claims: list[dict[str, Any]]) -> list[str]:
-    """Promote only explicit fact claims; do not infer missing transitions."""
-    values: list[str] = []
-    for claim in claims:
-        if claim.get("classification") != "fact":
-            continue
-        text = str(claim.get("text") or "").strip()
-        if not text or text.startswith("[图片"):
-            continue
-        if text not in values:
-            values.append(text)
-    return values[:20]
 
 
-def _scenarios_from_claims(
-    claims: list[dict[str, Any]], topic: str
-) -> list[dict[str, Any]]:
-    scenarios: list[dict[str, Any]] = []
-    for claim in claims:
-        text = str(claim.get("text") or "").strip()
-        if not text or text.startswith("[图片"):
-            continue
-        scenario_type = _scenario_type(text, topic)
-        scenarios.append(
-            {
-                "type": scenario_type,
-                "description": text,
-                "sourceClaimIds": [str(claim.get("id"))],
-                "status": "needs_agent_review",
-            }
-        )
-    existing = {item["type"] for item in scenarios}
-    claim_ids = [str(claim.get("id")) for claim in claims if claim.get("id")]
-    for scenario_type, description in (
-        ("functional", "按已确认页面事实验证正常状态和展示"),
-        ("negative", "按已确认责任、取消或未满足条件验证异常分支"),
-        ("boundary", "按已确认金额、比例、日期、时限或前后条件验证边界"),
-        ("degradation", "按已确认异议、取消、异步处理或未明确规则验证降级"),
-    ):
-        if scenario_type not in existing:
-            scenarios.append(
-                {
-                    "type": scenario_type,
-                    "description": description,
-                    "sourceClaimIds": claim_ids,
-                    "status": "needs_agent_review",
-                }
-            )
-    return scenarios
 
 
-def _scenario_type(text: str, topic: str) -> str:
-    if any(token in text for token in ("异议", "取消", "失败", "缺失", "未按时", "无责", "有责")):
-        return "negative"
-    if any(token in text for token in ("%", "¥", "元", "小时", "工作日", "前", "后", "仅")):
-        return "boundary"
-    if any(token in text for token in ("受理中", "审核", "转账", "申诉期", "待确认", "异步")):
-        return "degradation"
-    return "functional"
 
 
-def _analysis_from_claims(claims: list[dict[str, Any]]) -> list[str]:
-    analysis = [
-        "本资产由页面事实 claim 聚合生成，业务规则仍需 Agent/产品审核。",
-        "未从图片或未证实推断中补写事实型验收条件。",
-    ]
-    texts = [str(claim.get("text") or "") for claim in claims]
-    if any(token in text for text in texts for token in ("¥", "%", "赔偿金", "违约金")):
-        analysis.append("金额和比例来自原型示例，属于展示口径；是否为固定业务规则待确认。")
-    if any(token in text for text in texts for token in ("小时", "工作日", "日期", "2026.")):
-        examples = [
-            text for text in texts
-            if any(token in text for token in ("小时", "工作日", "日期", "2026."))
-        ][:3]
-        analysis.append(
-            f"原型示例（{'；'.join(examples)}）是否为固定 SLA 或业务日期待确认。"
-        )
-    if any(token in text for text in texts for token in ("受理中", "审核", "转账", "申诉")):
-        analysis.append("页面体现异步处理节点，失败、重试和重复触发规则待确认。")
-    return analysis
 
 
-def _open_questions_from_claims(
-    claims: list[dict[str, Any]], topic: str
-) -> list[str]:
-    texts = " ".join(str(claim.get("text") or "") for claim in claims)
-    questions = list(TOPIC_SPECS[topic]["openQuestions"])
-    if not any(token in texts for token in ("%", "¥", "金额", "赔偿金", "违约金")):
-        questions.append("金额或比例未在当前事实中完整确认，需补充业务口径。")
-    return questions
 
 
-def _risk_for_topic(topic: str, claims: list[dict[str, Any]]) -> dict[str, Any]:
-    spec = TOPIC_SPECS[topic]["risk"]
-    risk = dict(spec)
-    risk["score"] = sum(
-        {"low": 1, "medium": 2, "high": 3}[risk[key]]
-        for key in ("businessImpact", "failureProbability", "changeSensitivity", "dataSensitivity")
-    )
-    risk["rationale"] = list(risk["rationale"])
-    if not claims:
-        risk["failureProbability"] = "high"
-        risk["score"] = sum(
-            {"low": 1, "medium": 2, "high": 3}[risk[key]]
-            for key in ("businessImpact", "failureProbability", "changeSensitivity", "dataSensitivity")
-        )
-        risk["rationale"].append("当前主题缺少明确 claim，交付前必须补充需求证据。")
-    return risk
 
 
 def _element_type(text: str) -> str:
@@ -427,17 +393,6 @@ def _element_name(text: str) -> str:
     return f"{labels[element_type]}：{text}" if element_type != "text" else text
 
 
-def _summary_from_claims(title: str, claims: list[dict[str, Any]]) -> str:
-    facts = [
-        str(claim.get("text") or "").strip()
-        for claim in claims
-        if claim.get("classification") == "fact"
-        and str(claim.get("text") or "").strip()
-        and not str(claim.get("text") or "").startswith("[图片")
-    ]
-    if not facts:
-        return f"{title}：待 Agent 基于 claim 和证据补充需求摘要。"
-    return f"{title}：已确认事实包括：" + "；".join(facts[:8]) + "。其余规则待 Agent 审核。"
 
 
 def _claims_by_page(claims: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
@@ -456,95 +411,3 @@ def _write_asset(directory: Path, asset: dict[str, Any]) -> None:
     path.write_text(yaml.safe_dump(asset, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
 
-def _summary(root: Path, assets: list[dict[str, Any]]) -> str:
-    pages = _load(root / "source" / "prd.pages.yaml").get("pages") or []
-    requirement_assets = [asset for asset in assets if asset["type"] == "requirement"]
-    scenarios = [
-        scenario
-        for asset in requirement_assets
-        for scenario in asset.get("scenarios") or []
-    ]
-    state_terms = [
-        claim["text"]
-        for asset in requirement_assets
-        for claim in asset.get("claims") or []
-        if any(token in str(claim.get("text")) for token in ("履约中", "已完结", "申诉", "触发打款"))
-    ]
-    data_terms = [
-        claim["text"]
-        for asset in requirement_assets
-        for claim in asset.get("claims") or []
-        if any(token in str(claim.get("text")) for token in ("¥", "%", "小时", "工作日", "金额", "赔偿金", "违约金"))
-    ]
-    risks = [
-        rationale
-        for asset in requirement_assets
-        for rationale in (asset.get("risk") or {}).get("rationale") or []
-    ]
-    open_questions = [
-        question
-        for asset in requirement_assets
-        for question in asset.get("openQuestions") or []
-    ]
-    lines = [
-        "# 需求分析汇总",
-        "",
-        "## 需求背景",
-        "",
-        "本次 PRD 关注锁单保障在履约中、已完结、赔偿和取消违约金场景下的用户端与运营后台表现。",
-        "",
-        "## 核心功能",
-        "",
-        "- 增加“履约中”状态。",
-        "- 展示赔偿金额、赔偿受理、赔偿完成或赔偿转账取消等状态。",
-        "- 展示用户取消订单时的违约金及完结详情。",
-        "",
-        "## 交互流程",
-        "",
-        "以下流程由页面事实 claim 归纳，具体业务状态机仍需审核：",
-        "",
-        " -> ".join(dict.fromkeys(state_terms)) if state_terms else "暂无足够事实 claim，待 Agent 审核。",
-        "",
-        "## 场景矩阵",
-        "",
-    ]
-    for scenario_type, label in (
-        ("functional", "正常场景"),
-        ("negative", "异常场景"),
-        ("boundary", "边界场景"),
-        ("degradation", "降级场景"),
-    ):
-        items = [item["description"] for item in scenarios if item["type"] == scenario_type]
-        lines.append(f"### {label}")
-        lines.extend(f"- {item}" for item in dict.fromkeys(items))
-        if not items:
-            lines.append("- 待 Agent 审核")
-        lines.append("")
-    lines.extend(
-        [
-            "## 数据设计",
-            "",
-            "以下金额、比例、日期和时限均是原型中出现的事实或示例，是否为固定业务规则待确认：",
-            "",
-        ]
-    )
-    lines.extend(f"- {item}" for item in dict.fromkeys(data_terms))
-    if not data_terms:
-        lines.append("- 当前页面未抽取结构化数据字段。")
-    lines.extend(["", "## 验收标准", "", "各需求资产的 `acceptance` 已由明确事实 claim 聚合生成，仍需 Agent/产品审核后作为正式验收口径。", "", "## 技术风险", ""])
-    lines.extend(f"- {item}" for item in dict.fromkeys(risks))
-    lines.extend(["", "## 待确认", ""])
-    lines.extend(f"- {item}" for item in dict.fromkeys(open_questions))
-    lines.extend(["", "## 页面与资产", ""])
-    lines.extend(f"- {page.get('title') or page.get('page')}" for page in pages)
-    lines.extend(f"- `{asset['id']}`：{asset['title']}" for asset in assets)
-    lines.extend(
-        [
-            "",
-            "## 证据边界",
-            "",
-            "以上事实来自 Axure 归一化文本和事实 claim。画布外参考图未作为业务事实采信；页面元素和图片承载信息仍需 Agent/人工视觉复核。",
-            "",
-        ]
-    )
-    return "\n".join(lines)
