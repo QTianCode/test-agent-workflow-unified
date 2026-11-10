@@ -121,7 +121,7 @@ async function discoverBrowserPort() {
       if (port > 0 && port < 65536) {
         const ok = await checkPort(port);
         const cdpWsPath = ok && await getCdpWebSocketPath(port);
-        if (cdpWsPath) {
+        if (ok) {
           // 第二行是带 UUID 的 WebSocket 路径（如 /devtools/browser/xxx-xxx）
           // 非显式 --remote-debugging-port 启动时，Chrome 可能只接受此路径
           const wsPath = cdpWsPath || lines[1] || null;
@@ -137,9 +137,9 @@ async function discoverBrowserPort() {
   for (const port of commonPorts) {
     const ok = await checkPort(port);
     const cdpWsPath = ok && await getCdpWebSocketPath(port);
-    if (cdpWsPath) {
+    if (ok) {
       console.log(`[CDP Proxy] 扫描发现 ${browserDisplayName()} 调试端口: ${port}`);
-      return { port, wsPath: cdpWsPath, browser: BROWSER };
+      return { port, wsPath: cdpWsPath || null, browser: BROWSER };
     }
   }
 
