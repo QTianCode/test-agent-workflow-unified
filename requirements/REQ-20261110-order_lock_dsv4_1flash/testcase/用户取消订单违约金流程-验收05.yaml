@@ -1,0 +1,39 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-005
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-cancellation-penalty
+title: 用户取消订单违约金流程-验收05
+scenarioType: boundary
+priority: P1
+expectedResult: 完结详情展示订单已发货节点，作为发货前后分支的判定依据
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 完结详情入口
+expected:
+- kind: text
+  locator:
+    kind: text
+    text: 订单已发货
+preconditions:
+- 订单已发货
+- 用户申请取消
+acceptanceIndex: 4
+acceptanceText: 完结详情必须展示「订单已发货」节点，用于判定发货前后分支
+acceptanceRefs:
+- C-060
+- C-061
+sourceClaimIds:
+- C-060
+- C-061
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

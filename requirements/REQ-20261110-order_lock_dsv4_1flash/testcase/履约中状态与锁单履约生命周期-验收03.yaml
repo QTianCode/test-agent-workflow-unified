@@ -3,9 +3,9 @@ type: testcase
 requirementId: REQ-20261110-order_lock_dsv4_1flash
 requirementAssetId: asset-req-fulfillment-status
 title: 履约中状态与锁单履约生命周期-验收03
-scenarioType: functional
-priority: P1
-expectedResult: 申诉期结束后锁单状态变为已完结，并生成对应完结详情
+scenarioType: negative
+priority: P0
+expectedResult: 未按时送达后锁单先进入履约中，不直接进入已完结
 steps:
 - step: 1
   action: navigate
@@ -15,25 +15,27 @@ steps:
   action: wait
   target:
     kind: nl
-    description: 模拟申诉期结束并刷新
+    description: 模拟订单超时并刷新
 expected:
 - kind: visible
   locator:
     kind: text
-    text: 已完结
-- kind: exists
+    text: 履约中
+- kind: text
   locator:
-    kind: nl
-    description: 完结详情区域
+    kind: text
+    text: 订单未按时送达
 preconditions:
-- 锁单处于履约中
-- 申诉流程已结束
+- 锁单已成功
+- 订单已超时未送达
 acceptanceIndex: 2
-acceptanceText: 申诉完成或申诉期结束后，系统必须写入「已完结」并生成对应完结详情
+acceptanceText: 未按时送达时，锁单必须先进入「履约中」，不得直接进入「已完结」
 acceptanceRefs:
-- C-040
+- C-029
+- C-088
 sourceClaimIds:
-- C-040
+- C-029
+- C-088
 analysisStatus: agent_authored
 pendingAgent: []
 reviewNotes:

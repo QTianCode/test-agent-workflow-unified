@@ -1,0 +1,41 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-006
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-general
+title: 未归类页面事实-验收06
+scenarioType: functional
+priority: P2
+expectedResult: 点击我知道了关闭完结详情弹窗并返回锁单详情
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 完结详情入口
+- step: 3
+  action: click
+  target:
+    kind: nl
+    description: 我知道了
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 锁单详情页
+preconditions:
+- 完结详情弹窗已打开
+acceptanceIndex: 5
+acceptanceText: 完结详情必须提供「我知道了」关闭入口
+acceptanceRefs:
+- C-020
+sourceClaimIds:
+- C-020
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

@@ -1,0 +1,44 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-006
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-fulfillment-status
+title: 履约中状态与锁单履约生命周期-验收06
+scenarioType: negative
+priority: P1
+expectedResult: 用户无责取消的锁单不进入履约中，状态保持已完结
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 运营后台锁单列表
+- step: 3
+  action: wait
+  target:
+    kind: nl
+    description: 筛选用户无责取消的锁单
+expected:
+- kind: text
+  locator:
+    kind: text
+    text: 已完结
+preconditions:
+- 运营后台已登录
+- 存在用户无责取消的锁单
+acceptanceIndex: 5
+acceptanceText: 运营后台仅「商家有责取消」与「未按时送达」的锁单进入「履约中」
+acceptanceRefs:
+- C-088
+- C-088
+sourceClaimIds:
+- C-088
+- C-088
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

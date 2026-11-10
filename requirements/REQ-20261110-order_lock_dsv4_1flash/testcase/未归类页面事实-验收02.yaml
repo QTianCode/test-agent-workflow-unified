@@ -3,9 +3,9 @@ type: testcase
 requirementId: REQ-20261110-order_lock_dsv4_1flash
 requirementAssetId: asset-req-general
 title: 未归类页面事实-验收02
-scenarioType: boundary
-priority: P1
-expectedResult: 完结详情按送达结果区分两种结论，并据此决定是否展示赔偿
+scenarioType: functional
+priority: P2
+expectedResult: 履约中状态下锁单完结详情字段展示为 /
 steps:
 - step: 1
   action: navigate
@@ -15,26 +15,29 @@ steps:
   action: click
   target:
     kind: nl
-    description: 完结详情入口
+    description: 运营后台锁单列表
+- step: 3
+  action: click
+  target:
+    kind: nl
+    description: 履约中状态的锁单
 expected:
 - kind: text
   locator:
     kind: text
-    text: 按时送达
+    text: 履约中
 - kind: text
   locator:
     kind: text
-    text: 未按时送达
+    text: /
 preconditions:
-- 存在按时送达与未按时送达两种锁单
+- 存在履约中的锁单
 acceptanceIndex: 1
-acceptanceText: 完结详情必须区分「按时送达」与「未按时送达」，并按结果决定是否展示赔偿
+acceptanceText: 履约中作为未完成态，锁单完结详情字段必须展示「/」
 acceptanceRefs:
-- C-078
-- C-079
+- C-089
 sourceClaimIds:
-- C-078
-- C-079
+- C-089
 analysisStatus: agent_authored
 pendingAgent: []
 reviewNotes:

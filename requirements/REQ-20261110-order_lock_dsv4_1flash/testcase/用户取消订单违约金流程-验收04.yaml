@@ -2,12 +2,10 @@ id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
 type: testcase
 requirementId: REQ-20261110-order_lock_dsv4_1flash
 requirementAssetId: asset-req-cancellation-penalty
-title: 发货状态边界-下单即取消
-scenarioType: boundary
-priority: P0
-preconditions:
-- 订单状态为已发货但未妥投
-- 用户在发货后立即申请取消
+title: 用户取消订单违约金流程-验收04
+scenarioType: functional
+priority: P2
+expectedResult: 支付完成后展示锁单履约完成
 steps:
 - step: 1
   action: navigate
@@ -22,26 +20,28 @@ steps:
   action: wait
   target:
     kind: nl
-    description: 等待发货后取消分支
+    description: 等待支付完成节点
 expected:
 - kind: text
   locator:
     kind: text
-    text: 订单已发货
+    text: 已支付 ¥30.00
 - kind: text
   locator:
     kind: text
-    text: 违约金=首期租金¥100.00*100%=¥100.00
-expectedResult: 发货即刻取消仍按 100% 计算违约金，不以是否妥投为界
-acceptanceIndex: 1
-acceptanceText: 用户有责取消且已发货时，违约金必须按首期租金的 100% 计算
+    text: 锁单履约完成
+preconditions:
+- 用户已支付违约金
+acceptanceIndex: 3
+acceptanceText: 已支付违约金后必须展示锁单履约完成
 acceptanceRefs:
-- C-044
-- C-062
+- C-058
+- C-059
 sourceClaimIds:
-- C-044
-- C-062
+- C-058
+- C-059
 analysisStatus: agent_authored
 pendingAgent: []
 reviewNotes:
-- 边界补充用例：发货状态判定时刻
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

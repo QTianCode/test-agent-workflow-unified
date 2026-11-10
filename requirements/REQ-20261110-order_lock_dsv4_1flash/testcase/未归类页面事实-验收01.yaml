@@ -5,7 +5,7 @@ requirementAssetId: asset-req-general
 title: 未归类页面事实-验收01
 scenarioType: functional
 priority: P1
-expectedResult: 后台锁单状态筛选项保留已锁单与已解锁，并与履约中、已完结并列
+expectedResult: 后台状态筛选项保留已锁单与已解锁并与履约中并列
 steps:
 - step: 1
   action: navigate
@@ -40,9 +40,9 @@ expected:
     text: 已完结
 preconditions:
 - 运营后台已登录
-- 存在多种状态的锁单
+- 存在多状态锁单
 acceptanceIndex: 0
-acceptanceText: 运营后台锁单状态除「履约中」「已完结」外，必须保留「已锁单」「已解锁」取值
+acceptanceText: 运营后台锁单状态必须保留「已锁单」「已解锁」，并与「履约中」「已完结」并列
 acceptanceRefs:
 - C-090
 - C-091

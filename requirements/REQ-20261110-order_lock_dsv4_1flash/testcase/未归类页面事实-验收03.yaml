@@ -5,7 +5,7 @@ requirementAssetId: asset-req-general
 title: 未归类页面事实-验收03
 scenarioType: functional
 priority: P2
-expectedResult: 金额弹层展示具体金额而非仅展示比例
+expectedResult: 履约中状态下违约方字段展示为 /
 steps:
 - step: 1
   action: navigate
@@ -15,31 +15,29 @@ steps:
   action: click
   target:
     kind: nl
-    description: 完结详情入口
+    description: 运营后台锁单列表
 - step: 3
   action: click
   target:
     kind: nl
-    description: 金额弹层
+    description: 履约中状态的锁单
 expected:
 - kind: text
   locator:
     kind: text
-    text: ¥ 30.00
+    text: 违约方
 - kind: text
   locator:
     kind: text
-    text: ¥ 100.00
+    text: /
 preconditions:
-- 完结详情金额弹层已打开
+- 存在履约中的锁单
 acceptanceIndex: 2
-acceptanceText: 完结详情金额弹层必须展示具体金额，不得只展示比例
+acceptanceText: 履约中作为未完成态，违约方字段必须展示「/」
 acceptanceRefs:
-- C-047
-- C-050
+- C-089
 sourceClaimIds:
-- C-047
-- C-050
+- C-089
 analysisStatus: agent_authored
 pendingAgent: []
 reviewNotes:

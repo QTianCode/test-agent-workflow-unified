@@ -3,39 +3,32 @@ type: testcase
 requirementId: REQ-20261110-order_lock_dsv4_1flash
 requirementAssetId: asset-req-compensation-flow
 title: 锁单保障赔偿流程与金额展示-验收04
-scenarioType: negative
-priority: P0
-expectedResult: 转账取消时展示异议核实结果，不展示赔偿完成
+scenarioType: boundary
+priority: P1
+expectedResult: 100% 口径下展示赔偿公式与金额 ¥1.00
 steps:
 - step: 1
   action: navigate
   target:
     url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
 - step: 2
-  action: wait
+  action: click
   target:
     kind: nl
-    description: 等待转账取消分支
+    description: 锁单保障履约中入口
 expected:
 - kind: text
   locator:
     kind: text
-    text: 赔偿转账已取消
-- kind: exists
-  locator:
-    kind: nl
-    description: 异议核实结果区域
+    text: 赔偿金=首期租金¥1.00*100%=¥1.00
 preconditions:
-- 赔偿转账被取消
-- 用户对责任判定存在异议
+- 首期租金为 ¥1.00，赔偿比例为 100%
 acceptanceIndex: 3
-acceptanceText: 赔偿转账取消后必须展示异议核实结果，不得展示赔偿完成
+acceptanceText: 赔偿金额必须按「首期租金 × 100%」计算并展示公式
 acceptanceRefs:
-- C-022
-- C-023
+- C-028
 sourceClaimIds:
-- C-022
-- C-023
+- C-028
 analysisStatus: agent_authored
 pendingAgent: []
 reviewNotes:

@@ -5,7 +5,7 @@ requirementAssetId: asset-req-compensation-flow
 title: 锁单保障赔偿流程与金额展示-验收02
 scenarioType: functional
 priority: P1
-expectedResult: 受理中节点展示审核时限 24 小时与预计可获赔偿金额
+expectedResult: 弹窗展示预计可获赔偿金额
 steps:
 - step: 1
   action: navigate
@@ -16,36 +16,21 @@ steps:
   target:
     kind: nl
     description: 锁单保障履约中入口
-- step: 3
-  action: wait
-  target:
-    kind: nl
-    description: 等待赔偿受理中节点出现
 expected:
-- kind: visible
-  locator:
-    kind: text
-    text: 赔偿受理中
-- kind: text
-  locator:
-    kind: text
-    text: 预计24小时内审核完成
 - kind: text
   locator:
     kind: text
     text: 预计可获赔偿
 preconditions:
-- 赔偿处于受理中
+- 锁单处于履约中，赔偿金额已计算
 acceptanceIndex: 1
-acceptanceText: 赔偿受理中必须展示预计审核时限 24 小时与预计可获赔偿金额
+acceptanceText: 弹窗必须展示预计可获赔偿金额
 acceptanceRefs:
-- C-016
-- C-017
 - C-026
+- C-034
 sourceClaimIds:
-- C-016
-- C-017
 - C-026
+- C-034
 analysisStatus: agent_authored
 pendingAgent: []
 reviewNotes:

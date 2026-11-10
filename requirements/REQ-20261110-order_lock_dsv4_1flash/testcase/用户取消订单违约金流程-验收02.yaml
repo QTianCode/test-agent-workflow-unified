@@ -5,7 +5,7 @@ requirementAssetId: asset-req-cancellation-penalty
 title: 用户取消订单违约金流程-验收02
 scenarioType: boundary
 priority: P0
-expectedResult: 发货后取消按 100% 展示违约金，已付金额为 ¥100.00
+expectedResult: 发货后取消按 100% 展示违约金 ¥100.00
 steps:
 - step: 1
   action: navigate
@@ -31,9 +31,9 @@ expected:
     kind: text
     text: 违约金=首期租金¥100.00*100%=¥100.00
 preconditions:
-- 用户有责取消订单
+- 用户有责取消
 - 订单已发货
-- 首期租金为 ¥100.00
+- 首期租金 ¥100.00
 acceptanceIndex: 1
 acceptanceText: 用户有责取消且已发货时，违约金必须按首期租金的 100% 计算
 acceptanceRefs:

@@ -5,7 +5,7 @@ requirementAssetId: asset-req-cancellation-penalty
 title: 用户取消订单违约金流程-验收03
 scenarioType: negative
 priority: P1
-expectedResult: 无责取消时展示无责结论，页面不出现已付违约金
+expectedResult: 无责取消展示无责结论，页面不出现已付违约金
 steps:
 - step: 1
   action: navigate
@@ -28,15 +28,13 @@ expected:
 preconditions:
 - 用户申请取消且满足无责取消
 acceptanceIndex: 2
-acceptanceText: 用户无责取消时不得展示违约金，应展示无责结论与锁单履约完成
+acceptanceText: 用户无责取消时不得展示违约金，应展示无责结论
 acceptanceRefs:
 - C-063
 - C-073
-- C-059
 sourceClaimIds:
 - C-063
 - C-073
-- C-059
 analysisStatus: agent_authored
 pendingAgent: []
 reviewNotes:

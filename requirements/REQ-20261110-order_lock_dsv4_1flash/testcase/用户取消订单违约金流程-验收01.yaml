@@ -5,7 +5,7 @@ requirementAssetId: asset-req-cancellation-penalty
 title: 用户取消订单违约金流程-验收01
 scenarioType: functional
 priority: P1
-expectedResult: 未发货时有责取消按 30% 展示违约金，已支付金额为 ¥30.00
+expectedResult: 未发货时有责取消按 30% 展示违约金 ¥30.00
 steps:
 - step: 1
   action: navigate
@@ -26,9 +26,9 @@ expected:
     kind: text
     text: 已支付 ¥30.00
 preconditions:
-- 用户有责取消订单
+- 用户有责取消
 - 订单未发货
-- 首期租金为 ¥100.00
+- 首期租金 ¥100.00
 acceptanceIndex: 0
 acceptanceText: 用户有责取消且未发货时，违约金必须按首期租金的 30% 计算
 acceptanceRefs:

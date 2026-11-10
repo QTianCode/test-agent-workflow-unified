@@ -3,9 +3,9 @@ type: testcase
 requirementId: REQ-20261110-order_lock_dsv4_1flash
 requirementAssetId: asset-req-compensation-flow
 title: 锁单保障赔偿流程与金额展示-验收01
-scenarioType: boundary
-priority: P0
-expectedResult: 30% 与 100% 两种口径下赔偿金额分别展示为 ¥0.30 与 ¥1.00
+scenarioType: functional
+priority: P2
+expectedResult: 点击履约中入口后打开锁单保障履约中弹窗
 steps:
 - step: 1
   action: navigate
@@ -17,25 +17,24 @@ steps:
     kind: nl
     description: 锁单保障履约中入口
 expected:
-- kind: text
+- kind: visible
   locator:
     kind: text
-    text: 赔偿金 = 首期租金 ¥1.00*30%=¥0.30
-- kind: text
+    text: 锁单保障履约中
+- kind: exists
   locator:
-    kind: text
-    text: 赔偿金=首期租金¥1.00*100%=¥1.00
+    kind: nl
+    description: 履约中弹窗
 preconditions:
-- 首期租金为 ¥1.00
-- 分别构造 30% 与 100% 两种赔偿比例
+- 锁单处于履约中
 acceptanceIndex: 0
-acceptanceText: 赔偿金额必须按「首期租金 × 比例」计算，且 30% 与 100% 两种口径均可正确展示
+acceptanceText: 履约中入口必须能打开「锁单保障履约中」弹窗
 acceptanceRefs:
-- C-011
-- C-028
+- C-002
+- C-024
 sourceClaimIds:
-- C-011
-- C-028
+- C-002
+- C-024
 analysisStatus: agent_authored
 pendingAgent: []
 reviewNotes:
