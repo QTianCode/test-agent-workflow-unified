@@ -15,6 +15,9 @@ GATE_DEFAULTS: dict[str, Any] = {
     "testcaseNegativeRatio": 0.2,
 }
 LIMITING_TERMS = ("仅", "前置", "满足", "校验")
+# 短 claim（如「履约中」「已完结」）是业务词汇，出现在预期里属正常；
+# 只有成句的 claim 被搬进 expectedResult 才判定为原文拼接。
+CLAIM_DUMP_MIN_CLAIM_LENGTH = 12
 SUMMARY_CHAPTERS = {
     "场景矩阵": ("场景矩阵", "场景拆解"),
     "覆盖统计": ("覆盖统计", "覆盖"),
@@ -132,13 +135,21 @@ def evaluate_testcases(
         })
 
     dumps: list[str] = []
+    substantive_claims = [
+        text for text in claim_texts if len(text) >= CLAIM_DUMP_MIN_CLAIM_LENGTH
+    ]
     for case in case_list:
         expected = str(case.get("expectedResult") or "")
         if not expected:
             continue
-        hits = sum(1 for text in claim_texts if text and text in expected)
-        if hits >= 3:
-            dumps.append(f"{case.get('id')}: expectedResult 命中 {hits} 条 claim 原文")
+        matched_texts = [text for text in substantive_claims if text in expected]
+        matched = sum(len(text) for text in matched_texts)
+        ratio = round(matched / len(expected), 4) if expected else 0.0
+        if len(matched_texts) >= 2 and ratio >= 0.5:
+            dumps.append(
+                f"{case.get('id')}: expectedResult 由 {len(matched_texts)} 条 claim 原文拼成"
+                f"（占 {int(ratio * 100)}%）"
+            )
     if dumps:
         issues.append({
             "kind": "testcase_claim_dump",

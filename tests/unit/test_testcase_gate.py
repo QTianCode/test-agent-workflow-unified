@@ -124,6 +124,16 @@ def test_index_out_of_range_blocks() -> None:
     assert "testcase_unmapped" in _kinds(result)
 
 
+def test_short_claim_fragments_do_not_trigger_claim_dump() -> None:
+    result = evaluate_testcases(
+        cases=[_case(expectedResult="商家有责取消后锁单停留在履约中，不得直接展示已完结")],
+        requirement_assets=_assets(),
+        summary_text=SUMMARY,
+    )
+
+    assert "testcase_claim_dump" not in _kinds(result)
+
+
 def test_claim_dump_expected_result_blocks() -> None:
     dump = "商家有责取消先进入履约中；仅商家有责取消会进入履约中；订单未按时送达"
     result = evaluate_testcases(
