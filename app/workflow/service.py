@@ -14,7 +14,7 @@ from app.assets.models import Asset
 from app.assets.store import RequirementStore
 from app.code_review.analyzer import analyze_repository
 from app.testcase_generation.generator import generate_cases
-from app.completeness_review.analyzer import analyze_testcases
+from app.completeness_review.analyzer import collect_evidence
 from app.ui_automation.compiler.compile import compile_testcase
 from app.prd_analysis.prd_normalize import collect_source, extract_tables, html_to_markdown
 from app.prd_analysis.semantic_assets import build_semantic_assets
@@ -76,6 +76,64 @@ def _testcase_draft_summary(cases: list[dict[str, Any]]) -> str:
             f"（{case.get('scenarioType')}，{case.get('priority')}）"
         )
     lines.append("")
+    return "\n".join(lines)
+
+
+def _review_draft_summary(asset: dict[str, Any]) -> str:
+    """工具④ 的汇总骨架：给检索证据与章节提示，判定由 Agent 填写。"""
+    evidence = [item for item in asset.get("searchEvidence") or [] if isinstance(item, dict)]
+    lines = [
+        "<!-- DRAFT：代码生成的评审证据骨架，不是交付物。 -->",
+        "# 代码完成度评审汇总（DRAFT 骨架）",
+        "",
+        f"> 待评审用例 {len(asset.get('testcaseIds') or [])} 条"
+        f"｜检索到候选位置的用例 {sum(1 for item in evidence if item.get('hits'))} 条",
+        "> 终稿请写到 `review/完成度评审汇总.md`；本文件不提交、不交付。",
+        "",
+        "## 结论分布",
+        "",
+        "<!-- 归纳要求：pass=通过 / risk=有风险 / gap=能力缺失 / not-covered=未覆盖，给出数量。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## TC→代码路径追踪",
+        "",
+        "| 用例 | 检索词 | 候选代码位置 |",
+        "|---|---|---|",
+    ]
+    for item in evidence:
+        hits = "<br>".join(item.get("hits") or []) or "—"
+        terms = "、".join(item.get("terms") or []) or "—"
+        lines.append(f'| {item.get("testcaseId")} | {terms} | {hits} |')
+    lines += [
+        "",
+        "## 逻辑问题与缺口",
+        "",
+        "<!-- 归纳要求：逐条给出 verdict、严重级别、问题描述与证据（静态推断/已验证）。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## 补充测试建议",
+        "",
+        "<!-- 归纳要求：每条建议含场景、原因、优先级与 status: proposed；不直接生成 TC。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## 风险画像",
+        "",
+        "<!-- 归纳要求：四维风险 + 风险分 + 评分依据。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## 待确认项",
+        "",
+        "（待撰写）",
+        "",
+        "## 校验结论",
+        "",
+        "（待撰写）",
+        "",
+    ]
     return "\n".join(lines)
 
 
@@ -392,16 +450,29 @@ class UnifiedWorkflowService:
         title = str(request.inputs.get("title") or "completeness-review")
         data = dict(request.inputs.get("asset") or {})
         if not data and request.inputs.get("testcases") is not None:
-            analysis = analyze_testcases(
-                request.inputs.get("repo") or ".",
-                list(request.inputs.get("testcases") or []),
+            testcases = [
+                item
+                for item in request.inputs.get("testcases") or []
+                if isinstance(item, dict)
+            ]
+            evidence = collect_evidence(
+                request.inputs.get("repo") or ".", testcases
             )
             data = {
-                **analysis,
+                "verification": evidence["verification"],
+                "searchEvidence": evidence["evidence"],
                 "testcaseIds": [
-                    str(item.get("id"))
-                    for item in request.inputs.get("testcases") or []
-                    if isinstance(item, dict) and item.get("id")
+                    str(item.get("id")) for item in testcases if item.get("id")
+                ],
+                "findings": [],
+                "supplementalTestSuggestions": [],
+                "summary": "",
+                "analysisStatus": "draft",
+                "pendingAgent": [
+                    "findings",
+                    "risk",
+                    "supplementalTestSuggestions",
+                    "summary",
                 ],
             }
         testcase_ids = list(data.get("testcaseIds") or [])
@@ -425,14 +496,30 @@ class UnifiedWorkflowService:
             yaml.safe_dump(asset.to_dict(), allow_unicode=True, sort_keys=False),
             encoding="utf-8",
         )
+        draft_dir = requirement_dir / "review" / ".draft"
+        draft_dir.mkdir(parents=True, exist_ok=True)
+        draft_path = draft_dir / "完成度评审汇总.draft.md"
+        draft_path.write_text(
+            _review_draft_summary(asset.to_dict()), encoding="utf-8"
+        )
         tool_run = ToolRunStore(requirement_dir).create(
             tool="completeness-review",
             invocation_mode="standalone",
             status="awaiting_review",
             inputs=request.inputs,
-            outputs=[str(asset_path.relative_to(requirement_dir)).replace("\\", "/")],
+            outputs=[
+                str(asset_path.relative_to(requirement_dir)).replace("\\", "/"),
+                str(draft_path.relative_to(requirement_dir)).replace("\\", "/"),
+            ],
         )
-        return ToolAssetResult(asset_id, asset_path, tool_run, "awaiting_review")
+        return ToolAssetResult(
+            asset_id,
+            asset_path,
+            tool_run,
+            "awaiting_review",
+            "REVIEW DRAFT generated; fill findings/risk/suggestions, set "
+            "analysisStatus=agent_authored, and write review/完成度评审汇总.md",
+        )
 
     def run_ui_automation(self, request: ToolRequest) -> Any:
         testcase = request.inputs.get("testcase")

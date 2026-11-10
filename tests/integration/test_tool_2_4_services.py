@@ -61,3 +61,12 @@ def test_completeness_service_generates_static_review_from_testcases(tmp_path: P
     review = yaml.safe_load(result.asset_path.read_text(encoding="utf-8"))
     assert review["verification"] == "静态推断"
     assert review["testcaseIds"] == ["asset-tc-001"]
+    assert review["analysisStatus"] == "draft"
+    assert review["findings"] == []
+    assert review["searchEvidence"]
+    assert review["searchEvidence"][0]["testcaseId"] == "asset-tc-001"
+
+    draft = tmp_path / "requirements" / "REQ-026" / "review" / ".draft" / "完成度评审汇总.draft.md"
+    assert draft.is_file()
+    assert "DRAFT" in draft.read_text(encoding="utf-8")
+    assert not (tmp_path / "requirements" / "REQ-026" / "review" / "完成度评审汇总.md").exists()

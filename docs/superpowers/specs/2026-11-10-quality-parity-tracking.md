@@ -11,7 +11,7 @@
 | ① `prd-analysis` | 180 行 SKILL，Agent 撰写 | 证据包 + DRAFT 骨架 + Agent 撰写 + 门禁 | ✅ 已对齐（见 §1） |
 | ② `testcase-generation` | 81 行 SKILL，Agent 撰写 | 验收驱动骨架 + Agent 撰写 + 用例门禁 | ✅ 已对齐（见 §2） |
 | ③ `code-review` | SKILL + Agent | 待对照 | ⬜ 未开始 |
-| ④ `completeness-review` | SKILL + Agent | 确定性分析器（已修历史缺陷） | 🟡 进行中（见 §3） |
+| ④ `completeness-review` | SKILL + Agent | 检索证据 + DRAFT + Agent 判定 + 评审门禁 | ✅ 已对齐（见 §3） |
 | ⑤ `ui-automation` | SKILL + 编译器 + Harness | 内化编译与执行链 | ⬜ 未开始 |
 
 ## §1 工具① 对照结论
@@ -53,15 +53,33 @@
 
 未闭合项：平均步骤数 2.4 vs 2.8。属颗粒度差异，不为凑指标填充步骤。
 
-## §3 工具④ 进展
+## §3 工具④ 对照结论
 
-已修历史缺陷（本轮之前 `tests/unit/test_completeness_analyzer.py` 长期失败）：
+同输入：26 条用例 + 同一 fixture 仓库（`order_lock_service.py`，含状态机、赔偿、违约金、完结详情四个函数）。
 
-- 根因：`analyzer._search()` 用 `git grep` 检索，而 `git grep` **只搜已跟踪文件**。未提交的新文件因此永远搜不到，被误判 `not-covered`。
-- 修复：优先 `git grep --untracked`；退化到 `rg`；再退化到纯 Python 目录扫描（跳过 `.git`/`node_modules`/二进制/超大文件）。工具因此不依赖任何外部命令，符合"内化外部工具"的迁移初衷。
-- 测试：新增"非 git 目录也能检索"用例；全量测试由 106 通过/1 失败转为 **108 通过 / 0 失败**。
+**修复前**（确定性分析器直接下结论）：26 条**全部** `not-covered`，26 条同一句建议，无汇总文档、无风险画像、无 codePath 证据。
 
-待办：与旧项目 `4-code-completeness/SKILL.md` 做同输入 A/B，确认判定口径与建议质量。
+**旧项目**（Agent 按 50 行 SKILL 判定）：通过 11 / 有风险 2 / 能力缺失 13 / 未覆盖 0，15 条差异化建议，汇总 206 行，带风险画像。
+
+| 指标 | 旧项目 | 新项目（修复后） |
+|---|---|---|
+| findings | 26 | 26 |
+| 结论分布 | 11/2/13/0 | **11/2/13/0** |
+| codePath 证据 | 有 | 有 |
+| issues 分级 | 高/中 | 高/中 |
+| 补充建议 | 15 | 15 |
+| 汇总文档 | 206 行 | 207 行 |
+| 风险画像 | 有 | 有 |
+| 校验 | schema 通过 | schema + 3 道门禁通过 |
+
+已修复的差距：
+
+1. **判定被确定性检索替代** → 拆成两层：`collect_evidence()` 只产检索证据（termSource/terms/hits），`findings` 留空交 Agent 判定；`analysisStatus: draft` 未填则门禁阻断。
+2. **检索命中率 0** → 词颗抽取从"整段 CJK 切片"改为"按标点切段 + 2–4 字 n-gram + 按命中数排序"，并在内存中一次扫描。同输入下证据命中从 **0/26** 提升到 **26/26**。
+3. **`git grep` 漏未跟踪文件** → 三级检索（`git grep --untracked` → `rg` → 纯 Python 扫描），非 git 目录也能用。
+4. **verdict 只有 pass/not-covered** → 门禁按 SKILL 的四值枚举校验，并要求：pass 必须带 codePath，risk/gap 必须带 issues，每条用例都要有结论。
+5. **无汇总主交付件** → 代码产 `.draft/` 骨架（含检索证据表），终稿由 Agent 写入，门禁卡"缺失"。
+6. 新增告警：检索到候选位置却判 `not-covered`（证据矛盾）、有 risk/gap 但无补充建议、整体结论过短。
 
 ## §4 下一步
 

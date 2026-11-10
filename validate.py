@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent
 SEMANTIC_VALIDATOR_PATH = ROOT / "app" / "prd_analysis" / "semantic_validate.py"
 PRD_GATE_PATH = ROOT / "app" / "prd_analysis" / "prd_gate.py"
 TESTCASE_GATE_PATH = ROOT / "app" / "testcase_generation" / "testcase_gate.py"
+REVIEW_GATE_PATH = ROOT / "app" / "completeness_review" / "review_gate.py"
 
 # 输出符号：--ascii（或控制台不支持 UTF-8）时改用 ASCII，
 # 避免 Windows GBK 代码页因 ✓/✗ 抛 UnicodeEncodeError。
@@ -142,11 +143,21 @@ def load_testcase_gate():
     return module
 
 
+def load_review_gate():
+    """Load the completeness review quality gate module."""
+    spec = importlib.util.spec_from_file_location("review_quality_gate", REVIEW_GATE_PATH)
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def requirement_asset_paths(req_dir):
     """列出需求目录下的资产 YAML（requirement/ 与 testcase/ 都要校验）。"""
     req_dir = Path(req_dir)
     paths = []
-    for name in ("requirement", "testcase"):
+    for name in ("requirement", "testcase", "review"):
         base = req_dir / name
         if base.exists():
             paths.extend(sorted(set(base.rglob("*.yaml")) | set(base.rglob("*.yml"))))
@@ -244,12 +255,48 @@ def validate_requirement_dir_result(req_dir, schema_name=None, ascii_mode=False)
             if testcase_ok:
                 lines.append(f"  {sym['pass']} 用例步骤、断言与验收覆盖完整（无阻断项）")
 
+    lines.append("")
+    lines.append("=== 评审质量门禁 ===")
+    review_ok = True
+    review_payload = {"status": "unknown", "metrics": {}, "issues": [], "advisories": []}
+    review_gate = load_review_gate()
+    if review_gate is None:
+        review_ok = False
+        lines.append(f"  {sym['fail']} 无法加载 review_gate.py")
+    else:
+        review_result = review_gate.evaluate_requirement_dir(req_dir)
+        review_payload = {
+            "status": review_result.get("status", "unknown"),
+            "metrics": review_result.get("metrics") or {},
+            "issues": review_result.get("issues") or [],
+            "advisories": review_result.get("advisories") or [],
+        }
+        if review_result.get("skipped"):
+            lines.append("  · 目录内没有评审资产，跳过")
+        else:
+            review_ok = review_result["status"] == "ready"
+            lines.append(f"  status: {review_result['status']}")
+            lines.append(
+                f"  metrics: {json.dumps(review_result['metrics'], ensure_ascii=False)}"
+            )
+            for issue in review_result["issues"]:
+                lines.append(f"  {sym['fail']} [{issue['kind']}] {issue['message']}")
+                for item in issue.get("items") or []:
+                    lines.append(f"      - {item}")
+            for advisory in review_result.get("advisories") or []:
+                lines.append(f"  {sym['warn']} [{advisory['kind']}] {advisory['message']}")
+                for item in advisory.get("items") or []:
+                    lines.append(f"      - {item}")
+            if review_ok:
+                lines.append(f"  {sym['pass']} 评审结论完整且与检索证据一致（无阻断项）")
+
     return {
-        "ok": schema_ok and gate_ok and testcase_ok,
+        "ok": schema_ok and gate_ok and testcase_ok and review_ok,
         "reqDir": str(req_dir),
         "schema": {"ok": schema_ok, "assetsSeen": seen_assets},
         "gate": gate_payload,
         "testcaseGate": testcase_payload,
+        "reviewGate": review_payload,
         "lines": lines,
     }
 

@@ -1,0 +1,757 @@
+verification: 静态推断
+searchEvidence:
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-007
+  terms:
+  - 完结
+  - 履约中
+  - 履约
+  - 约中
+  - 完结详情
+  - 已完结
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:5:return "已完结"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-001
+  terms:
+  - 完结
+  - 履约中
+  - 履约
+  - 约中
+  - 详情
+  - 展示
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:5:return "已完结"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-002
+  terms:
+  - 履约中
+  - 履约
+  - 约中
+  - 有责取消
+  - 有责取
+  - 责取消
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-003
+  terms:
+  - 履约中
+  - 履约
+  - 约中
+  - 未按时送
+  - 按时送达
+  - 进入履约
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-004
+  terms:
+  - 履约中
+  - 履约
+  - 约中
+  - 完结详情
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-005
+  terms:
+  - 完结
+  - 履约中
+  - 履约
+  - 约中
+  - 完结详情
+  - 完结详
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:5:return "已完结"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-006
+  terms:
+  - 履约中
+  - 履约
+  - 约中
+  - 责取消
+  - 进入履约
+  - 入履约中
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-001
+  terms:
+  - 履约中
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-002
+  terms:
+  - 完结
+  - 履约中
+  - 履约
+  - 约中
+  - 完结详情
+  - 完结详
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:5:return "已完结"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-003
+  terms:
+  - 履约中
+  - 履约
+  - 约中
+  - 违约
+  - 违约方
+  - 约方
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-004
+  terms:
+  - 完结
+  - 完结详情
+  - 完结详
+  - 结详情
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:5:return "已完结"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-005
+  terms:
+  - 完结详情
+  - 展示
+  - 比例
+  termSource: derived
+  hits:
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-006
+  terms:
+  - 完结详情
+  - 完结详
+  - 结详情
+  termSource: derived
+  hits:
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-001
+  terms:
+  - 违约
+  - '30'
+  - 完结详情
+  - 完结详
+  - 取消
+  - 有责取消
+  termSource: derived
+  hits:
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - 'test_order_lock.py:4:def test_compensation_30_percent():'
+  - test_order_lock.py:9:assert cancel_penalty(100.0, False) == 30.0
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-002
+  terms:
+  - 完结
+  - 违约
+  - 完结详情
+  - 完结详
+  - 结详情
+  - 结详
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:5:return "已完结"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-003
+  terms:
+  - 违约
+  - 取消
+  - 责取消
+  - 责取
+  - 违约金
+  - 用户
+  termSource: derived
+  hits:
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
+  terms:
+  - 履约
+  - 违约
+  - 取消
+  - 违约金
+  - 用户
+  - 约金
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-005
+  terms:
+  - 完结
+  - 违约
+  - 完结详情
+  - 完结详
+  - 结详情
+  - 结详
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:5:return "已完结"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-006
+  terms:
+  - 违约
+  - 取消
+  - 责取消
+  - 责取
+  - 违约金
+  - 用户
+  termSource: derived
+  hits:
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - 'order_lock_service.py:22:return {"完结详情": "/", "违约方": "/"}'
+  - 'order_lock_service.py:23:return {"完结详情": "已生成", "违约方": "商家"}'
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-001
+  terms:
+  - 履约中
+  - 赔偿
+  - 展示
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:4:return "履约中"
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - 'order_lock_service.py:21:if state == "履约中":'
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-002
+  terms:
+  - 赔偿
+  - 展示
+  - 赔偿金
+  termSource: derived
+  hits:
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-003
+  terms:
+  - '30'
+  - 赔偿
+  - 展示
+  termSource: derived
+  hits:
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - 'test_order_lock.py:4:def test_compensation_30_percent():'
+  - test_order_lock.py:9:assert cancel_penalty(100.0, False) == 30.0
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-004
+  terms:
+  - '100'
+  - 赔偿
+  - 展示
+  termSource: derived
+  hits:
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - test_order_lock.py:9:assert cancel_penalty(100.0, False) == 30.0
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-005
+  terms:
+  - 赔偿
+  - 展示
+  termSource: derived
+  hits:
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-006
+  terms:
+  - 赔偿
+  - 展示
+  - 赔偿金
+  termSource: derived
+  hits:
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-007
+  terms:
+  - 取消
+  - 赔偿
+  - 展示
+  termSource: derived
+  hits:
+  - order_lock_service.py:2:"""商家有责取消或未按时送达进入履约中，其余直接完结。"""
+  - order_lock_service.py:14:"""用户有责取消违约金：未发货 30%，已发货 100%。"""
+  - order_lock_service.py:9:"""赔偿金 = 首期租金 × 比例。"""
+  - order_lock_service.py:20:"""完结详情：履约中为未完成态，字段展示为 /。"""
+testcaseIds:
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-007
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-001
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-002
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-003
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-004
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-005
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-006
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-001
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-002
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-003
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-004
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-005
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-006
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-001
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-002
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-003
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-005
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-006
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-001
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-002
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-003
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-004
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-005
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-006
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-007
+findings:
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-007
+  verdict: pass
+  codePath:
+  - order_lock_service.py:1
+  - order_lock_service.py:19
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-001
+  verdict: pass
+  codePath:
+  - order_lock_service.py:1
+  - order_lock_service.py:19
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-002
+  verdict: pass
+  codePath:
+  - order_lock_service.py:1
+  - order_lock_service.py:4
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-003
+  verdict: pass
+  codePath:
+  - order_lock_service.py:1
+  - order_lock_service.py:4
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-004
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 申诉流程与申诉期结束后的状态写入未实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-005
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 完结详情触发打款的实现不存在
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-006
+  verdict: pass
+  codePath:
+  - order_lock_service.py:1
+  - order_lock_service.py:6
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-001
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 已锁单/已解锁状态枚举未在仓库定义
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-002
+  verdict: pass
+  codePath:
+  - order_lock_service.py:19
+  - order_lock_service.py:21
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-003
+  verdict: pass
+  codePath:
+  - order_lock_service.py:19
+  - order_lock_service.py:22
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-004
+  verdict: risk
+  codePath:
+  - order_lock_service.py:19
+  - order_lock_service.py:21
+  issues:
+  - severity: high
+    description: finish_detail 只区分履约中与其他，按时送达与未按时送达同分支，无法区分责任结果
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-005
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 金额弹层展示逻辑未实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-006
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 我知道了关闭入口属前端原型，仓库内无实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-001
+  verdict: pass
+  codePath:
+  - order_lock_service.py:13
+  - order_lock_service.py:15
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-002
+  verdict: pass
+  codePath:
+  - order_lock_service.py:13
+  - order_lock_service.py:15
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-003
+  verdict: risk
+  codePath:
+  - order_lock_service.py:13
+  - order_lock_service.py:15
+  issues:
+  - severity: high
+    description: cancel_penalty 对任何未发货取消都按 30% 计费，缺少无责取消分支，无责用户会被误收违约金
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 仓库内无违约金支付结果与履约完成的实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-005
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 仓库内无订单发货状态字段与发货节点展示
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-006
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 仓库内无取消结果流转与订单已取消态的实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-001
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 履约中入口属前端原型，仓库内无对应 UI 实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-002
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 预计可获赔偿金额的展示逻辑未实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-003
+  verdict: pass
+  codePath:
+  - order_lock_service.py:8
+  - order_lock_service.py:10
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-004
+  verdict: pass
+  codePath:
+  - order_lock_service.py:8
+  - order_lock_service.py:10
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-005
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 赔偿审核受理态与 24 小时时限未实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-006
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 到账提示与 1-3 个工作日文案未实现
+    evidence: 静态推断
+    confidence: 静态推断
+- testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-007
+  verdict: gap
+  codePath: []
+  issues:
+  - severity: medium
+    description: 赔偿转账取消与异议核实结果未实现
+    evidence: 静态推断
+    confidence: 静态推断
+supplementalTestSuggestions:
+- scenario: 补充核对或补齐：申诉流程与申诉期结束后的状态写入未实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-004
+  codePaths: []
+- scenario: 补充核对或补齐：完结详情触发打款的实现不存在
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-005
+  codePaths: []
+- scenario: 补充核对或补齐：已锁单/已解锁状态枚举未在仓库定义
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-general-001
+  codePaths: []
+- scenario: 补充核对或补齐：finish_detail 只区分履约中与其他，按时送达与未按时送达同分支，无法
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P0
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-general-004
+  codePaths:
+  - order_lock_service.py:19
+  - order_lock_service.py:21
+- scenario: 补充核对或补齐：金额弹层展示逻辑未实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-general-005
+  codePaths: []
+- scenario: 补充核对或补齐：我知道了关闭入口属前端原型，仓库内无实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-general-006
+  codePaths: []
+- scenario: 补充核对或补齐：cancel_penalty 对任何未发货取消都按 30% 计费，缺少无责取消分
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P0
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-003
+  codePaths:
+  - order_lock_service.py:13
+  - order_lock_service.py:15
+- scenario: 补充核对或补齐：仓库内无违约金支付结果与履约完成的实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
+  codePaths: []
+- scenario: 补充核对或补齐：仓库内无订单发货状态字段与发货节点展示
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-005
+  codePaths: []
+- scenario: 补充核对或补齐：仓库内无取消结果流转与订单已取消态的实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-006
+  codePaths: []
+- scenario: 补充核对或补齐：履约中入口属前端原型，仓库内无对应 UI 实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-001
+  codePaths: []
+- scenario: 补充核对或补齐：预计可获赔偿金额的展示逻辑未实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-002
+  codePaths: []
+- scenario: 补充核对或补齐：赔偿审核受理态与 24 小时时限未实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-005
+  codePaths: []
+- scenario: 补充核对或补齐：到账提示与 1-3 个工作日文案未实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-006
+  codePaths: []
+- scenario: 补充核对或补齐：赔偿转账取消与异议核实结果未实现
+  reason: 代码检索与实现核对未通过，需补齐实现或调整用例预期
+  priority: P2
+  status: proposed
+  relatedTestcaseIds:
+  - asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-007
+  codePaths: []
+summary: 共评审 26 条用例：通过 11 条、有风险 2 条、能力缺失 13 条、未覆盖 0 条。金额计算主链可用，申诉、打款、发货状态与弹层展示未实现；无责取消违约金分支缺失属高风险。
+analysisStatus: agent_authored
+pendingAgent: []
+sourceAssetIds:
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-007
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-001
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-002
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-003
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-004
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-005
+- asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-006
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-001
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-002
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-003
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-004
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-005
+- asset-tc-req-20261110-order-lock-dsv4-1flash-general-006
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-001
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-002
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-003
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-005
+- asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-006
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-001
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-002
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-003
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-004
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-005
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-006
+- asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-007
+id: asset-35f5f27801
+type: completeness_review
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+title: completeness-review
+risk:
+  businessImpact: high
+  failureProbability: high
+  changeSensitivity: medium
+  dataSensitivity: high
+  score: 11
+  rationale:
+  - 赔偿与违约金均为资金字段，缺失实现会直接影响用户权益。
+  - 无责取消缺少分支，存在误收违约金的高风险逻辑。

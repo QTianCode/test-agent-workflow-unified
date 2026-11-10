@@ -1,0 +1,1134 @@
+toolRunId: TOOLRUN-20261110-071642-efe4d129
+tool: completeness-review
+invocationMode: standalone
+status: awaiting_review
+inputs:
+  repo: D:\tmp-lockorder-repo
+  testcases:
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-007
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-fulfillment-status
+    title: 历史已完结锁单回归
+    scenarioType: regression
+    priority: P2
+    preconditions:
+    - 存在新增履约中之前已完结的历史锁单
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 历史锁单详情
+    expected:
+    - kind: visible
+      locator:
+        kind: text
+        text: 已完结
+    - kind: exists
+      locator:
+        kind: nl
+        description: 完结详情区域
+    expectedResult: 历史已完结锁单不受新增履约中影响，仍展示已完结与完结详情
+    acceptanceIndex: 0
+    acceptanceText: 用户端锁单状态必须包含「履约中」与「已完结」，且履约中表示锁单保障尚未完成
+    acceptanceRefs:
+    - C-006
+    - C-007
+    sourceClaimIds:
+    - C-006
+    - C-007
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 回归用例：新增状态不得回溯影响历史数据
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-001
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-fulfillment-status
+    title: 履约中状态与锁单履约生命周期-验收01
+    scenarioType: functional
+    priority: P0
+    expectedResult: 锁单详情页同时展示「履约中」与「已完结」，履约中标注为未完成
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 锁单保障履约中入口
+    expected:
+    - kind: visible
+      locator:
+        kind: text
+        text: 履约中
+    - kind: visible
+      locator:
+        kind: text
+        text: 已完结
+    preconditions:
+    - 锁单已成功，订单处于已锁单状态
+    acceptanceIndex: 0
+    acceptanceText: 用户端锁单状态必须包含「履约中」与「已完结」，且履约中表示锁单保障尚未完成
+    acceptanceRefs:
+    - C-006
+    - C-007
+    - C-036
+    sourceClaimIds:
+    - C-006
+    - C-007
+    - C-036
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-002
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-fulfillment-status
+    title: 履约中状态与锁单履约生命周期-验收02
+    scenarioType: negative
+    priority: P0
+    expectedResult: 商家有责取消后锁单停留在履约中，页面不出现已完结
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: wait
+      target:
+        kind: nl
+        description: 模拟商家有责取消并刷新
+    expected:
+    - kind: visible
+      locator:
+        kind: text
+        text: 履约中
+    - kind: exists
+      locator:
+        kind: nl
+        description: 履约中时间线节点
+    preconditions:
+    - 锁单已成功
+    - 商家端已写入有责取消
+    acceptanceIndex: 1
+    acceptanceText: 商家有责取消时，锁单必须先进入「履约中」，不得直接进入「已完结」
+    acceptanceRefs:
+    - C-039
+    - C-088
+    sourceClaimIds:
+    - C-039
+    - C-088
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-003
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-fulfillment-status
+    title: 履约中状态与锁单履约生命周期-验收03
+    scenarioType: negative
+    priority: P0
+    expectedResult: 未按时送达后锁单先进入履约中，不直接进入已完结
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: wait
+      target:
+        kind: nl
+        description: 模拟订单超时并刷新
+    expected:
+    - kind: visible
+      locator:
+        kind: text
+        text: 履约中
+    - kind: text
+      locator:
+        kind: text
+        text: 订单未按时送达
+    preconditions:
+    - 锁单已成功
+    - 订单已超时未送达
+    acceptanceIndex: 2
+    acceptanceText: 未按时送达时，锁单必须先进入「履约中」，不得直接进入「已完结」
+    acceptanceRefs:
+    - C-029
+    - C-088
+    sourceClaimIds:
+    - C-029
+    - C-088
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-004
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-fulfillment-status
+    title: 履约中状态与锁单履约生命周期-验收04
+    scenarioType: functional
+    priority: P1
+    expectedResult: 申诉期结束后锁单状态变为已完结并生成完结详情
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: wait
+      target:
+        kind: nl
+        description: 模拟申诉期结束并刷新
+    expected:
+    - kind: visible
+      locator:
+        kind: text
+        text: 已完结
+    - kind: exists
+      locator:
+        kind: nl
+        description: 完结详情区域
+    preconditions:
+    - 锁单处于履约中
+    - 申诉流程已结束
+    acceptanceIndex: 3
+    acceptanceText: 申诉完成或申诉期结束后，系统必须写入「已完结」并生成对应完结详情
+    acceptanceRefs:
+    - C-040
+    sourceClaimIds:
+    - C-040
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-005
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-fulfillment-status
+    title: 履约中状态与锁单履约生命周期-验收05
+    scenarioType: functional
+    priority: P0
+    expectedResult: 完结详情生成后触发打款，页面展示平台已赔偿金额
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 平台已赔偿
+    - kind: exists
+      locator:
+        kind: nl
+        description: 赔偿金额数值
+    preconditions:
+    - 锁单已生成完结详情
+    acceptanceIndex: 4
+    acceptanceText: 生成对应完结详情后，系统必须触发赔偿打款
+    acceptanceRefs:
+    - C-041
+    sourceClaimIds:
+    - C-041
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-006
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-fulfillment-status
+    title: 履约中状态与锁单履约生命周期-验收06
+    scenarioType: negative
+    priority: P1
+    expectedResult: 用户无责取消的锁单不进入履约中，状态保持已完结
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 运营后台锁单列表
+    - step: 3
+      action: wait
+      target:
+        kind: nl
+        description: 筛选用户无责取消的锁单
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 已完结
+    preconditions:
+    - 运营后台已登录
+    - 存在用户无责取消的锁单
+    acceptanceIndex: 5
+    acceptanceText: 运营后台仅「商家有责取消」与「未按时送达」的锁单进入「履约中」
+    acceptanceRefs:
+    - C-088
+    - C-088
+    sourceClaimIds:
+    - C-088
+    - C-088
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-001
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-general
+    title: 未归类页面事实-验收01
+    scenarioType: functional
+    priority: P1
+    expectedResult: 后台状态筛选项保留已锁单与已解锁并与履约中并列
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 运营后台锁单列表
+    - step: 3
+      action: click
+      target:
+        kind: nl
+        description: 锁单状态筛选
+    expected:
+    - kind: visible
+      locator:
+        kind: text
+        text: 已锁单
+    - kind: visible
+      locator:
+        kind: text
+        text: 已解锁
+    - kind: visible
+      locator:
+        kind: text
+        text: 履约中
+    - kind: visible
+      locator:
+        kind: text
+        text: 已完结
+    preconditions:
+    - 运营后台已登录
+    - 存在多状态锁单
+    acceptanceIndex: 0
+    acceptanceText: 运营后台锁单状态必须保留「已锁单」「已解锁」，并与「履约中」「已完结」并列
+    acceptanceRefs:
+    - C-090
+    - C-091
+    sourceClaimIds:
+    - C-090
+    - C-091
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-002
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-general
+    title: 未归类页面事实-验收02
+    scenarioType: functional
+    priority: P2
+    expectedResult: 履约中状态下锁单完结详情字段展示为 /
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 运营后台锁单列表
+    - step: 3
+      action: click
+      target:
+        kind: nl
+        description: 履约中状态的锁单
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 履约中
+    - kind: text
+      locator:
+        kind: text
+        text: /
+    preconditions:
+    - 存在履约中的锁单
+    acceptanceIndex: 1
+    acceptanceText: 履约中作为未完成态，锁单完结详情字段必须展示「/」
+    acceptanceRefs:
+    - C-089
+    sourceClaimIds:
+    - C-089
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-003
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-general
+    title: 未归类页面事实-验收03
+    scenarioType: functional
+    priority: P2
+    expectedResult: 履约中状态下违约方字段展示为 /
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 运营后台锁单列表
+    - step: 3
+      action: click
+      target:
+        kind: nl
+        description: 履约中状态的锁单
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 违约方
+    - kind: text
+      locator:
+        kind: text
+        text: /
+    preconditions:
+    - 存在履约中的锁单
+    acceptanceIndex: 2
+    acceptanceText: 履约中作为未完成态，违约方字段必须展示「/」
+    acceptanceRefs:
+    - C-089
+    sourceClaimIds:
+    - C-089
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-004
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-general
+    title: 未归类页面事实-验收04
+    scenarioType: boundary
+    priority: P1
+    expectedResult: 完结详情按送达结果区分两种结论并据此决定是否赔偿
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 按时送达
+    - kind: text
+      locator:
+        kind: text
+        text: 未按时送达
+    preconditions:
+    - 存在按时送达与未按时送达两种锁单
+    acceptanceIndex: 3
+    acceptanceText: 完结详情必须区分「按时送达」与「未按时送达」两种责任结果
+    acceptanceRefs:
+    - C-078
+    - C-079
+    sourceClaimIds:
+    - C-078
+    - C-079
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-005
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-general
+    title: 未归类页面事实-验收05
+    scenarioType: functional
+    priority: P2
+    expectedResult: 金额弹层展示具体金额而非仅展示比例
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    - step: 3
+      action: click
+      target:
+        kind: nl
+        description: 金额弹层
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: ¥ 30.00
+    - kind: text
+      locator:
+        kind: text
+        text: ¥ 100.00
+    preconditions:
+    - 完结详情金额弹层已打开
+    acceptanceIndex: 4
+    acceptanceText: 金额弹层必须展示具体金额，不得只展示比例
+    acceptanceRefs:
+    - C-047
+    - C-050
+    sourceClaimIds:
+    - C-047
+    - C-050
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-006
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-general
+    title: 未归类页面事实-验收06
+    scenarioType: functional
+    priority: P2
+    expectedResult: 点击我知道了关闭完结详情弹窗并返回锁单详情
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    - step: 3
+      action: click
+      target:
+        kind: nl
+        description: 我知道了
+    expected:
+    - kind: exists
+      locator:
+        kind: nl
+        description: 锁单详情页
+    preconditions:
+    - 完结详情弹窗已打开
+    acceptanceIndex: 5
+    acceptanceText: 完结详情必须提供「我知道了」关闭入口
+    acceptanceRefs:
+    - C-020
+    sourceClaimIds:
+    - C-020
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-001
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-cancellation-penalty
+    title: 用户取消订单违约金流程-验收01
+    scenarioType: functional
+    priority: P1
+    expectedResult: 未发货时有责取消按 30% 展示违约金 ¥30.00
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 违约金=首期租金¥100.00*30%=¥30.00
+    - kind: text
+      locator:
+        kind: text
+        text: 已支付 ¥30.00
+    preconditions:
+    - 用户有责取消
+    - 订单未发货
+    - 首期租金 ¥100.00
+    acceptanceIndex: 0
+    acceptanceText: 用户有责取消且未发货时，违约金必须按首期租金的 30% 计算
+    acceptanceRefs:
+    - C-043
+    - C-057
+    - C-051
+    sourceClaimIds:
+    - C-043
+    - C-057
+    - C-051
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-002
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-cancellation-penalty
+    title: 用户取消订单违约金流程-验收02
+    scenarioType: boundary
+    priority: P0
+    expectedResult: 发货后取消按 100% 展示违约金 ¥100.00
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    - step: 3
+      action: wait
+      target:
+        kind: nl
+        description: 等待发货后取消分支
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 订单已发货
+    - kind: text
+      locator:
+        kind: text
+        text: 违约金=首期租金¥100.00*100%=¥100.00
+    preconditions:
+    - 用户有责取消
+    - 订单已发货
+    - 首期租金 ¥100.00
+    acceptanceIndex: 1
+    acceptanceText: 用户有责取消且已发货时，违约金必须按首期租金的 100% 计算
+    acceptanceRefs:
+    - C-044
+    - C-062
+    - C-052
+    sourceClaimIds:
+    - C-044
+    - C-062
+    - C-052
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-003
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-cancellation-penalty
+    title: 用户取消订单违约金流程-验收03
+    scenarioType: negative
+    priority: P1
+    expectedResult: 无责取消展示无责结论，页面不出现已付违约金
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 满足无责取消
+    - kind: text
+      locator:
+        kind: text
+        text: 订单已取消
+    preconditions:
+    - 用户申请取消且满足无责取消
+    acceptanceIndex: 2
+    acceptanceText: 用户无责取消时不得展示违约金，应展示无责结论
+    acceptanceRefs:
+    - C-063
+    - C-073
+    sourceClaimIds:
+    - C-063
+    - C-073
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-cancellation-penalty
+    title: 用户取消订单违约金流程-验收04
+    scenarioType: functional
+    priority: P2
+    expectedResult: 支付完成后展示锁单履约完成
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    - step: 3
+      action: wait
+      target:
+        kind: nl
+        description: 等待支付完成节点
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 已支付 ¥30.00
+    - kind: text
+      locator:
+        kind: text
+        text: 锁单履约完成
+    preconditions:
+    - 用户已支付违约金
+    acceptanceIndex: 3
+    acceptanceText: 已支付违约金后必须展示锁单履约完成
+    acceptanceRefs:
+    - C-058
+    - C-059
+    sourceClaimIds:
+    - C-058
+    - C-059
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-005
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-cancellation-penalty
+    title: 用户取消订单违约金流程-验收05
+    scenarioType: boundary
+    priority: P1
+    expectedResult: 完结详情展示订单已发货节点，作为发货前后分支的判定依据
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 订单已发货
+    preconditions:
+    - 订单已发货
+    - 用户申请取消
+    acceptanceIndex: 4
+    acceptanceText: 完结详情必须展示「订单已发货」节点，用于判定发货前后分支
+    acceptanceRefs:
+    - C-060
+    - C-061
+    sourceClaimIds:
+    - C-060
+    - C-061
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-006
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-cancellation-penalty
+    title: 用户取消订单违约金流程-验收06
+    scenarioType: functional
+    priority: P2
+    expectedResult: 无责取消以订单已取消结束流程
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 完结详情入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 订单已取消
+    preconditions:
+    - 用户申请取消且满足无责取消
+    acceptanceIndex: 5
+    acceptanceText: 无责取消必须展示「订单已取消」并结束流程
+    acceptanceRefs:
+    - C-042
+    - C-021
+    sourceClaimIds:
+    - C-042
+    - C-021
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-001
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-compensation-flow
+    title: 锁单保障赔偿流程与金额展示-验收01
+    scenarioType: functional
+    priority: P2
+    expectedResult: 点击履约中入口后打开锁单保障履约中弹窗
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 锁单保障履约中入口
+    expected:
+    - kind: visible
+      locator:
+        kind: text
+        text: 锁单保障履约中
+    - kind: exists
+      locator:
+        kind: nl
+        description: 履约中弹窗
+    preconditions:
+    - 锁单处于履约中
+    acceptanceIndex: 0
+    acceptanceText: 履约中入口必须能打开「锁单保障履约中」弹窗
+    acceptanceRefs:
+    - C-002
+    - C-024
+    sourceClaimIds:
+    - C-002
+    - C-024
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-002
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-compensation-flow
+    title: 锁单保障赔偿流程与金额展示-验收02
+    scenarioType: functional
+    priority: P1
+    expectedResult: 弹窗展示预计可获赔偿金额
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 锁单保障履约中入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 预计可获赔偿
+    preconditions:
+    - 锁单处于履约中，赔偿金额已计算
+    acceptanceIndex: 1
+    acceptanceText: 弹窗必须展示预计可获赔偿金额
+    acceptanceRefs:
+    - C-026
+    - C-034
+    sourceClaimIds:
+    - C-026
+    - C-034
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-003
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-compensation-flow
+    title: 锁单保障赔偿流程与金额展示-验收03
+    scenarioType: boundary
+    priority: P1
+    expectedResult: 30% 口径下展示赔偿公式与金额 ¥0.30
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 锁单保障履约中入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 赔偿金 = 首期租金 ¥1.00*30%=¥0.30
+    preconditions:
+    - 首期租金为 ¥1.00，赔偿比例为 30%
+    acceptanceIndex: 2
+    acceptanceText: 赔偿金额必须按「首期租金 × 30%」计算并展示公式
+    acceptanceRefs:
+    - C-011
+    sourceClaimIds:
+    - C-011
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-004
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-compensation-flow
+    title: 锁单保障赔偿流程与金额展示-验收04
+    scenarioType: boundary
+    priority: P1
+    expectedResult: 100% 口径下展示赔偿公式与金额 ¥1.00
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 锁单保障履约中入口
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 赔偿金=首期租金¥1.00*100%=¥1.00
+    preconditions:
+    - 首期租金为 ¥1.00，赔偿比例为 100%
+    acceptanceIndex: 3
+    acceptanceText: 赔偿金额必须按「首期租金 × 100%」计算并展示公式
+    acceptanceRefs:
+    - C-028
+    sourceClaimIds:
+    - C-028
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-005
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-compensation-flow
+    title: 锁单保障赔偿流程与金额展示-验收05
+    scenarioType: functional
+    priority: P1
+    expectedResult: 受理中节点展示审核时限 24 小时
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 锁单保障履约中入口
+    - step: 3
+      action: wait
+      target:
+        kind: nl
+        description: 等待赔偿受理中节点
+    expected:
+    - kind: visible
+      locator:
+        kind: text
+        text: 赔偿受理中
+    - kind: text
+      locator:
+        kind: text
+        text: 预计24小时内审核完成
+    preconditions:
+    - 赔偿处于受理中
+    acceptanceIndex: 4
+    acceptanceText: 赔偿受理中必须展示「预计 24 小时内审核完成」
+    acceptanceRefs:
+    - C-016
+    - C-017
+    sourceClaimIds:
+    - C-016
+    - C-017
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-006
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-compensation-flow
+    title: 锁单保障赔偿流程与金额展示-验收06
+    scenarioType: functional
+    priority: P1
+    expectedResult: 到账后展示已赔偿金额并提示 1-3 个工作日内到账
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: click
+      target:
+        kind: nl
+        description: 锁单保障履约中入口
+    - step: 3
+      action: wait
+      target:
+        kind: nl
+        description: 等待转账完成
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 平台已赔偿
+    - kind: text
+      locator:
+        kind: text
+        text: 预计1-3个工作日内到账
+    preconditions:
+    - 平台已通过转账完成赔偿
+    acceptanceIndex: 5
+    acceptanceText: 赔偿到账后必须展示平台已赔偿金额，并提示 1-3 个工作日内到账
+    acceptanceRefs:
+    - C-018
+    - C-019
+    sourceClaimIds:
+    - C-018
+    - C-019
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+  - id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-007
+    type: testcase
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    requirementAssetId: asset-req-compensation-flow
+    title: 锁单保障赔偿流程与金额展示-验收07
+    scenarioType: negative
+    priority: P0
+    expectedResult: 转账取消时展示异议核实结果，不展示赔偿完成
+    steps:
+    - step: 1
+      action: navigate
+      target:
+        url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+    - step: 2
+      action: wait
+      target:
+        kind: nl
+        description: 等待转账取消分支
+    expected:
+    - kind: text
+      locator:
+        kind: text
+        text: 赔偿转账已取消
+    - kind: exists
+      locator:
+        kind: nl
+        description: 异议核实结果区域
+    preconditions:
+    - 赔偿转账被取消
+    - 用户对责任判定存在异议
+    acceptanceIndex: 6
+    acceptanceText: 赔偿转账取消后必须展示异议核实结果，不得展示赔偿完成
+    acceptanceRefs:
+    - C-022
+    - C-023
+    sourceClaimIds:
+    - C-022
+    - C-023
+    analysisStatus: agent_authored
+    pendingAgent: []
+    reviewNotes:
+    - 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+    - scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+outputs:
+- review/completeness-review.yaml
+evidence: []
