@@ -48,7 +48,7 @@ REPORT_FILENAME = "compile-report.yaml"
 REPORT_SCHEMA_VERSION = "compile-report.v1"
 
 # 外部 TC 资产 schema 的 id 约束（派生 case.name 与是否需要人工确认的判据）
-TESTCASE_ID_PATTERN = re.compile(r"^TC-[0-9]+$")
+TESTCASE_ID_PATTERN = re.compile(r"^(TC-[0-9]+|asset-tc-[A-Za-z0-9-]+)$")
 
 _schema_cache: dict[str, Any] | None = None
 
@@ -144,7 +144,7 @@ def compile_testcase(
         issues.append(
             CompileIssue(
                 "TESTCASE_ID_NOT_SCHEMA_CONFORMANT",
-                f"testcaseId {testcase_id!r} 不符合 TC 资产 schema（^TC-[0-9]+$）；"
+                f"testcaseId {testcase_id!r} 不符合用例资产 ID 约定（^TC-[0-9]+$ 或 asset-tc-*）；"
                 "case name 已按 ASCII 规则派生的稳定值，但这属于输入问题，需人工确认",
                 severity="warning",
                 testcaseId=testcase_id,

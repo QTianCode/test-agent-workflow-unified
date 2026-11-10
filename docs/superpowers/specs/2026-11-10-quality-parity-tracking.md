@@ -123,16 +123,20 @@
 | `nl` 用例在管线中的行为 | SKILL 有明确说明（交还 Harness） | 修复前**抛栈崩溃**；现为结构化 `blocked` + 报告 + 建议 |
 | 编译报告聚合 | 目录级聚合 | 修复前每次调用覆盖前次；现按 `testcaseId` 合并 |
 | 门禁 | 无 | `automation_gate`：3 阻断（报告缺失、状态自相矛盾、声称已验证无产物）+ 2 告警（需实时定位、零编译） |
+| 契约校验脚本 | `tools/verify_against_harness.mjs` | **已移植**：`app/ui_automation/tools/verify_against_harness.mjs`，用内化 harness 的 `parseCaseDefinition` + `dryRunCase` |
+| 执行层（fixture 站点） | `28 passed / 2 skipped`（依赖外部 `D:/ui-auto-agent`） | 自有 fixture 执行测试通过，**不依赖外部仓库** |
 
-结论：**编译层与旧项目等价**（同源代码 + 逐字节相同产物 + 相同失败语义）。质量差距集中在 SKILL 契约与管线处理，
-已修复；**执行层（真实浏览器跑站点）未验证**，因为没有可访问的目标站点。
+结论：**编译层与旧项目等价**（同源代码 + 逐字节相同产物 + 相同失败语义），**执行层在 fixture 级别等价且不依赖外部仓库**，
+契约校验脚本已移植并有回归测试。
 
-已知未移植：旧项目 `tools/verify_against_harness.mjs`（用真实 `parseCaseDefinition` + `dryRunCase`
-校验产物）。当前靠 harness 自身 dry-run 测试 + `automation_gate` 兜底，已在 SKILL 中标注，不得声称
-"契约已与 harness 逐条对齐"。
+本轮新发现并修复的跨工具契约冲突：编译器的用例 ID 约定原为 `^TC-[0-9]+$`，而工具② 产出 `asset-tc-*`，
+导致**每条工具② 用例都被工具⑤ 判成 `needs-review`，自动化永远到不了 `ok`**。已放宽为接受两种前缀，
+并有"编译产物必须被真实 harness dry-run 接受"的集成测试守住。
+
+仍未覆盖：真实业务站点的执行（两边都需要可访问站点与账号），以及工具③④ 用的是 fixture 仓库而非生产代码。
 
 ## §6 下一步
 
-1. 工具⑤ 执行层：需要可访问的目标站点与账号；在此之前所有结论只到"编译通过/需实时定位"。
-2. 移植 `verify_against_harness` 等价校验（Node 侧调用 harness dry-run 跑本仓库产出的 case）。
-3. 五工具串联回归：一次跑完 ①②③④⑤，确认门禁组合后仍能整体通过。
+1. 真实业务站点执行：需要可访问站点与账号；在此之前所有执行结论只到 fixture 级别。
+2. 工具③④ 用生产仓库再跑一轮：当前 A/B 用的是 fixture 仓库，语义判断质量在真实代码上仍待抽样确认。
+3. 五工具串联回归已固化为测试：`tests/integration/test_full_chain_gates.py`（五道门禁必须同时 ready）。

@@ -132,9 +132,18 @@ Harness **已内化在本仓库**，不再通过外部 `ui-auto-agent` 路径或
 
 ## 契约一致性回归
 
-改了编译器之后必须跑：`packages/harness/tests/dry-run.test.ts` 与
-`packages/mcp-server/tests/dry-run-tools.test.ts`（pnpm test）。
+改了编译器之后必须跑：
 
-> 说明：旧项目的 `tools/verify_against_harness.mjs`（拿真实 `parseCaseDefinition` + `dryRunCase`
-> 校验本仓库产物）**尚未移植**。当前以 harness 自身 dry-run 测试 + 本仓库
-> `automation_gate` 兜底；这是已知缺口，不得声称"契约已与 harness 逐条对齐"。
+1. `packages/harness/tests/dry-run.test.ts` 与 `packages/mcp-server/tests/dry-run-tools.test.ts`（pnpm test）；
+2. **契约校验脚本**（旧项目 `verify_against_harness.mjs` 的等价物）：
+
+```bash
+node app/ui_automation/tools/verify_against_harness.mjs <REQ>/automation/cases
+```
+
+它用本仓库内化的**真实** `parseCaseDefinition` + `dryRunCase` 校验产物：退出码 `0` 全部通过、
+`1` 有失败、`2` Harness 未构建（明确跳过，不假装通过）。Harness 位置可用 `UI_HARNESS_DIST` 覆盖。
+
+已核对的跨工具契约：编译器的用例 ID 约定为 `^TC-[0-9]+$` **或** `asset-tc-*`——工具② 产出的
+`asset-tc-*` 属于后者，不再被判 `TESTCASE_ID_NOT_SCHEMA_CONFORMANT`。这条差异是真实踩到的：
+修复前工具② 的每条用例都会被工具⑤ 标成 `needs-review`，导致自动化永远到不了 `ok`。
