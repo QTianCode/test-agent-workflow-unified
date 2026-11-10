@@ -11,7 +11,7 @@
 | ① `prd-analysis` | 180 行 SKILL，Agent 撰写 | 证据包 + DRAFT 骨架 + Agent 撰写 + 门禁 | ✅ 已对齐（见 §1） |
 | ② `testcase-generation` | 81 行 SKILL，Agent 撰写 | 验收驱动骨架 + Agent 撰写 + 用例门禁 | ✅ 已对齐（见 §2） |
 | ③ `code-review` | SKILL + Agent | 待对照 | ⬜ 未开始 |
-| ④ `completeness-review` | SKILL + Agent | 确定性分析器（存在历史失败用例） | ⬜ 未开始 |
+| ④ `completeness-review` | SKILL + Agent | 确定性分析器（已修历史缺陷） | 🟡 进行中（见 §3） |
 | ⑤ `ui-automation` | SKILL + 编译器 + Harness | 内化编译与执行链 | ⬜ 未开始 |
 
 ## §1 工具① 对照结论
@@ -53,8 +53,18 @@
 
 未闭合项：平均步骤数 2.4 vs 2.8。属颗粒度差异，不为凑指标填充步骤。
 
-## §3 下一步
+## §3 工具④ 进展
 
-1. 工具④ `completeness-review`：先修历史失败用例（`tests/unit/test_completeness_analyzer.py`），再与旧项目 `4-code-completeness/SKILL.md` 做同输入对照。
+已修历史缺陷（本轮之前 `tests/unit/test_completeness_analyzer.py` 长期失败）：
+
+- 根因：`analyzer._search()` 用 `git grep` 检索，而 `git grep` **只搜已跟踪文件**。未提交的新文件因此永远搜不到，被误判 `not-covered`。
+- 修复：优先 `git grep --untracked`；退化到 `rg`；再退化到纯 Python 目录扫描（跳过 `.git`/`node_modules`/二进制/超大文件）。工具因此不依赖任何外部命令，符合"内化外部工具"的迁移初衷。
+- 测试：新增"非 git 目录也能检索"用例；全量测试由 106 通过/1 失败转为 **108 通过 / 0 失败**。
+
+待办：与旧项目 `4-code-completeness/SKILL.md` 做同输入 A/B，确认判定口径与建议质量。
+
+## §4 下一步
+
+1. 工具④ `completeness-review`：与旧项目 SKILL 做同输入对照（同一批用例 + 同一仓库）。
 2. 工具③ `code-review`：用同一仓库同一分支对做 A/B。
 3. 工具⑤ `ui-automation`：需可访问站点，先做离线编译层对照，真实执行另记。

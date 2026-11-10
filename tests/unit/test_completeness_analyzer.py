@@ -47,3 +47,26 @@ def test_completeness_analyzer_reports_uncovered_case(tmp_path: Path) -> None:
 
     assert result["findings"][0]["verdict"] == "not-covered"
     assert result["supplementalTestSuggestions"]
+
+
+def test_completeness_analyzer_works_outside_a_git_repo(tmp_path: Path) -> None:
+    """工具不依赖外部命令：非 git 目录下也要能完成检索。"""
+    repo = tmp_path / "plain"
+    repo.mkdir()
+    (repo / "order_service.py").write_text(
+        "def fulfillment_status(order):\n    return '履约中'\n", encoding="utf-8"
+    )
+
+    result = analyze_testcases(
+        repo,
+        [
+            {
+                "id": "asset-tc-003",
+                "title": "履约中状态展示",
+                "searchTerms": ["fulfillment_status"],
+            }
+        ],
+    )
+
+    assert result["findings"][0]["verdict"] == "pass"
+    assert result["findings"][0]["codePath"]

@@ -60,36 +60,81 @@ def analyze_testcases(repo: str | Path, testcases: list[dict[str, Any]]) -> dict
     }
 
 
+_TEXT_SUFFIXES = {
+    ".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".java", ".kt", ".go",
+    ".rb", ".rs", ".php", ".cs", ".vue", ".svelte", ".md", ".yaml", ".yml",
+    ".json", ".html", ".css", ".scss", ".sh", ".ps1", ".sql",
+}
+_MAX_FILE_BYTES = 2_000_000
+_MAX_HITS_PER_TERM = 200
+
+
 def _search(root: Path, terms: list[str]) -> list[str]:
     matches: set[str] = set()
     for term in terms:
         if not term:
             continue
+        found = _git_grep(root, term)
+        if not found:
+            found = _ripgrep(root, term)
+        if not found:
+            found = _python_scan(root, term)
+        matches.update(found)
+    return sorted(matches)
+
+
+def _git_grep(root: Path, term: str) -> list[str]:
+    """``--untracked`` 让未提交的新文件也能被检索到；否则改动会被误判为未实现。"""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "grep", "-n", "-I", "--untracked", "-e", term, "--", "."],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+    except OSError:
+        return []
+    return result.stdout.splitlines() if result.returncode == 0 else []
+
+
+def _ripgrep(root: Path, term: str) -> list[str]:
+    try:
+        result = subprocess.run(
+            ["rg", "-n", "-I", "--glob", "!.git", term, str(root)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+    except OSError:
+        return []
+    return result.stdout.splitlines() if result.returncode == 0 else []
+
+
+def _python_scan(root: Path, term: str) -> list[str]:
+    """无 git、无 ripgrep 时的兜底检索，保证工具不依赖外部命令。"""
+    hits: list[str] = []
+    for path in sorted(root.rglob("*")):
+        if len(hits) >= _MAX_HITS_PER_TERM:
+            break
+        if not path.is_file():
+            continue
+        if ".git" in path.parts or "node_modules" in path.parts:
+            continue
+        if path.suffix.lower() not in _TEXT_SUFFIXES:
+            continue
         try:
-            result = subprocess.run(
-                ["git", "-C", str(root), "grep", "-n", "-I", "-e", term, "--", "."],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                check=False,
-            )
+            if path.stat().st_size > _MAX_FILE_BYTES:
+                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        if result.returncode == 0:
-            matches.update(result.stdout.splitlines())
-        else:
-            try:
-                fallback = subprocess.run(
-                    ["rg", "-n", "-I", "--glob", "!.git", term, str(root)],
-                    capture_output=True,
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
-                    check=False,
-                )
-            except OSError:
-                fallback = None
-            if fallback is not None and fallback.returncode == 0:
-                matches.update(fallback.stdout.splitlines())
-    return sorted(matches)
+        for lineno, line in enumerate(text.splitlines(), 1):
+            if term in line:
+                hits.append(f"{path.relative_to(root).as_posix()}:{lineno}:{line.strip()}")
+                if len(hits) >= _MAX_HITS_PER_TERM:
+                    break
+    return hits
