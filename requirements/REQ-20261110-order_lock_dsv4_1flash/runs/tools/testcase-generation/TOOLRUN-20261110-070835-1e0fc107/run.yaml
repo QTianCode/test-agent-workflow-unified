@@ -1,0 +1,275 @@
+toolRunId: TOOLRUN-20261110-070835-1e0fc107
+tool: testcase-generation
+invocationMode: standalone
+status: awaiting_review
+inputs:
+  requirementAsset:
+    id: asset-req-cancellation-penalty
+    type: requirement
+    requirementId: REQ-20261110-order_lock_dsv4_1flash
+    title: 用户取消订单违约金流程
+    page: 完结详情总览
+    source:
+      kind: axure-yuque
+      path: source/prd.normalized.md
+      pages:
+      - 完结详情总览
+    claims:
+    - id: C-042
+      text: 用户无责取消
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 用户无责取消
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-043
+      text: 用户有责取消
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 用户有责取消
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-044
+      text: 发货后
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 发货后
+        confidence: 1.0
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.html
+        quote: 发货后
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-045
+      text: （发货后）
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: （发货后）
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-048
+      text: 已付违约金
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 已付违约金
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-051
+      text: 违约金=首期租金¥100.00*30%=¥30.00
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 违约金=首期租金¥100.00*30%=¥30.00
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-052
+      text: 违约金=首期租金¥100.00*100%=¥100.00
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 违约金=首期租金¥100.00*100%=¥100.00
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-055
+      text: 2026.09.04，锁单成功，申请取消需支付违约金
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 2026.09.04，锁单成功，申请取消需支付违约金
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-056
+      text: 申请取消订单
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 申请取消订单
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-057
+      text: 2026.09.04，申请取消订单，需支付30%违约金
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 2026.09.04，申请取消订单，需支付30%违约金
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-058
+      text: 已支付 ¥30.00
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 已支付 ¥30.00
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-059
+      text: 2026.09.04，已支付违约金，锁单履约完成
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 2026.09.04，已支付违约金，锁单履约完成
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-062
+      text: 2026.09.04，申请取消订单，需支付100%违约金
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 2026.09.04，申请取消订单，需支付100%违约金
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-063
+      text: 2026.09.04，用户申请取消订单，满足无责取消
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 2026.09.04，用户申请取消订单，满足无责取消
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-064
+      text: 平台无责取消/商家无责取消
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 平台无责取消/商家无责取消
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-065
+      text: 平台有责取消/商家有责取消
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 平台有责取消/商家有责取消
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-073
+      text: 2026.09.04，平台/商家取消订单，满足无责取消
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 2026.09.04，平台/商家取消订单，满足无责取消
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-074
+      text: 商家有责取消
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 商家有责取消
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    - id: C-076
+      text: 2、等待商家端写入有责取消/无责取消
+      classification: fact
+      evidence:
+      - type: text
+        page: 完结详情总览
+        source: source/prd/完结详情总览.normalized.md
+        quote: 2、等待商家端写入有责取消/无责取消
+        confidence: 1.0
+      conflicts_with: []
+      page: 完结详情总览
+    acceptance:
+    - 用户有责取消且未发货时，违约金必须按首期租金的 30% 计算
+    - 用户有责取消且已发货时，违约金必须按首期租金的 100% 计算
+    - 用户无责取消时不得展示违约金，应展示无责结论与锁单履约完成
+    acceptanceRefs:
+    - - C-043
+      - C-057
+      - C-051
+    - - C-044
+      - C-062
+      - C-052
+    - - C-063
+      - C-073
+      - C-059
+    scenarios:
+    - type: functional
+      description: 用户发货前取消订单时必须支付 30% 违约金
+    - type: negative
+      description: 用户无责取消时不得产生违约金
+    - type: boundary
+      description: 发货与未发货的边界必须按订单发货状态判定
+    - type: degradation
+      description: 已支付违约金后履约完成，但退款规则未定义，需待确认
+    risk:
+      businessImpact: high
+      failureProbability: medium
+      changeSensitivity: high
+      dataSensitivity: high
+      rationale:
+      - 取消责任与违约金直接关系用户支付权益。
+      - 发货前后口径不同，边界判定错误会直接导致金额错误。
+      score: 11
+    openQuestions:
+    - 发货前后的判定字段与时间点待确认
+    - 违约金金额的精度与舍入规则待确认
+    - 退款、违约金与赔偿同时存在时的扣减优先级待确认
+    analysisStatus: agent_authored
+    pendingAgent: []
+outputs:
+- testcase/用户取消订单违约金流程-验收01.yaml
+- testcase/用户取消订单违约金流程-验收02.yaml
+- testcase/用户取消订单违约金流程-验收03.yaml
+- testcase/.draft/测试用例设计汇总.draft.md
+evidence: []
