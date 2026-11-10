@@ -27,3 +27,4 @@ qualityGate:
   anchoringThreshold: 0.8
   minOpenQuestions: 3
   claimIdPattern: 'C-\d{3,}'
+  testcaseNegativeRatio: 0.2

@@ -39,6 +39,46 @@ class ToolAssetResult:
     message: str = ""
 
 
+def _testcase_draft_summary(cases: list[dict[str, Any]]) -> str:
+    """工具② 的汇总骨架：只给章节与提示，内容由 Agent 撰写。"""
+    lines = [
+        "<!-- DRAFT：代码生成的用例汇总骨架，不是交付物。 -->",
+        "# 测试用例设计汇总（DRAFT 骨架）",
+        "",
+        f"> 用例 {len(cases)} 条｜来源必须是已审核通过的需求验收标准",
+        "> 终稿请写到 `testcase/测试用例设计汇总.md`；本文件不提交、不交付。",
+        "",
+        "## 场景矩阵",
+        "",
+        "<!-- 归纳要求：按 场景类型｜具体场景｜PRD 是否已提供｜风险等级 列表；"
+        "正常/异常/边界/降级四类都要过一遍。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## REQ→TC 追踪",
+        "",
+        "<!-- 归纳要求：逐条列出 验收条目 → 用例 ID；未覆盖的验收条目必须显式标出。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## 覆盖统计",
+        "",
+        "<!-- 归纳要求：用例总数、负向+边界占比、验收覆盖率、待确认项。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## 用例清单",
+        "",
+    ]
+    for case in cases:
+        lines.append(
+            f"- `{case.get('id')}` {case.get('title')}"
+            f"（{case.get('scenarioType')}，{case.get('priority')}）"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
 def _authoring_status(requirements_root: Path, requirement_id: str) -> str:
     manifest = Path(requirements_root) / requirement_id / "manifest.yaml"
     if not manifest.is_file():
@@ -223,14 +263,11 @@ class UnifiedWorkflowService:
                 written_paths.append(
                     str(generated_path.relative_to(requirement_dir)).replace("\\", "/")
                 )
-            summary_path = requirement_dir / "testcase" / "测试用例设计汇总.md"
+            draft_dir = requirement_dir / "testcase" / ".draft"
+            draft_dir.mkdir(parents=True, exist_ok=True)
+            summary_path = draft_dir / "测试用例设计汇总.draft.md"
             summary_path.write_text(
-                "# 测试用例设计汇总\n\n"
-                "本批用例由确定性场景模板生成，均标记为 `needs_agent_review`，"
-                "需 Agent 补充步骤、locator 和可执行断言。\n\n"
-                + "\n".join(f"- `{path}`" for path in written_paths)
-                + "\n",
-                encoding="utf-8",
+                _testcase_draft_summary(generated_cases), encoding="utf-8"
             )
             tool_run = ToolRunStore(requirement_dir).create(
                 tool="testcase-generation",
@@ -251,6 +288,8 @@ class UnifiedWorkflowService:
                 ),
                 tool_run,
                 "awaiting_review",
+                "CASE DRAFT generated; fill steps/expected/expectedResult, set "
+                "analysisStatus=agent_authored, and write testcase/测试用例设计汇总.md",
             )
 
         asset_id = str(data.pop("id", "") or f"asset-{uuid4().hex[:10]}")
