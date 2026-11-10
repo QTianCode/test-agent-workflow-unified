@@ -47,6 +47,9 @@ node 1-prd-analysis/vendor/yuque-axure-fetch/scripts/mirror-axure-html.mjs \
   --output-dir requirements/REQ-xxx/source/prd
 ```
 
+通过统一 Python 入口抓取新需求时，`--req` 只填写名称 suffix，例如
+`order_lock`；入口会生成 `REQ-YYYYMMDD-order_lock` 作为需求目录和 manifest ID。
+
 产物（`<output-dir>/`）：
 
 - 各 Axure 页面 HTML（如 `榜单.html`、`页面_1.html`）

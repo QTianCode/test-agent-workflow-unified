@@ -41,7 +41,10 @@ def build_parser() -> argparse.ArgumentParser:
     ):
         command = sub.add_parser(name)
         command.add_argument("--requirements-root", default="requirements")
-        command.add_argument("--requirement-id")
+        command.add_argument(
+            "--requirement-id",
+            help="需求名称 suffix；工具一新建时生成 REQ-YYYYMMDD-名称",
+        )
         command.add_argument("--title", default="")
         command.add_argument("--input", type=Path)
         if tool == "code":

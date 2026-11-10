@@ -200,18 +200,15 @@ def register_manifest(req_dir: Path, req_id: str) -> None:
 def main():
     parser = argparse.ArgumentParser(description="语雀 PRD 获取编排：镜像 → 归一化 → 合并文档")
     parser.add_argument("--url", help="语雀预览链接或 Axure index.html URL（--skip-mirror 时可省略）")
-    parser.add_argument("--req", required=True, help="需求 ID（requirements/ 下的目录名，如 REQ-002）")
+    parser.add_argument(
+        "--req",
+        required=True,
+        help="新需求名称 suffix（如 order_lock）；已有 REQ-* 目录可用于 --skip-mirror",
+    )
     parser.add_argument("--browser", help="auto | chrome | edge（默认取 config.yaml prdFetch.browser 或 auto）")
     parser.add_argument("--node", help="Node.js 可执行文件路径（默认 $PRD_FETCH_NODE 或 PATH 里的 node，需 >= 22）")
     parser.add_argument("--skip-mirror", action="store_true", help="跳过镜像，复用已有 source/prd/（只归一化+合并）")
     args = parser.parse_args()
-
-    if not re.fullmatch(r"REQ-[A-Za-z0-9-]+", args.req):
-        print(f"错误：--req 需形如 REQ-xxx（只用 [A-Za-z0-9-]），收到：{args.req}", file=sys.stderr)
-        return 2
-    if not args.skip_mirror and not args.url:
-        print("错误：需要 --url（或用 --skip-mirror 复用已有镜像）", file=sys.stderr)
-        return 2
 
     cfg = load_config()
     fetch_cfg = (cfg.get("prdFetch") or {}) if isinstance(cfg, dict) else {}
@@ -221,7 +218,23 @@ def main():
     req_root = Path(cfg.get("requirementsRoot") or "requirements") if isinstance(cfg, dict) else Path("requirements")
     if not req_root.is_absolute():
         req_root = ROOT / req_root
-    req_dir = req_root / args.req
+    try:
+        from app.workflow.requirement_ids import requirement_id_for_new_request
+    except ImportError:
+        from workflow.requirement_ids import requirement_id_for_new_request
+    try:
+        requirement_id = requirement_id_for_new_request(
+            args.req,
+            requirements_root=req_root,
+        )
+    except ValueError as exc:
+        print(f"错误：{exc}", file=sys.stderr)
+        return 2
+    if not args.skip_mirror and not args.url:
+        print("错误：需要 --url（或用 --skip-mirror 复用已有镜像）", file=sys.stderr)
+        return 2
+
+    req_dir = req_root / requirement_id
     prd_dir = req_dir / "source" / "prd"
 
     node = resolve_node(args.node)
@@ -282,9 +295,9 @@ def main():
             failed.append(page)
 
     # ── 4. 合并文档 + 登记 ───────────────────────────────────
-    merged = merge_pages(prd_dir, pages, args.req, index_url)
-    pages_yaml = write_pages_yaml(prd_dir, pages, args.req, index_url)
-    register_manifest(req_dir, args.req)
+    merged = merge_pages(prd_dir, pages, requirement_id, index_url)
+    pages_yaml = write_pages_yaml(prd_dir, pages, requirement_id, index_url)
+    register_manifest(req_dir, requirement_id)
 
     print()
     print(f"完成：{len(pages) - len(failed)}/{len(pages)} 页归一化成功")

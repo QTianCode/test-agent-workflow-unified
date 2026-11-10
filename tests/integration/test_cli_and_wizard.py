@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 from app.workflow.cli import main
 from app.workflow.wizard import render_menu
@@ -62,14 +63,16 @@ def test_cli_can_analyze_prd_from_structured_input(tmp_path: Path, capsys) -> No
             "--requirements-root",
             str(tmp_path / "requirements"),
             "--requirement-id",
-            "REQ-026",
+            "order_query",
             "--input",
             str(input_path),
         ]
     )
 
     assert exit_code == 0
-    assert "requirement" in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "requirement" in output
+    assert re.search(r"REQ-\d{8}-order_query", output)
 
 
 def test_wizard_menu_contains_all_independent_tools() -> None:

@@ -25,6 +25,10 @@
 
 所有业务产物写入 `requirements/REQ-xxx/`。
 
+创建新需求时，用户只提供最后的名称 suffix，例如 `order_lock`；系统自动生成
+`REQ-YYYYMMDD-order_lock`，日期使用当前 Asia/Shanghai 日期。用户不得在新建入口
+自行指定完整 `REQ-*` 或 `RUN-*` ID。已有完整需求 ID 仅用于继续处理已有目录。
+
 - `requirement/`：需求分析；
 - `testcase/`：测试用例；
 - `review/`：代码评审和完成度评审；
