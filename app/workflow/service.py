@@ -18,7 +18,9 @@ from app.completeness_review.analyzer import analyze_testcases
 from app.ui_automation.compiler.compile import compile_testcase
 from app.prd_analysis.prd_normalize import collect_source, extract_tables, html_to_markdown
 from app.prd_analysis.semantic_assets import build_semantic_assets
+from app.prd_analysis.evidence_pack import build_evidence_pack
 from .run_store import ToolRunStore
+from .requirement_ids import requirement_id_for_new_request
 from . import ui_execution
 
 
@@ -44,7 +46,10 @@ class UnifiedWorkflowService:
         self.requirements_root = Path(requirements_root)
 
     def run_prd_analysis(self, request: ToolRequest) -> Any:
-        requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
+        requirement_id = requirement_id_for_new_request(
+            request.requirement_id,
+            requirements_root=self.requirements_root,
+        )
         title = str(request.inputs.get("title") or "prd-analysis")
         data = dict(request.inputs.get("asset") or {})
         asset_id = str(data.pop("id", "") or f"asset-{uuid4().hex[:10]}")
@@ -59,14 +64,18 @@ class UnifiedWorkflowService:
         requirement_dir = requirement_store.ensure_requirement(requirement_id)
         source_path = request.inputs.get("sourcePath")
         if not source_path and (requirement_dir / "source" / "prd.pages.yaml").is_file():
-            generated = build_semantic_assets(requirement_dir)
+            build_semantic_assets(requirement_dir)
+            build_evidence_pack(requirement_dir)
             generated_paths = [
                 str(path.relative_to(requirement_dir)).replace("\\", "/")
                 for path in (requirement_dir / "requirement").glob("*.yaml")
             ]
-            summary = requirement_dir / "requirement" / "需求分析汇总.md"
-            if summary.is_file():
-                generated_paths.append(str(summary.relative_to(requirement_dir)).replace("\\", "/"))
+            draft_dir = requirement_dir / "requirement" / ".draft"
+            generated_paths.extend(
+                str(path.relative_to(requirement_dir)).replace("\\", "/")
+                for path in sorted(draft_dir.glob("*"))
+                if path.is_file()
+            )
             first_asset = next((path for path in (requirement_dir / "requirement").glob("*.yaml")), None)
             if first_asset is None:
                 raise ValueError("semantic asset generation produced no requirement asset")
@@ -83,7 +92,8 @@ class UnifiedWorkflowService:
                 first_asset,
                 tool_run,
                 "awaiting_review",
-                "REQ/UI assets generated from captured PRD facts; Agent review required",
+                "DRAFT evidence pack generated; write requirement/需求分析汇总.md "
+                "and set analysisStatus=agent_authored before validating",
             )
         if source_path:
             source = Path(str(source_path))
