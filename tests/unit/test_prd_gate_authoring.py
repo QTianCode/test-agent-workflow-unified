@@ -328,7 +328,48 @@ def test_fragment_acceptance_blocks_delivery(tmp_path: Path, fragment: str) -> N
     assert "fragment_in_conclusion" in kinds
 
 
-def test_copied_claim_text_as_acceptance_blocks_delivery(tmp_path: Path) -> None:
+def test_thin_open_questions_is_advisory(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-THIN"
+    _write_requirement(req_dir, status="agent_authored")
+    _fill_asset(req_dir)
+    path = req_dir / "requirement" / "asset-req-a.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        .replace("  - 打款失败重试规则待确认\n", "")
+        .replace("  - 责任判定字段待确认\n", ""),
+        encoding="utf-8",
+    )
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        _ANCHORED_REPORT, encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {item["kind"] for item in result["advisories"]}
+    assert "open_questions_thin" in kinds
+    assert result["status"] == "ready"
+
+
+def test_scenario_duplicating_acceptance_is_advisory(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-DUP"
+    _write_requirement(req_dir, status="agent_authored")
+    _fill_asset(req_dir)
+    path = req_dir / "requirement" / "asset-req-a.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "    description: 商家有责取消后必须进入履约中\n",
+            "    description: 商家有责取消时，锁单必须先进入履约中\n",
+        ),
+        encoding="utf-8",
+    )
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        _ANCHORED_REPORT, encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {item["kind"] for item in result["advisories"]}
+    assert "scenario_balance" in kinds
     req_dir = tmp_path / "REQ-COPY"
     _write_requirement(req_dir, status="agent_authored")
     _fill_asset(req_dir)

@@ -23,6 +23,8 @@ GATE_DEFAULTS: dict[str, Any] = {
     "claimIdPattern": r"C-\d{3,}",
 }
 AUTHORING_MODES = ("agent", "legacy")
+# 新写作流程的状态机；其余值（含迁移期遗留的 needs_agent_review）一律视为存量。
+AUTHORING_STATUSES = ("draft", "agent_authored", "validated")
 
 
 def load_gate_config(root: Path | None = None) -> dict[str, Any]:
@@ -256,6 +258,56 @@ def _fragment_issue(
     }
 
 
+_SCENARIO_TYPES = ("functional", "negative", "boundary", "degradation")
+
+
+def _authoring_advisories(
+    requirement_assets: list[dict[str, Any]], config: dict[str, Any]
+) -> list[dict[str, Any]]:
+    advisories: list[dict[str, Any]] = []
+
+    thin = [
+        str(asset.get("id"))
+        for asset in requirement_assets
+        if len(asset.get("openQuestions") or []) < int(config["minOpenQuestions"])
+    ]
+    if thin:
+        advisories.append({
+            "kind": "open_questions_thin",
+            "severity": "advisory",
+            "message": f"待确认项少于 {config['minOpenQuestions']} 条，可能漏审未写清的规则",
+            "items": thin,
+        })
+
+    unbalanced: list[str] = []
+    for asset in requirement_assets:
+        asset_id = str(asset.get("id"))
+        scenarios = [
+            item for item in asset.get("scenarios") or [] if isinstance(item, dict)
+        ]
+        declared = {str(item.get("type") or "") for item in scenarios}
+        missing = [name for name in _SCENARIO_TYPES if name not in declared]
+        if missing:
+            unbalanced.append(f"{asset_id}: 缺少场景类型 {', '.join(missing)}")
+        acceptance = {str(item) for item in asset.get("acceptance") or []}
+        duplicated = [
+            str(item.get("description"))
+            for item in scenarios
+            if str(item.get("description") or "") in acceptance
+        ]
+        if duplicated:
+            unbalanced.append(f"{asset_id}: 场景与验收标准完全重复 {len(duplicated)} 条")
+    if unbalanced:
+        advisories.append({
+            "kind": "scenario_balance",
+            "severity": "advisory",
+            "message": "场景矩阵覆盖不足或缺少归纳（仅搬运验收标准）",
+            "items": unbalanced,
+        })
+
+    return advisories
+
+
 def evaluate_quality(
     *,
     pages: Iterable[str],
@@ -368,8 +420,8 @@ def evaluate_quality(
 
     authoring_issues: list[dict[str, Any]] = []
     authoring_metrics: dict[str, Any] = {}
-    if mode == "agent":
-        req_assets = _requirement_assets(asset_list)
+    req_assets = _requirement_assets(asset_list)
+    if req_assets:
         for finder in (
             lambda: _draft_residue_issue(req_assets, summary_text),
             lambda: _acceptance_empty_issue(req_assets),
@@ -378,16 +430,23 @@ def evaluate_quality(
             if found:
                 authoring_issues.append(found)
         claim_id_set = {str(item.get("id")) for item in claim_list if item.get("id")}
-        anchoring_issues, anchoring_metrics = _anchoring_checks(
+        anchoring_issues, authoring_metrics = _anchoring_checks(
             req_assets, summary_text, claim_id_set, config
         )
         authoring_issues.extend(anchoring_issues)
-        authoring_metrics.update(anchoring_metrics)
         claim_text_set = {str(item.get("text")) for item in claim_list if item.get("text")}
         fragment = _fragment_issue(req_assets, claim_text_set)
         if fragment:
             authoring_issues.append(fragment)
-        issues.extend(authoring_issues)
+
+        advisories.extend(_authoring_advisories(req_assets, config))
+        if mode == "agent":
+            issues.extend(authoring_issues)
+        else:
+            # 存量目录：同样审查，但不阻断交付（规格 §5.4）。
+            advisories.extend(
+                {**issue, "severity": "advisory"} for issue in authoring_issues
+            )
 
     if advisory_unsourced:
         advisories.append({
@@ -613,7 +672,14 @@ def collect_requirement_inputs(req_dir: Path | str) -> dict[str, Any]:
             seen_claim_ids.add(claim_id)
             claims.append(claim)
 
-    authoring_mode = "agent" if any(item.get("analysisStatus") for item in assets) else "legacy"
+    authoring_mode = (
+        "agent"
+        if any(
+            str(item.get("analysisStatus") or "") in AUTHORING_STATUSES
+            for item in assets
+        )
+        else "legacy"
+    )
 
     return {
         "reqDir": str(root).replace("\\", "/"),

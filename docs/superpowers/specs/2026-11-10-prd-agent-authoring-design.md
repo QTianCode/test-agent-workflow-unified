@@ -208,7 +208,7 @@ qualityGate:
 
 ### 5.4 存量目录降级
 
-**判定方式**：目录下所有 requirement 资产都**没有** `analysisStatus` 字段时，判为 legacy。不写入任何标记字段，存量文件保持原样。
+**判定方式**：只有资产 `analysisStatus` 属于新写作流程状态机（`draft`／`agent_authored`／`validated`）时才算 Agent 目录；空值、以及迁移期遗留的 `needs_agent_review` 一律判为 legacy。不写入任何标记字段，存量文件保持原样。
 
 legacy 目录跳过 §5.1 新增项，降级为 advisory。用途：
 
