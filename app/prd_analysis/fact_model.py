@@ -23,6 +23,17 @@ def _clean(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
+_HEADING_RE = re.compile(r"^#+\s*")
+
+
+def _strip_markdown_heading(line: str) -> str:
+    """把标题层级还原成普通文本：``## 1、xxx`` → ``1、xxx``。
+
+    业务描述常被写在标题层级里；markdown 记号不是内容，按它丢行会让事实层漏句。
+    """
+    return _HEADING_RE.sub("", line).strip()
+
+
 def _source_ref(req_dir: Path, path: Path) -> str:
     try:
         relative = path.relative_to(req_dir)
@@ -129,7 +140,6 @@ def _line_is_noise(line: str) -> bool:
     stripped = line.strip()
     return (
         not stripped
-        or stripped.startswith("#")
         or stripped.startswith("[图片]")
         or re.fullmatch(r"[-| :]+", stripped) is not None
     )
@@ -189,7 +199,7 @@ def extract_text_claims(prd_dir: Path | str, page_name: str | None = None) -> li
         if not source.startswith("source/prd/"):
             source = f"source/prd/{page_path.name}"
         for raw_line in page_path.read_text(encoding="utf-8").splitlines():
-            line = _clean(raw_line)
+            line = _strip_markdown_heading(_clean(raw_line))
             if _line_is_noise(line):
                 continue
             if line.startswith("|") and set(line.replace("|", "").replace("-", "").replace(" ", "")) == set():

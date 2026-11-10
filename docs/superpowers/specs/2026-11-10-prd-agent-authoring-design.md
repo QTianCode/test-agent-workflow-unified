@@ -26,6 +26,20 @@
 
 **门禁为什么没拦住**：新资产使用 `asset-` 前缀，走 `schemas/asset.schema.json`（`additionalProperties: true`，仅要求 4 个字段），`acceptance: []` 合法；`requirement.schema.json` 的 `acceptance.minItems: 1` 从未生效。`prd_gate._asset_fact_items()` 把 acceptance 映射为 `evidence: []`，只触发 advisory。模板总能生成全部章节名，`summary_chapters` 也恒过。旧项目同一份门禁有效，是因为报告由 Agent 撰写。
 
+### 1.1 事实层漏句（实施期发现的第五个根因）
+
+`fact_model._line_is_noise()` 原先把所有 `#` 开头的行判为噪声丢弃。该 PRD 有 11 条实质业务语句写在标题层级里，全部丢失——包括 `写在前面` 的整段需求描述与 `完结详情总览` 的状态机步骤：
+
+```
+## 1、商家有责取消/未按时送达，先进入“履约中”状态
+## 2、申诉完成或申诉期结束后，写入“已完结”状态和具体的完结详情
+## 3、对应完结详情，触发打款
+```
+
+后果是证据包里这些句子没有 claim ID。Agent 即使按 SKILL 核对归一化原文后写进终稿，也会因无法锚定而拉低 `anchoring_coverage`；不写则丢掉状态机。**Agent 写作无法弥补事实层漏句**，因此这是必须先修的独立缺陷。
+
+修正方式：`_strip_markdown_heading()` 剥掉前导 `#` 后按普通文本提取，空标题与分隔行仍作噪声丢弃。真实 PRD 上 claim 数 82 → 91。
+
 ## 2. 目标与非目标
 
 **目标**
@@ -39,7 +53,8 @@
 **非目标**
 
 - 不在项目内配置或调用任何模型（无新增 `analysis` 配置段；`vision` 段维持可选）。
-- 不改动抓取与归一化链路（`prd_fetch.py`、`prd_normalize.py`、`fact_model.py` 的事实抽取行为）。
+- 不改动抓取与归一化链路（`prd_fetch.py`、`prd_normalize.py`）。
+- 事实抽取保持既有行为，**唯一例外**是 §1.1 的标题行漏句修正：标题层级按普通文本提取，其余抽取规则不动。
 - 不生成测试用例，不自动推进工具②。
 - 不重构工具②的生成逻辑（其 `generator.py:33` 同样存在 claim 原文直填 `expectedResult` 的问题，另行处理）。
 
