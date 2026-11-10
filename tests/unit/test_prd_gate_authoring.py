@@ -297,3 +297,54 @@ def test_acceptance_refs_arity_mismatch_blocks_delivery(tmp_path: Path) -> None:
 
     kinds = {issue["kind"] for issue in result["issues"]}
     assert "anchor_arity" in kinds
+
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "fragment",
+    ["履约中", "【弹窗：锁单保障履约中 >】", "2026.09.04，锁单成功", "已完结"],
+)
+def test_fragment_acceptance_blocks_delivery(tmp_path: Path, fragment: str) -> None:
+    req_dir = tmp_path / "REQ-FRAG"
+    _write_requirement(req_dir, status="agent_authored")
+    _fill_asset(req_dir)
+    path = req_dir / "requirement" / "asset-req-a.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "  - 商家有责取消时，锁单必须先进入履约中\n",
+            f"  - {fragment}\n",
+        ),
+        encoding="utf-8",
+    )
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        _ANCHORED_REPORT, encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "fragment_in_conclusion" in kinds
+
+
+def test_copied_claim_text_as_acceptance_blocks_delivery(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-COPY"
+    _write_requirement(req_dir, status="agent_authored")
+    _fill_asset(req_dir)
+    path = req_dir / "requirement" / "asset-req-a.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "  - 商家有责取消时，锁单必须先进入履约中\n",
+            "  - 商家有责取消先进入履约中\n",
+        ),
+        encoding="utf-8",
+    )
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        _ANCHORED_REPORT, encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "fragment_in_conclusion" in kinds

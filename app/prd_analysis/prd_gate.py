@@ -207,6 +207,55 @@ def _anchoring_checks(
     return issues, metrics
 
 
+_ROLE_WORDS = (
+    "应", "必须", "不得", "需", "展示", "进入",
+    "生成", "触发", "校验", "返回", "禁止", "仅",
+)
+_DATE_PREFIX_RE = re.compile(r"^\d{4}\.\d{2}\.\d{2}")
+
+
+def is_fragment_conclusion(text: str) -> bool:
+    """判定一条结论是否为原文碎片（UI 标签/短词/示例日期/无判定词）。"""
+    value = str(text or "").strip()
+    if not value:
+        return True
+    if len(value) <= 6:
+        return True
+    if "【" in value or "》" in value:
+        return True
+    has_role = any(word in value for word in _ROLE_WORDS)
+    if _DATE_PREFIX_RE.match(value) and not has_role:
+        return True
+    return not has_role
+
+
+def _fragment_issue(
+    requirement_assets: list[dict[str, Any]], claim_text_set: set[str]
+) -> dict[str, Any] | None:
+    items: list[str] = []
+    for asset in requirement_assets:
+        asset_id = str(asset.get("id"))
+        for text in asset.get("acceptance") or []:
+            if is_fragment_conclusion(text):
+                items.append(f"{asset_id}/acceptance: {text}")
+            elif text in claim_text_set:
+                items.append(f"{asset_id}/acceptance: 原文搬运「{text}」")
+        for scenario in asset.get("scenarios") or []:
+            description = str(scenario.get("description") or "")
+            if is_fragment_conclusion(description):
+                items.append(f"{asset_id}/scenarios: {description}")
+            elif description in claim_text_set:
+                items.append(f"{asset_id}/scenarios: 原文搬运「{description}」")
+    if not items:
+        return None
+    return {
+        "kind": "fragment_in_conclusion",
+        "severity": "blocking",
+        "message": "结论层出现原文碎片或原文搬运，需改写为可判定断言",
+        "items": items,
+    }
+
+
 def evaluate_quality(
     *,
     pages: Iterable[str],
@@ -334,6 +383,10 @@ def evaluate_quality(
         )
         authoring_issues.extend(anchoring_issues)
         authoring_metrics.update(anchoring_metrics)
+        claim_text_set = {str(item.get("text")) for item in claim_list if item.get("text")}
+        fragment = _fragment_issue(req_assets, claim_text_set)
+        if fragment:
+            authoring_issues.append(fragment)
         issues.extend(authoring_issues)
 
     if advisory_unsourced:
