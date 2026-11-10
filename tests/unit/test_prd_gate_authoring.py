@@ -138,3 +138,162 @@ def test_empty_acceptance_blocks_delivery(tmp_path: Path) -> None:
 
     kinds = {issue["kind"] for issue in result["issues"]}
     assert "acceptance_empty" in kinds
+
+
+_ANCHORED_REPORT = """# 需求分析汇总
+
+## 需求背景
+
+商家有责取消后先进入履约中（证据：C-001）。
+
+## 核心功能
+
+- 展示履约中状态（证据：C-001）
+
+## 交互流程
+
+- 商家有责取消后先进入履约中，再进入已完结（证据：C-001）
+
+## 数据设计
+
+- 赔偿比例为 30%（证据：C-001）
+
+## 异常场景处理
+
+- 未按时送达时必须进入履约中（证据：C-001）
+
+## 验收标准
+
+- 商家有责取消时，锁单必须先进入履约中（证据：C-001）
+
+## 技术风险与降级
+
+- 异步状态窗口需避免重复触发（证据：C-001）
+
+## 待确认项
+
+- 申诉期时长待确认（证据：C-001）
+
+## 页面与资产
+
+- `asset-req-a`
+
+## 证据边界
+
+- 事实来自归一化文本
+"""
+
+
+def _fill_asset(req_dir: Path) -> None:
+    (req_dir / "requirement" / "asset-req-a.yaml").write_text(
+        "id: asset-req-a\n"
+        "type: requirement\n"
+        "requirementId: REQ-T\n"
+        "title: 履约状态\n"
+        "page: A页\n"
+        "source:\n"
+        "  kind: axure-yuque\n"
+        "  path: source/prd.normalized.md\n"
+        "  pages:\n"
+        "    - A页\n"
+        "claims:\n"
+        "  - id: C-001\n"
+        "    text: 商家有责取消先进入履约中\n"
+        "    classification: fact\n"
+        "    evidence:\n"
+        "      - type: text\n"
+        "        page: A页\n"
+        "        source: source/prd/A页.normalized.md\n"
+        "        quote: 商家有责取消先进入履约中\n"
+        "        confidence: 1.0\n"
+        "    conflicts_with: []\n"
+        "acceptance:\n"
+        "  - 商家有责取消时，锁单必须先进入履约中\n"
+        "acceptanceRefs:\n"
+        "  - [C-001]\n"
+        "scenarios:\n"
+        "  - type: functional\n"
+        "    description: 商家有责取消后必须进入履约中\n"
+        "  - type: negative\n"
+        "    description: 用户有责取消时不得进入履约中\n"
+        "  - type: boundary\n"
+        "    description: 未按时送达且超过申诉期时必须进入履约中\n"
+        "  - type: degradation\n"
+        "    description: 申诉处理中超时需保持履约中并提示用户\n"
+        "openQuestions:\n"
+        "  - 申诉期时长待确认\n"
+        "  - 打款失败重试规则待确认\n"
+        "  - 责任判定字段待确认\n"
+        "risk:\n"
+        "  businessImpact: high\n"
+        "  rationale:\n"
+        "    - 状态流转影响用户权益\n"
+        "analysisStatus: agent_authored\n",
+        encoding="utf-8",
+    )
+
+
+def test_fully_anchored_report_passes(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-OK"
+    _write_requirement(req_dir, status="agent_authored")
+    _fill_asset(req_dir)
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        _ANCHORED_REPORT, encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    blocking = {issue["kind"] for issue in result["issues"]}
+    assert blocking == set()
+    assert result["status"] == "ready"
+    assert result["metrics"]["anchoringCoverage"] == 1.0
+
+
+def test_unanchored_report_blocks_delivery(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-NOANCHOR"
+    _write_requirement(req_dir, status="agent_authored")
+    _fill_asset(req_dir)
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        _ANCHORED_REPORT.replace("（证据：C-001）", ""), encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "anchoring_coverage" in kinds
+
+
+def test_unknown_claim_reference_blocks_delivery(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-UNKNOWN"
+    _write_requirement(req_dir, status="agent_authored")
+    _fill_asset(req_dir)
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        _ANCHORED_REPORT.replace("C-001", "C-999"), encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "unknown_claim_ref" in kinds
+
+
+def test_acceptance_refs_arity_mismatch_blocks_delivery(tmp_path: Path) -> None:
+    req_dir = tmp_path / "REQ-ARITY"
+    _write_requirement(req_dir, status="agent_authored")
+    _fill_asset(req_dir)
+    path = req_dir / "requirement" / "asset-req-a.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "acceptanceRefs:\n  - [C-001]\n",
+            "acceptanceRefs:\n  - [C-001]\n  - [C-001]\n",
+        ),
+        encoding="utf-8",
+    )
+    (req_dir / "requirement" / "需求分析汇总.md").write_text(
+        _ANCHORED_REPORT, encoding="utf-8"
+    )
+
+    result = evaluate_requirement_dir(req_dir)
+
+    kinds = {issue["kind"] for issue in result["issues"]}
+    assert "anchor_arity" in kinds

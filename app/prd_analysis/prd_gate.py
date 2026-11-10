@@ -20,7 +20,7 @@ _BRANCH_RE = re.compile(r"(\d+)\s*个[^，。；;\n]*(分支|枚举)")
 GATE_DEFAULTS: dict[str, Any] = {
     "anchoringThreshold": 0.8,
     "minOpenQuestions": 3,
-    "claimIdPattern": r"^C-\d{3,}$",
+    "claimIdPattern": r"C-\d{3,}",
 }
 AUTHORING_MODES = ("agent", "legacy")
 
@@ -116,6 +116,95 @@ def _acceptance_empty_issue(
         "message": "requirement 资产缺少验收标准（acceptance 为空）",
         "items": items,
     }
+
+
+_FENCE = "```"
+# 不承载业务结论的章节：只需要记账，不要求 claim 锚定。
+NON_CONCLUSION_SECTIONS = ("页面与资产", "证据边界", "可用 claim ID")
+
+
+def _conclusion_lines(summary_text: str) -> list[str]:
+    """挑出终稿里承载结论的行：列表项与表格行，跳过标题/代码块/分隔行与记账章节。"""
+    lines: list[str] = []
+    in_fence = False
+    section = ""
+    for raw in summary_text.splitlines():
+        line = raw.strip()
+        if line.startswith(_FENCE):
+            in_fence = not in_fence
+            continue
+        if in_fence or not line:
+            continue
+        if line.startswith("#"):
+            if not line.startswith("## ") or line.startswith("### "):
+                continue
+            section = line[3:].strip()
+            continue
+        if any(name in section for name in NON_CONCLUSION_SECTIONS):
+            continue
+        if set(line) <= {"|", "-", ":", " "}:
+            continue
+        if line.startswith(("- ", "* ", "|")):
+            lines.append(line)
+    return lines
+
+
+def _anchoring_checks(
+    requirement_assets: list[dict[str, Any]],
+    summary_text: str,
+    claim_ids: set[str],
+    config: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    pattern = re.compile(str(config["claimIdPattern"]))
+    lines = _conclusion_lines(summary_text)
+    referenced: set[str] = set()
+    anchored = 0
+    for line in lines:
+        found = {match.group(0) for match in pattern.finditer(line)}
+        if found:
+            anchored += 1
+            referenced |= found
+    total = len(lines)
+    coverage = round(anchored / total, 4) if total else 1.0
+
+    issues: list[dict[str, Any]] = []
+    unknown = sorted(referenced - claim_ids)
+    if unknown:
+        issues.append({
+            "kind": "unknown_claim_ref",
+            "severity": "blocking",
+            "message": "结论引用了不存在的 claim ID（疑似编造证据）",
+            "items": unknown,
+        })
+
+    arity = [
+        str(asset.get("id"))
+        for asset in requirement_assets
+        if (asset.get("acceptanceRefs") or [])
+        and len(asset["acceptanceRefs"]) != len(asset.get("acceptance") or [])
+    ]
+    if arity:
+        issues.append({
+            "kind": "anchor_arity",
+            "severity": "blocking",
+            "message": "acceptanceRefs 与 acceptance 长度不一致，锚定无法按索引对齐",
+            "items": arity,
+        })
+
+    if total and coverage < float(config["anchoringThreshold"]):
+        issues.append({
+            "kind": "anchoring_coverage",
+            "severity": "blocking",
+            "message": "终稿结论行缺少 claim 锚定",
+            "items": [f"{anchored}/{total} 行带锚定（阈值 {config['anchoringThreshold']}）"],
+        })
+
+    metrics = {
+        "anchoringCoverage": coverage,
+        "conclusionLines": total,
+        "anchoredLines": anchored,
+    }
+    return issues, metrics
 
 
 def evaluate_quality(
@@ -239,6 +328,12 @@ def evaluate_quality(
             found = finder()
             if found:
                 authoring_issues.append(found)
+        claim_id_set = {str(item.get("id")) for item in claim_list if item.get("id")}
+        anchoring_issues, anchoring_metrics = _anchoring_checks(
+            req_assets, summary_text, claim_id_set, config
+        )
+        authoring_issues.extend(anchoring_issues)
+        authoring_metrics.update(anchoring_metrics)
         issues.extend(authoring_issues)
 
     if advisory_unsourced:
@@ -268,6 +363,7 @@ def evaluate_quality(
         "claimCount": len(claim_list),
         "missingSourceRefCount": len(missing_evidence) + len(broken_item_evidence),
         "missingSummaryAssetCount": len(missing_summary),
+        **authoring_metrics,
     }
     return {
         "status": "blocked" if issues else "ready",

@@ -173,7 +173,7 @@ claim ID 格式固定为 `C-\d{3,}`（`fact_model._claim_id()`）。
 | `anchor_arity` | `acceptanceRefs` 存在时长度不等于 `acceptance` 长度 | 索引对不齐会让锚定形同虚设 |
 | `fragment_in_conclusion` | acceptance/scenarios 条目命中碎片特征 | 见下 |
 
-**结论行**：按行扫描，跳过代码块（``` 围栏内）、`#` 标题行、表格分隔行（`|---`）、空行；以 `- ` 或 `|` 开头的行为结论行。
+**结论行**：按行扫描，跳过代码块（``` 围栏内）、`#` 标题行、表格分隔行（`|---`）、空行，以及 `页面与资产`／`证据边界`／`可用 claim ID` 这三个记账章节（这些行不承载业务结论，要求锚定只会诱导编造 ID）；以 `- `、`* ` 或 `|` 开头的行为结论行。
 
 **碎片特征**（任一命中即阻断）：
 
@@ -201,7 +201,7 @@ claim ID 格式固定为 `C-\d{3,}`（`fact_model._claim_id()`）。
 qualityGate:
   anchoringThreshold: 0.8
   minOpenQuestions: 3
-  claimIdPattern: "^C-\\d{3,}$"
+  claimIdPattern: 'C-\d{3,}'   # 行内抽取用，不加首尾锚定
 ```
 
 缺省值写在代码内，配置仅覆盖；`config.example.yaml` 同步。
