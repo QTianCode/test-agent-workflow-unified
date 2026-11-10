@@ -16,6 +16,7 @@ from app.code_review.analyzer import collect_impact_evidence
 from app.testcase_generation.generator import generate_cases
 from app.completeness_review.analyzer import collect_evidence
 from app.ui_automation.compiler.compile import compile_testcase
+from app.ui_automation.compiler.errors import CompileError
 from app.prd_analysis.prd_normalize import collect_source, extract_tables, html_to_markdown
 from app.prd_analysis.semantic_assets import build_semantic_assets
 from app.prd_analysis.evidence_pack import build_evidence_pack
@@ -604,7 +605,52 @@ class UnifiedWorkflowService:
         requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
         requirement_store = RequirementStore(self.requirements_root)
         requirement_dir = requirement_store.ensure_requirement(requirement_id)
-        compiled = compile_testcase(testcase)
+        testcase_id = str(testcase.get("id") or "unknown")
+        report_path = requirement_dir / "automation" / "compile-report.yaml"
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            compiled = compile_testcase(testcase)
+        except CompileError as exc:
+            previous = yaml.safe_load(report_path.read_text(encoding="utf-8")) if report_path.is_file() else None
+            entries = [
+                item
+                for item in (previous or {}).get("testcases") or []
+                if isinstance(item, dict) and str(item.get("testcaseId")) != testcase_id
+            ]
+            entries.append(
+                {
+                    "testcaseId": testcase_id,
+                    "caseName": None,
+                    "casePath": None,
+                    "status": "blocked",
+                    "issues": [{"code": "CASE_COMPILE_FAILED", "message": str(exc)}],
+                }
+            )
+            report_path.write_text(
+                yaml.safe_dump(
+                    {
+                        "schemaVersion": "compile-report.v1",
+                        "testcases": sorted(entries, key=lambda item: str(item.get("testcaseId"))),
+                    },
+                    allow_unicode=True,
+                    sort_keys=False,
+                ),
+                encoding="utf-8",
+            )
+            tool_run = ToolRunStore(requirement_dir).create(
+                tool="ui-automation",
+                invocation_mode="standalone",
+                status="blocked",
+                inputs=request.inputs,
+                outputs=[str(report_path.relative_to(requirement_dir)).replace("\\", "/")],
+            )
+            return ToolAssetResult(
+                testcase_id,
+                report_path,
+                tool_run,
+                "blocked",
+                "离线编译失败：nl locator 无法写入静态 case，需先用 Harness 在真实页面定位并回填语义 locator 后重编译",
+            )
         if compiled.case is None:
             raise ValueError("ui-automation compiler did not produce a case")
 
@@ -617,20 +663,27 @@ class UnifiedWorkflowService:
             yaml.safe_dump(compiled.case, allow_unicode=True, sort_keys=False),
             encoding="utf-8",
         )
-        compile_report_path = requirement_dir / "automation" / "compile-report.yaml"
+        compile_report_path = report_path
+        previous = yaml.safe_load(compile_report_path.read_text(encoding="utf-8")) if compile_report_path.is_file() else None
+        entries = [
+            item
+            for item in (previous or {}).get("testcases") or []
+            if isinstance(item, dict) and str(item.get("testcaseId")) != testcase_id
+        ]
+        entries.append(
+            {
+                "testcaseId": testcase_id,
+                "caseName": compiled.caseName,
+                "casePath": str(case_path.relative_to(requirement_dir)).replace("\\", "/"),
+                "status": "ok" if compiled.ok else "needs-review",
+                "issues": [issue.to_dict() for issue in compiled.issues],
+            }
+        )
         compile_report_path.write_text(
             yaml.safe_dump(
                 {
                     "schemaVersion": "compile-report.v1",
-                    "testcases": [
-                        {
-                            "testcaseId": testcase.get("id"),
-                            "caseName": compiled.caseName,
-                            "casePath": str(case_path.relative_to(requirement_dir)).replace("\\", "/"),
-                            "status": "ok" if compiled.ok else "needs-review",
-                            "issues": [issue.to_dict() for issue in compiled.issues],
-                        }
-                    ],
+                    "testcases": sorted(entries, key=lambda item: str(item.get("testcaseId"))),
                 },
                 allow_unicode=True,
                 sort_keys=False,
@@ -666,7 +719,13 @@ class UnifiedWorkflowService:
                     message = f"internal Harness execution failed: {exc}"
         else:
             status = "awaiting_review"
-            message = "case compiled; execution was not requested"
+            if compiled.ok:
+                message = "case compiled; execution was not requested"
+            else:
+                message = (
+                    "case compiled with issues (needs-review); resolve locators on a live "
+                    "page before claiming automation coverage"
+                )
 
         tool_run = ToolRunStore(requirement_dir).create(
             tool="ui-automation",

@@ -1,0 +1,244 @@
+schemaVersion: compile-report.v1
+contractVersion: case.v1
+compilerVersion: case-compiler/1
+summary:
+  total: 26
+  compiled: 0
+  needsReview: 0
+  failed: 26
+testcases: []
+failures:
+- sourcePath: testcase/历史已完结锁单回归.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-007
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/履约中状态与锁单履约生命周期-验收01.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-001
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/履约中状态与锁单履约生命周期-验收02.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-002
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/履约中状态与锁单履约生命周期-验收03.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-003
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/履约中状态与锁单履约生命周期-验收04.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-004
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/履约中状态与锁单履约生命周期-验收05.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-005
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/履约中状态与锁单履约生命周期-验收06.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-006
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/未归类页面事实-验收01.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-001
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/未归类页面事实-验收02.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-002
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/未归类页面事实-验收03.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-003
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/未归类页面事实-验收04.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-004
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/未归类页面事实-验收05.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-005
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/未归类页面事实-验收06.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-general-006
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/用户取消订单违约金流程-验收01.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-001
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/用户取消订单违约金流程-验收02.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-002
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/用户取消订单违约金流程-验收03.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-003
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/用户取消订单违约金流程-验收04.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/用户取消订单违约金流程-验收05.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-005
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/用户取消订单违约金流程-验收06.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-006
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/锁单保障赔偿流程与金额展示-验收01.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-001
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/锁单保障赔偿流程与金额展示-验收02.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-002
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/锁单保障赔偿流程与金额展示-验收03.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-003
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/锁单保障赔偿流程与金额展示-验收04.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-004
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/锁单保障赔偿流程与金额展示-验收05.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-005
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/锁单保障赔偿流程与金额展示-验收06.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-006
+    step: 2
+    path: steps[1].target
+- sourcePath: testcase/锁单保障赔偿流程与金额展示-验收07.yaml
+  issues:
+  - code: CASE_COMPILE_FAILED
+    message: locator 为 nl（自然语言），契约的 CASE_LOCATOR_KINDS 不含 nl，无法写入静态 case；需由 Harness
+      在 live page 上定位后回填语义 locator；请先用 Harness 在 live page 上定位后再编译（编译器不会伪造 selector）
+    severity: error
+    testcaseId: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-007
+    step: 2
+    path: steps[1].target

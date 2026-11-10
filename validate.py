@@ -39,6 +39,7 @@ PRD_GATE_PATH = ROOT / "app" / "prd_analysis" / "prd_gate.py"
 TESTCASE_GATE_PATH = ROOT / "app" / "testcase_generation" / "testcase_gate.py"
 REVIEW_GATE_PATH = ROOT / "app" / "completeness_review" / "review_gate.py"
 IMPACT_GATE_PATH = ROOT / "app" / "code_review" / "impact_gate.py"
+AUTOMATION_GATE_PATH = ROOT / "app" / "ui_automation" / "automation_gate.py"
 
 # 输出符号：--ascii（或控制台不支持 UTF-8）时改用 ASCII，
 # 避免 Windows GBK 代码页因 ✓/✗ 抛 UnicodeEncodeError。
@@ -157,6 +158,16 @@ def load_review_gate():
 def load_impact_gate():
     """Load the code review impact quality gate module."""
     spec = importlib.util.spec_from_file_location("impact_quality_gate", IMPACT_GATE_PATH)
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_automation_gate():
+    """Load the UI automation quality gate module."""
+    spec = importlib.util.spec_from_file_location("automation_quality_gate", AUTOMATION_GATE_PATH)
     if spec is None or spec.loader is None:
         return None
     module = importlib.util.module_from_spec(spec)
@@ -336,14 +347,50 @@ def validate_requirement_dir_result(req_dir, schema_name=None, ascii_mode=False)
             if impact_ok:
                 lines.append(f"  {sym['pass']} 变更影响、风险与测试建议完整（无阻断项）")
 
+    lines.append("")
+    lines.append("=== 自动化门禁 ===")
+    automation_ok = True
+    automation_payload = {"status": "unknown", "metrics": {}, "issues": [], "advisories": []}
+    automation_gate = load_automation_gate()
+    if automation_gate is None:
+        automation_ok = False
+        lines.append(f"  {sym['fail']} 无法加载 automation_gate.py")
+    else:
+        automation_result = automation_gate.evaluate_automation(req_dir)
+        automation_payload = {
+            "status": automation_result.get("status", "unknown"),
+            "metrics": automation_result.get("metrics") or {},
+            "issues": automation_result.get("issues") or [],
+            "advisories": automation_result.get("advisories") or [],
+        }
+        if automation_result.get("skipped"):
+            lines.append("  · 目录内没有自动化产物，跳过")
+        else:
+            automation_ok = automation_result["status"] == "ready"
+            lines.append(f"  status: {automation_result['status']}")
+            lines.append(
+                f"  metrics: {json.dumps(automation_result['metrics'], ensure_ascii=False)}"
+            )
+            for issue in automation_result["issues"]:
+                lines.append(f"  {sym['fail']} [{issue['kind']}] {issue['message']}")
+                for item in issue.get("items") or []:
+                    lines.append(f"      - {item}")
+            for advisory in automation_result.get("advisories") or []:
+                lines.append(f"  {sym['warn']} [{advisory['kind']}] {advisory['message']}")
+                for item in advisory.get("items") or []:
+                    lines.append(f"      - {item}")
+            if automation_ok:
+                lines.append(f"  {sym['pass']} 编译与执行结论自洽（无阻断项）")
+
     return {
-        "ok": schema_ok and gate_ok and testcase_ok and review_ok and impact_ok,
+        "ok": schema_ok and gate_ok and testcase_ok and review_ok and impact_ok and automation_ok,
         "reqDir": str(req_dir),
         "schema": {"ok": schema_ok, "assetsSeen": seen_assets},
         "gate": gate_payload,
         "testcaseGate": testcase_payload,
         "reviewGate": review_payload,
         "impactGate": impact_payload,
+        "automationGate": automation_payload,
         "lines": lines,
     }
 
