@@ -8,10 +8,9 @@ priority: P1
 expectedResult: 完结详情生成后触发赔偿打款，页面展示平台已赔偿金额
 steps:
 - step: 1
-  action: open
+  action: navigate
   target:
-    kind: nl
-    description: 用户端锁单详情页
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
 - step: 2
   action: click
   target:

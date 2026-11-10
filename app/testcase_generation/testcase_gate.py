@@ -18,6 +18,10 @@ LIMITING_TERMS = ("仅", "前置", "满足", "校验")
 # 短 claim（如「履约中」「已完结」）是业务词汇，出现在预期里属正常；
 # 只有成句的 claim 被搬进 expectedResult 才判定为原文拼接。
 CLAIM_DUMP_MIN_CLAIM_LENGTH = 12
+# 与 schema/testcase.schema.json 的编译契约一致：动作、断言、locator 都是封闭集合。
+ACTION_KINDS = ("navigate", "click", "type", "select", "toggle", "wait")
+ASSERTION_KINDS = ("visible", "enabled", "text", "exists", "value", "url")
+LOCATOR_KINDS = ("role", "text", "label", "nl")
 SUMMARY_CHAPTERS = {
     "场景矩阵": ("场景矩阵", "场景拆解"),
     "覆盖统计": ("覆盖统计", "覆盖"),
@@ -66,6 +70,49 @@ def _claim_texts(requirement_assets: Iterable[dict[str, Any]]) -> set[str]:
             if isinstance(claim, dict) and claim.get("text"):
                 texts.add(str(claim["text"]))
     return texts
+
+
+def _vocabulary_issue(case_list: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """步骤动作与断言必须是编译契约里的封闭集合，否则工具⑤ 无法编译。"""
+    items: list[str] = []
+    for case in case_list:
+        case_id = str(case.get("id") or "")
+        for index, step in enumerate(case.get("steps") or []):
+            if not isinstance(step, dict):
+                items.append(f"{case_id}/steps[{index}]: 步骤不是映射")
+                continue
+            action = str(step.get("action") or "")
+            target = step.get("target") if isinstance(step.get("target"), dict) else {}
+            if action not in ACTION_KINDS:
+                items.append(f"{case_id}/steps[{index}]: action={action!r} 不在 {list(ACTION_KINDS)}")
+                continue
+            if action == "navigate":
+                if not target.get("url"):
+                    items.append(f"{case_id}/steps[{index}]: navigate 缺少 url")
+            elif target.get("kind") not in LOCATOR_KINDS:
+                items.append(
+                    f"{case_id}/steps[{index}]: target.kind={target.get('kind')!r} 不在 {list(LOCATOR_KINDS)}"
+                )
+        for index, assertion in enumerate(case.get("expected") or []):
+            if not isinstance(assertion, dict):
+                items.append(f"{case_id}/expected[{index}]: 断言不是映射")
+                continue
+            kind = str(assertion.get("kind") or "")
+            locator = assertion.get("locator") if isinstance(assertion.get("locator"), dict) else {}
+            if kind not in ASSERTION_KINDS:
+                items.append(f"{case_id}/expected[{index}]: kind={kind!r} 不在 {list(ASSERTION_KINDS)}")
+            if locator.get("kind") not in LOCATOR_KINDS:
+                items.append(
+                    f"{case_id}/expected[{index}]: locator.kind={locator.get('kind')!r} 不在 {list(LOCATOR_KINDS)}"
+                )
+    if not items:
+        return None
+    return {
+        "kind": "testcase_step_vocabulary",
+        "severity": "blocking",
+        "message": "步骤动作或断言不在编译契约的封闭集合内，工具⑤ 无法编译",
+        "items": items,
+    }
 
 
 def evaluate_testcases(
@@ -157,6 +204,10 @@ def evaluate_testcases(
             "message": "expectedResult 是 claim 原文拼接，不是可判定预期",
             "items": dumps,
         })
+
+    vocabulary = _vocabulary_issue(case_list)
+    if vocabulary:
+        issues.append(vocabulary)
 
     negative = sum(
         1 for case in case_list if str(case.get("scenarioType") or "") in ("negative", "boundary")

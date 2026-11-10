@@ -124,6 +124,36 @@ def test_index_out_of_range_blocks() -> None:
     assert "testcase_unmapped" in _kinds(result)
 
 
+def test_unknown_action_blocks_compilation() -> None:
+    result = evaluate_testcases(
+        cases=[_case(steps=[{"step": 1, "action": "open", "target": {"kind": "nl", "description": "详情页"}}])],
+        requirement_assets=_assets(),
+        summary_text=SUMMARY,
+    )
+
+    assert "testcase_step_vocabulary" in _kinds(result)
+
+
+def test_navigate_requires_url() -> None:
+    result = evaluate_testcases(
+        cases=[_case(steps=[{"step": 1, "action": "navigate", "target": {"kind": "nl", "description": "详情页"}}])],
+        requirement_assets=_assets(),
+        summary_text=SUMMARY,
+    )
+
+    assert "testcase_step_vocabulary" in _kinds(result)
+
+
+def test_non_semantic_locator_blocks() -> None:
+    result = evaluate_testcases(
+        cases=[_case(expected=[{"kind": "visible", "locator": {"kind": "css", "text": "#app"}}])],
+        requirement_assets=_assets(),
+        summary_text=SUMMARY,
+    )
+
+    assert "testcase_step_vocabulary" in _kinds(result)
+
+
 def test_short_claim_fragments_do_not_trigger_claim_dump() -> None:
     result = evaluate_testcases(
         cases=[_case(expectedResult="商家有责取消后锁单停留在履约中，不得直接展示已完结")],

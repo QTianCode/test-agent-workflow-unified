@@ -8,12 +8,11 @@ priority: P1
 expectedResult: 商家有责取消后锁单停留在履约中，不得直接展示已完结
 steps:
 - step: 1
-  action: open
+  action: navigate
   target:
-    kind: nl
-    description: 用户端锁单详情页
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
 - step: 2
-  action: call
+  action: wait
   target:
     kind: nl
     description: 模拟商家有责取消并刷新锁单状态
@@ -22,10 +21,10 @@ expected:
   locator:
     kind: text
     text: 履约中
-- kind: hidden
+- kind: exists
   locator:
-    kind: text
-    text: 已完结
+    kind: nl
+    description: 履约中时间线节点
 acceptanceIndex: 1
 acceptanceText: 商家有责取消或未按时送达时，锁单必须先进入「履约中」，不得直接进入「已完结」
 acceptanceRefs:

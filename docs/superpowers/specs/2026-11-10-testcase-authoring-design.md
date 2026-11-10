@@ -75,6 +75,7 @@ pendingAgent: [scenarioType, priority, steps, expected, expectedResult]
 | `testcase_claim_dump` | `expectedResult` 中命中 ≥3 条 requirement claim 原文（判定为原文拼接，非可判定预期） |
 | `testcase_negative_ratio` | （负向 + 边界）占比 < `testcaseNegativeRatio`（默认 0.2） |
 | `testcase_limiting_inverse` | 验收标准含「仅/前置/满足/校验」等限定词，但整批用例没有一条负向用例 |
+| `testcase_step_vocabulary` | 步骤 `action` 不在 `navigate/click/type/select/toggle/wait`，`navigate` 缺 `url`，`target`/`locator` 的 `kind` 不在语义 locator 集合，或断言 `kind` 不在 `visible/enabled/text/exists/value/url` |
 
 **告警**
 

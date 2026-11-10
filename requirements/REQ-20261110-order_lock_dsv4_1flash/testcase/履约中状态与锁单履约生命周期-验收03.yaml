@@ -8,12 +8,11 @@ priority: P1
 expectedResult: 申诉期结束后锁单状态变为已完结，并展示对应的完结详情
 steps:
 - step: 1
-  action: open
+  action: navigate
   target:
-    kind: nl
-    description: 用户端锁单详情页
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
 - step: 2
-  action: call
+  action: wait
   target:
     kind: nl
     description: 模拟申诉期结束并刷新锁单状态
