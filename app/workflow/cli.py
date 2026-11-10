@@ -11,6 +11,7 @@ import yaml
 from .service import ToolRequest, UnifiedWorkflowService
 
 LEGACY_COMMANDS = (
+    "tool",
     "doctor",
     "init",
     "demo",
@@ -25,6 +26,20 @@ LEGACY_COMMANDS = (
     "report",
     "migrate",
 )
+
+# 旧 CLI 的全局参数：命令前出现时同样必须转交给 compat.cli，否则会被 argparse 当成未知命令。
+LEGACY_GLOBAL_FLAGS = ("--json", "--ascii", "--version")
+
+
+def _legacy_target(argv: list[str]) -> str | None:
+    """判断这次调用是否属于旧 CLI；是则返回被请求的命令名（`--version` 视为一个命令）。"""
+    if "--version" in argv:
+        return "--version"
+    for token in argv:
+        if token.startswith("-"):
+            continue
+        return token if token in LEGACY_COMMANDS else None
+    return None
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -59,6 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
+    _configure_output()
     if argv and argv[0] == "migrate":
         parser = argparse.ArgumentParser(prog="workflow migrate")
         parser.add_argument("req_dir")
@@ -68,13 +84,15 @@ def main(argv: list[str] | None = None) -> int:
         result = migrate_requirement(args.req_dir)
         print(json.dumps({"command": "migrate", **result}, ensure_ascii=False, indent=2))
         return 0
-    if argv and argv[0] in LEGACY_COMMANDS:
+    if _legacy_target(argv) is not None:
         from .compat.cli import main as legacy_main
 
         try:
             return legacy_main(argv)
         except SystemExit as exc:
             return int(exc.code or 0)
+    # 新子命令始终输出 JSON；旧 CLI 的 --json/--ascii 在这里是无害的兼容参数。
+    argv = [token for token in argv if token not in LEGACY_GLOBAL_FLAGS]
     args = build_parser().parse_args(argv)
     payload = _load_input(args.input) if getattr(args, "input", None) and args.command != "analyze-prd" else {}
     if args.command == "analyze-prd" and getattr(args, "input", None):
@@ -123,6 +141,15 @@ def _dispatch(service: UnifiedWorkflowService, command: str, request: ToolReques
         "reportPath": str(result.tool_run.report_path),
         "message": result.message,
     }
+
+
+def _configure_output() -> None:
+    """新子命令同样输出中文与符号：与 compat 保持一致，尽量把 stdout/stderr 切到 UTF-8。"""
+    try:
+        from .compat.output import configure_utf8_output
+    except Exception:  # noqa: BLE001 - 兼容层不可用时保持控制台原样
+        return
+    configure_utf8_output()
 
 
 def _load_input(path: Path) -> dict[str, Any]:
