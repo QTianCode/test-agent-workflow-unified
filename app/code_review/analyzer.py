@@ -6,6 +6,123 @@ from pathlib import Path
 from typing import Any
 
 
+_HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+_DEF_RE = re.compile(r"^\s*def\s+([A-Za-z_]\w*)")
+_FUNC_RANGES_CACHE: dict[tuple[str, str], list[tuple[str, int, int]]] = {}
+
+
+def collect_impact_evidence(
+    repo: str | Path,
+    *,
+    base_branch: str = "main",
+    change_branch: str = "HEAD",
+) -> dict[str, Any]:
+    """收集分支差异证据（逐文件变更行、受影响符号），不下结论。"""
+    root = Path(repo)
+    warnings: list[str] = []
+    if not _is_git_repo(root):
+        warnings.append(f"不是 Git 仓库：{root}")
+        return _evidence([], base_branch, change_branch, warnings)
+
+    diff = _git(root, "diff", "--no-ext-diff", "--unified=3", f"{base_branch}...{change_branch}")
+    if diff is None:
+        warnings.append(f"无法读取分支差异：{base_branch}...{change_branch}")
+        return _evidence([], base_branch, change_branch, warnings)
+
+    files = _parse_diff(root, change_branch, diff)
+    return _evidence(files, base_branch, change_branch, warnings)
+
+
+def _evidence(
+    files: list[dict[str, Any]],
+    base_branch: str,
+    change_branch: str,
+    warnings: list[str],
+) -> dict[str, Any]:
+    added = sum(len(item["added"]) for item in files)
+    removed = sum(len(item["removed"]) for item in files)
+    return {
+        "verification": "静态推断",
+        "baseBranch": base_branch,
+        "changeBranch": change_branch,
+        "files": files,
+        "warnings": warnings,
+        "summary": f"变更文件 {len(files)} 个，新增 {added} 行、删除 {removed} 行",
+    }
+
+
+def _parse_diff(root: Path, change_branch: str, diff: str) -> list[dict[str, Any]]:
+    files: list[dict[str, Any]] = []
+    current: dict[str, Any] | None = None
+    added: list[str] = []
+    removed: list[str] = []
+    changed_new_lines: list[int] = []
+    new_line_no = 0
+
+    def flush() -> None:
+        nonlocal current, added, removed, changed_new_lines
+        if current is None:
+            return
+        content = _read_at_change(root, change_branch, current["file"]) or ""
+        current["added"] = added
+        current["removed"] = removed
+        current["changedSymbols"] = _symbols_for_lines(
+            current["file"], content, changed_new_lines
+        )
+        files.append(current)
+        added, removed, changed_new_lines = [], [], []
+
+    for line in diff.splitlines():
+        if line.startswith("diff --git "):
+            flush()
+            path = line.split(" b/", 1)[-1] if " b/" in line else line.split()[-1]
+            current = {"file": path}
+            new_line_no = 0
+        elif line.startswith("@@"):
+            match = _HUNK_RE.match(line)
+            new_line_no = int(match.group(1)) if match else new_line_no
+        elif current is None:
+            continue
+        elif line.startswith("+") and not line.startswith("+++"):
+            added.append(line[1:].rstrip())
+            changed_new_lines.append(new_line_no)
+            new_line_no += 1
+        elif line.startswith("-") and not line.startswith("---"):
+            removed.append(line[1:].rstrip())
+        else:
+            new_line_no += 1
+    flush()
+    return files
+
+
+def _symbols_for_lines(
+    path: str, content: str, changed_lines: list[int]
+) -> list[dict[str, Any]]:
+    """把变更行映射到所属函数，给出「改了哪个符号、改了几行」。"""
+    if not content or not changed_lines:
+        return []
+    key = (path, content[:200])
+    ranges = _FUNC_RANGES_CACHE.get(key)
+    if ranges is None:
+        ranges = []
+        lines = content.splitlines()
+        starts = [
+            (index + 1, match.group(1))
+            for index, line in enumerate(lines)
+            if (match := _DEF_RE.match(line))
+        ]
+        for position, (start, name) in enumerate(starts):
+            end = starts[position + 1][0] - 1 if position + 1 < len(starts) else len(lines)
+            ranges.append((name, start, end))
+        _FUNC_RANGES_CACHE[key] = ranges
+    result: list[dict[str, Any]] = []
+    for name, start, end in ranges:
+        hits = [line for line in changed_lines if start <= line <= end]
+        if hits:
+            result.append({"symbol": name, "changedLines": len(hits), "span": [start, end]})
+    return result
+
+
 def analyze_repository(
     repo: str | Path,
     *,

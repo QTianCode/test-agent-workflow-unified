@@ -1,0 +1,3 @@
+repo: D:\tmp-lockorder-repo
+baseBranch: main
+changeBranch: feature/cancel-penalty

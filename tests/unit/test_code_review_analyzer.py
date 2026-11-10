@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess
 
-from app.code_review.analyzer import analyze_repository
+from app.code_review.analyzer import analyze_repository, collect_impact_evidence
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -59,3 +59,23 @@ def test_analyzer_reports_missing_branch_without_faking_diff(tmp_path: Path) -> 
     assert result["changes"] == []
     assert result["verification"] == "静态推断"
     assert result["analysisWarnings"]
+
+
+def test_impact_evidence_reports_hunks_and_changed_symbols(tmp_path: Path) -> None:
+    repo = _fixture_repo(tmp_path)
+
+    evidence = collect_impact_evidence(
+        repo, base_branch="main", change_branch="feature/order-payment"
+    )
+
+    assert evidence["verification"] == "静态推断"
+    files = {item["file"]: item for item in evidence["files"]}
+    assert "order_service.py" in files and "config.yaml" in files
+
+    service = files["order_service.py"]
+    assert service["added"]
+    assert service["removed"]
+    assert any(
+        symbol["symbol"] == "submit_order" for symbol in service["changedSymbols"]
+    )
+    assert "变更文件" in evidence["summary"]

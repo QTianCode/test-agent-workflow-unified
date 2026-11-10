@@ -38,6 +38,7 @@ SEMANTIC_VALIDATOR_PATH = ROOT / "app" / "prd_analysis" / "semantic_validate.py"
 PRD_GATE_PATH = ROOT / "app" / "prd_analysis" / "prd_gate.py"
 TESTCASE_GATE_PATH = ROOT / "app" / "testcase_generation" / "testcase_gate.py"
 REVIEW_GATE_PATH = ROOT / "app" / "completeness_review" / "review_gate.py"
+IMPACT_GATE_PATH = ROOT / "app" / "code_review" / "impact_gate.py"
 
 # 输出符号：--ascii（或控制台不支持 UTF-8）时改用 ASCII，
 # 避免 Windows GBK 代码页因 ✓/✗ 抛 UnicodeEncodeError。
@@ -146,6 +147,16 @@ def load_testcase_gate():
 def load_review_gate():
     """Load the completeness review quality gate module."""
     spec = importlib.util.spec_from_file_location("review_quality_gate", REVIEW_GATE_PATH)
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_impact_gate():
+    """Load the code review impact quality gate module."""
+    spec = importlib.util.spec_from_file_location("impact_quality_gate", IMPACT_GATE_PATH)
     if spec is None or spec.loader is None:
         return None
     module = importlib.util.module_from_spec(spec)
@@ -290,13 +301,49 @@ def validate_requirement_dir_result(req_dir, schema_name=None, ascii_mode=False)
             if review_ok:
                 lines.append(f"  {sym['pass']} 评审结论完整且与检索证据一致（无阻断项）")
 
+    lines.append("")
+    lines.append("=== 变更影响门禁 ===")
+    impact_ok = True
+    impact_payload = {"status": "unknown", "metrics": {}, "issues": [], "advisories": []}
+    impact_gate = load_impact_gate()
+    if impact_gate is None:
+        impact_ok = False
+        lines.append(f"  {sym['fail']} 无法加载 impact_gate.py")
+    else:
+        impact_result = impact_gate.evaluate_requirement_dir(req_dir)
+        impact_payload = {
+            "status": impact_result.get("status", "unknown"),
+            "metrics": impact_result.get("metrics") or {},
+            "issues": impact_result.get("issues") or [],
+            "advisories": impact_result.get("advisories") or [],
+        }
+        if impact_result.get("skipped"):
+            lines.append("  · 目录内没有代码评审资产，跳过")
+        else:
+            impact_ok = impact_result["status"] == "ready"
+            lines.append(f"  status: {impact_result['status']}")
+            lines.append(
+                f"  metrics: {json.dumps(impact_result['metrics'], ensure_ascii=False)}"
+            )
+            for issue in impact_result["issues"]:
+                lines.append(f"  {sym['fail']} [{issue['kind']}] {issue['message']}")
+                for item in issue.get("items") or []:
+                    lines.append(f"      - {item}")
+            for advisory in impact_result.get("advisories") or []:
+                lines.append(f"  {sym['warn']} [{advisory['kind']}] {advisory['message']}")
+                for item in advisory.get("items") or []:
+                    lines.append(f"      - {item}")
+            if impact_ok:
+                lines.append(f"  {sym['pass']} 变更影响、风险与测试建议完整（无阻断项）")
+
     return {
-        "ok": schema_ok and gate_ok and testcase_ok and review_ok,
+        "ok": schema_ok and gate_ok and testcase_ok and review_ok and impact_ok,
         "reqDir": str(req_dir),
         "schema": {"ok": schema_ok, "assetsSeen": seen_assets},
         "gate": gate_payload,
         "testcaseGate": testcase_payload,
         "reviewGate": review_payload,
+        "impactGate": impact_payload,
         "lines": lines,
     }
 

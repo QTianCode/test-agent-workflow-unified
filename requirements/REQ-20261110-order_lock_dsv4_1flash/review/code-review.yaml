@@ -1,0 +1,77 @@
+baseBranch: main
+changeBranch: feature/cancel-penalty
+diffEvidence:
+- file: config/penalty.yaml
+  added:
+  - "\uFEFFpenalty_rate: 1.0"
+  - 'compensation_rounding: floor'
+  removed: []
+  changedSymbols: []
+- file: order_lock_service.py
+  added:
+  - '    return int(first_rent * ratio)'
+  - '    rate = 1.0'
+  removed:
+  - '    return round(first_rent * ratio, 2)'
+  - '    rate = 1.0 if shipped else 0.3'
+  changedSymbols:
+  - symbol: compensation_amount
+    changedLines: 1
+    span:
+    - 8
+    - 12
+  - symbol: cancel_penalty
+    changedLines: 1
+    span:
+    - 13
+    - 18
+changes:
+- area: 用户取消违约金
+  files:
+  - order_lock_service.py
+  logic: cancel_penalty 的 rate 由 `1.0 if shipped else 0.3` 改为硬编码 1.0，未发货 30% 分支被删除
+  business: 未发货用户有责取消的违约金由 30% 变为 100%，用户可能被多收 70% 首期租金
+- area: 锁单赔偿金额
+  files:
+  - order_lock_service.py
+  logic: compensation_amount 由 round(x, 2) 改为 int(x)，小数部分被截断
+  business: 赔偿金额丢失角分：首期租金 1.00 元 × 30% 应展示 0.30，取整后变为 0
+- area: 违约金配置
+  files:
+  - config/penalty.yaml
+  logic: 新增 penalty_rate 与 compensation_rounding 两项配置
+  business: 代码未读取该配置，配置与实现双写不一致，改配置不会生效
+affected:
+- entry: 用户取消订单-违约金计算（未发货 / 已发货）
+  testcaseIds: []
+- entry: 锁单赔偿金额计算与 C 端展示
+  testcaseIds: []
+- entry: 配置驱动的违约金比例与舍入行为
+  testcaseIds: []
+risks:
+- risk: 未发货取消违约金按 100% 计算，用户被多收
+  trigger: 用户有责取消且订单未发货
+  consequence: 首期租金 100 元时违约金由 30 元变为 100 元，直接资损并引发客诉
+  level: high
+- risk: 赔偿金额取整导致角分丢失
+  trigger: 首期租金 × 比例的结果含小数
+  consequence: 展示金额小于应赔金额（0.30 变 0），违反赔偿口径
+  level: high
+- risk: 配置项未被代码读取，配置与实现不一致
+  trigger: 运营修改 config/penalty.yaml
+  consequence: 配置不生效，维护者误以为行为可配，排障成本上升
+  level: medium
+testSuggestions:
+- 覆盖未发货有责取消的 30% 违约金断言（当前实现应失败）
+- 覆盖赔偿金额小数位：首期租金 1.00 元、比例 30% 与 100%
+- 覆盖配置读取生效性、缺省值与非法值
+- 覆盖已发货取消的 100% 违约金，确认未被本次改动影响
+verification: 静态推断
+analysisWarnings: []
+summary: 两处资金口径改动均属高风险：未发货违约金比例被抹平、赔偿金额被取整丢失角分；配置项未接入实现，属实现与配置双写不一致。
+analysisStatus: agent_authored
+pendingAgent: []
+id: asset-40f9797d76
+type: code_review
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+title: code-review

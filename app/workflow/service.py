@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 
 from app.assets.models import Asset
 from app.assets.store import RequirementStore
-from app.code_review.analyzer import analyze_repository
+from app.code_review.analyzer import collect_impact_evidence
 from app.testcase_generation.generator import generate_cases
 from app.completeness_review.analyzer import collect_evidence
 from app.ui_automation.compiler.compile import compile_testcase
@@ -132,6 +132,63 @@ def _review_draft_summary(asset: dict[str, Any]) -> str:
         "## 校验结论",
         "",
         "（待撰写）",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _impact_draft_summary(asset: dict[str, Any]) -> str:
+    """工具③ 的汇总骨架：给差异证据与章节提示，影响判断由 Agent 填写。"""
+    files = [item for item in asset.get("diffEvidence") or [] if isinstance(item, dict)]
+    lines = [
+        "<!-- DRAFT：代码生成的变更证据骨架，不是交付物。 -->",
+        "# 代码评审汇总（DRAFT 骨架）",
+        "",
+        f'> 基准 `{asset.get("baseBranch")}` → 变更 `{asset.get("changeBranch")}`'
+        f'｜变更文件 {len(files)} 个',
+        "> 终稿请写到 `review/代码评审汇总.md`；本文件不提交、不交付。",
+        "",
+        "## 变更范围",
+        "",
+        "<!-- 归纳要求：按 area 归类文件，说明改了什么逻辑、影响哪条业务。 -->",
+        "",
+        "| 文件 | 新增行 | 删除行 | 受影响符号 |",
+        "|---|---|---|---|",
+    ]
+    for item in files:
+        symbols = "、".join(
+            entry.get("symbol", "")
+            for entry in item.get("changedSymbols") or []
+            if isinstance(entry, dict)
+        ) or "—"
+        lines.append(
+            f'| {item.get("file")} | {len(item.get("added") or [])} |'
+            f' {len(item.get("removed") or [])} | {symbols} |'
+        )
+    lines += [
+        "",
+        "## 调用链与受影响入口",
+        "",
+        "<!-- 归纳要求：列出真实业务入口（不是函数名），联动用例时填 testcaseIds。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## 风险",
+        "",
+        "<!-- 归纳要求：风险须具体到触发条件与后果，禁止使用“订单链路变化”这类模板话术。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## 测试建议",
+        "",
+        "<!-- 归纳要求：每条建议对应一个可验证场景，能直接落成用例。 -->",
+        "",
+        "（待撰写）",
+        "",
+        "## 证据与待确认",
+        "",
+        f'- 校验方式：{asset.get("verification")}',
+        '- 未执行运行验证时不得声称已验证。',
         "",
     ]
     return "\n".join(lines)
@@ -391,25 +448,29 @@ class UnifiedWorkflowService:
         data.setdefault("baseBranch", base_branch)
         data.setdefault("changeBranch", change_branch)
         if not supplied_asset:
-            analysis = analyze_repository(
+            evidence = collect_impact_evidence(
                 repo,
                 base_branch=base_branch,
                 change_branch=change_branch,
             )
             data.update(
                 {
-                    "changes": analysis["changes"],
-                    "affected": [
-                        {
-                            "entry": symbol,
-                            "testcaseIds": [],
-                        }
-                        for symbol in analysis["symbols"]
+                    "diffEvidence": evidence["files"],
+                    "changes": [],
+                    "affected": [],
+                    "risks": [],
+                    "testSuggestions": [],
+                    "verification": evidence["verification"],
+                    "analysisWarnings": evidence["warnings"],
+                    "summary": "",
+                    "analysisStatus": "draft",
+                    "pendingAgent": [
+                        "changes",
+                        "affected",
+                        "risks",
+                        "testSuggestions",
+                        "summary",
                     ],
-                    "risks": analysis["risks"],
-                    "testSuggestions": analysis["testSuggestions"],
-                    "verification": analysis["verification"],
-                    "analysisWarnings": analysis["analysisWarnings"],
                 }
             )
         else:
@@ -436,14 +497,28 @@ class UnifiedWorkflowService:
             yaml.safe_dump(asset.to_dict(), allow_unicode=True, sort_keys=False),
             encoding="utf-8",
         )
+        draft_dir = requirement_dir / "review" / ".draft"
+        draft_dir.mkdir(parents=True, exist_ok=True)
+        draft_path = draft_dir / "代码评审汇总.draft.md"
+        draft_path.write_text(_impact_draft_summary(asset.to_dict()), encoding="utf-8")
         tool_run = ToolRunStore(requirement_dir).create(
             tool="code-review",
             invocation_mode="standalone",
             status="awaiting_review",
             inputs=request.inputs,
-            outputs=[str(asset_path.relative_to(requirement_dir)).replace("\\", "/")],
+            outputs=[
+                str(asset_path.relative_to(requirement_dir)).replace("\\", "/"),
+                str(draft_path.relative_to(requirement_dir)).replace("\\", "/"),
+            ],
         )
-        return ToolAssetResult(asset_id, asset_path, tool_run, "awaiting_review")
+        return ToolAssetResult(
+            asset_id,
+            asset_path,
+            tool_run,
+            "awaiting_review",
+            "IMPACT DRAFT generated; fill changes/affected/risks/testSuggestions, set "
+            "analysisStatus=agent_authored, and write review/代码评审汇总.md",
+        )
 
     def run_completeness_review(self, request: ToolRequest) -> Any:
         requirement_id = request.requirement_id or f"RUN-{uuid4().hex[:12]}"
