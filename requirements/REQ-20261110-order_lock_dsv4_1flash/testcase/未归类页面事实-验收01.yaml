@@ -1,0 +1,56 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-001
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-general
+title: 未归类页面事实-验收01
+scenarioType: functional
+priority: P1
+expectedResult: 后台锁单状态筛选项保留已锁单与已解锁，并与履约中、已完结并列
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 运营后台锁单列表
+- step: 3
+  action: click
+  target:
+    kind: nl
+    description: 锁单状态筛选
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 已锁单
+- kind: visible
+  locator:
+    kind: text
+    text: 已解锁
+- kind: visible
+  locator:
+    kind: text
+    text: 履约中
+- kind: visible
+  locator:
+    kind: text
+    text: 已完结
+preconditions:
+- 运营后台已登录
+- 存在多种状态的锁单
+acceptanceIndex: 0
+acceptanceText: 运营后台锁单状态除「履约中」「已完结」外，必须保留「已锁单」「已解锁」取值
+acceptanceRefs:
+- C-090
+- C-091
+sourceClaimIds:
+- C-090
+- C-091
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

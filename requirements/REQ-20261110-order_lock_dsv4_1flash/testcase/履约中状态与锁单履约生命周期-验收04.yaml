@@ -1,11 +1,11 @@
-id: asset-tc-req-20261110-order-lock-dsv4-1flash-004
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-004
 type: testcase
 requirementId: REQ-20261110-order_lock_dsv4_1flash
 requirementAssetId: asset-req-fulfillment-status
 title: 履约中状态与锁单履约生命周期-验收04
 scenarioType: functional
-priority: P1
-expectedResult: 完结详情生成后触发赔偿打款，页面展示平台已赔偿金额
+priority: P0
+expectedResult: 完结详情生成后触发打款，页面展示平台已赔偿金额
 steps:
 - step: 1
   action: navigate
@@ -17,14 +17,16 @@ steps:
     kind: nl
     description: 完结详情入口
 expected:
-- kind: visible
+- kind: text
   locator:
     kind: text
     text: 平台已赔偿
-- kind: visible
+- kind: exists
   locator:
     kind: nl
     description: 赔偿金额数值
+preconditions:
+- 锁单已生成完结详情
 acceptanceIndex: 3
 acceptanceText: 生成完结详情后，系统必须触发赔偿打款
 acceptanceRefs:

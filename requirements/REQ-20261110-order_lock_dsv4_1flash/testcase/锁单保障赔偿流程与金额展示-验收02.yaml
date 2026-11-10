@@ -1,0 +1,53 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-002
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-compensation-flow
+title: 锁单保障赔偿流程与金额展示-验收02
+scenarioType: functional
+priority: P1
+expectedResult: 受理中节点展示审核时限 24 小时与预计可获赔偿金额
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 锁单保障履约中入口
+- step: 3
+  action: wait
+  target:
+    kind: nl
+    description: 等待赔偿受理中节点出现
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 赔偿受理中
+- kind: text
+  locator:
+    kind: text
+    text: 预计24小时内审核完成
+- kind: text
+  locator:
+    kind: text
+    text: 预计可获赔偿
+preconditions:
+- 赔偿处于受理中
+acceptanceIndex: 1
+acceptanceText: 赔偿受理中必须展示预计审核时限 24 小时与预计可获赔偿金额
+acceptanceRefs:
+- C-016
+- C-017
+- C-026
+sourceClaimIds:
+- C-016
+- C-017
+- C-026
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

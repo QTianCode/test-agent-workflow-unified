@@ -1,11 +1,11 @@
-id: asset-tc-req-20261110-order-lock-dsv4-1flash-002
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-002
 type: testcase
 requirementId: REQ-20261110-order_lock_dsv4_1flash
 requirementAssetId: asset-req-fulfillment-status
 title: 履约中状态与锁单履约生命周期-验收02
 scenarioType: negative
-priority: P1
-expectedResult: 商家有责取消后锁单停留在履约中，不得直接展示已完结
+priority: P0
+expectedResult: 商家有责取消后锁单停留在履约中，页面不出现已完结
 steps:
 - step: 1
   action: navigate
@@ -25,6 +25,9 @@ expected:
   locator:
     kind: nl
     description: 履约中时间线节点
+preconditions:
+- 锁单已成功
+- 商家端已写入有责取消
 acceptanceIndex: 1
 acceptanceText: 商家有责取消或未按时送达时，锁单必须先进入「履约中」，不得直接进入「已完结」
 acceptanceRefs:

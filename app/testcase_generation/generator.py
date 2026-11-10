@@ -19,6 +19,14 @@ def _slug(value: str) -> str:
     return text or "req"
 
 
+def _asset_code(asset_id: str) -> str:
+    """从资产 ID 取短码，保证同一需求下不同资产生成的用例 ID 不撞车。"""
+    text = asset_id
+    if text.startswith("asset-req-"):
+        text = text[len("asset-req-"):]
+    return _slug(text)[:24] or "req"
+
+
 def generate_cases(requirement: dict[str, Any]) -> list[dict[str, Any]]:
     """按验收标准逐条产出用例骨架；内容字段留空，等 Agent 按 SKILL 填写。
 
@@ -104,7 +112,7 @@ def _shell(
     notes: list[str],
 ) -> dict[str, Any]:
     return {
-        "id": f"asset-tc-{_slug(requirement_id)}-{ordinal:03d}",
+        "id": f"asset-tc-{_slug(requirement_id)}-{_asset_code(asset_id)}-{ordinal:03d}",
         "type": "testcase",
         "requirementId": requirement_id,
         "requirementAssetId": asset_id,
@@ -114,11 +122,19 @@ def _shell(
         "expectedResult": "",
         "steps": [],
         "expected": [],
+        "preconditions": [],
         "acceptanceIndex": acceptance_index,
         "acceptanceText": acceptance_text,
         "acceptanceRefs": list(case_refs),
         "sourceClaimIds": list(case_refs),
         "analysisStatus": "draft",
-        "pendingAgent": ["scenarioType", "priority", "steps", "expected", "expectedResult"],
+        "pendingAgent": [
+            "scenarioType",
+            "priority",
+            "preconditions",
+            "steps",
+            "expected",
+            "expectedResult",
+        ],
         "reviewNotes": list(notes),
     }

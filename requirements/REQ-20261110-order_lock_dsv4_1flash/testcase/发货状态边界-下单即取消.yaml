@@ -1,0 +1,47 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-004
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-cancellation-penalty
+title: 发货状态边界-下单即取消
+scenarioType: boundary
+priority: P0
+preconditions:
+- 订单状态为已发货但未妥投
+- 用户在发货后立即申请取消
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 完结详情入口
+- step: 3
+  action: wait
+  target:
+    kind: nl
+    description: 等待发货后取消分支
+expected:
+- kind: text
+  locator:
+    kind: text
+    text: 订单已发货
+- kind: text
+  locator:
+    kind: text
+    text: 违约金=首期租金¥100.00*100%=¥100.00
+expectedResult: 发货即刻取消仍按 100% 计算违约金，不以是否妥投为界
+acceptanceIndex: 1
+acceptanceText: 用户有责取消且已发货时，违约金必须按首期租金的 100% 计算
+acceptanceRefs:
+- C-044
+- C-062
+sourceClaimIds:
+- C-044
+- C-062
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 边界补充用例：发货状态判定时刻

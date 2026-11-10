@@ -1,0 +1,42 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-general-002
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-general
+title: 未归类页面事实-验收02
+scenarioType: boundary
+priority: P1
+expectedResult: 完结详情按送达结果区分两种结论，并据此决定是否展示赔偿
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 完结详情入口
+expected:
+- kind: text
+  locator:
+    kind: text
+    text: 按时送达
+- kind: text
+  locator:
+    kind: text
+    text: 未按时送达
+preconditions:
+- 存在按时送达与未按时送达两种锁单
+acceptanceIndex: 1
+acceptanceText: 完结详情必须区分「按时送达」与「未按时送达」，并按结果决定是否展示赔偿
+acceptanceRefs:
+- C-078
+- C-079
+sourceClaimIds:
+- C-078
+- C-079
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

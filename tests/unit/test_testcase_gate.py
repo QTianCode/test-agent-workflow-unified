@@ -124,6 +124,25 @@ def test_index_out_of_range_blocks() -> None:
     assert "testcase_unmapped" in _kinds(result)
 
 
+def test_duplicate_case_ids_block() -> None:
+    first = _case()
+    second = _case()
+    result = evaluate_testcases(
+        cases=[first, second], requirement_assets=_assets(), summary_text=SUMMARY
+    )
+
+    assert "testcase_duplicate_id" in _kinds(result)
+
+
+def test_missing_preconditions_is_advisory() -> None:
+    result = evaluate_testcases(
+        cases=[_case(preconditions=[])], requirement_assets=_assets(), summary_text=SUMMARY
+    )
+
+    assert "testcase_preconditions_missing" in _advisory_kinds(result)
+    assert result["status"] == "ready"
+
+
 def test_unknown_action_blocks_compilation() -> None:
     result = evaluate_testcases(
         cases=[_case(steps=[{"step": 1, "action": "open", "target": {"kind": "nl", "description": "详情页"}}])],

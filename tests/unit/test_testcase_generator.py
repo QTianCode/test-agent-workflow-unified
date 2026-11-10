@@ -24,8 +24,8 @@ def test_generator_creates_one_shell_per_acceptance_item() -> None:
     assert len(cases) == 2
     assert [case["acceptanceIndex"] for case in cases] == [0, 1]
     assert [case["id"] for case in cases] == [
-        "asset-tc-req-001-001",
-        "asset-tc-req-001-002",
+        "asset-tc-req-001-fulfillment-status-001",
+        "asset-tc-req-001-fulfillment-status-002",
     ]
     assert cases[0]["acceptanceRefs"] == ["C-001", "C-002"]
     assert cases[1]["acceptanceRefs"] == ["C-003"]

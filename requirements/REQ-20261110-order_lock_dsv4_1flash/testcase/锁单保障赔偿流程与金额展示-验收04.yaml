@@ -1,0 +1,43 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-compensation-flow-004
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-compensation-flow
+title: 锁单保障赔偿流程与金额展示-验收04
+scenarioType: negative
+priority: P0
+expectedResult: 转账取消时展示异议核实结果，不展示赔偿完成
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: wait
+  target:
+    kind: nl
+    description: 等待转账取消分支
+expected:
+- kind: text
+  locator:
+    kind: text
+    text: 赔偿转账已取消
+- kind: exists
+  locator:
+    kind: nl
+    description: 异议核实结果区域
+preconditions:
+- 赔偿转账被取消
+- 用户对责任判定存在异议
+acceptanceIndex: 3
+acceptanceText: 赔偿转账取消后必须展示异议核实结果，不得展示赔偿完成
+acceptanceRefs:
+- C-022
+- C-023
+sourceClaimIds:
+- C-022
+- C-023
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

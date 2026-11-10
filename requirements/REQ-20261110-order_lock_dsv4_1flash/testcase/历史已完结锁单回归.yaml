@@ -1,0 +1,41 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-fulfillment-status-005
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-fulfillment-status
+title: 历史已完结锁单回归
+scenarioType: regression
+priority: P2
+preconditions:
+- 存在新增履约中之前已完结的历史锁单
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 历史锁单详情
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 已完结
+- kind: exists
+  locator:
+    kind: nl
+    description: 完结详情区域
+expectedResult: 历史已完结锁单不受新增履约中影响，仍展示已完结与完结详情
+acceptanceIndex: 0
+acceptanceText: 用户端锁单状态必须包含「履约中」与「已完结」，且履约中表示锁单保障尚未完成
+acceptanceRefs:
+- C-006
+- C-007
+sourceClaimIds:
+- C-006
+- C-007
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 回归用例：新增状态不得回溯影响历史数据

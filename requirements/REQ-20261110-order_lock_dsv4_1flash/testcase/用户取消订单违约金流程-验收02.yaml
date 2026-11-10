@@ -1,0 +1,51 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-002
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-cancellation-penalty
+title: 用户取消订单违约金流程-验收02
+scenarioType: boundary
+priority: P0
+expectedResult: 发货后取消按 100% 展示违约金，已付金额为 ¥100.00
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 完结详情入口
+- step: 3
+  action: wait
+  target:
+    kind: nl
+    description: 等待发货后取消分支
+expected:
+- kind: text
+  locator:
+    kind: text
+    text: 订单已发货
+- kind: text
+  locator:
+    kind: text
+    text: 违约金=首期租金¥100.00*100%=¥100.00
+preconditions:
+- 用户有责取消订单
+- 订单已发货
+- 首期租金为 ¥100.00
+acceptanceIndex: 1
+acceptanceText: 用户有责取消且已发货时，违约金必须按首期租金的 100% 计算
+acceptanceRefs:
+- C-044
+- C-062
+- C-052
+sourceClaimIds:
+- C-044
+- C-062
+- C-052
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。

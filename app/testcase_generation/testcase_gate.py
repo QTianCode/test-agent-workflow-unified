@@ -26,6 +26,7 @@ SUMMARY_CHAPTERS = {
     "场景矩阵": ("场景矩阵", "场景拆解"),
     "覆盖统计": ("覆盖统计", "覆盖"),
     "REQ→TC 追踪": ("REQ→TC", "追踪", "验收"),
+    "用例详情": ("用例详情", "前置条件", "步骤"),
 }
 
 
@@ -209,6 +210,19 @@ def evaluate_testcases(
     if vocabulary:
         issues.append(vocabulary)
 
+    seen: dict[str, int] = {}
+    for case in case_list:
+        case_id = str(case.get("id") or "")
+        seen[case_id] = seen.get(case_id, 0) + 1
+    duplicates = [case_id for case_id, count in seen.items() if count > 1]
+    if duplicates:
+        issues.append({
+            "kind": "testcase_duplicate_id",
+            "severity": "blocking",
+            "message": "用例 ID 重复，下游工具无法唯一定位",
+            "items": duplicates,
+        })
+
     negative = sum(
         1 for case in case_list if str(case.get("scenarioType") or "") in ("negative", "boundary")
     )
@@ -258,6 +272,19 @@ def evaluate_testcases(
                 "message": "汇总缺少推荐章节",
                 "items": missing_chapters,
             })
+
+    missing_preconditions = [
+        str(case.get("id"))
+        for case in case_list
+        if not (case.get("preconditions") or [])
+    ]
+    if missing_preconditions:
+        advisories.append({
+            "kind": "testcase_preconditions_missing",
+            "severity": "advisory",
+            "message": "用例缺少前置条件，可执行性不足（旧项目平均每条 1 条前置）",
+            "items": missing_preconditions,
+        })
 
     covered: set[tuple[str, int]] = set()
     for case in case_list:

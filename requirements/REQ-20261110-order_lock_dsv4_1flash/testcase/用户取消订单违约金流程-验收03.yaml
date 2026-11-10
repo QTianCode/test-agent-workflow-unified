@@ -1,0 +1,44 @@
+id: asset-tc-req-20261110-order-lock-dsv4-1flash-cancellation-penalty-003
+type: testcase
+requirementId: REQ-20261110-order_lock_dsv4_1flash
+requirementAssetId: asset-req-cancellation-penalty
+title: 用户取消订单违约金流程-验收03
+scenarioType: negative
+priority: P1
+expectedResult: 无责取消时展示无责结论，页面不出现已付违约金
+steps:
+- step: 1
+  action: navigate
+  target:
+    url: https://axure.nlark.com/prod/axure/c714b599-aad3-4eab-8d2a-fc92a7d87310/index.html
+- step: 2
+  action: click
+  target:
+    kind: nl
+    description: 完结详情入口
+expected:
+- kind: text
+  locator:
+    kind: text
+    text: 满足无责取消
+- kind: text
+  locator:
+    kind: text
+    text: 订单已取消
+preconditions:
+- 用户申请取消且满足无责取消
+acceptanceIndex: 2
+acceptanceText: 用户无责取消时不得展示违约金，应展示无责结论与锁单履约完成
+acceptanceRefs:
+- C-063
+- C-073
+- C-059
+sourceClaimIds:
+- C-063
+- C-073
+- C-059
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
