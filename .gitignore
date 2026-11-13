@@ -38,3 +38,11 @@ Desktop.ini
 
 # 工具① 的瞬态草稿（证据包与骨架，不交付）
 requirements/**/.draft/
+
+# 需求运行产物不入库：运行记录与 PRD 镜像均可重新生成；
+# 保留交付物与证据锚点（normalized / facts / fields），claim 的 sourceRef 依赖它们。
+requirements/**/runs/
+requirements/**/source/prd/**
+!requirements/**/source/prd/*.normalized.md
+!requirements/**/source/prd/*.facts.yaml
+!requirements/**/source/prd/*.fields.yaml
