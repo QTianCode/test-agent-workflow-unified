@@ -128,7 +128,8 @@ agent/
 └── skills/
     ├── prd-analysis/
     │   ├── SKILL.md                 # 工具 1 的语义分析规则
-    │   └── examples/REQ-038-黄金样板.md
+    │   ├── examples/REQ-038-黄金样板.md
+    │   └── templates/需求分析汇总.template.md  # 工具 1 人读汇总版式模板
     ├── testcase-generation/
     │   ├── SKILL.md                 # 工具 2 的测试设计规则
     │   └── examples/testcase.example.yaml

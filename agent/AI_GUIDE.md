@@ -66,6 +66,7 @@ app/                     # 运行代码（不放业务产物）
 agent/                   # 只放 Agent 规则
   AI_GUIDE.md            # 本文件
   skills/<tool>/SKILL.md # 五份工具规则
+  skills/prd-analysis/templates/需求分析汇总.template.md  # 工具① 汇总版式模板
 schemas/                 # 资产结构定义（requirement/testcase/case/...）
 requirements/            # 所有业务产物（见 §5）
 tests/                   # 项目测试（unit / integration / workflow / ui / compatibility）
@@ -279,6 +280,7 @@ python app/prd_analysis/prd_fetch.py --req <REQ> --skip-mirror   # 复用镜像�
 | 错误码与排障 | `docs/workflow-troubleshooting.md` |
 | 各工具执行细节 | `agent/skills/<tool>/SKILL.md` |
 | 工具规则黄金样本 | `agent/skills/prd-analysis/examples/REQ-038-黄金样板.md` |
+| 工具① 汇总版式模板 | `agent/skills/prd-analysis/templates/需求分析汇总.template.md` |
 | 资产格式定义 | `schemas/*.schema.json` |
 | 从旧项目迁移了什么 | `docs/migration/capability-matrix.md` |
 | 五工具质量对照 | `docs/superpowers/specs/2026-11-10-quality-parity-tracking.md` |

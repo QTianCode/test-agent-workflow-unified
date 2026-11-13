@@ -166,6 +166,10 @@ def _draft_summary(pack: dict[str, Any]) -> str:
             f"｜factsHash `{pack['factsHash']}`"
         ),
         "> 终稿请写到 `requirement/需求分析汇总.md`；本文件不提交、不交付。",
+        (
+            "> 版式模板：`agent/skills/prd-analysis/templates/"
+            "需求分析汇总.template.md`（按模板填，别自己另起一套章节）。"
+        ),
         "",
         "## 页面索引",
         "",
