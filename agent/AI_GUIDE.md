@@ -171,10 +171,18 @@ python validate.py --dir <dir>                   # 目录宽松校验
 ```powershell
 python -m workflow analyze-prd         --requirement-id <suffix> --input <prd.html>
 python -m workflow generate-testcases  --requirement-id <REQ>
-python -m workflow review-code         --requirement-id <REQ> --repo <path> --base main --head HEAD
+python -m workflow review-code         --requirement-id <REQ> --repo <path|git-url> [--base auto] [--head <branch>] [--full]
 python -m workflow review-completeness --requirement-id <REQ>
 python -m workflow automate-ui         --requirement-id <REQ> [--execute]
 ```
+
+`review-code` 的仓库准备（`app/code_review/repo_prepare.py`）：
+
+- `--repo` 可传本地路径或 Git URL；URL 会克隆/更新到 `~/.cache/dsh-review/`（可用 `--cache-dir` 或 `DSH_REVIEW_CACHE` 改）；
+- 克隆先走 blobless（只落 commit+tree），**`.git` 体积小于 `--size-threshold-mb`（默认 150）时自动 `fetch --refetch --no-filter` 升格全量**，以拿到调用链（消费者搜索）证据；
+- 超阈值仓库保持 blobless，消费者搜索降级并在 `analysisWarnings` 声明「调用链为推断」，需要时用 `--full` 强制升格；
+- 分析前默认 `--fetch` 同步远端（`--no-fetch` 关闭）；`--base auto` 按 `dev→develop→master→main` 探测，`--head` 解析不到本地 ref 时自动回退 `origin/<ref>`；
+- 资产会记录 `remoteUrl / cloneFilter / sizeMb / baseCommit / headCommit / fetchedAt`，结论可追溯到具体提交。
 
 兼容命令（与旧项目同名同义）：`doctor` `init` `demo` `status` `validate` `compile` `run` `resume` `approve` `reject` `rerun` `report` `tool`。
 `--json` / `--ascii` / `--version` 在命令前后都可用。
