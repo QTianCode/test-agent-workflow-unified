@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "clarification.schema.json",
+  "title": "Clarification — 结构化澄清清单",
+  "description": "把「待确认」从汇总文档里的散文变成可审计产物：每个问题都带原始证据、影响的需求资产与用例、临时假设、以及产品确认后的回写位置。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "requirementId", "items"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "clarification.v1" },
+    "requirementId": { "type": "string", "pattern": "^(REQ|RUN)-[A-Za-z0-9_-]+$" },
+    "updatedAt": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "question", "status", "affectedRequirementIds"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^CLR-[0-9]{3}$" },
+          "question": { "type": "string", "minLength": 8 },
+          "status": {
+            "type": "string",
+            "enum": ["open", "confirmed", "ignored", "superseded"],
+            "description": "open=待产品确认；confirmed=口径已确认；ignored=确认不构成问题；superseded=被后续澄清取代"
+          },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "description": "原始证据：claim ID（C-xxx）或文件路径"
+          },
+          "affectedRequirementIds": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^asset-[A-Za-z0-9-]+$" }
+          },
+          "affectedCaseIds": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^asset-tc-[A-Za-z0-9-]+$" }
+          },
+          "temporaryAssumptionId": {
+            "type": "string",
+            "pattern": "^A-[0-9]{1,2}$",
+            "description": "当前临时假设编号，对应需求资产 assumptions[].id；无假设则留空"
+          },
+          "writebackTarget": {
+            "type": "string",
+            "minLength": 3,
+            "description": "产品确认后回写的位置，如 requirement/foo.yaml#acceptance[2]"
+          },
+          "owner": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -235,6 +235,33 @@ def evaluate_testcases(
             "items": [f"{negative}/{total} = {ratio}（阈值 {config['testcaseNegativeRatio']}）"],
         })
 
+    # 未确认口径不得伪装成正式用例：要么标 pending_confirmation 并挂澄清项，要么改口径。
+    bad_pending: list[str] = []
+    assumption_unmarked: list[str] = []
+    for case in case_list:
+        case_id = str(case.get("id") or "")
+        confidence = str(case.get("confidence") or "")
+        if confidence and confidence not in ("confirmed", "pending_confirmation"):
+            bad_pending.append(f"{case_id}: confidence={confidence!r} 不在 confirmed / pending_confirmation")
+        elif confidence == "pending_confirmation" and not (case.get("pendingClarificationIds") or []):
+            bad_pending.append(f"{case_id}: 标了 pending_confirmation 却没有 pendingClarificationIds")
+        if "假设" in str(case.get("expectedResult") or "") and confidence != "pending_confirmation":
+            assumption_unmarked.append(f"{case_id}: expectedResult 含「假设」但 confidence≠pending_confirmation")
+    if bad_pending:
+        issues.append({
+            "kind": "testcase_pending_declaration",
+            "severity": "blocking",
+            "message": "待确认用例声明不完整",
+            "items": bad_pending,
+        })
+    if assumption_unmarked:
+        issues.append({
+            "kind": "testcase_assumption_unmarked",
+            "severity": "blocking",
+            "message": "用例预期依赖假设，但没有标记为待确认用例",
+            "items": assumption_unmarked,
+        })
+
     limiting = [
         text
         for acceptance in acceptance_by_asset.values()
@@ -287,12 +314,17 @@ def evaluate_testcases(
         })
 
     covered: set[tuple[str, int]] = set()
+    confirmed_covered: set[tuple[str, int]] = set()
     for case in case_list:
         index = case.get("acceptanceIndex")
         if isinstance(index, int):
-            covered.add((str(case.get("requirementAssetId") or ""), index))
+            key = (str(case.get("requirementAssetId") or ""), index)
+            covered.add(key)
+            if str(case.get("confidence") or "confirmed") != "pending_confirmation":
+                confirmed_covered.add(key)
     total_acceptance = sum(len(items) for items in acceptance_by_asset.values())
     coverage = _ratio(len(covered), total_acceptance)
+    confirmed_coverage = _ratio(len(confirmed_covered), total_acceptance)
     if total_acceptance and coverage < 1.0:
         advisories.append({
             "kind": "acceptance_coverage",
@@ -300,11 +332,28 @@ def evaluate_testcases(
             "message": "并非每条验收标准都有对应用例",
             "items": [f"{len(covered)}/{total_acceptance} = {coverage}"],
         })
+    pending_cases = [
+        str(case.get("id"))
+        for case in case_list
+        if str(case.get("confidence") or "confirmed") == "pending_confirmation"
+    ]
+    if pending_cases:
+        advisories.append({
+            "kind": "testcase_pending_confirmation",
+            "severity": "advisory",
+            "message": "存在依赖未确认口径的用例，不计入已确认覆盖",
+            "items": [
+                f"已确认覆盖 {len(confirmed_covered)}/{total_acceptance} = {confirmed_coverage}",
+                *pending_cases,
+            ],
+        })
 
     metrics = {
         "testcaseCount": total,
         "negativeRatio": ratio,
         "acceptanceCoverage": coverage,
+        "confirmedAcceptanceCoverage": confirmed_coverage,
+        "pendingCaseCount": len(pending_cases),
         "acceptanceCount": total_acceptance,
     }
     return {

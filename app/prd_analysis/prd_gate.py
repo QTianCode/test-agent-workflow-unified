@@ -260,6 +260,132 @@ def _fragment_issue(
 
 _SCENARIO_TYPES = ("functional", "negative", "boundary", "degradation")
 
+# 原型示例值：金额、日期、长单号、手机号。出现在 acceptance 里即视为「示例当规则」。
+_EXAMPLE_PATTERNS = (
+    (re.compile(r"¥\s?\d"), "原型金额示例"),
+    (re.compile(r"20\d{2}\s?[.\-/年]\s?\d{1,2}\s?[.\-/月]\s?\d{1,2}"), "原型日期示例"),
+    (re.compile(r"(?<!\d)\d{12,}(?!\d)"), "原型单号示例"),
+    (re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)"), "手机号示例"),
+)
+_ASSUMPTION_MARKERS = ("假设", "待确认", "未确认", "推测", "暂定")
+VALID_ACCEPTANCE_TYPES = ("fact", "confirmed")
+
+
+def _acceptance_hygiene(requirement_assets: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """验收标准卫生检查：类型门（只允许 fact/confirmed）、示例值、假设混入。"""
+    type_arity: list[str] = []
+    bad_types: list[str] = []
+    assumed: list[str] = []
+    examples: list[str] = []
+    for asset in requirement_assets:
+        asset_id = str(asset.get("id"))
+        acceptance = [str(item) for item in asset.get("acceptance") or [] if isinstance(item, str)]
+        types = asset.get("acceptanceTypes")
+        if types and acceptance:
+            if len(types) != len(acceptance):
+                type_arity.append(f"{asset_id}: acceptanceTypes {len(types)} 条 vs acceptance {len(acceptance)} 条")
+            for index, value in enumerate(types):
+                if str(value) not in VALID_ACCEPTANCE_TYPES:
+                    bad_types.append(f"{asset_id}/acceptance[{index}]: {value}")
+        for index, text in enumerate(acceptance):
+            hit = [label for pattern, label in _EXAMPLE_PATTERNS if pattern.search(text)]
+            if hit:
+                examples.append(f"{asset_id}/acceptance[{index}]: {hit[0]}「{text[:30]}」")
+            marker = [word for word in _ASSUMPTION_MARKERS if word in text]
+            if marker:
+                assumed.append(f"{asset_id}/acceptance[{index}]: 含「{marker[0]}」")
+
+    issues: list[dict[str, Any]] = []
+    if type_arity:
+        issues.append({
+            "kind": "acceptance_types_arity",
+            "severity": "blocking",
+            "message": "acceptanceTypes 与 acceptance 长度不一致，类型门无法按索引对齐",
+            "items": type_arity,
+        })
+    if bad_types:
+        issues.append({
+            "kind": "acceptance_type_not_confirmable",
+            "severity": "blocking",
+            "message": "验收标准只允许 fact 或 confirmed；inference/assumption/pending_confirmation 不得进入验收",
+            "items": bad_types,
+        })
+    if assumed:
+        issues.append({
+            "kind": "assumption_in_acceptance",
+            "severity": "blocking",
+            "message": "验收标准里出现假设/待确认措辞，未确认口径不得写成验收",
+            "items": assumed,
+        })
+    if examples:
+        issues.append({
+            "kind": "example_value_as_rule",
+            "severity": "blocking",
+            "message": "原型示例值被写成业务规则（金额、日期、单号、手机号）",
+            "items": examples,
+        })
+    return issues
+
+
+def _closure_issues(
+    conflicts: list[dict[str, Any]], clarifications: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """未解决冲突阻断；澄清清单做结构与假设一致性检查。"""
+    issues: list[dict[str, Any]] = []
+    advisories: list[dict[str, Any]] = []
+
+    open_conflicts = [item for item in conflicts if str(item.get("status") or "open") == "open"]
+    if open_conflicts:
+        issues.append({
+            "kind": "unresolved_conflicts",
+            "severity": "blocking",
+            "message": "存在未解决冲突（open），冲突未关不得交付需求",
+            "items": [
+                f"{item.get('conflictId')}: {item.get('kind')} —— {item.get('reason') or ''}"
+                for item in open_conflicts
+            ],
+        })
+
+    if clarifications:
+        bad_status = [
+            f"{item.get('id')}: {item.get('status')}"
+            for item in clarifications
+            if str(item.get("status")) not in ("open", "confirmed", "ignored", "superseded")
+        ]
+        if bad_status:
+            issues.append({
+                "kind": "clarification_bad_status",
+                "severity": "blocking",
+                "message": "澄清项状态不合法",
+                "items": bad_status,
+            })
+        without_evidence = [
+            str(item.get("id"))
+            for item in clarifications
+            if str(item.get("status")) == "open" and not item.get("evidence")
+        ]
+        if without_evidence:
+            advisories.append({
+                "kind": "clarification_without_evidence",
+                "severity": "advisory",
+                "message": "未确认的澄清项没有挂原始证据，产品无法据此判断",
+                "items": without_evidence,
+            })
+        suggested = [
+            str(item.get("id"))
+            for item in clarifications
+            if str(item.get("status")) == "open" and not item.get("writebackTarget")
+        ]
+        if suggested:
+            advisories.append({
+                "kind": "clarification_without_writeback",
+                "severity": "advisory",
+                "message": "未确认的澄清项没有回写位置，确认后容易漏改",
+                "items": suggested,
+            })
+    return issues, advisories
+
+
 
 def _authoring_advisories(
     requirement_assets: list[dict[str, Any]], config: dict[str, Any]
@@ -317,6 +443,8 @@ def evaluate_quality(
     claims: Iterable[dict[str, Any]],
     gate_config: dict[str, Any] | None = None,
     authoring_mode: str = "legacy",
+    conflicts: Iterable[dict[str, Any]] = (),
+    clarifications: Iterable[dict[str, Any]] = (),
 ) -> dict[str, Any]:
     """Evaluate page mapping, evidence references and summary completeness.
 
@@ -440,6 +568,7 @@ def evaluate_quality(
             authoring_issues.append(fragment)
 
         advisories.extend(_authoring_advisories(req_assets, config))
+        authoring_issues.extend(_acceptance_hygiene(req_assets))
         if mode == "agent":
             issues.extend(authoring_issues)
         else:
@@ -447,6 +576,16 @@ def evaluate_quality(
             advisories.extend(
                 {**issue, "severity": "advisory"} for issue in authoring_issues
             )
+
+    closure_issues, closure_advisories = _closure_issues(
+        [item for item in conflicts if isinstance(item, dict)],
+        [item for item in clarifications if isinstance(item, dict)],
+    )
+    if mode == "agent":
+        issues.extend(closure_issues)
+    else:
+        advisories.extend({**item, "severity": "advisory"} for item in closure_issues)
+    advisories.extend(closure_advisories)
 
     if advisory_unsourced:
         advisories.append({
@@ -475,6 +614,12 @@ def evaluate_quality(
         "claimCount": len(claim_list),
         "missingSourceRefCount": len(missing_evidence) + len(broken_item_evidence),
         "missingSummaryAssetCount": len(missing_summary),
+        "unresolvedConflictCount": sum(
+            1 for item in conflicts if str(item.get("status") or "open") == "open"
+        ),
+        "openClarificationCount": sum(
+            1 for item in clarifications if str(item.get("status")) == "open"
+        ),
         **authoring_metrics,
     }
     return {
@@ -620,6 +765,20 @@ def _summary_text(req_dir: Path) -> str:
     return "\n".join(chunks)
 
 
+def _manifest_conflicts(req_dir: Path) -> list[dict[str, Any]]:
+    payload = _load_yaml_mapping(req_dir / "manifest.yaml") or {}
+    fidelity = payload.get("fidelity") if isinstance(payload.get("fidelity"), dict) else {}
+    conflicts = fidelity.get("conflicts") or []
+    return [dict(item) for item in conflicts if isinstance(item, dict)]
+
+
+def _clarification_items(req_dir: Path) -> list[dict[str, Any]]:
+    path = req_dir / "requirement" / "clarifications.yaml"
+    payload = _load_yaml_mapping(path) or {}
+    items = payload.get("items") if isinstance(payload, dict) else None
+    return [dict(item) for item in (items or []) if isinstance(item, dict)]
+
+
 def collect_requirement_inputs(req_dir: Path | str) -> dict[str, Any]:
     """Build gate inputs straight from a real requirement directory (no fixture)."""
     root = Path(req_dir)
@@ -642,6 +801,9 @@ def collect_requirement_inputs(req_dir: Path | str) -> dict[str, Any]:
             "fieldsCount": len(payload.get("fields") or []),
             "elementsCount": len(payload.get("elements") or []),
             "analysisStatus": str(payload.get("analysisStatus") or ""),
+            "acceptanceTypes": [
+                str(item) for item in payload.get("acceptanceTypes") or []
+            ],
             "acceptance": [
                 str(item) for item in payload.get("acceptance") or [] if isinstance(item, str)
             ],
@@ -689,6 +851,8 @@ def collect_requirement_inputs(req_dir: Path | str) -> dict[str, Any]:
         "claims": claims,
         "summary_text": _summary_text(root),
         "authoring_mode": authoring_mode,
+        "conflicts": _manifest_conflicts(root),
+        "clarifications": _clarification_items(root),
         "stats": {
             "fields": sum(int(item.get("fieldsCount") or 0) for item in assets),
             "elements": sum(int(item.get("elementsCount") or 0) for item in assets),
@@ -708,6 +872,8 @@ def evaluate_requirement_dir(req_dir: Path | str) -> dict[str, Any]:
         claims=inputs["claims"],
         gate_config=load_gate_config(),
         authoring_mode=inputs["authoring_mode"],
+        conflicts=inputs.get("conflicts") or [],
+        clarifications=inputs.get("clarifications") or [],
     )
 
 
