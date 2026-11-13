@@ -63,9 +63,36 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("--title", default="")
         command.add_argument("--input", type=Path)
         if tool == "code":
-            command.add_argument("--repo", required=True)
-            command.add_argument("--base", default="main")
+            command.add_argument(
+                "--repo",
+                required=True,
+                help="本地仓库路径，或 Git URL（URL 会克隆/更新到 ~/.cache/dsh-review 的 blobless 缓存）",
+            )
+            command.add_argument(
+                "--base",
+                default="auto",
+                help="基准分支，默认 auto：按 dev/develop/master/main 探测",
+            )
             command.add_argument("--head", default="HEAD")
+            command.add_argument(
+                "--fetch",
+                action="store_true",
+                default=True,
+                help="分析前同步远端（默认开）",
+            )
+            command.add_argument("--no-fetch", dest="fetch", action="store_false")
+            command.add_argument(
+                "--full",
+                action="store_true",
+                help="强制全量克隆（拿调用链证据）；默认按仓库体积自适应",
+            )
+            command.add_argument("--cache-dir", default=None, help="Git URL 的缓存目录")
+            command.add_argument(
+                "--size-threshold-mb",
+                type=int,
+                default=150,
+                help="blobless 缓存小于该体积时自动升格全量（默认 150MB）",
+            )
         if tool == "ui":
             command.add_argument("--execute", action="store_true")
 
@@ -109,6 +136,10 @@ def main(argv: list[str] | None = None) -> int:
                 "repo": args.repo,
                 "baseBranch": args.base,
                 "changeBranch": args.head,
+                "fetch": args.fetch,
+                "full": args.full,
+                "cacheDir": args.cache_dir,
+                "sizeThresholdMb": args.size_threshold_mb,
             }
         )
     if args.command == "automate-ui":

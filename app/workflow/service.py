@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from app.assets.models import Asset
 from app.assets.store import RequirementStore
 from app.code_review.analyzer import collect_impact_evidence
+from app.code_review.repo_prepare import prepare_repo, resolve_base, resolve_commits, resolve_head
 from app.testcase_generation.generator import generate_cases
 from app.completeness_review.analyzer import collect_evidence
 from app.ui_automation.compiler.compile import compile_testcase
@@ -506,13 +507,41 @@ class UnifiedWorkflowService:
         title = str(request.inputs.get("title") or "code-review")
         data = dict(request.inputs.get("asset") or {})
         supplied_asset = bool(data)
-        repo = Path(str(request.inputs.get("repo") or ""))
-        base_branch = str(request.inputs.get("baseBranch") or data.get("baseBranch") or "main")
-        change_branch = str(
+        prepared = prepare_repo(
+            str(request.inputs.get("repo") or ""),
+            fetch=bool(request.inputs.get("fetch", True)),
+            full=bool(request.inputs.get("full", False)),
+            cache_dir=request.inputs.get("cacheDir"),
+            size_threshold_mb=int(request.inputs.get("sizeThresholdMb") or 150),
+        )
+        prep_meta = prepared.get("meta") or {}
+        prep_warnings = list(prep_meta.get("warnings") or [])
+        repo = Path(str(prepared.get("path") or ""))
+        base_requested = str(
+            request.inputs.get("baseBranch") or data.get("baseBranch") or "auto"
+        )
+        base_warnings: list[str] = []
+        try:
+            base_branch, base_warnings = resolve_base(repo, base_requested)
+        except ValueError as exc:
+            base_branch = base_requested
+            base_warnings.append(str(exc))
+        head_requested = str(
             request.inputs.get("changeBranch") or data.get("changeBranch") or "HEAD"
         )
+        try:
+            change_branch, head_warnings = resolve_head(repo, head_requested)
+        except ValueError as exc:
+            change_branch = head_requested
+            head_warnings = [str(exc)]
+        base_warnings.extend(head_warnings)
+        commits = resolve_commits(repo, base_branch, change_branch)
         data.setdefault("baseBranch", base_branch)
-        data.setdefault("changeBranch", change_branch)
+        data.setdefault("changeBranch", head_requested)
+        data["baseRef"] = base_branch
+        data["changeRef"] = change_branch
+        data.update({key: value for key, value in prep_meta.items() if key != "warnings"})
+        data.update(commits)
         if not supplied_asset:
             evidence = collect_impact_evidence(
                 repo,
@@ -527,7 +556,7 @@ class UnifiedWorkflowService:
                     "risks": [],
                     "testSuggestions": [],
                     "verification": evidence["verification"],
-                    "analysisWarnings": evidence["warnings"],
+                    "analysisWarnings": prep_warnings + base_warnings + evidence["warnings"],
                     "summary": "",
                     "analysisStatus": "draft",
                     "pendingAgent": [
