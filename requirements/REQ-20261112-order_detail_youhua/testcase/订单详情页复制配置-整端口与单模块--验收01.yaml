@@ -1,0 +1,49 @@
+id: asset-tc-req-20261112-order-detail-youhua-detail-copy-001
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-detail-copy
+title: 订单详情页复制配置（整端口与单模块）-验收01
+scenarioType: functional
+priority: P1
+expectedResult: 复制配置弹窗必须同时提供整端口与单模块两种粒度，目标端口与目标计划均为多选
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单详情页配置页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 复制配置
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 当前端口
+- kind: visible
+  locator:
+    kind: text
+    text: 需要覆盖的端口
+- kind: visible
+  locator:
+    kind: text
+    text: 需要覆盖的计划
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 0
+acceptanceText: 复制配置必须同时支持复制整个端口的配置与复制单个模块的配置两种粒度
+acceptanceRefs:
+- C-456
+- C-221
+sourceClaimIds:
+- C-456
+- C-221
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 复制配置提供整端口与单模块两种粒度
+confidence: confirmed

@@ -1,0 +1,62 @@
+id: asset-tc-req-20261112-order-detail-youhua-marketing-ad-003
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-marketing-ad
+title: 营销建议与广告图配置-验收03
+scenarioType: functional
+priority: P0
+expectedResult: 营销建议必须编辑页入口开关与条目内部开关同时开启、且后端判定满足条件时才展示（假设口径，待产品确认）
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 营销建议编辑页已加载
+- step: 2
+  action: toggle
+  target:
+    kind: nl
+    description: 营销建议编辑页入口开关，置为开启
+- step: 3
+  action: toggle
+  target:
+    kind: nl
+    description: 起租日前引导续租条目的内部开关，置为开启
+- step: 4
+  action: click
+  target:
+    kind: text
+    text: 保存
+- step: 5
+  action: wait
+  target:
+    kind: nl
+    description: C 端订单详情页已加载
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 起租日前专享续租券
+- kind: exists
+  locator:
+    kind: nl
+    description: 仅有入口开关与条目开关同时开启且满足条件时条目才展示
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」，营销建议已配置起租日前引导续租条目且满足展示条件
+- 营销建议已配置起租日前引导续租条目，后端判定满足展示条件（假设口径）
+acceptanceIndex: 2
+acceptanceText: 营销建议的编辑页入口开关与条目内部开关同时开启且满足条件时才展示，内部开关关闭时不展示
+acceptanceRefs:
+- C-394
+sourceClaimIds:
+- C-394
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+- 本用例依赖未确认口径（CLR-008），产品确认后需复核预期。
+caseGoal: 两层开关同时开启才展示营销建议
+confidence: pending_confirmation
+pendingClarificationIds:
+- CLR-008

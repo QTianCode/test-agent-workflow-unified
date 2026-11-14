@@ -1,0 +1,5861 @@
+baseBranch: origin/develop
+changeBranch: refs/review/admin_vue
+diffEvidence:
+- file: src/pages-stage/operations/strategy-management/page-configuration/components/advertisement-image/config.ts
+  added:
+  - '    originProps: {},'
+  removed:
+  - '      labelCol: { span: 3 },'
+  - '      wrapperCol: { span: 20 },'
+  - '      labelAlign: ''right'','
+  - '    originProps: {'
+  - '      labelCol: { span: 3 },'
+  - '      wrapperCol: { span: 20 },'
+  - '      labelAlign: ''right'','
+  - '    },'
+  - '      labelCol: { span: 3 },'
+  - '      wrapperCol: { span: 20 },'
+  - '      labelAlign: ''right'','
+  - '      labelCol: { span: 3 },'
+  - '      wrapperCol: { span: 20 },'
+  - '      labelAlign: ''right'','
+  - '      labelCol: { span: 3 },'
+  - '      wrapperCol: { span: 20 },'
+  - '      labelAlign: ''right'','
+  - '      labelCol: { span: 3 },'
+  - '      wrapperCol: { span: 20 },'
+  - '      labelAlign: ''right'','
+  changedSymbols:
+  - symbol: validator
+    changedLines: 1
+    span:
+    - 13
+    - 95
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/components/advertisement-image/index.vue
+  added:
+  - '  submit: {'
+  - '    type: Function as PropType<(...args: any[]) => any>,'
+  - '    default: undefined,'
+  - '  },'
+  - '  const submitApi = props.submit ?? updateAdvertisementApi;'
+  - '  await submitApi({'
+  - '  const advertisement = props.rowInfo?.advertisement || {};'
+  - '  formState.title = props.drawerInfo.moduleName;'
+  - '  formState.cover = advertisement.cover || '''';'
+  - '  formState.type = advertisement.type ?? -1;'
+  - '  formState.path = advertisement.path || '''';'
+  - '  formState.link = advertisement.link || '''';'
+  - '  formState.appId = advertisement.appId || '''';'
+  - '  formState.extraData = advertisement.extraData || '''';'
+  removed:
+  - '  await updateAdvertisementApi({'
+  - '  formState.title= props.drawerInfo.moduleName,'
+  - '  formState.cover= props.rowInfo.advertisement.cover || '''','
+  - '  formState.type= props.rowInfo.advertisement.type || -1,'
+  - '  formState.path= props.rowInfo.advertisement.path || '''','
+  - '  formState.link= props.rowInfo.advertisement.link || '''','
+  - '  formState.appId= props.rowInfo.advertisement.appId || '''','
+  - '  formState.extraData= props.rowInfo.advertisement.extraData || '''''
+  changedSymbols:
+  - symbol: onSubmit
+    changedLines: 2
+    span:
+    - 54
+    - 69
+  - symbol: initFormData
+    changedLines: 8
+    span:
+    - 70
+    - 80
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/components/edit-plan/index.vue
+  added:
+  - import SSCStateInformation from '../../submitted-successful-configuration/components/state-information/index.vue';
+  - '      currentComponent.value = SSCStateInformation;'
+  removed:
+  - import ODPCStateInformation from '../../order-detail-page-configuration/components/state-information/index.vue';
+  - '      currentComponent.value = ODPCStateInformation;'
+  changedSymbols:
+  - symbol: switch
+    changedLines: 1
+    span:
+    - 241
+    - 265
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/components/port-configuration/index.vue
+  added:
+  - '    ...(pageTypeNumber === 2 ? { page_type: 2, plan_version: 2 } : {}),'
+  - '    ...(pageTypeNumber === 2 ? { plan_version: 2 } : {}),'
+  - '  routeParams.planType = params.record.plan_type;'
+  removed:
+  - '  if (pageTypeNumber === 1) {'
+  - '    routeParams.planType = params.record.plan_type;'
+  - '  }'
+  changedSymbols:
+  - symbol: getPlanListData
+    changedLines: 1
+    span:
+    - 103
+    - 117
+  - symbol: handleAddBusiness
+    changedLines: 1
+    span:
+    - 118
+    - 131
+  - symbol: viewPlan
+    changedLines: 1
+    span:
+    - 132
+    - 144
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/components/business-editor/config.ts
+  added:
+  - import type { FormGroupItem } from 'rrz-web-design';
+  - ''
+  - import { TODO_PRIORITY_OPTIONS, type TodoTypeOption } from '../../config';
+  - ''
+  - export const AUTO_MAIN_TEXT_TODO_TYPES = new Set([1, 2, 3, 4, 8, 10]);
+  - ''
+  - 'export const isAutoMainTextTodoType = (todoType: unknown) => AUTO_MAIN_TEXT_TODO_TYPES.has(Number(todoType));'
+  - ''
+  - type TodoTypeChangeHandler = (
+  - '  value: unknown,'
+  - '  setForm: (key: string, value: unknown) => void,'
+  - ) => void;
+  - ''
+  - 'export const createFormGroup = (onTodoTypeChange?: TodoTypeChangeHandler): FormGroupItem[]
+    => ['
+  - '  {'
+  - '    key: ''todo_type'','
+  - '    label: ''待办项'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelCol: { span: 5 },'
+  - '      wrapperCol: { span: 19 },'
+  - '      labelAlign: ''left'','
+  - '      rules: ['
+  - '        {'
+  - '          required: true,'
+  - '          message: ''请选择待办项！'','
+  - '        },'
+  - '      ],'
+  - '    },'
+  - '    setOption: (_, [todoTypeList, originalList, editInfo]) => {'
+  - '      const options = (todoTypeList as TodoTypeOption[]).map(option => ({ ...option
+    }));'
+  - '      const editTodoType = Number(editInfo?.todo_type);'
+  - '      if (editTodoType && !options.some(option => Number(option.value) === editTodoType))
+    {'
+  - '        options.unshift({'
+  - '          label: String(editInfo?.todo_type_name || ''当前待办项''),'
+  - '          value: editTodoType,'
+  - '        });'
+  - '      }'
+  - '      const addedTypes = new Set((originalList || []).map((item: any) => Number(item.todo_type)));'
+  - '      return options.map(option => ({'
+  - '        ...option,'
+  - '        disabled: editTodoType !== Number(option.value) && addedTypes.has(Number(option.value)),'
+  - '      }));'
+  - '    },'
+  - '    elProps: ([, , editInfo]) => ({'
+  - '      allowClear: true,'
+  - '      disabled: Boolean(editInfo?.id),'
+  - '      placeholder: ''请选择'','
+  - '      dropdownClassName: ''custom-select-dropdown'','
+  - '    }),'
+  - '    changeHandler: ({ value, setForm }) => {'
+  - '      onTodoTypeChange?.(value, setForm);'
+  - '    },'
+  - '    everyTimeLoad: false,'
+  - '    mountedLoad: true,'
+  - '  },'
+  - '  {'
+  - '    key: ''priority'','
+  - '    label: ''优先级'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    options: TODO_PRIORITY_OPTIONS,'
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelCol: { span: 5 },'
+  - '      wrapperCol: { span: 19 },'
+  - '      labelAlign: ''left'','
+  - '      rules: ['
+  - '        {'
+  - '          required: true,'
+  - '          message: ''请选择优先级'','
+  - '        },'
+  - '      ],'
+  - '    },'
+  - '    elProps: {'
+  - '      allowClear: true,'
+  - '      placeholder: ''请选择，高/中/低'','
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    key: ''main_text'','
+  - '    label: ''主文案'','
+  - '    fragmentKey: ''renderInput'','
+  - '    originProps: ([selectedTodoType]) => {'
+  - '      const isAuto = isAutoMainTextTodoType(selectedTodoType);'
+  - '      return {'
+  - '        required: !isAuto,'
+  - '        labelCol: { span: 5 },'
+  - '        wrapperCol: { span: 19 },'
+  - '        labelAlign: ''left'','
+  - '        rules: isAuto'
+  - '          ? []'
+  - '          : ['
+  - '              {'
+  - '                required: true,'
+  - '                message: ''请输入主文案'','
+  - '              },'
+  - '            ],'
+  - '      };'
+  - '    },'
+  - '    elProps: ([selectedTodoType]) => {'
+  - '      const isAuto = isAutoMainTextTodoType(selectedTodoType);'
+  - '      return {'
+  - '        disabled: isAuto,'
+  - '        maxlength: 20,'
+  - '        showCount: !isAuto,'
+  - '        placeholder: isAuto ? ''自动获取'' : ''请输入'','
+  - '      };'
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    key: ''sub_text'','
+  - '    label: ''副文案'','
+  - '    fragmentKey: ''renderInput'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelCol: { span: 5 },'
+  - '      wrapperCol: { span: 19 },'
+  - '      labelAlign: ''left'','
+  - '      rules: ['
+  - '        {'
+  - '          required: true,'
+  - '          message: ''请输入副文案'','
+  - '        },'
+  - '      ],'
+  - '    },'
+  - '    elProps: {'
+  - '      maxlength: 20,'
+  - '      showCount: true,'
+  - '      placeholder: ''请输入'','
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    key: ''btn_text'','
+  - '    label: ''按钮文案'','
+  - '    fragmentKey: ''renderInput'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelCol: { span: 5 },'
+  - '      wrapperCol: { span: 19 },'
+  - '      labelAlign: ''left'','
+  - '      rules: ['
+  - '        {'
+  - '          required: true,'
+  - '          message: ''请输入按钮文案'','
+  - '        },'
+  - '      ],'
+  - '    },'
+  - '    elProps: {'
+  - '      maxlength: 5,'
+  - '      showCount: true,'
+  - '      placeholder: ''请输入'','
+  - '    },'
+  - '  },'
+  - '];'
+  removed: []
+  changedSymbols:
+  - symbol: isAutoMainTextTodoType
+    changedLines: 4
+    span:
+    - 7
+    - 10
+  - symbol: setForm
+    changedLines: 3
+    span:
+    - 11
+    - 13
+  - symbol: createFormGroup
+    changedLines: 17
+    span:
+    - 14
+    - 30
+  - symbol: setOption
+    changedLines: 1
+    span:
+    - 31
+    - 31
+  - symbol: options
+    changedLines: 14
+    span:
+    - 32
+    - 45
+  - symbol: elProps
+    changedLines: 6
+    span:
+    - 46
+    - 51
+  - symbol: changeHandler
+    changedLines: 32
+    span:
+    - 52
+    - 83
+  - symbol: originProps
+    changedLines: 17
+    span:
+    - 84
+    - 100
+  - symbol: elProps
+    changedLines: 55
+    span:
+    - 101
+    - 155
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/components/business-editor/index.vue
+  added:
+  - <template>
+  - '  <RModalForm'
+  - '    ref="rModalFormRef"'
+  - '    :form-dependencies="formDependencies"'
+  - '    :form-group="formGroup"'
+  - '    :submit="onSubmit"'
+  - '    :title="modalTitle"'
+  - '  />'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { computed, nextTick, type PropType, ref } from 'vue';
+  - import { message } from 'ant-design-vue';
+  - import type { RModalFormInstance } from 'rrz-web-design';
+  - ''
+  - import {
+  - '  normalizeBusinessGuidePriority,'
+  - '  type RowInfoType,'
+  - '  type TodoTypeOption,'
+  - '} from ''../../config'';'
+  - import { createBusinessGuide, updateBusinessGuide } from '../../service';
+  - import { createFormGroup, isAutoMainTextTodoType } from './config';
+  - ''
+  - const props = defineProps({
+  - '  editInfo: {'
+  - '    type: Object as PropType<RowInfoType | null>,'
+  - '    default: null,'
+  - '  },'
+  - '  moduleId: {'
+  - '    type: Number,'
+  - '    required: true,'
+  - '  },'
+  - '  todoTypeList: {'
+  - '    type: Array as PropType<TodoTypeOption[]>,'
+  - '    default: () => [],'
+  - '  },'
+  - '  originalList: {'
+  - '    type: Array as PropType<RowInfoType[]>,'
+  - '    default: () => [],'
+  - '  },'
+  - '});'
+  - ''
+  - const emit = defineEmits(['submitSuccess']);
+  - const rModalFormRef = ref<RModalFormInstance | null>(null);
+  - const isEditing = computed(() => Boolean(props.editInfo?.id));
+  - 'const modalTitle = computed(() => (isEditing.value ? ''编辑待办项'' : ''添加待办项''));'
+  - const selectedTodoType = ref<number>();
+  - const formGroup = createFormGroup((todoType, setForm) => {
+  - '  selectedTodoType.value = Number(todoType) || undefined;'
+  - '  if (isAutoMainTextTodoType(todoType)) {'
+  - '    setForm(''main_text'', undefined);'
+  - '  }'
+  - '});'
+  - const formDependencies = computed(() => ({
+  - '  todo_type: [props.todoTypeList, props.originalList, props.editInfo],'
+  - '  main_text: [selectedTodoType.value],'
+  - '}));'
+  - ''
+  - 'const onSubmit = async (params: Record<string, any>) => {'
+  - '  const todoType = params.todo_type ?? props.editInfo?.todo_type;'
+  - '  const commonParams = {'
+  - '    priority: normalizeBusinessGuidePriority(params.priority),'
+  - '    main_text: isAutoMainTextTodoType(todoType) ? ''自动获取'' : params.main_text,'
+  - '    sub_text: params.sub_text || '''','
+  - '    btn_text: params.btn_text,'
+  - '  };'
+  - ''
+  - '  if (isEditing.value && props.editInfo) {'
+  - '    await updateBusinessGuide({'
+  - '      id: props.editInfo.id,'
+  - '      ...commonParams,'
+  - '    });'
+  - '    message.success(''更新成功'');'
+  - '  } else {'
+  - '    await createBusinessGuide({'
+  - '      module_id: props.moduleId,'
+  - '      todo_type: Number(params.todo_type),'
+  - '      ...commonParams,'
+  - '    });'
+  - '    message.success(''添加成功'');'
+  - '  }'
+  - ''
+  - '  emit(''submitSuccess'');'
+  - '  rModalFormRef.value?.resetFields();'
+  - '  rModalFormRef.value?.close();'
+  - '};'
+  - ''
+  - const open = () => {
+  - '  const editInfo = props.editInfo;'
+  - '  selectedTodoType.value = Number(editInfo?.todo_type) || undefined;'
+  - '  nextTick(() => {'
+  - '    rModalFormRef.value?.open(({ resetFields, setFieldsValue }) => {'
+  - '      resetFields();'
+  - '      if (!editInfo) {'
+  - '        return;'
+  - '      }'
+  - ''
+  - '      setFieldsValue({'
+  - '        todo_type: editInfo.todo_type,'
+  - '        priority: normalizeBusinessGuidePriority(editInfo.priority),'
+  - '        main_text: editInfo.main_text,'
+  - '        sub_text: editInfo.sub_text,'
+  - '        btn_text: editInfo.btn_text,'
+  - '      });'
+  - '    });'
+  - '  });'
+  - '};'
+  - ''
+  - defineExpose({
+  - '  open,'
+  - '});'
+  - </script>
+  removed: []
+  changedSymbols:
+  - symbol: default
+    changedLines: 4
+    span:
+    - 35
+    - 38
+  - symbol: default
+    changedLines: 20
+    span:
+    - 39
+    - 58
+  - symbol: onSubmit
+    changedLines: 9
+    span:
+    - 59
+    - 67
+  - symbol: if
+    changedLines: 20
+    span:
+    - 68
+    - 87
+  - symbol: open
+    changedLines: 6
+    span:
+    - 88
+    - 93
+  - symbol: if
+    changedLines: 19
+    span:
+    - 94
+    - 112
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/components/business-editor/service.ts
+  added:
+  - export {};
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/config.ts
+  added:
+  - import type { RTableColumnType } from 'rrz-web-design';
+  - ''
+  - export const TODO_PRIORITY_OPTIONS = [
+  - '  { label: ''高'', value: 1 },'
+  - '  { label: ''中'', value: 2 },'
+  - '  { label: ''低'', value: 3 },'
+  - '];'
+  - ''
+  - 'const TODO_PRIORITY_TEXT: Record<number, string> = TODO_PRIORITY_OPTIONS.reduce((result,
+    option) => {'
+  - '  result[option.value] = option.label;'
+  - '  return result;'
+  - '}, {} as Record<number, string>);'
+  - ''
+  - 'export const normalizeBusinessGuidePriority = (priority: unknown) => {'
+  - '  if (priority === ''高'' || priority === ''中'' || priority === ''低'') {'
+  - '    return TODO_PRIORITY_OPTIONS.find(option => option.label === priority)?.value
+    || 3;'
+  - '  }'
+  - '  const value = Number(priority);'
+  - '  return TODO_PRIORITY_OPTIONS.some(option => option.value === value) ? value
+    : 3;'
+  - '};'
+  - ''
+  - 'export const getBusinessGuidePriorityText = (priority: unknown) => {'
+  - '  if (priority === ''高'' || priority === ''中'' || priority === ''低'') {'
+  - '    return priority;'
+  - '  }'
+  - '  return TODO_PRIORITY_TEXT[Number(priority)] || ''-'';'
+  - '};'
+  - ''
+  - 'export const businessGuideColumns: RTableColumnType[] = ['
+  - '  { title: ''排序'', dataIndex: ''sort'', hideInSearch: true, width: 70 },'
+  - '  { title: ''待办项名称'', dataIndex: ''todo_type_name'', hideInSearch: true, width:
+    150 },'
+  - '  {'
+  - '    title: ''优先级'','
+  - '    dataIndex: ''priority'','
+  - '    hideInSearch: true,'
+  - '    width: 90,'
+  - '    customRender: ({ text }) => getBusinessGuidePriorityText(text),'
+  - '  },'
+  - '  { title: ''状态'', dataIndex: ''status'', hideInSearch: true, width: 100 },'
+  - '  { title: ''修改时间'', dataIndex: ''updated_at'', valueType: ''date'', hideInSearch:
+    true, width: 180 },'
+  - '  { title: ''修改人'', dataIndex: ''updated_by_name'', hideInSearch: true, width:
+    150 },'
+  - '  {'
+  - '    title: ''操作'','
+  - '    dataIndex: ''operation'','
+  - '    hideInSearch: true,'
+  - '    width: 120,'
+  - '    fixed: ''right'','
+  - '  },'
+  - '];'
+  - ''
+  - export interface DrawerInfoType {
+  - '  terminalName: string;'
+  - '  planId: number;'
+  - '  planType: number;'
+  - '  moduleId: number;'
+  - '  moduleName: string;'
+  - '  pageType: number;'
+  - '}'
+  - ''
+  - export interface RowInfoType {
+  - '  id: number;'
+  - '  module_id: number;'
+  - '  todo_type: number;'
+  - '  todo_type_name: string;'
+  - '  priority: number;'
+  - '  priority_name?: string;'
+  - '  main_text: string;'
+  - '  sub_text?: string;'
+  - '  btn_text: string;'
+  - '  status: number;'
+  - '  sort: number;'
+  - '  updated_at?: string;'
+  - '  updated_by_name?: string;'
+  - '}'
+  - ''
+  - export interface TodoTypeOption {
+  - '  label: string;'
+  - '  value: number;'
+  - '}'
+  - ''
+  - 'export const normalizeTodoTypeOptions = (list: unknown): TodoTypeOption[] =>
+    {'
+  - '  const source = Array.isArray(list)'
+  - '    ? list'
+  - '    : list && typeof list === ''object'''
+  - '    ? Object.entries(list).map(([key, value]) => ({ key, value }))'
+  - '    : [];'
+  - ''
+  - '  return source'
+  - '    .map(item => {'
+  - '      if (typeof item === ''string'' || typeof item === ''number'') {'
+  - '        const value = Number(item);'
+  - '        return Number.isFinite(value) && value > 0 ? { label: String(item), value
+    } : null;'
+  - '      }'
+  - '      if (!item || typeof item !== ''object'') {'
+  - '        return null;'
+  - '      }'
+  - ''
+  - '      const record = item as Record<string, unknown>;'
+  - '      const value = Number(record.key ?? record.todo_type ?? record.value);'
+  - '      const label = String(record.label ?? record.name ?? record.todo_type_name
+    ?? record.value ?? '''').trim();'
+  - '      return Number.isFinite(value) && value > 0 && label ? { label, value }
+    : null;'
+  - '    })'
+  - '    .filter((item): item is TodoTypeOption => Boolean(item));'
+  - '};'
+  removed: []
+  changedSymbols:
+  - symbol: normalizeBusinessGuidePriority
+    changedLines: 1
+    span:
+    - 14
+    - 14
+  - symbol: if
+    changedLines: 7
+    span:
+    - 15
+    - 21
+  - symbol: getBusinessGuidePriorityText
+    changedLines: 1
+    span:
+    - 22
+    - 22
+  - symbol: if
+    changedLines: 14
+    span:
+    - 23
+    - 36
+  - symbol: customRender
+    changedLines: 44
+    span:
+    - 37
+    - 80
+  - symbol: normalizeTodoTypeOptions
+    changedLines: 9
+    span:
+    - 81
+    - 89
+  - symbol: if
+    changedLines: 4
+    span:
+    - 90
+    - 93
+  - symbol: if
+    changedLines: 11
+    span:
+    - 94
+    - 104
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/index.vue
+  added:
+  - <template>
+  - '  <RDrawerTable'
+  - '    ref="drawerTableRef"'
+  - '    v-model:open="visible"'
+  - '    :api="getBusinessGuideList"'
+  - '    class="business-guidance-container"'
+  - '    :columns="businessGuideColumns"'
+  - '    :table-props="{'
+  - '      search: false,'
+  - '      tableProps: {'
+  - '        scroll: { y: 600 },'
+  - '        pagination: false,'
+  - '      },'
+  - '    }"'
+  - '    title="待办项编辑"'
+  - '    width="50%"'
+  - '  >'
+  - '    <template #extra>'
+  - '      <a-space>'
+  - '        <a-button @click="handleOpenSort"> 修改排序 </a-button>'
+  - '        <a-button :loading="createOpening" type="primary" @click="handleCreateBusinessGuide">
+    添加待办项 </a-button>'
+  - '      </a-space>'
+  - '    </template>'
+  - ''
+  - '    <template #tableBodyCell="{ record, column }">'
+  - '      <template v-if="column.dataIndex === ''status''">'
+  - '        <Switch :checked="Number(record.status) === 1" @change="() => debounceHandleStatusChange(record)"
+    />'
+  - '      </template>'
+  - '      <template v-else-if="column.dataIndex === ''operation''">'
+  - '        <a-space>'
+  - '          <span class="edit-btn" @click="editHandler(record)"> 编辑 </span>'
+  - '          <span class="delete-btn" @click="deleteHandler(record)"> 删除 </span>'
+  - '        </a-space>'
+  - '      </template>'
+  - '    </template>'
+  - '  </RDrawerTable>'
+  - ''
+  - '  <BusinessEditor'
+  - '    ref="businessEditorRef"'
+  - '    :edit-info="editInfo"'
+  - '    :module-id="props.drawerInfo.moduleId"'
+  - '    :original-list="originalList"'
+  - '    :todo-type-list="todoTypeList"'
+  - '    @submit-success="handleSubmitSuccess"'
+  - '  />'
+  - ''
+  - '  <RModal v-model:open="openSort" title="排序" :width="720" @cancel="handleSortCancel"
+    @ok="handleSortOk">'
+  - '    <div class="sort-groups">'
+  - '      <section v-for="group in sortGroups" :key="group.value" class="sort-group">'
+  - '        <div class="sort-group__title">'
+  - '          {{ group.label }}'
+  - '        </div>'
+  - '        <vue-draggable-next'
+  - '          v-model="group.list"'
+  - '          class="draggable-list"'
+  - '          :group="''business-guide-'' + group.value"'
+  - '          @end="syncSortIds"'
+  - '        >'
+  - '          <div v-for="item in group.list" :key="item.id" class="draggable-item">'
+  - '            {{ item.todo_type_name }}'
+  - '          </div>'
+  - '          <div v-if="!group.list.length" class="draggable-empty">暂无待办项</div>'
+  - '        </vue-draggable-next>'
+  - '      </section>'
+  - '    </div>'
+  - '  </RModal>'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { nextTick, type PropType, ref } from 'vue';
+  - import { VueDraggableNext } from 'vue-draggable-next';
+  - import { message, Switch } from 'ant-design-vue';
+  - import { debounce } from 'lodash-es';
+  - import type { RDrawerTableInstance } from 'rrz-web-design';
+  - ''
+  - import BusinessEditor from './components/business-editor/index.vue';
+  - import {
+  - '  businessGuideColumns,'
+  - '  type DrawerInfoType,'
+  - '  normalizeBusinessGuidePriority,'
+  - '  normalizeTodoTypeOptions,'
+  - '  type RowInfoType,'
+  - '  TODO_PRIORITY_OPTIONS,'
+  - '  type TodoTypeOption,'
+  - '} from ''./config'';'
+  - import {
+  - '  deleteBusinessGuide,'
+  - '  dragSortApi,'
+  - '  getBusinessGuideListApi,'
+  - '  updateBusinessGuideStatusApi,'
+  - '} from ''./service'';'
+  - ''
+  - interface SortGroup {
+  - '  label: string;'
+  - '  value: number;'
+  - '  key: ''high_ids'' | ''medium_ids'' | ''low_ids'';'
+  - '  list: RowInfoType[];'
+  - '}'
+  - ''
+  - const props = defineProps({
+  - '  drawerInfo: {'
+  - '    type: Object as PropType<DrawerInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '  rowInfo: {'
+  - '    type: Object as PropType<RowInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '  configDictData: {'
+  - '    type: Object as PropType<Record<string, any>>,'
+  - '    required: false,'
+  - '    default: () => ({}),'
+  - '  },'
+  - '});'
+  - ''
+  - const originalList = ref<RowInfoType[]>([]);
+  - const todoTypeList = ref<TodoTypeOption[]>([]);
+  - const drawerTableRef = ref<RDrawerTableInstance | null>(null);
+  - ''
+  - const loadBusinessGuideList = async () => {
+  - '  const res = await getBusinessGuideListApi({'
+  - '    module_id: props.drawerInfo.moduleId,'
+  - '  });'
+  - '  const list = Array.isArray(res?.data) ? res.data : [];'
+  - '  const existingTodoTypes = new Set('
+  - '    list.map((item: RowInfoType) => Number(item.todo_type)).filter(Boolean),'
+  - '  );'
+  - '  originalList.value = list.map((item: RowInfoType) => ({ ...item }));'
+  - '  // 下拉数据来自 meta.todo_types，并过滤掉表格中已存在的待办项。'
+  - '  todoTypeList.value = normalizeTodoTypeOptions(res?.meta?.todo_types).filter('
+  - '    option => !existingTodoTypes.has(Number(option.value)),'
+  - '  );'
+  - '  return { list, res };'
+  - '};'
+  - ''
+  - const getBusinessGuideList = async () => {
+  - '  const { list, res } = await loadBusinessGuideList();'
+  - '  return { ...res, data: list };'
+  - '};'
+  - ''
+  - const openSort = ref(false);
+  - const sortGroups = ref<SortGroup[]>([]);
+  - const syncSortIds = () => {
+  - '  // 排序数据直接保存在分组 list 中，提交时再按优先级字段组装。'
+  - '};'
+  - ''
+  - const handleOpenSort = () => {
+  - '  const groups: SortGroup[] = TODO_PRIORITY_OPTIONS.map(option => ({'
+  - '    label: option.label,'
+  - '    value: option.value,'
+  - '    key: option.value === 1 ? ''high_ids'' : option.value === 2 ? ''medium_ids''
+    : ''low_ids'','
+  - '    list: [],'
+  - '  }));'
+  - '  const groupMap = new Map(groups.map(group => [group.value, group]));'
+  - '  originalList.value.forEach(item => {'
+  - '    const priority = normalizeBusinessGuidePriority(item.priority);'
+  - '    groupMap.get(priority)?.list.push({ ...item });'
+  - '  });'
+  - '  sortGroups.value = groups;'
+  - '  openSort.value = true;'
+  - '};'
+  - ''
+  - const handleSortOk = async () => {
+  - '  const params: {'
+  - '    module_id: number;'
+  - '    high_ids?: number[];'
+  - '    medium_ids?: number[];'
+  - '    low_ids?: number[];'
+  - '  } = {'
+  - '    module_id: props.drawerInfo.moduleId,'
+  - '  };'
+  - '  sortGroups.value.forEach(group => {'
+  - '    const ids = group.list.map(item => Number(item.id)).filter(Boolean);'
+  - '    if (ids.length) {'
+  - '      params[group.key] = ids;'
+  - '    }'
+  - '  });'
+  - '  if (!params.high_ids && !params.medium_ids && !params.low_ids) {'
+  - '    message.warn(''暂无待办项'');'
+  - '    return;'
+  - '  }'
+  - '  await dragSortApi(params);'
+  - '  drawerTableRef.value?.getTableList();'
+  - '  message.success(''排序成功'');'
+  - '  sortGroups.value = [];'
+  - '  openSort.value = false;'
+  - '};'
+  - ''
+  - const handleSortCancel = () => {
+  - '  sortGroups.value = [];'
+  - '  openSort.value = false;'
+  - '};'
+  - ''
+  - 'const debounceHandleStatusChange = debounce(async (record: RowInfoType) => {'
+  - '  await updateBusinessGuideStatusApi({'
+  - '    id: record.id,'
+  - '    status: Number(record.status) === 1 ? 2 : 1,'
+  - '  });'
+  - '  drawerTableRef.value?.getTableList();'
+  - '  message.success(Number(record.status) === 1 ? ''禁用成功'' : ''启用成功'');'
+  - '}, 500);'
+  - ''
+  - const businessEditorRef = ref<InstanceType<typeof BusinessEditor> | null>(null);
+  - const editInfo = ref<RowInfoType | null>(null);
+  - const createOpening = ref(false);
+  - const handleCreateBusinessGuide = async () => {
+  - '  editInfo.value = null;'
+  - '  createOpening.value = true;'
+  - '  try {'
+  - '    // 打开前重拉一次，确保 todo_types 是最新且只包含尚未添加的类型。'
+  - '    await getBusinessGuideList();'
+  - '    if (!todoTypeList.value.length) {'
+  - '      message.warn(''暂无可添加的待办项'');'
+  - '      return;'
+  - '    }'
+  - '    await nextTick();'
+  - '    businessEditorRef.value?.open();'
+  - '  } finally {'
+  - '    createOpening.value = false;'
+  - '  }'
+  - '};'
+  - 'const editHandler = (record: RowInfoType) => {'
+  - '  editInfo.value = record;'
+  - '  nextTick(() => businessEditorRef.value?.open());'
+  - '};'
+  - ''
+  - 'const deleteHandler = async (record: RowInfoType) => {'
+  - '  await deleteBusinessGuide({ id: record.id });'
+  - '  message.success(''删除成功'');'
+  - '  drawerTableRef.value?.getTableList();'
+  - '};'
+  - const handleSubmitSuccess = () => {
+  - '  drawerTableRef.value?.getTableList();'
+  - '};'
+  - ''
+  - const visible = ref(false);
+  - const open = () => {
+  - '  visible.value = true;'
+  - '};'
+  - defineExpose({
+  - '  open,'
+  - '});'
+  - </script>
+  - ''
+  - <style scoped>
+  - .edit-btn {
+  - '  color: #1890ff;'
+  - '  cursor: pointer;'
+  - '}'
+  - .delete-btn {
+  - '  color: #f5222d;'
+  - '  cursor: pointer;'
+  - '}'
+  - .sort-groups {
+  - '  display: flex;'
+  - '  gap: 16px;'
+  - '  align-items: flex-start;'
+  - '}'
+  - .sort-group {
+  - '  flex: 1;'
+  - '  min-width: 0;'
+  - '  padding: 12px;'
+  - '  background: rgba(6, 21, 51, 0.04);'
+  - '  border-radius: 4px;'
+  - '}'
+  - .sort-group__title {
+  - '  margin-bottom: 12px;'
+  - '  color: rgba(6, 21, 51, 0.85);'
+  - '  font-weight: 500;'
+  - '  font-size: 16px;'
+  - '}'
+  - .draggable-list {
+  - '  min-height: 240px;'
+  - '  cursor: move;'
+  - '}'
+  - .draggable-item {
+  - '  margin-bottom: 8px;'
+  - '  padding: 8px 16px;'
+  - '  background: #fff;'
+  - '  border-radius: 4px;'
+  - '}'
+  - .draggable-empty {
+  - '  padding: 32px 0;'
+  - '  color: rgba(6, 21, 51, 0.45);'
+  - '  text-align: center;'
+  - '}'
+  - </style>
+  removed: []
+  changedSymbols:
+  - symbol: default
+    changedLines: 8
+    span:
+    - 112
+    - 119
+  - symbol: loadBusinessGuideList
+    changedLines: 16
+    span:
+    - 120
+    - 135
+  - symbol: getBusinessGuideList
+    changedLines: 7
+    span:
+    - 136
+    - 142
+  - symbol: syncSortIds
+    changedLines: 4
+    span:
+    - 143
+    - 146
+  - symbol: handleOpenSort
+    changedLines: 16
+    span:
+    - 147
+    - 162
+  - symbol: handleSortOk
+    changedLines: 11
+    span:
+    - 163
+    - 173
+  - symbol: if
+    changedLines: 4
+    span:
+    - 174
+    - 177
+  - symbol: if
+    changedLines: 11
+    span:
+    - 178
+    - 188
+  - symbol: handleSortCancel
+    changedLines: 17
+    span:
+    - 189
+    - 205
+  - symbol: handleCreateBusinessGuide
+    changedLines: 6
+    span:
+    - 206
+    - 211
+  - symbol: if
+    changedLines: 10
+    span:
+    - 212
+    - 221
+  - symbol: editHandler
+    changedLines: 5
+    span:
+    - 222
+    - 226
+  - symbol: deleteHandler
+    changedLines: 5
+    span:
+    - 227
+    - 231
+  - symbol: handleSubmitSuccess
+    changedLines: 5
+    span:
+    - 232
+    - 236
+  - symbol: open
+    changedLines: 51
+    span:
+    - 237
+    - 287
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/service.ts
+  added:
+  - import { GET, POST } from '@/services/api';
+  - ''
+  - // 订单配置区域模块待办项列表
+  - 'export function getBusinessGuideListApi(params: { module_id: number }) {'
+  - '  return GET(''/order/OrderConfigRegionModuleTodo/query'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 新增待办项
+  - 'export function createBusinessGuide(params: {'
+  - '  module_id: number;'
+  - '  todo_type: number;'
+  - '  priority: number;'
+  - '  main_text: string;'
+  - '  sub_text?: string;'
+  - '  btn_text: string;'
+  - '}) {'
+  - '  return POST(''/order/OrderConfigRegionModuleTodo/create'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 编辑待办项
+  - 'export function updateBusinessGuide(params: {'
+  - '  id: number;'
+  - '  priority: number;'
+  - '  main_text: string;'
+  - '  sub_text?: string;'
+  - '  btn_text: string;'
+  - '}) {'
+  - '  return POST(''/order/OrderConfigRegionModuleTodo/update'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 删除待办项
+  - 'export function deleteBusinessGuide(params: { id: number }) {'
+  - '  return POST(''/order/OrderConfigRegionModuleTodo/delete'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 待办项按优先级分组排序
+  - 'export function dragSortApi(params: {'
+  - '  module_id: number;'
+  - '  high_ids?: number[];'
+  - '  medium_ids?: number[];'
+  - '  low_ids?: number[];'
+  - '}) {'
+  - '  return POST(''/order/OrderConfigRegionModuleTodo/updateSort'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 更新待办项状态
+  - 'export function updateBusinessGuideStatusApi(params: { id: number; status: number
+    }) {'
+  - '  return POST(''/order/OrderConfigRegionModuleTodo/updateStatus'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getBusinessGuideListApi
+    changedLines: 7
+    span:
+    - 4
+    - 10
+  - symbol: createBusinessGuide
+    changedLines: 14
+    span:
+    - 11
+    - 24
+  - symbol: updateBusinessGuide
+    changedLines: 13
+    span:
+    - 25
+    - 37
+  - symbol: deleteBusinessGuide
+    changedLines: 7
+    span:
+    - 38
+    - 44
+  - symbol: dragSortApi
+    changedLines: 12
+    span:
+    - 45
+    - 56
+  - symbol: updateBusinessGuideStatusApi
+    changedLines: 5
+    span:
+    - 57
+    - 61
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/config.ts
+  added:
+  - import { message } from 'ant-design-vue';
+  - import type { FormGroupItem, RTableColumnType } from 'rrz-web-design';
+  - import { RButtonType } from 'rrz-web-design';
+  - ''
+  - import { getPlanListApi, getTerminalListApi } from './service';
+  - ''
+  - 'const normalizeModuleKey = (record: Record<string, any>) =>'
+  - '  String(record?.key ?? record?.module_key ?? record?.moduleKey ?? '''')'
+  - '    .trim()'
+  - '    .toLowerCase()'
+  - '    .replace(/[-_\s]/g, '''');'
+  - ''
+  - 'export const isAdvertisementModule = (record: Record<string, any>) => {'
+  - '  const moduleKey = normalizeModuleKey(record);'
+  - '  return moduleKey.includes(''advertisement'') || moduleKey === ''ad'' || String(record?.name
+    ?? '''').includes(''广告'');'
+  - '};'
+  - ''
+  - 'export const isEditableModule = (record: Record<string, any>) =>'
+  - '  [1, 2, 3, 4, 5].includes(Number(record.module_type)) || isAdvertisementModule(record);'
+  - ''
+  - 'export const columns: RTableColumnType[] = ['
+  - '  {'
+  - '    title: ''排序'','
+  - '    dataIndex: ''sort'','
+  - '    width: 150,'
+  - '  },'
+  - '  {'
+  - '    title: ''模块类型'','
+  - '    dataIndex: ''name'','
+  - '    width: 180,'
+  - '  },'
+  - '  {'
+  - '    title: ''状态'','
+  - '    dataIndex: ''status'','
+  - '    width: 100,'
+  - '  },'
+  - '  {'
+  - '    title: ''修改时间'','
+  - '    dataIndex: ''updated_at'','
+  - '    width: 180,'
+  - '    valueType: ''date'','
+  - '  },'
+  - '  {'
+  - '    title: ''修改人'','
+  - '    dataIndex: ''updated_by_name'','
+  - '    width: 150,'
+  - '  },'
+  - '  {'
+  - '    title: ''操作'','
+  - '    dataIndex: ''operation'','
+  - '    width: 220,'
+  - '    fixed: ''right'','
+  - '    btnGroup: ['
+  - '      {'
+  - '        name: ''编辑'','
+  - '        key: ''edit'','
+  - '        type: RButtonType.Primary,'
+  - '        display: record => isEditableModule(record),'
+  - '      },'
+  - '      {'
+  - '        name: ''复制配置'','
+  - '        key: ''copy'','
+  - '        // 与编辑按钮保持一致：不可编辑的模块不展示复制配置'
+  - '        display: record => isEditableModule(record) && Number(record.region_type)
+    !== 3,'
+  - '      },'
+  - '      {'
+  - '        name: ''删除'','
+  - '        key: ''delete'','
+  - '        type: RButtonType.Danger,'
+  - '        display: record => Number(record.region_type) === 2,'
+  - '        popconfirm: { title: ''删除后该模块将不展示，是否继续？'' },'
+  - '      },'
+  - '    ],'
+  - '  },'
+  - '];'
+  - ''
+  - 'export const createCopyModuleFormConfig = (pageTypeNumber: number): FormGroupItem[]
+    => ['
+  - '  {'
+  - '    key: ''terminal_name'','
+  - '    label: ''当前端口'','
+  - '    fragmentKey: ''renderInput'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '    },'
+  - '    elProps: {'
+  - '      disabled: true,'
+  - '      placeholder: ''请选择'','
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    key: ''target_terminal_ids'','
+  - '    label: ''需要覆盖的端口'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '    },'
+  - '    elProps: {'
+  - '      allowClear: true,'
+  - '      mode: ''multiple'','
+  - '      maxTagCount: ''responsive'','
+  - '      placeholder: ''请选择，多选'','
+  - '      dropdownClassName: ''custom-select-dropdown'','
+  - '    },'
+  - '    setOption: async () => {'
+  - '      const res = await getTerminalListApi({'
+  - '        page_type: pageTypeNumber,'
+  - '        plan_version: 2,'
+  - '      });'
+  - '      return (res.data || []).map((item: Record<string, any>) => ({'
+  - '        label: item.name,'
+  - '        value: item.id,'
+  - '      }));'
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    key: ''target_plan_types'','
+  - '    label: ''需要覆盖的计划'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '    },'
+  - '    elProps: {'
+  - '      allowClear: true,'
+  - '      mode: ''multiple'','
+  - '      maxTagCount: ''responsive'','
+  - '      placeholder: ''请选择，多选'','
+  - '      dropdownClassName: ''custom-select-dropdown'','
+  - '    },'
+  - '    setOption: async formState => {'
+  - '      const terminalIds = (formState.target_terminal_ids as number[]) || [];'
+  - '      if (!terminalIds.length) {'
+  - '        message.warn(''请先选择需要覆盖的端口'');'
+  - '        return [];'
+  - '      }'
+  - ''
+  - '      const planList = await Promise.all('
+  - '        terminalIds.map(terminalId =>'
+  - '          getPlanListApi({'
+  - '            terminal_id: Number(terminalId),'
+  - '            page_type: pageTypeNumber,'
+  - '            plan_version: 2,'
+  - '          }),'
+  - '        ),'
+  - '      );'
+  - '      const planDataList = planList.map(item => getPlanList(item));'
+  - '      const commonPlanTypes = planDataList.reduce((types, planData) => {'
+  - '        const currentPlanTypes = new Set(planData.map((plan: Record<string, any>)
+    => Number(plan.plan_type)));'
+  - '        return types === null'
+  - '          ? currentPlanTypes'
+  - '          : new Set([...types].filter(planType => currentPlanTypes.has(planType)));'
+  - '      }, null as Set<number> | null);'
+  - ''
+  - '      const planOptions = planDataList'
+  - '        .flatMap(planData => planData)'
+  - '        .filter(plan => commonPlanTypes?.has(Number(plan.plan_type)))'
+  - '        .reduce((options, plan) => {'
+  - '          const planType = Number(plan.plan_type);'
+  - '          if (!options.has(planType)) {'
+  - '            options.set(planType, {'
+  - '              label: plan.plan_name,'
+  - '              value: planType,'
+  - '            });'
+  - '          }'
+  - '          return options;'
+  - '        }, new Map<number, { label: string; value: number }>())'
+  - '        .values();'
+  - ''
+  - '      return Array.from(planOptions);'
+  - '    },'
+  - '    everyTimeLoad: true,'
+  - '  },'
+  - '];'
+  - ''
+  - 'export const createModuleFormConfig: FormGroupItem[] = ['
+  - '  {'
+  - '    key: ''module_type'','
+  - '    label: ''模块类型'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '    },'
+  - '    elProps: {'
+  - '      allowClear: true,'
+  - '      placeholder: ''请选择'','
+  - '      dropdownClassName: ''custom-select-dropdown'','
+  - '    },'
+  - '    setOption: (_, [moduleTypeOptions]) => moduleTypeOptions || [],'
+  - '    everyTimeLoad: true,'
+  - '  },'
+  - '];'
+  - ''
+  - 'export const getPlanList = (response: any) => {'
+  - '  if (Array.isArray(response?.data)) {'
+  - '    return response.data;'
+  - '  }'
+  - '  if (Array.isArray(response?.data?.data)) {'
+  - '    return response.data.data;'
+  - '  }'
+  - '  if (Array.isArray(response?.data?.list)) {'
+  - '    return response.data.list;'
+  - '  }'
+  - '  if (response?.data?.data && typeof response.data.data === ''object'') {'
+  - '    return [response.data.data];'
+  - '  }'
+  - '  if (response?.data && typeof response.data === ''object'' && Number(response.data.id))
+    {'
+  - '    return [response.data];'
+  - '  }'
+  - '  return [];'
+  - '};'
+  removed: []
+  changedSymbols:
+  - symbol: normalizeModuleKey
+    changedLines: 6
+    span:
+    - 7
+    - 12
+  - symbol: isAdvertisementModule
+    changedLines: 5
+    span:
+    - 13
+    - 17
+  - symbol: isEditableModule
+    changedLines: 59
+    span:
+    - 18
+    - 76
+  - symbol: createCopyModuleFormConfig
+    changedLines: 27
+    span:
+    - 77
+    - 103
+  - symbol: setOption
+    changedLines: 26
+    span:
+    - 104
+    - 129
+  - symbol: terminalIds
+    changedLines: 1
+    span:
+    - 130
+    - 130
+  - symbol: if
+    changedLines: 56
+    span:
+    - 131
+    - 186
+  - symbol: setOption
+    changedLines: 5
+    span:
+    - 187
+    - 191
+  - symbol: getPlanList
+    changedLines: 10
+    span:
+    - 192
+    - 201
+  - symbol: if
+    changedLines: 8
+    span:
+    - 202
+    - 209
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/data.d.ts
+  added:
+  - /**
+  - ' * @description 区域模块类型，对应新版订单详情页配置 module_type'
+  - ' */'
+  - export enum EModuleEnum {
+  - '  STATUS_INFO = 1,'
+  - '  PROCESS_GUIDANCE = 2,'
+  - '  SERVICE_GUARANTEE = 3,'
+  - '  BUSINESS_GUIDANCE = 4,'
+  - '  MARKETING_SUGGESTION = 5,'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/index.vue
+  added:
+  - <template>
+  - '  <RAdminLayout :title="`${terminalName}-${planName}`">'
+  - '    <template #title-prefix>'
+  - '      <ArrowLeftOutlined'
+  - '        class="title-icon"'
+  - '        @click="handleBack"'
+  - '      />'
+  - '    </template>'
+  - '    <template #actions>'
+  - '      <a-space>'
+  - '        <a-button'
+  - '          :disabled="activeRegion !== ''2''"'
+  - '          type="primary"'
+  - '          @click="handleAddModule"'
+  - '        >'
+  - '          添加模块'
+  - '        </a-button>'
+  - '        <a-button'
+  - '          type="primary"'
+  - '          @click="handleOpenSort"'
+  - '        >'
+  - '          修改排序'
+  - '        </a-button>'
+  - '      </a-space>'
+  - '    </template>'
+  - '    <a-tabs'
+  - '      v-model:active-key="activeRegion"'
+  - '      class="region-tabs"'
+  - '    >'
+  - '      <a-tab-pane'
+  - '        v-for="region in regionTabs"'
+  - '        :key="region.key"'
+  - '        :tab="region.label"'
+  - '      />'
+  - '    </a-tabs>'
+  - ''
+  - '    <RTable'
+  - '      ref="rTableRef"'
+  - '      :api="getModuleList"'
+  - '      :columns="tableColumns"'
+  - '      :group-handler="groupHandler"'
+  - '      :search="false"'
+  - '      :table-props="{ pagination: false, scroll: { y: 600 } }"'
+  - '    >'
+  - '      <template #tableBodyCell="{ column, record }">'
+  - '        <template v-if="column.dataIndex === ''status''">'
+  - '          <a-switch'
+  - '            :checked="Number(record.status) === 1"'
+  - '            :disabled="activeRegion !== ''2'' || Number(record.region_type) !==
+    2"'
+  - '            :loading="updatingModuleStatusId === Number(record.id)"'
+  - '            @change="checked => handleModuleStatusChange(record, checked)"'
+  - '          />'
+  - '        </template>'
+  - '      </template>'
+  - '    </RTable>'
+  - ''
+  - '    <RModal'
+  - '      v-model:open="createOpen"'
+  - '      :confirm-loading="createSubmitting"'
+  - '      title="添加模块"'
+  - '      :width="456"'
+  - '      @cancel="handleCreateCancel"'
+  - '      @ok="handleCreateOk"'
+  - '    >'
+  - '      <RForm'
+  - '        ref="createFormRef"'
+  - '        v-model:value="createFormState"'
+  - '        :form-dependencies="{ module_type: [moduleTypeOptions] }"'
+  - '        :form-group="createModuleFormConfig"'
+  - '      />'
+  - '    </RModal>'
+  - '    <RModal'
+  - '      v-model:open="open"'
+  - '      :confirm-loading="submitting"'
+  - '      title="复制配置"'
+  - '      :width="456"'
+  - '      @cancel="handleCancel"'
+  - '      @ok="handleOk"'
+  - '    >'
+  - '      <RForm'
+  - '        ref="formRef"'
+  - '        v-model:value="formState"'
+  - '        :form-group="copyModuleFormConfig"'
+  - '      />'
+  - '    </RModal>'
+  - '    <RModal'
+  - '      v-model:open="openSort"'
+  - '      title="修改排序"'
+  - '      :width="720"'
+  - '      @cancel="handleSortCancel"'
+  - '      @ok="handleSortOk"'
+  - '    >'
+  - '      <div class="sort-regions">'
+  - '        <div class="sort-region">'
+  - '          <div class="sort-region__title">第一区域</div>'
+  - '          <div class="sort-region__list sort-region__list--fixed">'
+  - '            <div'
+  - '              v-for="item in firstRegionModules"'
+  - '              :key="item.id"'
+  - '              class="sort-region__item"'
+  - '            >'
+  - '              <PlusOutlined class="sort-region__icon" />'
+  - '              <span class="sort-region__name">{{ item.name }}</span>'
+  - '            </div>'
+  - '          </div>'
+  - '        </div>'
+  - '        <div class="sort-region">'
+  - '          <div class="sort-region__title">第二区域</div>'
+  - '          <vue-draggable-next'
+  - '            v-model="secondRegionModules"'
+  - '            class="sort-region__list"'
+  - '            :group="''region-2''"'
+  - '          >'
+  - '            <div'
+  - '              v-for="item in secondRegionModules"'
+  - '              :key="item.id"'
+  - '              class="sort-region__item"'
+  - '            >'
+  - '              <PlusOutlined class="sort-region__icon" />'
+  - '              <span class="sort-region__name">{{ item.name }}</span>'
+  - '            </div>'
+  - '          </vue-draggable-next>'
+  - '        </div>'
+  - '        <div class="sort-region">'
+  - '          <div class="sort-region__title">第三区域</div>'
+  - '          <vue-draggable-next'
+  - '            v-model="thirdRegionModules"'
+  - '            class="sort-region__list"'
+  - '            :group="''region-3''"'
+  - '          >'
+  - '            <div'
+  - '              v-for="item in thirdRegionModules"'
+  - '              :key="item.id"'
+  - '              class="sort-region__item"'
+  - '            >'
+  - '              <PlusOutlined class="sort-region__icon" />'
+  - '              <span class="sort-region__name">{{ item.name }}</span>'
+  - '            </div>'
+  - '          </vue-draggable-next>'
+  - '        </div>'
+  - '      </div>'
+  - '    </RModal>'
+  - '    <component'
+  - '      :is="currentComponent"'
+  - '      ref="drawerRef"'
+  - '      v-bind="editorProps"'
+  - '      :config-dict-data="configDictData"'
+  - '      :drawer-info="drawerInfo"'
+  - '      :row-info="rowInfo"'
+  - '      @refresh-table="refreshTable"'
+  - '    />'
+  - '  </RAdminLayout>'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import type { Component } from 'vue';
+  - import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue';
+  - import { VueDraggableNext } from 'vue-draggable-next';
+  - import { useRoute, useRouter } from 'vue-router';
+  - import { message } from 'ant-design-vue';
+  - import { ArrowLeftOutlined, PlusOutlined } from '@ant-design/icons-vue';
+  - import type { IGroupHandlerParams, RFormInstance, RTableInstance } from 'rrz-web-design';
+  - ''
+  - import AdvertisementImage from '../../../components/advertisement-image/index.vue';
+  - import BusinessGuidance from '../business-guidance/index.vue';
+  - import MarketingSuggestion from '../marketing-suggestion/index.vue';
+  - import ProcessGuidance from '../process-guidance/index.vue';
+  - import ServiceGuarantee from '../service-guarantee/index.vue';
+  - import ODPCStateInformation from '../state-information/index.vue';
+  - import {
+  - '  columns,'
+  - '  createCopyModuleFormConfig,'
+  - '  createModuleFormConfig,'
+  - '  getPlanList as getPlanDataList,'
+  - '  isAdvertisementModule,'
+  - '} from ''./config'';'
+  - import { EModuleEnum } from './data.d';
+  - import {
+  - '  copyRegionModuleApi,'
+  - '  createRegionModuleApi,'
+  - '  deleteRegionModuleApi,'
+  - '  getPlanListApi,'
+  - '  getRegionAdvertisementApi,'
+  - '  getRegionConfigDictApi,'
+  - '  getRegionModuleListApi,'
+  - '  updateRegionAdvertisementApi,'
+  - '  updateRegionModuleSortApi,'
+  - '  updateRegionModuleStatusApi,'
+  - '} from ''./service'';'
+  - ''
+  - const currentComponent = shallowRef<Component | null>(null);
+  - const rTableRef = ref<RTableInstance | null>(null);
+  - const route = useRoute();
+  - const router = useRouter();
+  - const { pageType, terminalName, planName, planId, planType } = route.params;
+  - ''
+  - const pageTypeNumber = Number(pageType);
+  - const planIdNumber = Number(planId);
+  - const planTypeNumber = Number(planType);
+  - const copyModuleFormConfig = createCopyModuleFormConfig(pageTypeNumber);
+  - const regionTabs = [
+  - '  { key: ''1'', label: ''第一区域'', regionId: 1 },'
+  - '  { key: ''2'', label: ''第二区域'', regionId: 2 },'
+  - '  { key: ''3'', label: ''第三区域'', regionId: 3 },'
+  - '] as const;'
+  - type RegionTabKey = (typeof regionTabs)[number]['key'];
+  - const regionIdKeyMap = regionTabs.reduce<Record<string, string>>((map, item) =>
+    {
+  - '  map[String(item.regionId)] = item.key;'
+  - '  return map;'
+  - '}, {});'
+  - const activeRegion = ref<RegionTabKey>(regionTabs[0].key);
+  - const tableColumns = computed(() => {
+  - '  if (activeRegion.value === ''1'') {'
+  - '    return columns.filter(column => column.dataIndex !== ''status'');'
+  - '  }'
+  - '  if (activeRegion.value === ''3'') {'
+  - '    return columns.filter(column => ![''status'', ''operation''].includes(String(column.dataIndex)));'
+  - '  }'
+  - '  return columns;'
+  - '});'
+  - const moduleListData = ref<any[]>([]);
+  - 'const createRegionModuleGroups = (): Record<string, any[]> => ({'
+  - '  1: [],'
+  - '  2: [],'
+  - '  3: [],'
+  - '});'
+  - 'const regionKeyMap: Record<string, string> = {'
+  - '  1: ''1'','
+  - '  region_1: ''1'','
+  - '  region1: ''1'','
+  - '  region_type_1: ''1'','
+  - '  first: ''1'','
+  - '  first_region: ''1'','
+  - '  2: ''2'','
+  - '  region_2: ''2'','
+  - '  region2: ''2'','
+  - '  region_type_2: ''2'','
+  - '  second: ''2'','
+  - '  second_region: ''2'','
+  - '  3: ''3'','
+  - '  region_3: ''3'','
+  - '  region3: ''3'','
+  - '  region_type_3: ''3'','
+  - '  third: ''3'','
+  - '  third_region: ''3'','
+  - '};'
+  - const regionModuleGroups = ref<Record<string, any[]>>(createRegionModuleGroups());
+  - 'let regionModuleRequest: Promise<Record<string, any[]>> | null = null;'
+  - let regionModulesLoaded = false;
+  - ''
+  - 'const getRegionKey = (value: unknown) => {'
+  - '  const key = String(value ?? '''')'
+  - '    .trim()'
+  - '    .toLowerCase()'
+  - '    .replace(/-/g, ''_'');'
+  - '  return regionIdKeyMap[key] || regionKeyMap[key];'
+  - '};'
+  - 'const getGroupRegionKey = (record: Record<string, any>) =>'
+  - '  getRegionKey(record.region_type ?? record.regionType ?? record.type ?? record.key
+    ?? record.region_key);'
+  - 'const getGroupModules = (record: Record<string, any>): any[] | null => {'
+  - '  for (const key of [''data'', ''list'', ''modules'', ''items'', ''module_list'',
+    ''moduleList'']) {'
+  - '    if (Array.isArray(record[key])) {'
+  - '      return record[key];'
+  - '    }'
+  - '  }'
+  - '  return null;'
+  - '};'
+  - 'const normalizeRegionModuleGroups = (response: any) => {'
+  - '  const groups = createRegionModuleGroups();'
+  - '  const visit = (value: any, keyHint?: string) => {'
+  - '    if (!value) {'
+  - '      return;'
+  - '    }'
+  - ''
+  - '    if (Array.isArray(value)) {'
+  - '      let groupCount = 0;'
+  - '      value.forEach(item => {'
+  - '        if (!item || typeof item !== ''object'') {'
+  - '          return;'
+  - '        }'
+  - '        const regionKey = getGroupRegionKey(item);'
+  - '        const modules = getGroupModules(item);'
+  - '        if (regionKey && modules) {'
+  - '          groups[regionKey] = modules;'
+  - '          groupCount += 1;'
+  - '        }'
+  - '      });'
+  - '      if (groupCount) {'
+  - '        return;'
+  - '      }'
+  - ''
+  - '      const flatRegionKeys = value.map(item => {'
+  - '        if (!item || typeof item !== ''object'') {'
+  - '          return undefined;'
+  - '        }'
+  - '        return getRegionKey(item.region_type ?? item.regionType ?? item.region_id
+    ?? item.regionId);'
+  - '      });'
+  - '      if (flatRegionKeys.length && flatRegionKeys.every(Boolean)) {'
+  - '        value.forEach((item, index) => {'
+  - '          const regionKey = flatRegionKeys[index];'
+  - '          if (regionKey) {'
+  - '            groups[regionKey].push(item);'
+  - '          }'
+  - '        });'
+  - '        return;'
+  - '      }'
+  - ''
+  - '      value.forEach(item => visit(item));'
+  - '      return;'
+  - '    }'
+  - ''
+  - '    if (typeof value !== ''object'') {'
+  - '      return;'
+  - '    }'
+  - ''
+  - '    const hintedRegionKey = keyHint ? getRegionKey(keyHint) : undefined;'
+  - '    if (hintedRegionKey) {'
+  - '      const hintedModules = getGroupModules(value);'
+  - '      if (hintedModules) {'
+  - '        groups[hintedRegionKey] = hintedModules;'
+  - '        return;'
+  - '      }'
+  - '    }'
+  - ''
+  - '    const regionKey = getGroupRegionKey(value);'
+  - '    if (regionKey) {'
+  - '      const modules = getGroupModules(value);'
+  - '      if (modules) {'
+  - '        groups[regionKey] = modules;'
+  - '        return;'
+  - '      }'
+  - '    }'
+  - ''
+  - '    Object.entries(value).forEach(([key, child]) => {'
+  - '      const directRegionKey = getRegionKey(key);'
+  - '      if (directRegionKey && Array.isArray(child)) {'
+  - '        groups[directRegionKey] = child;'
+  - '        return;'
+  - '      }'
+  - '      if (directRegionKey && child && typeof child === ''object'') {'
+  - '        const modules = getGroupModules(child as Record<string, any>);'
+  - '        if (modules) {'
+  - '          groups[directRegionKey] = modules;'
+  - '          return;'
+  - '        }'
+  - '      }'
+  - '      visit(child, key);'
+  - '    });'
+  - '  };'
+  - ''
+  - '  visit(response?.data ?? response);'
+  - '  return groups;'
+  - '};'
+  - 'const loadRegionModules = (force = false): Promise<Record<string, any[]>> =>
+    {'
+  - '  if (force) {'
+  - '    regionModulesLoaded = false;'
+  - '  }'
+  - '  if (regionModulesLoaded) {'
+  - '    return Promise.resolve(regionModuleGroups.value);'
+  - '  }'
+  - '  if (regionModuleRequest) {'
+  - '    return regionModuleRequest;'
+  - '  }'
+  - ''
+  - '  const request = getRegionModuleListApi({ plan_id: planIdNumber, plan_version:
+    2 })'
+  - '    .then(res => {'
+  - '      regionModuleGroups.value = normalizeRegionModuleGroups(res);'
+  - '      regionModulesLoaded = true;'
+  - '      return regionModuleGroups.value;'
+  - '    })'
+  - '    .finally(() => {'
+  - '      regionModuleRequest = null;'
+  - '    });'
+  - '  regionModuleRequest = request;'
+  - ''
+  - '  return request;'
+  - '};'
+  - const invalidateRegionModules = () => {
+  - '  regionModulesLoaded = false;'
+  - '};'
+  - ''
+  - const configDictData = ref<Record<string, any>>({});
+  - 'let regionDictRequest: Promise<Record<string, any>> | null = null;'
+  - let regionDictLoaded = false;
+  - 'const initRegionDict = (): Promise<Record<string, any>> => {'
+  - '  if (regionDictLoaded) {'
+  - '    return Promise.resolve(configDictData.value);'
+  - '  }'
+  - '  if (regionDictRequest) {'
+  - '    return regionDictRequest;'
+  - '  }'
+  - ''
+  - '  const request = getRegionConfigDictApi()'
+  - '    .then(res => {'
+  - '      configDictData.value = res.data || {};'
+  - '      regionDictLoaded = true;'
+  - '      return configDictData.value;'
+  - '    })'
+  - '    .finally(() => {'
+  - '      regionDictRequest = null;'
+  - '    });'
+  - '  regionDictRequest = request;'
+  - ''
+  - '  return request;'
+  - '};'
+  - ''
+  - const moduleTypeOptions = computed(() => {
+  - '  const addedModuleTypes = new Set('
+  - '    (regionModuleGroups.value[''2''] || []).map((item: Record<string, any>) =>
+    Number(item.module_type)),'
+  - '  );'
+  - '  const moduleTypes = (configDictData.value.second_module_types || []) as Array<{'
+  - '    key: string | number;'
+  - '    value: string;'
+  - '  }>;'
+  - '  return moduleTypes'
+  - '    .filter(item => !addedModuleTypes.has(Number(item.key)))'
+  - '    .map(item => ({'
+  - '      label: item.value,'
+  - '      value: item.key,'
+  - '    }));'
+  - '});'
+  - const handleBack = () => {
+  - '  router.back();'
+  - '};'
+  - ''
+  - const getModuleList = async () => {
+  - '  const groups = await loadRegionModules();'
+  - '  const list = (groups[activeRegion.value] || []).map(item => ({'
+  - '    ...item,'
+  - '    region_type: Number(item.region_type ?? activeRegion.value),'
+  - '  }));'
+  - '  moduleListData.value = list;'
+  - '  return { code: 200, data: list };'
+  - '};'
+  - ''
+  - watch(activeRegion, () => {
+  - '  rTableRef.value?.getTableList();'
+  - '});'
+  - ''
+  - const open = ref(false);
+  - const formRef = ref<RFormInstance | null>(null);
+  - const formState = ref<Record<string, any>>({});
+  - const sourceModule = ref<Record<string, any> | null>(null);
+  - const submitting = ref(false);
+  - const resetModal = () => {
+  - '  open.value = false;'
+  - '  formState.value = {};'
+  - '  sourceModule.value = null;'
+  - '  formRef.value?.getFormRef()?.clearValidate();'
+  - '};'
+  - ''
+  - 'const handleCopyConfig = ({ record }: IGroupHandlerParams) => {'
+  - '  if (Number(record.region_type) === 3) {'
+  - '    message.warn(''第三区域不支持复制配置'');'
+  - '    return;'
+  - '  }'
+  - '  sourceModule.value = record;'
+  - '  formState.value = {'
+  - '    terminal_name: terminalName,'
+  - '    target_terminal_ids: [],'
+  - '    target_plan_types: [],'
+  - '  };'
+  - '  open.value = true;'
+  - '};'
+  - ''
+  - watch(
+  - '  () => formState.value.target_terminal_ids,'
+  - '  (newVal, oldVal) => {'
+  - '    if (newVal !== oldVal && formState.value.target_terminal_ids) {'
+  - '      formState.value.target_plan_types = [];'
+  - '    }'
+  - '  },'
+  - '  { deep: true },'
+  - );
+  - ''
+  - 'const resolveTargetPlanIds = async (): Promise<number[]> => {'
+  - '  const rawTerminalIds = Array.isArray(formState.value.target_terminal_ids) ?
+    formState.value.target_terminal_ids : [];'
+  - '  const terminalIds = rawTerminalIds'
+  - '    .map((terminalId: unknown) => Number(terminalId))'
+  - '    .filter((terminalId: number) => Number.isInteger(terminalId) && terminalId
+    > 0);'
+  - '  const rawPlanTypes = Array.isArray(formState.value.target_plan_types) ? formState.value.target_plan_types
+    : [];'
+  - '  const selectedPlanTypes = new Set(rawPlanTypes.map((planType: unknown) => Number(planType)));'
+  - '  const planList = await Promise.all('
+  - '    terminalIds.map(terminalId =>'
+  - '      getPlanListApi({'
+  - '        terminal_id: terminalId,'
+  - '        page_type: pageTypeNumber,'
+  - '        plan_version: 2,'
+  - '      }),'
+  - '    ),'
+  - '  );'
+  - ''
+  - '  const targetPlanIds = planList'
+  - '    .flatMap((item: unknown) => getPlanDataList(item))'
+  - '    .filter((plan: Record<string, any>) => selectedPlanTypes.has(Number(plan.plan_type)))'
+  - '    .map((plan: Record<string, any>) => Number(plan.id))'
+  - '    .filter((planId: number) => Number.isInteger(planId) && planId > 0);'
+  - ''
+  - '  return Array.from(new Set<number>(targetPlanIds));'
+  - '};'
+  - ''
+  - const handleOk = async () => {
+  - '  try {'
+  - '    await formRef.value?.validate();'
+  - '  } catch {'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  if (!sourceModule.value?.id) {'
+  - '    message.error(''未获取到模块信息'');'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  submitting.value = true;'
+  - '  try {'
+  - '    const targetPlanIds = await resolveTargetPlanIds();'
+  - '    if (!targetPlanIds.length) {'
+  - '      message.warn(''请选择有效的覆盖计划'');'
+  - '      return;'
+  - '    }'
+  - '    await copyRegionModuleApi({'
+  - '      source_module_id: Number(sourceModule.value.id),'
+  - '      target_terminal_ids: formState.value.target_terminal_ids,'
+  - '      target_plan_ids: targetPlanIds,'
+  - '    });'
+  - '    invalidateRegionModules();'
+  - '    rTableRef.value?.getTableList();'
+  - '    message.success(''复制成功'');'
+  - '    resetModal();'
+  - '  } finally {'
+  - '    submitting.value = false;'
+  - '  }'
+  - '};'
+  - ''
+  - const handleCancel = () => {
+  - '  resetModal();'
+  - '};'
+  - ''
+  - const createOpen = ref(false);
+  - const createFormRef = ref<RFormInstance | null>(null);
+  - const createFormState = ref<Record<string, any>>({});
+  - const createSubmitting = ref(false);
+  - const resetCreateModal = () => {
+  - '  createOpen.value = false;'
+  - '  createFormState.value = {};'
+  - '  createFormRef.value?.resetFields();'
+  - '};'
+  - const handleAddModule = async () => {
+  - '  if (activeRegion.value !== ''2'') {'
+  - '    message.warn(''仅第二区域支持添加模块'');'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  await Promise.all([initRegionDict(), loadRegionModules()]);'
+  - '  if (!moduleTypeOptions.value.length) {'
+  - '    message.warn(''暂无可添加的模块'');'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  createFormState.value = {'
+  - '    module_type: undefined,'
+  - '  };'
+  - '  createOpen.value = true;'
+  - '};'
+  - const handleCreateOk = async () => {
+  - '  if (activeRegion.value !== ''2'') {'
+  - '    message.warn(''仅第二区域支持添加模块'');'
+  - '    resetCreateModal();'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  try {'
+  - '    await createFormRef.value?.validate();'
+  - '  } catch {'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  const moduleType = Number(createFormState.value.module_type);'
+  - '  if (!moduleType) {'
+  - '    message.warn(''请选择模块类型'');'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  createSubmitting.value = true;'
+  - '  try {'
+  - '    await createRegionModuleApi({'
+  - '      plan_id: planIdNumber,'
+  - '      module_type: moduleType,'
+  - '    });'
+  - '    invalidateRegionModules();'
+  - '    await rTableRef.value?.getTableList();'
+  - '    message.success(''添加成功'');'
+  - '    resetCreateModal();'
+  - '  } finally {'
+  - '    createSubmitting.value = false;'
+  - '  }'
+  - '};'
+  - const handleCreateCancel = () => {
+  - '  resetCreateModal();'
+  - '};'
+  - ''
+  - const openSort = ref(false);
+  - const firstRegionModules = ref<any[]>([]);
+  - const secondRegionModules = ref<any[]>([]);
+  - const thirdRegionModules = ref<any[]>([]);
+  - ''
+  - const handleOpenSort = async () => {
+  - '  const groups = await loadRegionModules();'
+  - '  firstRegionModules.value = (groups[''1''] || []).map(item => ({ ...item }));'
+  - '  secondRegionModules.value = (groups[''2''] || []).map(item => ({ ...item }));'
+  - '  thirdRegionModules.value = (groups[''3''] || []).map(item => ({ ...item }));'
+  - '  openSort.value = true;'
+  - '};'
+  - ''
+  - const handleSortOk = async () => {
+  - '  const params: { plan_id: number; second_ids?: number[]; third_ids?: number[]
+    } = {'
+  - '    plan_id: planIdNumber,'
+  - '  };'
+  - '  if (secondRegionModules.value.length) {'
+  - '    params.second_ids = secondRegionModules.value.map(item => item.id);'
+  - '  }'
+  - '  if (thirdRegionModules.value.length) {'
+  - '    params.third_ids = thirdRegionModules.value.map(item => item.id);'
+  - '  }'
+  - '  if (!params.second_ids && !params.third_ids) {'
+  - '    message.warn(''暂无可排序的模块'');'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  await updateRegionModuleSortApi(params);'
+  - '  invalidateRegionModules();'
+  - '  rTableRef.value?.getTableList();'
+  - '  message.success(''排序成功'');'
+  - '  openSort.value = false;'
+  - '};'
+  - ''
+  - const handleSortCancel = () => {
+  - '  firstRegionModules.value = [];'
+  - '  secondRegionModules.value = [];'
+  - '  thirdRegionModules.value = [];'
+  - '  openSort.value = false;'
+  - '};'
+  - ''
+  - interface ConfigEditorInstance {
+  - '  open: () => void | Promise<void>;'
+  - '}'
+  - ''
+  - const drawerInfo = ref<Record<string, any>>({});
+  - const rowInfo = ref<Record<string, any>>({});
+  - const drawerRef = ref<ConfigEditorInstance | null>(null);
+  - 'const getAdvertisementInfo = (record: Record<string, any>) => {'
+  - '  const config = record?.config;'
+  - '  const advertisement ='
+  - '    record?.advertisement ??'
+  - '    record?.advertisement_config ??'
+  - '    record?.advertisementConfig ??'
+  - '    config?.advertisement ??'
+  - '    config;'
+  - '  return advertisement && typeof advertisement === ''object'' && !Array.isArray(advertisement)
+    ? advertisement : {};'
+  - '};'
+  - 'const fetchAdvertisementInfo = async (record: Record<string, any>) => {'
+  - '  const res = await getRegionAdvertisementApi({ module_id: Number(record.id)
+    });'
+  - '  const advertisement = res.data || {};'
+  - '  return {'
+  - '    cover: advertisement.cover || '''','
+  - '    type: advertisement.jump_type ?? 0,'
+  - '    link: advertisement.link || '''','
+  - '    path: advertisement.path || '''','
+  - '    appId: advertisement.app_id || '''','
+  - '    extraData: advertisement.extra_data || '''','
+  - '  };'
+  - '};'
+  - ''
+  - const editorProps = computed(() =>
+  - '  isAdvertisementModule(rowInfo.value) ? { submit: updateRegionAdvertisementApi
+    } : {},'
+  - );
+  - const refreshTable = async () => {
+  - '  invalidateRegionModules();'
+  - '  await rTableRef.value?.getTableList();'
+  - '  const nextRecord = moduleListData.value.find(item => item.id === drawerInfo.value.moduleId)
+    || {};'
+  - '  rowInfo.value = isAdvertisementModule(nextRecord)'
+  - '    ? { ...nextRecord, advertisement: getAdvertisementInfo(nextRecord) }'
+  - '    : nextRecord;'
+  - '};'
+  - 'const editModule = async ({ record }: IGroupHandlerParams) => {'
+  - '  drawerInfo.value = {'
+  - '    terminalName,'
+  - '    planId: planIdNumber,'
+  - '    planType: planTypeNumber,'
+  - '    moduleId: record.id,'
+  - '    moduleName: record.name,'
+  - '    pageType: pageTypeNumber,'
+  - '  };'
+  - '  const advertisementModule = isAdvertisementModule(record);'
+  - '  if (advertisementModule) {'
+  - '    try {'
+  - '      const advertisement = await fetchAdvertisementInfo(record);'
+  - '      rowInfo.value = { ...record, advertisement };'
+  - '    } catch {'
+  - '      return;'
+  - '    }'
+  - '    currentComponent.value = AdvertisementImage;'
+  - '  } else {'
+  - '    rowInfo.value = record;'
+  - '    switch (Number(record.module_type)) {'
+  - '      case EModuleEnum.STATUS_INFO:'
+  - '        currentComponent.value = ODPCStateInformation;'
+  - '        break;'
+  - '      case EModuleEnum.PROCESS_GUIDANCE:'
+  - '        currentComponent.value = ProcessGuidance;'
+  - '        break;'
+  - '      case EModuleEnum.BUSINESS_GUIDANCE:'
+  - '        currentComponent.value = BusinessGuidance;'
+  - '        break;'
+  - '      case EModuleEnum.SERVICE_GUARANTEE:'
+  - '        currentComponent.value = ServiceGuarantee;'
+  - '        break;'
+  - '      case EModuleEnum.MARKETING_SUGGESTION:'
+  - '        currentComponent.value = MarketingSuggestion;'
+  - '        break;'
+  - '      default:'
+  - '        message.error(''模块未开发'');'
+  - '        return;'
+  - '    }'
+  - '  }'
+  - '  nextTick(() => {'
+  - '    drawerRef.value?.open();'
+  - '  });'
+  - '};'
+  - ''
+  - 'const handleDeleteModule = async ({ record }: IGroupHandlerParams) => {'
+  - '  if (activeRegion.value !== ''2'' || Number(record.region_type) !== 2) {'
+  - '    message.warn(''仅第二区域支持删除模块'');'
+  - '    return;'
+  - '  }'
+  - '  if (!record.id) {'
+  - '    message.error(''未获取到模块信息'');'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  await deleteRegionModuleApi({ id: Number(record.id) });'
+  - '  invalidateRegionModules();'
+  - '  await rTableRef.value?.getTableList();'
+  - '  message.success(''删除成功'');'
+  - '};'
+  - ''
+  - const updatingModuleStatusId = ref<number | null>(null);
+  - 'const handleModuleStatusChange = async (record: Record<string, any>, checked:
+    boolean) => {'
+  - '  if (activeRegion.value !== ''2'' || Number(record.region_type) !== 2) {'
+  - '    message.warn(''仅第二区域支持修改模块状态'');'
+  - '    return;'
+  - '  }'
+  - '  const moduleId = Number(record.id);'
+  - '  if (!moduleId) {'
+  - '    message.error(''未获取到模块信息'');'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  updatingModuleStatusId.value = moduleId;'
+  - '  try {'
+  - '    await updateRegionModuleStatusApi({'
+  - '      id: moduleId,'
+  - '      status: checked ? 1 : 2,'
+  - '    });'
+  - '    invalidateRegionModules();'
+  - '    await rTableRef.value?.getTableList();'
+  - '    message.success(checked ? ''启用成功'' : ''禁用成功'');'
+  - '  } catch {'
+  - '    await rTableRef.value?.getTableList();'
+  - '  } finally {'
+  - '    updatingModuleStatusId.value = null;'
+  - '  }'
+  - '};'
+  - ''
+  - const groupHandler = {
+  - '  edit: editModule,'
+  - '  copy: handleCopyConfig,'
+  - '  delete: handleDeleteModule,'
+  - '};'
+  - ''
+  - onMounted(() => {
+  - '  initRegionDict();'
+  - '});'
+  - </script>
+  - <style scoped lang="less">
+  - .title-icon {
+  - '  margin-right: 16px;'
+  - '  font-size: 14px;'
+  - '}'
+  - ''
+  - .region-tabs {
+  - '  margin: 0 24px;'
+  - '}'
+  - .sort-regions {
+  - '  display: flex;'
+  - '  gap: 16px;'
+  - '  align-items: stretch;'
+  - '}'
+  - .sort-region {
+  - '  display: flex;'
+  - '  flex: 1;'
+  - '  flex-direction: column;'
+  - '  min-width: 0;'
+  - '  padding: 16px 12px;'
+  - '  background: rgba(6, 21, 51, 0.04);'
+  - '  border-radius: 4px;'
+  - '}'
+  - .sort-region__title {
+  - '  margin-bottom: 16px;'
+  - '  color: rgba(6, 21, 51, 0.85);'
+  - '  font-weight: 500;'
+  - '  font-size: 16px;'
+  - '}'
+  - .sort-region__list {
+  - '  flex: 1;'
+  - '  min-height: 320px;'
+  - '  overflow: auto;'
+  - '}'
+  - .sort-region__item {
+  - '  display: flex;'
+  - '  gap: 6px;'
+  - '  align-items: center;'
+  - '  margin-bottom: 8px;'
+  - '  padding: 8px 12px;'
+  - '  color: rgba(6, 21, 51, 0.85);'
+  - '  background: #fff;'
+  - '  border: 1px solid rgba(6, 21, 51, 0.15);'
+  - '  border-radius: 4px;'
+  - '  cursor: move;'
+  - '}'
+  - .sort-region__list--fixed .sort-region__item {
+  - '  color: rgba(6, 21, 51, 0.45);'
+  - '  cursor: default;'
+  - '}'
+  - .sort-region__icon {
+  - '  color: rgba(6, 21, 51, 0.45);'
+  - '  font-size: 12px;'
+  - '}'
+  - .sort-region__name {
+  - '  min-width: 0;'
+  - '  overflow: hidden;'
+  - '  white-space: nowrap;'
+  - '  text-overflow: ellipsis;'
+  - '}'
+  - </style>
+  removed: []
+  changedSymbols:
+  - symbol: if
+    changedLines: 3
+    span:
+    - 213
+    - 215
+  - symbol: if
+    changedLines: 6
+    span:
+    - 216
+    - 221
+  - symbol: createRegionModuleGroups
+    changedLines: 29
+    span:
+    - 222
+    - 250
+  - symbol: getRegionKey
+    changedLines: 7
+    span:
+    - 251
+    - 257
+  - symbol: getGroupRegionKey
+    changedLines: 2
+    span:
+    - 258
+    - 259
+  - symbol: getGroupModules
+    changedLines: 1
+    span:
+    - 260
+    - 260
+  - symbol: for
+    changedLines: 7
+    span:
+    - 261
+    - 267
+  - symbol: normalizeRegionModuleGroups
+    changedLines: 2
+    span:
+    - 268
+    - 269
+  - symbol: visit
+    changedLines: 1
+    span:
+    - 270
+    - 270
+  - symbol: if
+    changedLines: 7
+    span:
+    - 271
+    - 277
+  - symbol: if
+    changedLines: 5
+    span:
+    - 278
+    - 282
+  - symbol: if
+    changedLines: 5
+    span:
+    - 283
+    - 287
+  - symbol: if
+    changedLines: 5
+    span:
+    - 288
+    - 292
+  - symbol: if
+    changedLines: 8
+    span:
+    - 293
+    - 300
+  - symbol: if
+    changedLines: 11
+    span:
+    - 301
+    - 311
+  - symbol: if
+    changedLines: 5
+    span:
+    - 312
+    - 316
+  - symbol: if
+    changedLines: 2
+    span:
+    - 317
+    - 318
+  - symbol: if
+    changedLines: 7
+    span:
+    - 319
+    - 325
+  - symbol: if
+    changedLines: 2
+    span:
+    - 326
+    - 327
+  - symbol: if
+    changedLines: 12
+    span:
+    - 328
+    - 339
+  - symbol: if
+    changedLines: 2
+    span:
+    - 340
+    - 341
+  - symbol: if
+    changedLines: 12
+    span:
+    - 342
+    - 353
+  - symbol: loadRegionModules
+    changedLines: 1
+    span:
+    - 354
+    - 354
+  - symbol: if
+    changedLines: 3
+    span:
+    - 355
+    - 357
+  - symbol: if
+    changedLines: 3
+    span:
+    - 358
+    - 360
+  - symbol: if
+    changedLines: 17
+    span:
+    - 361
+    - 377
+  - symbol: invalidateRegionModules
+    changedLines: 7
+    span:
+    - 378
+    - 384
+  - symbol: initRegionDict
+    changedLines: 1
+    span:
+    - 385
+    - 385
+  - symbol: if
+    changedLines: 3
+    span:
+    - 386
+    - 388
+  - symbol: if
+    changedLines: 22
+    span:
+    - 389
+    - 410
+  - symbol: moduleTypes
+    changedLines: 11
+    span:
+    - 411
+    - 421
+  - symbol: handleBack
+    changedLines: 4
+    span:
+    - 422
+    - 425
+  - symbol: getModuleList
+    changedLines: 2
+    span:
+    - 426
+    - 427
+  - symbol: list
+    changedLines: 17
+    span:
+    - 428
+    - 444
+  - symbol: resetModal
+    changedLines: 7
+    span:
+    - 445
+    - 451
+  - symbol: handleCopyConfig
+    changedLines: 17
+    span:
+    - 452
+    - 468
+  - symbol: if
+    changedLines: 7
+    span:
+    - 469
+    - 475
+  - symbol: resolveTargetPlanIds
+    changedLines: 26
+    span:
+    - 476
+    - 501
+  - symbol: handleOk
+    changedLines: 7
+    span:
+    - 502
+    - 508
+  - symbol: if
+    changedLines: 8
+    span:
+    - 509
+    - 516
+  - symbol: if
+    changedLines: 18
+    span:
+    - 517
+    - 534
+  - symbol: handleCancel
+    changedLines: 8
+    span:
+    - 535
+    - 542
+  - symbol: resetCreateModal
+    changedLines: 5
+    span:
+    - 543
+    - 547
+  - symbol: handleAddModule
+    changedLines: 1
+    span:
+    - 548
+    - 548
+  - symbol: if
+    changedLines: 6
+    span:
+    - 549
+    - 554
+  - symbol: if
+    changedLines: 10
+    span:
+    - 555
+    - 564
+  - symbol: handleCreateOk
+    changedLines: 1
+    span:
+    - 565
+    - 565
+  - symbol: if
+    changedLines: 13
+    span:
+    - 566
+    - 578
+  - symbol: if
+    changedLines: 19
+    span:
+    - 579
+    - 597
+  - symbol: handleCreateCancel
+    changedLines: 9
+    span:
+    - 598
+    - 606
+  - symbol: handleOpenSort
+    changedLines: 8
+    span:
+    - 607
+    - 614
+  - symbol: handleSortOk
+    changedLines: 4
+    span:
+    - 615
+    - 618
+  - symbol: if
+    changedLines: 3
+    span:
+    - 619
+    - 621
+  - symbol: if
+    changedLines: 3
+    span:
+    - 622
+    - 624
+  - symbol: if
+    changedLines: 12
+    span:
+    - 625
+    - 636
+  - symbol: handleSortCancel
+    changedLines: 8
+    span:
+    - 637
+    - 644
+  - symbol: open
+    changedLines: 6
+    span:
+    - 645
+    - 650
+  - symbol: getAdvertisementInfo
+    changedLines: 10
+    span:
+    - 651
+    - 660
+  - symbol: fetchAdvertisementInfo
+    changedLines: 16
+    span:
+    - 661
+    - 676
+  - symbol: refreshTable
+    changedLines: 8
+    span:
+    - 677
+    - 684
+  - symbol: editModule
+    changedLines: 10
+    span:
+    - 685
+    - 694
+  - symbol: if
+    changedLines: 36
+    span:
+    - 695
+    - 730
+  - symbol: handleDeleteModule
+    changedLines: 5
+    span:
+    - 731
+    - 735
+  - symbol: if
+    changedLines: 12
+    span:
+    - 736
+    - 747
+  - symbol: handleModuleStatusChange
+    changedLines: 6
+    span:
+    - 748
+    - 753
+  - symbol: if
+    changedLines: 92
+    span:
+    - 754
+    - 845
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/service.ts
+  added:
+  - import { GET, POST } from '@/services/api';
+  - ''
+  - // 按区域拉取订单配置模块
+  - 'export function getRegionModuleListApi(params: { plan_id: number; plan_version:
+    number }) {'
+  - '  return GET(''/order/OrderConfigRegionModule/query'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 添加第二区域模块
+  - 'export function createRegionModuleApi(params: { plan_id: number; module_type:
+    number }) {'
+  - '  return POST(''/order/OrderConfigRegionModule/create'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 删除第二区域模块
+  - 'export function deleteRegionModuleApi(params: { id: number }) {'
+  - '  return POST(''/order/OrderConfigRegionModule/delete'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 第二、第三区域模块排序
+  - 'export function updateRegionModuleSortApi(params: { plan_id: number; second_ids?:
+    number[]; third_ids?: number[] }) {'
+  - '  return POST(''/order/OrderConfigRegionModule/updateSort'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 第二区域模块启停
+  - 'export function updateRegionModuleStatusApi(params: { id: number; status: number
+    }) {'
+  - '  return POST(''/order/OrderConfigRegionModule/updateStatus'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 按模块复制到指定端口和计划
+  - 'export function copyRegionModuleApi(params: {'
+  - '  source_module_id: number;'
+  - '  target_terminal_ids: number[];'
+  - '  target_plan_ids: number[];'
+  - '}) {'
+  - '  return POST(''/order/OrderConfigRegionModule/copy'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 订单配置区域枚举字典
+  - export function getRegionConfigDictApi() {
+  - '  return GET(''/order/OrderConfigRegion/dict'', undefined, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 订单配置端口列表
+  - 'export function getTerminalListApi(params: { page_type: number; plan_version:
+    number }) {'
+  - '  return GET(''/order/OrderConfigTerminal/query'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 订单配置计划列表
+  - 'export function getPlanListApi(params: Record<string, any>) {'
+  - '  return GET(''/order/OrderConfigPlan/query'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - export interface RegionAdvertisementInfo {
+  - '  id?: number;'
+  - '  module_id?: number;'
+  - '  cover?: string;'
+  - '  jump_type?: number;'
+  - '  link?: string;'
+  - '  path?: string;'
+  - '  app_id?: string;'
+  - '  extra_data?: string;'
+  - '}'
+  - ''
+  - export interface RegionAdvertisementFormParams {
+  - '  id: number;'
+  - '  cover: string;'
+  - '  type: number;'
+  - '  link?: string;'
+  - '  path?: string;'
+  - '  appId?: string;'
+  - '  extraData?: string;'
+  - '}'
+  - ''
+  - // 查询广告图配置
+  - 'export function getRegionAdvertisementApi(params: { module_id: number }) {'
+  - '  return GET<{ module_id: number }, RegionAdvertisementInfo>('
+  - '    ''/order/OrderConfigRegionModuleAdvertisement/query'','
+  - '    params,'
+  - '    {'
+  - '      hostType: ''Golang'','
+  - '    },'
+  - '  );'
+  - '}'
+  - ''
+  - // 保存广告图配置，字段按区域配置接口协议转换为下划线命名
+  - 'export function updateRegionAdvertisementApi(params: RegionAdvertisementFormParams)
+    {'
+  - '  return POST('
+  - '    ''/order/OrderConfigRegionModuleAdvertisement/update'','
+  - '    {'
+  - '      module_id: params.id,'
+  - '      cover: params.cover,'
+  - '      jump_type: Number(params.type ?? 0),'
+  - '      link: params.link || '''','
+  - '      path: params.path || '''','
+  - '      app_id: params.appId || '''','
+  - '      extra_data: params.extraData || '''','
+  - '    },'
+  - '    {'
+  - '      hostType: ''Golang'','
+  - '    },'
+  - '  );'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getRegionModuleListApi
+    changedLines: 7
+    span:
+    - 4
+    - 10
+  - symbol: createRegionModuleApi
+    changedLines: 7
+    span:
+    - 11
+    - 17
+  - symbol: deleteRegionModuleApi
+    changedLines: 7
+    span:
+    - 18
+    - 24
+  - symbol: updateRegionModuleSortApi
+    changedLines: 7
+    span:
+    - 25
+    - 31
+  - symbol: updateRegionModuleStatusApi
+    changedLines: 7
+    span:
+    - 32
+    - 38
+  - symbol: copyRegionModuleApi
+    changedLines: 11
+    span:
+    - 39
+    - 49
+  - symbol: getRegionConfigDictApi
+    changedLines: 7
+    span:
+    - 50
+    - 56
+  - symbol: getTerminalListApi
+    changedLines: 7
+    span:
+    - 57
+    - 63
+  - symbol: getPlanListApi
+    changedLines: 28
+    span:
+    - 64
+    - 91
+  - symbol: getRegionAdvertisementApi
+    changedLines: 11
+    span:
+    - 92
+    - 102
+  - symbol: updateRegionAdvertisementApi
+    changedLines: 17
+    span:
+    - 103
+    - 119
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/components/suggestion-editor/config.ts
+  added:
+  - import type { FormGroupItem } from 'rrz-web-design';
+  - ''
+  - import type { MarketingSuggestionOption } from '../../config';
+  - ''
+  - 'export const createMarketingSuggestionFormGroup = (): FormGroupItem[] => ['
+  - '  {'
+  - '    key: ''suggest_type'','
+  - '    label: ''营销建议'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelCol: { span: 5 },'
+  - '      wrapperCol: { span: 19 },'
+  - '      labelAlign: ''left'','
+  - '      rules: ['
+  - '        {'
+  - '          required: true,'
+  - '          message: ''请选择营销建议！'','
+  - '        },'
+  - '      ],'
+  - '    },'
+  - '    setOption: (_, [suggestionList]) => suggestionList || [],'
+  - '    elProps: {'
+  - '      allowClear: true,'
+  - '      placeholder: ''请选择'','
+  - '      dropdownClassName: ''custom-select-dropdown'','
+  - '    },'
+  - '    everyTimeLoad: true,'
+  - '  },'
+  - '];'
+  - ''
+  - export type { MarketingSuggestionOption };
+  removed: []
+  changedSymbols:
+  - symbol: createMarketingSuggestionFormGroup
+    changedLines: 17
+    span:
+    - 5
+    - 21
+  - symbol: setOption
+    changedLines: 11
+    span:
+    - 22
+    - 32
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/components/suggestion-editor/index.vue
+  added:
+  - <template>
+  - '  <RModalForm'
+  - '    ref="modalFormRef"'
+  - '    :form-dependencies="formDependencies"'
+  - '    :form-group="formGroup"'
+  - '    :submit="onSubmit"'
+  - '    title="添加营销建议"'
+  - '  />'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { computed, nextTick, type PropType, ref } from 'vue';
+  - import { message } from 'ant-design-vue';
+  - import type { RModalFormInstance } from 'rrz-web-design';
+  - ''
+  - import type { MarketingSuggestionOption } from '../../config';
+  - import { createMarketingSuggestionApi } from '../../service';
+  - import { createMarketingSuggestionFormGroup } from './config';
+  - ''
+  - const props = defineProps({
+  - '  moduleId: {'
+  - '    type: Number,'
+  - '    required: true,'
+  - '  },'
+  - '  suggestionList: {'
+  - '    type: Array as PropType<MarketingSuggestionOption[]>,'
+  - '    default: () => [],'
+  - '  },'
+  - '});'
+  - ''
+  - const emit = defineEmits(['submitSuccess']);
+  - const modalFormRef = ref<RModalFormInstance | null>(null);
+  - const formGroup = createMarketingSuggestionFormGroup();
+  - const formDependencies = computed(() => ({
+  - '  suggest_type: [props.suggestionList],'
+  - '}));'
+  - ''
+  - 'const onSubmit = async (params: Record<string, any>) => {'
+  - '  await createMarketingSuggestionApi({'
+  - '    module_id: props.moduleId,'
+  - '    suggest_type: Number(params.suggest_type),'
+  - '  });'
+  - '  message.success(''添加成功'');'
+  - '  emit(''submitSuccess'');'
+  - '  modalFormRef.value?.resetFields();'
+  - '  modalFormRef.value?.close();'
+  - '};'
+  - ''
+  - const open = () => {
+  - '  nextTick(() => {'
+  - '    modalFormRef.value?.open(({ resetFields }) => {'
+  - '      resetFields();'
+  - '    });'
+  - '  });'
+  - '};'
+  - ''
+  - defineExpose({
+  - '  open,'
+  - '});'
+  - </script>
+  removed: []
+  changedSymbols:
+  - symbol: default
+    changedLines: 11
+    span:
+    - 27
+    - 37
+  - symbol: onSubmit
+    changedLines: 11
+    span:
+    - 38
+    - 48
+  - symbol: open
+    changedLines: 12
+    span:
+    - 49
+    - 60
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/config.ts
+  added:
+  - import type { RTableColumnType } from 'rrz-web-design';
+  - ''
+  - export interface MarketingSuggestionOption {
+  - '  label: string;'
+  - '  value: number;'
+  - '}'
+  - ''
+  - export interface DrawerInfoType {
+  - '  terminalName: string;'
+  - '  planId: number;'
+  - '  planType: number;'
+  - '  moduleId: number;'
+  - '  moduleName: string;'
+  - '  pageType: number;'
+  - '}'
+  - ''
+  - export interface RowInfoType {
+  - '  id: number;'
+  - '  module_id: number;'
+  - '  suggest_type: number;'
+  - '  suggest_type_name: string;'
+  - '  status: number;'
+  - '  sort: number;'
+  - '  updated_at?: string;'
+  - '  updated_by_name?: string;'
+  - '}'
+  - ''
+  - 'export const normalizeMarketingTypeOptions = (list: unknown): MarketingSuggestionOption[]
+    => {'
+  - '  if (!Array.isArray(list)) {'
+  - '    return [];'
+  - '  }'
+  - '  return list'
+  - '    .map(item => ({'
+  - '      label: String(item?.suggest_type_name ?? item?.name ?? item?.label ?? item?.value
+    ?? ''''),'
+  - '      value: Number(item?.suggest_type ?? item?.key ?? item?.value),'
+  - '    }))'
+  - '    .filter(item => item.label && Number.isFinite(item.value) && item.value >
+    0);'
+  - '};'
+  - ''
+  - 'export const marketingSuggestionColumns: RTableColumnType[] = ['
+  - '  { title: ''排序'', dataIndex: ''sort'', hideInSearch: true, width: 70 },'
+  - '  { title: ''营销建议'', dataIndex: ''suggest_type_name'', hideInSearch: true, width:
+    180 },'
+  - '  { title: ''状态'', dataIndex: ''status'', hideInSearch: true, width: 100 },'
+  - '  { title: ''修改时间'', dataIndex: ''updated_at'', hideInSearch: true, valueType:
+    ''date'', width: 180 },'
+  - '  { title: ''修改人'', dataIndex: ''updated_by_name'', hideInSearch: true, width:
+    150 },'
+  - '  {'
+  - '    title: ''操作'','
+  - '    dataIndex: ''operation'','
+  - '    hideInSearch: true,'
+  - '    width: 100,'
+  - '    fixed: ''right'','
+  - '  },'
+  - '];'
+  removed: []
+  changedSymbols:
+  - symbol: normalizeMarketingTypeOptions
+    changedLines: 26
+    span:
+    - 28
+    - 53
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/index.vue
+  added:
+  - <template>
+  - '  <RDrawerTable'
+  - '    ref="drawerTableRef"'
+  - '    v-model:open="visible"'
+  - '    :api="getMarketingSuggestionList"'
+  - '    :columns="marketingSuggestionColumns"'
+  - '    :table-props="{ search: false, tableProps: { scroll: { y: 600 }, pagination:
+    false } }"'
+  - '    :title="`${props.drawerInfo.moduleName}编辑`"'
+  - '    width="50%"'
+  - '  >'
+  - '    <template #extra>'
+  - '      <a-space>'
+  - '        <a-button :loading="createOpening" type="primary" @click="handleCreate">
+    添加 </a-button>'
+  - '        <a-button @click="handleOpenSort"> 修改排序 </a-button>'
+  - '      </a-space>'
+  - '    </template>'
+  - ''
+  - '    <template #tableBodyCell="{ record, column }">'
+  - '      <template v-if="column.dataIndex === ''status''">'
+  - '        <Switch :checked="Number(record.status) === 1" @change="() => debounceHandleStatusChange(record)"
+    />'
+  - '      </template>'
+  - '      <template v-else-if="column.dataIndex === ''operation''">'
+  - '        <a-space>'
+  - '          <span class="delete-btn" @click="deleteHandler(record)"> 删除 </span>'
+  - '        </a-space>'
+  - '      </template>'
+  - '    </template>'
+  - '  </RDrawerTable>'
+  - ''
+  - '  <SuggestionEditor'
+  - '    ref="suggestionEditorRef"'
+  - '    :module-id="props.drawerInfo.moduleId"'
+  - '    :suggestion-list="suggestionTypeList"'
+  - '    @submit-success="handleSubmitSuccess"'
+  - '  />'
+  - ''
+  - '  <RModal v-model:open="openSort" title="修改排序" :width="640" @cancel="handleSortCancel"
+    @ok="handleSortOk">'
+  - '    <VueDraggableNext v-if="sortList.length" v-model="sortList" class="sort-list"
+    handle=".sort-item__handle">'
+  - '      <div v-for="item in sortList" :key="item.id" class="sort-item">'
+  - '        <HolderOutlined class="sort-item__handle" />'
+  - '        <span class="sort-item__label">{{ item.suggest_type_name }}</span>'
+  - '      </div>'
+  - '    </VueDraggableNext>'
+  - '    <a-empty v-else :image="simpleImage" />'
+  - '  </RModal>'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { nextTick, type PropType, ref } from 'vue';
+  - import { VueDraggableNext } from 'vue-draggable-next';
+  - import { Empty, message, Switch } from 'ant-design-vue';
+  - import { HolderOutlined } from '@ant-design/icons-vue';
+  - import { debounce } from 'lodash-es';
+  - import type { RDrawerTableInstance } from 'rrz-web-design';
+  - ''
+  - import SuggestionEditor from './components/suggestion-editor/index.vue';
+  - import {
+  - '  type DrawerInfoType,'
+  - '  marketingSuggestionColumns,'
+  - '  normalizeMarketingTypeOptions,'
+  - '  type RowInfoType,'
+  - '} from ''./config'';'
+  - import {
+  - '  deleteMarketingSuggestionApi,'
+  - '  dragSortMarketingSuggestionApi,'
+  - '  getMarketingSuggestionListApi,'
+  - '  updateMarketingSuggestionStatusApi,'
+  - '} from ''./service'';'
+  - ''
+  - const props = defineProps({
+  - '  drawerInfo: {'
+  - '    type: Object as PropType<DrawerInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '  rowInfo: {'
+  - '    type: Object as PropType<RowInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '  configDictData: {'
+  - '    type: Object as PropType<Record<string, any>>,'
+  - '    default: () => ({}),'
+  - '  },'
+  - '});'
+  - ''
+  - const simpleImage = Empty.PRESENTED_IMAGE_SIMPLE;
+  - const originalList = ref<RowInfoType[]>([]);
+  - const suggestionTypeList = ref(normalizeMarketingTypeOptions([]));
+  - const drawerTableRef = ref<RDrawerTableInstance | null>(null);
+  - const createOpening = ref(false);
+  - ''
+  - const loadMarketingSuggestionList = async () => {
+  - '  const res = await getMarketingSuggestionListApi({'
+  - '    module_id: props.drawerInfo.moduleId,'
+  - '  });'
+  - '  const payload = res?.data;'
+  - '  const list = Array.isArray(payload?.data)'
+  - '    ? payload.data'
+  - '    : Array.isArray(payload)'
+  - '      ? payload'
+  - '      : [];'
+  - '  const existingSuggestionTypes = new Set('
+  - '    list.map((item: RowInfoType) => Number(item.suggest_type)).filter(Boolean),'
+  - '  );'
+  - '  originalList.value = list.map((item: RowInfoType) => ({ ...item }));'
+  - '  // 下拉数据来自 meta.suggest_types，并过滤掉表格中已存在的营销建议。'
+  - '  suggestionTypeList.value = normalizeMarketingTypeOptions('
+  - '    res?.meta?.suggest_types ?? payload?.meta?.suggest_types ?? payload?.suggest_types,'
+  - '  ).filter(option => !existingSuggestionTypes.has(Number(option.value)));'
+  - '  return { list, res };'
+  - '};'
+  - ''
+  - const getMarketingSuggestionList = async () => {
+  - '  const { list, res } = await loadMarketingSuggestionList();'
+  - '  return { ...res, data: list };'
+  - '};'
+  - ''
+  - const suggestionEditorRef = ref<InstanceType<typeof SuggestionEditor> | null>(null);
+  - const handleCreate = async () => {
+  - '  createOpening.value = true;'
+  - '  try {'
+  - '    // 打开前重拉一次，确保下拉选项是最新数据。'
+  - '    await getMarketingSuggestionList();'
+  - '    if (!suggestionTypeList.value.length) {'
+  - '      message.warn(''暂无可添加的营销建议'');'
+  - '      return;'
+  - '    }'
+  - '    await nextTick();'
+  - '    suggestionEditorRef.value?.open();'
+  - '  } finally {'
+  - '    createOpening.value = false;'
+  - '  }'
+  - '};'
+  - ''
+  - const handleSubmitSuccess = () => {
+  - '  drawerTableRef.value?.getTableList();'
+  - '};'
+  - ''
+  - 'const debounceHandleStatusChange = debounce(async (record: RowInfoType) => {'
+  - '  await updateMarketingSuggestionStatusApi({'
+  - '    id: record.id,'
+  - '    status: Number(record.status) === 1 ? 2 : 1,'
+  - '  });'
+  - '  drawerTableRef.value?.getTableList();'
+  - '  message.success(Number(record.status) === 1 ? ''禁用成功'' : ''启用成功'');'
+  - '}, 500);'
+  - ''
+  - 'const deleteHandler = async (record: RowInfoType) => {'
+  - '  await deleteMarketingSuggestionApi({ id: record.id });'
+  - '  drawerTableRef.value?.getTableList();'
+  - '  message.success(''删除成功'');'
+  - '};'
+  - ''
+  - const openSort = ref(false);
+  - const sortList = ref<RowInfoType[]>([]);
+  - const handleOpenSort = () => {
+  - '  sortList.value = originalList.value.map(item => ({ ...item }));'
+  - '  openSort.value = true;'
+  - '};'
+  - const handleSortCancel = () => {
+  - '  sortList.value = [];'
+  - '  openSort.value = false;'
+  - '};'
+  - const handleSortOk = async () => {
+  - '  if (!sortList.value.length) {'
+  - '    message.warn(''暂无营销建议'');'
+  - '    return;'
+  - '  }'
+  - '  await dragSortMarketingSuggestionApi({'
+  - '    module_id: props.drawerInfo.moduleId,'
+  - '    ids: sortList.value.map(item => Number(item.id)).filter(Boolean),'
+  - '  });'
+  - '  drawerTableRef.value?.getTableList();'
+  - '  message.success(''排序成功'');'
+  - '  handleSortCancel();'
+  - '};'
+  - ''
+  - const visible = ref(false);
+  - const open = () => {
+  - '  visible.value = true;'
+  - '};'
+  - ''
+  - defineExpose({
+  - '  open,'
+  - '});'
+  - </script>
+  - ''
+  - <style scoped>
+  - .delete-btn {
+  - '  color: #f5222d;'
+  - '  cursor: pointer;'
+  - '}'
+  - ''
+  - .sort-list {
+  - '  display: flex;'
+  - '  flex-direction: column;'
+  - '  gap: 8px;'
+  - '}'
+  - ''
+  - .sort-item {
+  - '  display: grid;'
+  - '  grid-template-columns: 24px minmax(0, 1fr);'
+  - '  align-items: center;'
+  - '  min-height: 40px;'
+  - '  padding: 0 12px;'
+  - '  background: #f5f5f5;'
+  - '  border: 1px solid #d9d9d9;'
+  - '  border-radius: 4px;'
+  - '}'
+  - ''
+  - .sort-item__handle {
+  - '  color: #8c8c8c;'
+  - '  cursor: move;'
+  - '}'
+  - ''
+  - .sort-item__label {
+  - '  min-width: 0;'
+  - '  overflow: hidden;'
+  - '  color: rgba(0, 0, 0, 0.85);'
+  - '  white-space: nowrap;'
+  - '  text-overflow: ellipsis;'
+  - '}'
+  - </style>
+  removed: []
+  changedSymbols:
+  - symbol: default
+    changedLines: 10
+    span:
+    - 81
+    - 90
+  - symbol: loadMarketingSuggestionList
+    changedLines: 21
+    span:
+    - 91
+    - 111
+  - symbol: getMarketingSuggestionList
+    changedLines: 6
+    span:
+    - 112
+    - 117
+  - symbol: handleCreate
+    changedLines: 5
+    span:
+    - 118
+    - 122
+  - symbol: if
+    changedLines: 11
+    span:
+    - 123
+    - 133
+  - symbol: handleSubmitSuccess
+    changedLines: 13
+    span:
+    - 134
+    - 146
+  - symbol: deleteHandler
+    changedLines: 8
+    span:
+    - 147
+    - 154
+  - symbol: handleOpenSort
+    changedLines: 4
+    span:
+    - 155
+    - 158
+  - symbol: handleSortCancel
+    changedLines: 4
+    span:
+    - 159
+    - 162
+  - symbol: handleSortOk
+    changedLines: 1
+    span:
+    - 163
+    - 163
+  - symbol: if
+    changedLines: 14
+    span:
+    - 164
+    - 177
+  - symbol: open
+    changedLines: 45
+    span:
+    - 178
+    - 222
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/service.ts
+  added:
+  - import { GET, POST } from '@/services/api';
+  - ''
+  - const BASE_URL = '/order/OrderConfigRegionModuleMarketing';
+  - ''
+  - // 订单配置模块营销建议列表
+  - 'export function getMarketingSuggestionListApi(params: { module_id: number })
+    {'
+  - '  return GET(`${BASE_URL}/query`, params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 新增营销建议
+  - 'export function createMarketingSuggestionApi(params: {'
+  - '  module_id: number;'
+  - '  suggest_type: number;'
+  - '}) {'
+  - '  return POST(`${BASE_URL}/create`, params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 删除营销建议
+  - 'export function deleteMarketingSuggestionApi(params: { id: number }) {'
+  - '  return POST(`${BASE_URL}/delete`, params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 营销建议排序
+  - 'export function dragSortMarketingSuggestionApi(params: { module_id: number; ids:
+    number[] }) {'
+  - '  return POST(`${BASE_URL}/updateSort`, params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 更新营销建议状态
+  - 'export function updateMarketingSuggestionStatusApi(params: { id: number; status:
+    number }) {'
+  - '  return POST(`${BASE_URL}/updateStatus`, params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getMarketingSuggestionListApi
+    changedLines: 7
+    span:
+    - 6
+    - 12
+  - symbol: createMarketingSuggestionApi
+    changedLines: 10
+    span:
+    - 13
+    - 22
+  - symbol: deleteMarketingSuggestionApi
+    changedLines: 7
+    span:
+    - 23
+    - 29
+  - symbol: dragSortMarketingSuggestionApi
+    changedLines: 7
+    span:
+    - 30
+    - 36
+  - symbol: updateMarketingSuggestionStatusApi
+    changedLines: 5
+    span:
+    - 37
+    - 41
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/port-name/config.ts
+  added:
+  - import type { FormGroupItem, RTableColumnType } from 'rrz-web-design';
+  - ''
+  - import { getOrderConfigDictApi } from './service.ts';
+  - ''
+  - 'export const columns: RTableColumnType[] = ['
+  - '  {'
+  - '    title: ''端口ID'','
+  - '    dataIndex: ''id'','
+  - '    hideInSearch: true,'
+  - '    width: 100,'
+  - '  },'
+  - '  {'
+  - '    title: ''端口名称'','
+  - '    dataIndex: ''name'','
+  - '    valueType: ''select'','
+  - '    width: 180,'
+  - '    search: {'
+  - '      transform: (value: number) => ({ id: Number(value) }),'
+  - '    },'
+  - '    formFieldProps: {'
+  - '      setOption: async (_, [pageType]) => {'
+  - '        const res = await getOrderConfigDictApi({ page_type: pageType });'
+  - '        const portNameList = res.data.terminal.map(item => ({'
+  - '          label: item.value,'
+  - '          value: item.key,'
+  - '        }));'
+  - '        return portNameList;'
+  - '      },'
+  - '      elProps: {'
+  - '        showSearch: true,'
+  - '        filterOption: (input, option) => {'
+  - '          return option.label.toLowerCase().includes(input.toLowerCase());'
+  - '        },'
+  - '      },'
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    title: ''修改时间'','
+  - '    dataIndex: ''updated_at'','
+  - '    hideInSearch: true,'
+  - '    width: 180,'
+  - '    valueType: ''date'','
+  - '  },'
+  - '  {'
+  - '    title: ''修改人'','
+  - '    dataIndex: ''updated_by_name'','
+  - '    hideInSearch: true,'
+  - '    width: 150,'
+  - '  },'
+  - '  {'
+  - '    title: ''操作'','
+  - '    dataIndex: ''operation'','
+  - '    hideInSearch: true,'
+  - '    width: 200,'
+  - '    fixed: ''right'','
+  - '    btnGroup: ['
+  - '      {'
+  - '        name: ''查看'','
+  - '        key: ''view'','
+  - '      },'
+  - '      {'
+  - '        name: ''复制配置'','
+  - '        key: ''copy'','
+  - '      },'
+  - '    ],'
+  - '  },'
+  - '];'
+  - ''
+  - 'export const copyFormGroup: FormGroupItem[] = ['
+  - '  {'
+  - '    key: ''terminal_name'','
+  - '    label: ''当前端口'','
+  - '    fragmentKey: ''renderInput'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '    },'
+  - '    elProps: {'
+  - '      disabled: true,'
+  - '      placeholder: ''请选择'','
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    key: ''target_terminal_ids'','
+  - '    label: ''需要覆盖的端口'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '    },'
+  - '    elProps: {'
+  - '      allowClear: true,'
+  - '      mode: ''multiple'','
+  - '      maxTagCount: ''responsive'','
+  - '      placeholder: ''请选择，多选'','
+  - '      dropdownClassName: ''custom-select-dropdown'','
+  - '    },'
+  - '    setOption: async (_, [pageType, sourceTerminalId]) => {'
+  - '      // 目标端口需覆盖全部端口，不能复用表格当前页数据'
+  - '      const res = await getOrderConfigDictApi({ page_type: pageType });'
+  - '      return (res.data?.terminal || [])'
+  - '        .filter(item => Number(item.key) !== Number(sourceTerminalId))'
+  - '        .map(item => ({'
+  - '          label: item.value,'
+  - '          value: item.key,'
+  - '        }));'
+  - '    },'
+  - '    everyTimeLoad: true,'
+  - '  },'
+  - '];'
+  removed: []
+  changedSymbols:
+  - symbol: transform
+    changedLines: 3
+    span:
+    - 18
+    - 20
+  - symbol: setOption
+    changedLines: 10
+    span:
+    - 21
+    - 30
+  - symbol: filterOption
+    changedLines: 65
+    span:
+    - 31
+    - 95
+  - symbol: setOption
+    changedLines: 13
+    span:
+    - 96
+    - 108
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/port-name/index.vue
+  added:
+  - <template>
+  - '  <RAdminLayout>'
+  - '    <RTable'
+  - '      ref="rTableRef"'
+  - '      :api="getPortConfigList"'
+  - '      :columns="columns"'
+  - '      :form-dependencies="{ name: [pageType] }"'
+  - '      :group-handler="groupHandler"'
+  - '      :table-props="{ scroll: { y: 600 } }"'
+  - '    />'
+  - '    <RModal'
+  - '      v-model:open="openCopy"'
+  - '      :confirm-loading="copySubmitting"'
+  - '      :modal-props="{ okText: ''保存'', cancelText: ''取消'' }"'
+  - '      title="复制配置"'
+  - '      :width="456"'
+  - '      @cancel="handleCopyCancel"'
+  - '      @ok="handleCopyOk"'
+  - '    >'
+  - '      <RForm'
+  - '        ref="copyFormRef"'
+  - '        v-model:value="copyFormState"'
+  - '        :form-dependencies="{ target_terminal_ids: [pageType, copySourceTerminalId]
+    }"'
+  - '        :form-group="copyFormGroup"'
+  - '      />'
+  - '    </RModal>'
+  - '  </RAdminLayout>'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { computed, ref } from 'vue';
+  - import { useRoute, useRouter } from 'vue-router';
+  - import { message } from 'ant-design-vue';
+  - import type { IGroupHandlerParams, RFormInstance, RTableInstance } from 'rrz-web-design';
+  - ''
+  - import { columns, copyFormGroup } from './config';
+  - import { copyPortConfigApi, getPortConfigListApi } from './service';
+  - ''
+  - const router = useRouter();
+  - const route = useRoute();
+  - const rTableRef = ref<RTableInstance | null>(null);
+  - // page_type--1:提交成功页；2:订单详情页
+  - const pageType = computed(() => {
+  - '  return route.path.includes(''submitted-successful-configuration'') ? 1 : 2;'
+  - '});'
+  - const getPortConfigList = async params => {
+  - '  const res = await getPortConfigListApi({'
+  - '    id: params.id,'
+  - '    page_type: pageType.value,'
+  - '    plan_version: 2,'
+  - '    page_size: params.page_size,'
+  - '    page_no: params.page,'
+  - '  });'
+  - '  return res;'
+  - '};'
+  - ''
+  - 'const viewHandler = (params: IGroupHandlerParams) => {'
+  - '  router.push({'
+  - '    name: route.path.includes(''submitted-successful-configuration'')'
+  - '      ? ''submittedSuccessfulConfigurationPortConfiguration'''
+  - '      : ''orderDetailPageConfigurationPortConfiguration'','
+  - '    params: {'
+  - '      terminalName: params.record.name,'
+  - '      terminalId: params.record.id,'
+  - '      pageType: pageType.value,'
+  - '    },'
+  - '  });'
+  - '};'
+  - ''
+  - const openCopy = ref(false);
+  - const copyFormRef = ref<RFormInstance | null>(null);
+  - const copySubmitting = ref(false);
+  - const copyFormState = ref<Record<string, any>>({});
+  - const copySourceTerminalId = ref<number | null>(null);
+  - const resetCopyModal = () => {
+  - '  openCopy.value = false;'
+  - '  copyFormState.value = {};'
+  - '  copySourceTerminalId.value = null;'
+  - '  copyFormRef.value?.clearValidate();'
+  - '};'
+  - 'const copyHandler = ({ record }: IGroupHandlerParams) => {'
+  - '  copySourceTerminalId.value = Number(record.id);'
+  - '  copyFormState.value = {'
+  - '    terminal_name: record.name,'
+  - '    target_terminal_ids: [],'
+  - '  };'
+  - '  openCopy.value = true;'
+  - '};'
+  - const handleCopyCancel = () => {
+  - '  resetCopyModal();'
+  - '};'
+  - const handleCopyOk = async () => {
+  - '  try {'
+  - '    await copyFormRef.value?.validate();'
+  - '  } catch {'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  if (!copySourceTerminalId.value) {'
+  - '    message.error(''未获取到当前端口信息'');'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  copySubmitting.value = true;'
+  - '  try {'
+  - '    await copyPortConfigApi({'
+  - '      source_terminal_id: copySourceTerminalId.value,'
+  - '      target_terminal_ids: copyFormState.value.target_terminal_ids,'
+  - '    });'
+  - '    message.success(''复制成功'');'
+  - '    rTableRef.value?.getTableList();'
+  - '    resetCopyModal();'
+  - '  } finally {'
+  - '    copySubmitting.value = false;'
+  - '  }'
+  - '};'
+  - ''
+  - const groupHandler = {
+  - '  view: viewHandler,'
+  - '  copy: copyHandler,'
+  - '};'
+  - </script>
+  removed: []
+  changedSymbols:
+  - symbol: viewHandler
+    changedLines: 18
+    span:
+    - 57
+    - 74
+  - symbol: resetCopyModal
+    changedLines: 6
+    span:
+    - 75
+    - 80
+  - symbol: copyHandler
+    changedLines: 8
+    span:
+    - 81
+    - 88
+  - symbol: handleCopyCancel
+    changedLines: 3
+    span:
+    - 89
+    - 91
+  - symbol: handleCopyOk
+    changedLines: 7
+    span:
+    - 92
+    - 98
+  - symbol: if
+    changedLines: 24
+    span:
+    - 99
+    - 122
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/port-name/service.ts
+  added:
+  - import { GET, POST } from '@/services/api';
+  - // 订单配置端口列表
+  - 'export function getPortConfigListApi(params: any) {'
+  - '  return GET(''/order/OrderConfigTerminal/query'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - // 订单配置字典
+  - 'export function getOrderConfigDictApi(params: any) {'
+  - '  return GET(''/order/orderConfigDict'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 按端口复制订单详情页区域配置
+  - 'export function copyPortConfigApi(params: any) {'
+  - '  return POST(''/order/OrderConfigRegion/copyByTerminal'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getPortConfigListApi
+    changedLines: 6
+    span:
+    - 3
+    - 8
+  - symbol: getOrderConfigDictApi
+    changedLines: 7
+    span:
+    - 9
+    - 15
+  - symbol: copyPortConfigApi
+    changedLines: 5
+    span:
+    - 16
+    - 20
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/components/edit/config.ts
+  added:
+  - /** 到柜自提计划类型 */
+  - export const SELF_PICKUP_PLAN_TYPE = 7;
+  - ''
+  - /** 非到柜/共享租用柜 1.0 进度节点提交字段 */
+  - export const PROCESS_NODES_KEY = 'node_types';
+  - ''
+  - /** 共享租用柜 2.0 进度节点提交字段 */
+  - export const PROCESS_NODES_V2_KEY = 'node_types_v2';
+  - ''
+  - 'export const isSelfPickupPlan = (planType?: number) => Number(planType) === SELF_PICKUP_PLAN_TYPE;'
+  - ''
+  - export interface DrawerInfoType {
+  - '  terminalName: string;'
+  - '  planId: number;'
+  - '  planType: number;'
+  - '  moduleId: number;'
+  - '  moduleName: string;'
+  - '  pageType: number;'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: isSelfPickupPlan
+    changedLines: 10
+    span:
+    - 10
+    - 19
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/components/edit/index.vue
+  added:
+  - <template>
+  - '  <RModal'
+  - '    v-model:open="openEditOrcreateStatus"'
+  - '    title="订单进度编辑"'
+  - '    :width="modalWidth"'
+  - '    @cancel="handleCancel"'
+  - '    @ok="handleOk"'
+  - '  >'
+  - '    <div'
+  - '      class="process-editor-container"'
+  - '      :class="{ ''process-editor-container--split'': isCabinet }"'
+  - '    >'
+  - '      <section'
+  - '        v-for="region in processRegions"'
+  - '        :key="region.key"'
+  - '        class="process-region"'
+  - '      >'
+  - '        <div'
+  - '          v-if="isCabinet"'
+  - '          class="process-region__title"'
+  - '        >'
+  - '          {{ region.title }}'
+  - '        </div>'
+  - ''
+  - '        <div class="process-list">'
+  - '          <div'
+  - '            v-if="region.fixedStartNode"'
+  - '            class="process-node process-node--fixed"'
+  - '          >'
+  - '            <span class="process-node__handle process-node__handle--fixed" />'
+  - '            <span class="process-node__label">{{ region.fixedStartNode.label
+    }}</span>'
+  - '            <a-switch'
+  - '              :checked="true"'
+  - '              disabled'
+  - '              size="small"'
+  - '            />'
+  - '          </div>'
+  - ''
+  - '          <VueDraggableNext'
+  - '            v-model="region.middleNodes"'
+  - '            :animation="200"'
+  - '            class="process-node__draggable"'
+  - '            :group="`process-${region.key}`"'
+  - '            handle=".process-node__handle"'
+  - '            @end="handleProcessDragEnd(region)"'
+  - '          >'
+  - '            <div'
+  - '              v-for="item in region.middleNodes"'
+  - '              :key="String(item.value)"'
+  - '              class="process-node"'
+  - '              :class="{ ''process-node--disabled'': !item.enabled }"'
+  - '            >'
+  - '              <HolderOutlined class="process-node__handle" />'
+  - '              <span class="process-node__label">{{ item.label }}</span>'
+  - '              <a-switch'
+  - '                v-model:checked="item.enabled"'
+  - '                size="small"'
+  - '                @change="handleNodeEnabledChange(region)"'
+  - '              />'
+  - '            </div>'
+  - '          </VueDraggableNext>'
+  - ''
+  - '          <div'
+  - '            v-if="region.fixedEndNode"'
+  - '            class="process-node process-node--fixed"'
+  - '          >'
+  - '            <span class="process-node__handle process-node__handle--fixed" />'
+  - '            <span class="process-node__label">{{ region.fixedEndNode.label }}</span>'
+  - '            <a-switch'
+  - '              :checked="true"'
+  - '              disabled'
+  - '              size="small"'
+  - '            />'
+  - '          </div>'
+  - '        </div>'
+  - '      </section>'
+  - '    </div>'
+  - '  </RModal>'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { computed, nextTick, type PropType, ref } from 'vue';
+  - import { VueDraggableNext } from 'vue-draggable-next';
+  - import { message } from 'ant-design-vue';
+  - import { HolderOutlined } from '@ant-design/icons-vue';
+  - ''
+  - import {
+  - '  type DrawerInfoType,'
+  - '  isSelfPickupPlan,'
+  - '  PROCESS_NODES_KEY,'
+  - '  PROCESS_NODES_V2_KEY,'
+  - '} from ''./config'';'
+  - import { getRegionConfigDictApi, updateOrderConfigRegionProgressApi } from './service';
+  - ''
+  - interface ProcessNodeItem {
+  - '  label: string;'
+  - '  value: number;'
+  - '  enabled: boolean;'
+  - '}'
+  - ''
+  - interface ProcessOptionItem {
+  - '  label: string;'
+  - '  value: number;'
+  - '  isFixed: boolean;'
+  - '}'
+  - ''
+  - interface ProcessRegionState {
+  - '  key: string;'
+  - '  title: string;'
+  - '  field: typeof PROCESS_NODES_KEY | typeof PROCESS_NODES_V2_KEY;'
+  - '  fixedStartNode: ProcessNodeItem | null;'
+  - '  middleNodes: ProcessNodeItem[];'
+  - '  fixedEndNode: ProcessNodeItem | null;'
+  - '}'
+  - ''
+  - interface SavedNodeItem {
+  - '  key: number;'
+  - '  label: string;'
+  - '  isFixed: boolean;'
+  - '}'
+  - ''
+  - interface RowInfoType {
+  - '  is_cabinet?: number;'
+  - '  data?: unknown;'
+  - '  cabinet_v1?: unknown;'
+  - '  cabinet_v2?: unknown;'
+  - '}'
+  - ''
+  - const props = defineProps({
+  - '  drawerInfo: {'
+  - '    type: Object as PropType<DrawerInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '  rowInfo: {'
+  - '    type: Object as PropType<RowInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '});'
+  - ''
+  - const processRegions = ref<ProcessRegionState[]>([]);
+  - const openEditOrcreateStatus = ref(false);
+  - const isCabinet = computed(() => {
+  - '  if (props.rowInfo.is_cabinet === undefined) {'
+  - '    return isSelfPickupPlan(props.drawerInfo.planType);'
+  - '  }'
+  - '  return Number(props.rowInfo.is_cabinet) === 1;'
+  - '});'
+  - 'const modalWidth = computed(() => (isCabinet.value ? 1120 : 640));'
+  - ''
+  - const createProcessRegion = (
+  - '  key: string,'
+  - '  title: string,'
+  - '  field: typeof PROCESS_NODES_KEY | typeof PROCESS_NODES_V2_KEY,'
+  - '): ProcessRegionState => ({'
+  - '  key,'
+  - '  title,'
+  - '  field,'
+  - '  fixedStartNode: null,'
+  - '  middleNodes: [],'
+  - '  fixedEndNode: null,'
+  - '});'
+  - ''
+  - 'const normalizeSavedNodes = (nodes: unknown): SavedNodeItem[] => {'
+  - '  let source = nodes;'
+  - '  if (typeof source === ''string'') {'
+  - '    try {'
+  - '      source = JSON.parse(source);'
+  - '    } catch {'
+  - '      return [];'
+  - '    }'
+  - '  }'
+  - '  if (!Array.isArray(source)) {'
+  - '    return [];'
+  - '  }'
+  - ''
+  - '  return source'
+  - '    .map(item => {'
+  - '      if (item && typeof item === ''object'') {'
+  - '        const record = item as Record<string, unknown>;'
+  - '        return {'
+  - '          key: Number(record.node_type ?? record.key ?? record.value),'
+  - '          label: String(record.node_name ?? record.label ?? ''''),'
+  - '          isFixed: Number(record.is_fixed) === 1,'
+  - '        };'
+  - '      }'
+  - '      return {'
+  - '        key: Number(item),'
+  - '        label: '''','
+  - '        isFixed: false,'
+  - '      };'
+  - '    })'
+  - '    .filter(item => Number.isFinite(item.key) && item.key > 0);'
+  - '};'
+  - ''
+  - 'const normalizeProcessOptions = (response: any): ProcessOptionItem[] => {'
+  - '  const dict = response?.data || {};'
+  - '  const rawOptions = ['
+  - '    ...(Array.isArray(dict.progress_general) ? dict.progress_general : []),'
+  - '    ...(Array.isArray(dict.progress_special) ? dict.progress_special : []),'
+  - '  ];'
+  - ''
+  - '  return rawOptions'
+  - '    .map(item => ({'
+  - '      label: String(item?.value ?? item?.label ?? ''''),'
+  - '      value: Number(item?.key ?? item?.node_type ?? item?.value),'
+  - '      isFixed: Number(item?.is_fixed) === 1,'
+  - '    }))'
+  - '    .filter(item => Number.isFinite(item.value) && item.value > 0 && item.label);'
+  - '};'
+  - ''
+  - const getFixedNode = (
+  - '  options: ProcessOptionItem[],'
+  - '  savedNodes: SavedNodeItem[],'
+  - '  nodeType: number,'
+  - '  fallbackLabel: string,'
+  - '): ProcessNodeItem => {'
+  - '  const option = options.find(item => item.value === nodeType);'
+  - '  const savedNode = savedNodes.find(item => item.key === nodeType);'
+  - '  return {'
+  - '    label: option?.label || savedNode?.label || fallbackLabel,'
+  - '    value: nodeType,'
+  - '    enabled: true,'
+  - '  };'
+  - '};'
+  - ''
+  - const buildProcessNodes = (
+  - '  region: ProcessRegionState,'
+  - '  options: ProcessOptionItem[],'
+  - '  savedNodes: SavedNodeItem[],'
+  - ) => {
+  - '  const mergedOptions = [...options];'
+  - '  savedNodes.forEach(savedNode => {'
+  - '    if (!mergedOptions.some(option => option.value === savedNode.key)) {'
+  - '      mergedOptions.push({'
+  - '        label: savedNode.label || `节点${savedNode.key}`,'
+  - '        value: savedNode.key,'
+  - '        isFixed: savedNode.isFixed,'
+  - '      });'
+  - '    }'
+  - '  });'
+  - ''
+  - '  region.fixedStartNode = getFixedNode(mergedOptions, savedNodes, 1, ''提交成功'');'
+  - '  region.fixedEndNode = getFixedNode(mergedOptions, savedNodes, 8, ''交易完成'');'
+  - ''
+  - '  const savedNodeKeys = savedNodes.map(item => item.key);'
+  - '  const savedNodeKeySet = new Set(savedNodeKeys);'
+  - '  const savedNodeOrder = new Map(savedNodeKeys.map((key, index) => [key, index]));'
+  - '  const middleOptions = mergedOptions.filter(item => item.value !== 1 && item.value
+    !== 8);'
+  - '  const enabledNodes = middleOptions'
+  - '    .filter(item => savedNodeKeySet.has(item.value))'
+  - '    .sort((a, b) => {'
+  - '      const aIndex = savedNodeOrder.get(a.value) ?? Number.MAX_SAFE_INTEGER;'
+  - '      const bIndex = savedNodeOrder.get(b.value) ?? Number.MAX_SAFE_INTEGER;'
+  - '      return aIndex - bIndex;'
+  - '    })'
+  - '    .map(item => ({ label: item.label, value: item.value, enabled: true }));'
+  - '  const disabledNodes = middleOptions'
+  - '    .filter(item => !savedNodeKeySet.has(item.value))'
+  - '    .map(item => ({ label: item.label, value: item.value, enabled: false }));'
+  - ''
+  - '  // 已开启节点保持后端配置顺序，未开启节点统一放到最后。'
+  - '  region.middleNodes = [...enabledNodes, ...disabledNodes];'
+  - '};'
+  - ''
+  - 'const sortEnabledNodesFirst = async (region: ProcessRegionState) => {'
+  - '  await nextTick();'
+  - '  region.middleNodes = ['
+  - '    ...region.middleNodes.filter(item => item.enabled),'
+  - '    ...region.middleNodes.filter(item => !item.enabled),'
+  - '  ];'
+  - '};'
+  - ''
+  - 'const handleNodeEnabledChange = (region: ProcessRegionState) => {'
+  - '  sortEnabledNodesFirst(region);'
+  - '};'
+  - ''
+  - 'const handleProcessDragEnd = (region: ProcessRegionState) => {'
+  - '  sortEnabledNodesFirst(region);'
+  - '};'
+  - ''
+  - 'const getSavedNodes = (field: ProcessRegionState[''field'']) =>'
+  - '  field === PROCESS_NODES_V2_KEY ? props.rowInfo.cabinet_v2 : props.rowInfo.data;'
+  - ''
+  - const resetForm = () => {
+  - '  processRegions.value = [];'
+  - '};'
+  - ''
+  - const emit = defineEmits(['refreshTable']);
+  - ''
+  - 'const getEnabledNodeValues = (region: ProcessRegionState) => {'
+  - '  const nodeValues: number[] = [];'
+  - '  if (region.fixedStartNode) {'
+  - '    nodeValues.push(region.fixedStartNode.value);'
+  - '  }'
+  - '  nodeValues.push(...region.middleNodes.filter(item => item.enabled).map(item
+    => item.value));'
+  - '  if (region.fixedEndNode && !nodeValues.includes(region.fixedEndNode.value))
+    {'
+  - '    nodeValues.push(region.fixedEndNode.value);'
+  - '  }'
+  - '  return nodeValues;'
+  - '};'
+  - ''
+  - const handleOk = async () => {
+  - '  const regionV1 = processRegions.value.find(item => item.field === PROCESS_NODES_KEY);'
+  - '  const regionV2 = processRegions.value.find(item => item.field === PROCESS_NODES_V2_KEY);'
+  - '  const params: {'
+  - '    module_id: number;'
+  - '    node_types: number[];'
+  - '    node_types_v2?: number[];'
+  - '  } = {'
+  - '    module_id: props.drawerInfo.moduleId,'
+  - '    node_types: regionV1 ? getEnabledNodeValues(regionV1) : [],'
+  - '  };'
+  - ''
+  - '  if (isCabinet.value && regionV2) {'
+  - '    params.node_types_v2 = getEnabledNodeValues(regionV2);'
+  - '  }'
+  - ''
+  - '  await updateOrderConfigRegionProgressApi(params);'
+  - '  message.success(''更新成功'');'
+  - '  emit(''refreshTable'');'
+  - '  handleCancel();'
+  - '};'
+  - ''
+  - const handleCancel = () => {
+  - '  resetForm();'
+  - '  openEditOrcreateStatus.value = false;'
+  - '};'
+  - ''
+  - const getProcessNodeOptions = async () => {
+  - '  const res = await getRegionConfigDictApi();'
+  - '  const options = normalizeProcessOptions(res);'
+  - '  const regions = [createProcessRegion(''v1'', ''共享租用柜1.0'', PROCESS_NODES_KEY)];'
+  - '  if (isCabinet.value) {'
+  - '    regions.push(createProcessRegion(''v2'', ''共享租用柜2.0'', PROCESS_NODES_V2_KEY));'
+  - '  }'
+  - ''
+  - '  regions.forEach(region => {'
+  - '    // 到柜场景 v1 读取 cabinet_v1，非到柜读取 data。'
+  - '    const savedNodes = isCabinet.value && region.field === PROCESS_NODES_KEY'
+  - '      ? normalizeSavedNodes(props.rowInfo.cabinet_v1)'
+  - '      : normalizeSavedNodes(getSavedNodes(region.field));'
+  - '    buildProcessNodes(region, options, savedNodes);'
+  - '  });'
+  - '  processRegions.value = regions;'
+  - '};'
+  - ''
+  - const openEditOrcreateForm = async () => {
+  - '  resetForm();'
+  - '  openEditOrcreateStatus.value = true;'
+  - '  await getProcessNodeOptions();'
+  - '};'
+  - ''
+  - defineExpose({
+  - '  openEditOrcreateForm,'
+  - '});'
+  - </script>
+  - ''
+  - <style scoped>
+  - .process-editor-container {
+  - '  padding: 0 8px;'
+  - '}'
+  - ''
+  - .process-editor-container--split {
+  - '  display: flex;'
+  - '  gap: 24px;'
+  - '  align-items: flex-start;'
+  - '}'
+  - ''
+  - .process-region {
+  - '  min-width: 0;'
+  - '}'
+  - ''
+  - .process-editor-container--split .process-region {
+  - '  flex: 1;'
+  - '}'
+  - ''
+  - .process-region__title {
+  - '  margin-bottom: 16px;'
+  - '  color: rgba(0, 0, 0, 0.85);'
+  - '  font-weight: 500;'
+  - '  font-size: 16px;'
+  - '  text-align: center;'
+  - '}'
+  - ''
+  - .process-list {
+  - '  display: flex;'
+  - '  flex-direction: column;'
+  - '  gap: 10px;'
+  - '}'
+  - ''
+  - .process-node__draggable {
+  - '  display: flex;'
+  - '  flex-direction: column;'
+  - '  gap: 10px;'
+  - '}'
+  - ''
+  - .process-node {
+  - '  display: grid;'
+  - '  grid-template-columns: 32px minmax(0, 1fr) 52px;'
+  - '  align-items: center;'
+  - '  min-height: 40px;'
+  - '  padding: 0 12px;'
+  - '  background: #fff;'
+  - '  border: 1px solid #d9d9d9;'
+  - '  border-radius: 4px;'
+  - '}'
+  - ''
+  - .process-node--fixed {
+  - '  background: #fafafa;'
+  - '}'
+  - ''
+  - .process-node--disabled {
+  - '  background: #f5f5f5;'
+  - '}'
+  - ''
+  - .process-node__handle {
+  - '  color: #8c8c8c;'
+  - '  cursor: move;'
+  - '}'
+  - ''
+  - .process-node__handle--fixed {
+  - '  visibility: hidden;'
+  - '}'
+  - ''
+  - .process-node__label {
+  - '  min-width: 0;'
+  - '  overflow: hidden;'
+  - '  color: rgba(0, 0, 0, 0.85);'
+  - '  white-space: nowrap;'
+  - '  text-align: center;'
+  - '  text-overflow: ellipsis;'
+  - '}'
+  - ''
+  - .process-node--disabled .process-node__label {
+  - '  color: rgba(0, 0, 0, 0.45);'
+  - '}'
+  - </style>
+  removed: []
+  changedSymbols:
+  - symbol: if
+    changedLines: 7
+    span:
+    - 143
+    - 149
+  - symbol: createProcessRegion
+    changedLines: 13
+    span:
+    - 150
+    - 162
+  - symbol: normalizeSavedNodes
+    changedLines: 2
+    span:
+    - 163
+    - 164
+  - symbol: if
+    changedLines: 13
+    span:
+    - 165
+    - 177
+  - symbol: if
+    changedLines: 17
+    span:
+    - 178
+    - 194
+  - symbol: normalizeProcessOptions
+    changedLines: 16
+    span:
+    - 195
+    - 210
+  - symbol: getFixedNode
+    changedLines: 15
+    span:
+    - 211
+    - 225
+  - symbol: buildProcessNodes
+    changedLines: 39
+    span:
+    - 226
+    - 264
+  - symbol: sortEnabledNodesFirst
+    changedLines: 8
+    span:
+    - 265
+    - 272
+  - symbol: handleNodeEnabledChange
+    changedLines: 4
+    span:
+    - 273
+    - 276
+  - symbol: handleProcessDragEnd
+    changedLines: 4
+    span:
+    - 277
+    - 280
+  - symbol: getSavedNodes
+    changedLines: 3
+    span:
+    - 281
+    - 283
+  - symbol: resetForm
+    changedLines: 6
+    span:
+    - 284
+    - 289
+  - symbol: getEnabledNodeValues
+    changedLines: 2
+    span:
+    - 290
+    - 291
+  - symbol: if
+    changedLines: 10
+    span:
+    - 292
+    - 301
+  - symbol: handleOk
+    changedLines: 12
+    span:
+    - 302
+    - 313
+  - symbol: if
+    changedLines: 10
+    span:
+    - 314
+    - 323
+  - symbol: handleCancel
+    changedLines: 5
+    span:
+    - 324
+    - 328
+  - symbol: getProcessNodeOptions
+    changedLines: 4
+    span:
+    - 329
+    - 332
+  - symbol: if
+    changedLines: 14
+    span:
+    - 333
+    - 346
+  - symbol: openEditOrcreateForm
+    changedLines: 91
+    span:
+    - 347
+    - 437
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/components/edit/service.ts
+  added:
+  - import { GET, POST } from '@/services/api';
+  - ''
+  - // 订单配置字典
+  - export function getRegionConfigDictApi() {
+  - '  return GET(''/order/OrderConfigRegion/dict'', undefined, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 整表覆盖订单配置模块流程指引节点
+  - 'export function updateOrderConfigRegionProgressApi(params: {'
+  - '  module_id: number;'
+  - '  node_types: number[];'
+  - '  node_types_v2?: number[];'
+  - '}) {'
+  - '  return POST(''/order/OrderConfigRegionModuleProgress/update'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getRegionConfigDictApi
+    changedLines: 7
+    span:
+    - 4
+    - 10
+  - symbol: updateOrderConfigRegionProgressApi
+    changedLines: 9
+    span:
+    - 11
+    - 19
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/config.ts
+  added:
+  - /** 到柜自提计划类型 */
+  - export const SELF_PICKUP_PLAN_TYPE = 7;
+  - ''
+  - /** 非到柜/共享租用柜 1.0 进度节点提交字段 */
+  - export const PROCESS_NODES_KEY = 'node_types';
+  - ''
+  - /** 共享租用柜 2.0 进度节点提交字段 */
+  - export const PROCESS_NODES_V2_KEY = 'node_types_v2';
+  - ''
+  - 'export const isSelfPickupPlan = (planType?: number) => Number(planType) === SELF_PICKUP_PLAN_TYPE;'
+  - ''
+  - export interface DrawerInfoType {
+  - '  terminalName: string;'
+  - '  planId: number;'
+  - '  planType: number;'
+  - '  moduleId: number;'
+  - '  moduleName: string;'
+  - '  pageType: number;'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: isSelfPickupPlan
+    changedLines: 10
+    span:
+    - 10
+    - 19
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/index.vue
+  added:
+  - <template>
+  - '  <EditOrCreateForm'
+  - '    ref="editOrCreateFormRef"'
+  - '    :drawer-info="props.drawerInfo"'
+  - '    :row-info="processConfig"'
+  - '    @refresh-table="handleRefreshTable"'
+  - '  />'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { nextTick, type PropType, ref } from 'vue';
+  - ''
+  - import EditOrCreateForm from './components/edit/index.vue';
+  - import { type DrawerInfoType } from './config';
+  - import { getOrderConfigRegionProgressApi } from './service';
+  - ''
+  - interface ProcessConfigRecord {
+  - '  is_cabinet?: number;'
+  - '  data?: unknown[];'
+  - '  cabinet_v1?: unknown[];'
+  - '  cabinet_v2?: unknown[];'
+  - '}'
+  - ''
+  - const props = defineProps({
+  - '  drawerInfo: {'
+  - '    type: Object as PropType<DrawerInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '  rowInfo: {'
+  - '    type: Object,'
+  - '    default: () => ({}),'
+  - '  },'
+  - '});'
+  - ''
+  - 'const processConfig = ref<ProcessConfigRecord>({ is_cabinet: 0, data: [], cabinet_v1:
+    [], cabinet_v2: [] });'
+  - const editOrCreateFormRef = ref<InstanceType<typeof EditOrCreateForm> | null>(null);
+  - const emit = defineEmits(['refreshTable']);
+  - ''
+  - 'const normalizeProcessConfig = (response: any): ProcessConfigRecord => {'
+  - '  const meta = response?.meta || {};'
+  - '  return {'
+  - '    ...meta,'
+  - '    data: Array.isArray(response?.data) ? response.data : [],'
+  - '    cabinet_v1: Array.isArray(meta.cabinet_v1) ? meta.cabinet_v1 : [],'
+  - '    cabinet_v2: Array.isArray(meta.cabinet_v2) ? meta.cabinet_v2 : [],'
+  - '  };'
+  - '};'
+  - ''
+  - const getProcessConfig = async () => {
+  - '  const res = await getOrderConfigRegionProgressApi({'
+  - '    module_id: props.drawerInfo.moduleId,'
+  - '  });'
+  - '  processConfig.value = normalizeProcessConfig(res);'
+  - '  await nextTick();'
+  - '};'
+  - ''
+  - const open = async () => {
+  - '  await getProcessConfig();'
+  - '  editOrCreateFormRef.value?.openEditOrcreateForm();'
+  - '};'
+  - ''
+  - const handleRefreshTable = () => {
+  - '  emit(''refreshTable'');'
+  - '};'
+  - ''
+  - defineExpose({
+  - '  open,'
+  - '});'
+  - </script>
+  removed: []
+  changedSymbols:
+  - symbol: default
+    changedLines: 8
+    span:
+    - 31
+    - 38
+  - symbol: normalizeProcessConfig
+    changedLines: 10
+    span:
+    - 39
+    - 48
+  - symbol: getProcessConfig
+    changedLines: 8
+    span:
+    - 49
+    - 56
+  - symbol: open
+    changedLines: 5
+    span:
+    - 57
+    - 61
+  - symbol: handleRefreshTable
+    changedLines: 8
+    span:
+    - 62
+    - 69
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/service.ts
+  added:
+  - import { GET, POST } from '@/services/api';
+  - ''
+  - // 订单配置模块流程指引列表
+  - 'export function getOrderConfigRegionProgressApi(params: { module_id: number })
+    {'
+  - '  return GET(''/order/OrderConfigRegionModuleProgress/query'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 整表覆盖订单配置模块流程指引节点
+  - 'export function updateOrderConfigRegionProgressApi(params: {'
+  - '  module_id: number;'
+  - '  node_types: number[];'
+  - '  node_types_v2?: number[];'
+  - '}) {'
+  - '  return POST(''/order/OrderConfigRegionModuleProgress/update'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 订单配置字典
+  - export function getRegionConfigDictApi() {
+  - '  return GET(''/order/OrderConfigRegion/dict'', undefined, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getOrderConfigRegionProgressApi
+    changedLines: 7
+    span:
+    - 4
+    - 10
+  - symbol: updateOrderConfigRegionProgressApi
+    changedLines: 11
+    span:
+    - 11
+    - 21
+  - symbol: getRegionConfigDictApi
+    changedLines: 5
+    span:
+    - 22
+    - 26
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/service-guarantee/config.ts
+  added:
+  - import type { FormGroupItem } from 'rrz-web-design';
+  - ''
+  - export const LONG_RENT_STYLE_FIELD = 'long_rent_style';
+  - export const SHORT_RENT_STYLE_FIELD = 'short_rent_style';
+  - ''
+  - export interface ServiceGuaranteeStyleOption {
+  - '  label: string;'
+  - '  value: number;'
+  - '}'
+  - ''
+  - 'export const DEFAULT_SERVICE_STYLE_OPTIONS: ServiceGuaranteeStyleOption[] = ['
+  - '  { label: ''样式一'', value: 1 },'
+  - '  { label: ''样式二'', value: 2 },'
+  - '  { label: ''样式三'', value: 3 },'
+  - '];'
+  - ''
+  - 'export const normalizeServiceStyleOptions = (styles: unknown): ServiceGuaranteeStyleOption[]
+    => {'
+  - '  if (!Array.isArray(styles)) {'
+  - '    return DEFAULT_SERVICE_STYLE_OPTIONS;'
+  - '  }'
+  - ''
+  - '  const options = styles'
+  - '    .map(item => ({'
+  - '      label: String(item?.name ?? item?.label ?? ''''),'
+  - '      value: Number(item?.style ?? item?.value),'
+  - '    }))'
+  - '    .filter(item => item.label && Number.isFinite(item.value) && item.value >=
+    0);'
+  - ''
+  - '  return options.length ? options : DEFAULT_SERVICE_STYLE_OPTIONS;'
+  - '};'
+  - ''
+  - export const createServiceGuaranteeFormGroup = (
+  - '  styleOptions: ServiceGuaranteeStyleOption[] = DEFAULT_SERVICE_STYLE_OPTIONS,'
+  - '): FormGroupItem[] => ['
+  - '  {'
+  - '    key: LONG_RENT_STYLE_FIELD,'
+  - '    label: ''长租'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelAlign: ''right'','
+  - '    },'
+  - '    options: styleOptions,'
+  - '    elProps: {'
+  - '      allowClear: true,'
+  - '      placeholder: ''请选择样式'','
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    key: SHORT_RENT_STYLE_FIELD,'
+  - '    label: ''短租'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelAlign: ''right'','
+  - '    },'
+  - '    options: styleOptions,'
+  - '    elProps: {'
+  - '      allowClear: true,'
+  - '      placeholder: ''请选择样式'','
+  - '    },'
+  - '  },'
+  - '];'
+  - ''
+  - export interface DrawerInfoType {
+  - '  terminalName: string;'
+  - '  planId: number;'
+  - '  planType: number;'
+  - '  moduleId: number;'
+  - '  moduleName: string;'
+  - '  pageType: number;'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: normalizeServiceStyleOptions
+    changedLines: 15
+    span:
+    - 17
+    - 31
+  - symbol: createServiceGuaranteeFormGroup
+    changedLines: 41
+    span:
+    - 32
+    - 72
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/service-guarantee/index.vue
+  added:
+  - <template>
+  - '  <RModalForm'
+  - '    ref="modalFormRef"'
+  - '    :form-group="serviceGuaranteeFormGroup"'
+  - '    :mask-closable="false"'
+  - '    :modal-props="{ cancelText: ''取消'', okText: ''确认'' }"'
+  - '    :submit="handleSubmit"'
+  - '    title="服务保障编辑"'
+  - '  />'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { computed, type PropType, ref } from 'vue';
+  - import { message } from 'ant-design-vue';
+  - import type { RModalFormInstance } from 'rrz-web-design';
+  - import { RModalForm } from 'rrz-web-design';
+  - ''
+  - import {
+  - '  createServiceGuaranteeFormGroup,'
+  - '  DEFAULT_SERVICE_STYLE_OPTIONS,'
+  - '  type DrawerInfoType,'
+  - '  LONG_RENT_STYLE_FIELD,'
+  - '  normalizeServiceStyleOptions,'
+  - '  type ServiceGuaranteeStyleOption,'
+  - '  SHORT_RENT_STYLE_FIELD,'
+  - '} from ''./config'';'
+  - import { getServiceGuaranteeApi, updateServiceGuaranteeApi } from './service';
+  - ''
+  - const props = defineProps({
+  - '  drawerInfo: {'
+  - '    type: Object as PropType<DrawerInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '});'
+  - ''
+  - const emit = defineEmits(['refreshTable']);
+  - const modalFormRef = ref<RModalFormInstance | null>(null);
+  - const styleOptions = ref<ServiceGuaranteeStyleOption[]>(DEFAULT_SERVICE_STYLE_OPTIONS);
+  - const serviceGuaranteeFormGroup = computed(() => createServiceGuaranteeFormGroup(styleOptions.value));
+  - ''
+  - 'const normalizeStyle = (value: unknown) => {'
+  - '  const styleValue = Number(value);'
+  - '  return styleOptions.value.some(option => option.value === styleValue) ? styleValue
+    : undefined;'
+  - '};'
+  - ''
+  - const open = async () => {
+  - '  styleOptions.value = DEFAULT_SERVICE_STYLE_OPTIONS;'
+  - '  try {'
+  - '    await modalFormRef.value?.open(async ({ resetFields, setFieldsValue }) =>
+    {'
+  - '      const res = await getServiceGuaranteeApi({'
+  - '        module_id: props.drawerInfo.moduleId,'
+  - '      });'
+  - '      const record = res?.data || {};'
+  - '      resetFields();'
+  - '      styleOptions.value = normalizeServiceStyleOptions(record.styles);'
+  - '      setFieldsValue({'
+  - '        [LONG_RENT_STYLE_FIELD]: normalizeStyle(record[LONG_RENT_STYLE_FIELD]),'
+  - '        [SHORT_RENT_STYLE_FIELD]: normalizeStyle(record[SHORT_RENT_STYLE_FIELD]),'
+  - '      });'
+  - '    });'
+  - '  } catch {'
+  - '    return;'
+  - '  }'
+  - '};'
+  - ''
+  - 'const handleSubmit = async (params: Record<string, any>) => {'
+  - '  await updateServiceGuaranteeApi({'
+  - '    module_id: props.drawerInfo.moduleId,'
+  - '    [LONG_RENT_STYLE_FIELD]: Number(params[LONG_RENT_STYLE_FIELD]),'
+  - '    [SHORT_RENT_STYLE_FIELD]: Number(params[SHORT_RENT_STYLE_FIELD]),'
+  - '  });'
+  - '  message.success(''保存成功'');'
+  - '  emit(''refreshTable'');'
+  - '};'
+  - ''
+  - defineExpose({
+  - '  open,'
+  - '});'
+  - </script>
+  removed: []
+  changedSymbols:
+  - symbol: normalizeStyle
+    changedLines: 5
+    span:
+    - 41
+    - 45
+  - symbol: open
+    changedLines: 20
+    span:
+    - 46
+    - 65
+  - symbol: handleSubmit
+    changedLines: 14
+    span:
+    - 66
+    - 79
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/service-guarantee/service.ts
+  added:
+  - import { GET, POST } from '@/services/api';
+  - ''
+  - // 订单配置模块服务保障查询
+  - 'export function getServiceGuaranteeApi(params: { module_id: number }) {'
+  - '  return GET(''/order/OrderConfigRegionModuleGuarantee/query'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 保存订单配置模块服务保障样式
+  - 'export function updateServiceGuaranteeApi(params: {'
+  - '  module_id: number;'
+  - '  long_rent_style: number;'
+  - '  short_rent_style: number;'
+  - '}) {'
+  - '  return POST(''/order/OrderConfigRegionModuleGuarantee/update'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getServiceGuaranteeApi
+    changedLines: 7
+    span:
+    - 4
+    - 10
+  - symbol: updateServiceGuaranteeApi
+    changedLines: 9
+    span:
+    - 11
+    - 19
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/state-information/config.ts
+  added:
+  - /** 到柜自提计划类型 */
+  - export const SELF_PICKUP_PLAN_TYPE = 7;
+  - ''
+  - /** 共享租用柜状态副文案字段 */
+  - export const CABINET_V1_SUB_TIPS_KEY = 'sub_text';
+  - export const CABINET_V2_SUB_TIPS_KEY = 'sub_text_v2';
+  - ''
+  - /** 时效展示配置字段 */
+  - export const TIME_SHOW_KEY = 'show_button';
+  - export const TIME_EFFECT_SWITCH_KEY = 'time_effect_switch';
+  - ''
+  - /** 是否为到柜自提计划 */
+  - 'export const isSelfPickupPlan = (planType?: number) => Number(planType) === SELF_PICKUP_PLAN_TYPE;'
+  - ''
+  - /** 优先按行级字段判断是否为共享租用柜计划，缺失时兼容旧计划类型 */
+  - 'export const isCabinetStatusRow = (isCabinet: unknown, planType?: number) =>'
+  - '  isCabinet === undefined || isCabinet === null ? isSelfPickupPlan(planType)
+    : Number(isCabinet) === 1;'
+  - ''
+  - /** 共享租用柜2.0自动获取副文案的后台子状态：301-待收货，404-逾期中 */
+  - export const AUTO_SUB_TEXT_V2_ORDER_SUB_STATUSES = [301, 404];
+  - /** 共享租用柜2.0自动获取副文案展示文案 */
+  - export const AUTO_SUB_TEXT_V2_TEXT = '自动获取';
+  - ''
+  - /**
+  - ' * @description 到柜自提订单在待收货/逾期中状态下，共享租用柜2.0副文案由系统自动获取，不允许编辑'
+  - ' */'
+  - 'export const isAutoSubTextV2 = (record?: Partial<StatusInfoRecord> | null) =>'
+  - '  AUTO_SUB_TEXT_V2_ORDER_SUB_STATUSES.includes(Number(record?.order_sub_status));'
+  - ''
+  - 'const baseStatusTableColumns: RTableColumnType[] = ['
+  - '    dataIndex: ''sub_status_name'','
+  - '];'
+  - ''
+  - 'const timeShowColumn: RTableColumnType = {'
+  - '  title: ''时效展示'','
+  - '  dataIndex: TIME_SHOW_KEY,'
+  - '  width: 100,'
+  - '  hideInSearch: true,'
+  - '};'
+  - ''
+  - 'const orderStatusColumn: RTableColumnType = {'
+  - '  title: ''后台订单状态'','
+  - '  dataIndex: ''order_status_name'','
+  - '  ellipsis: true,'
+  - '  width: 140,'
+  - '  hideInSearch: true,'
+  - '};'
+  - ''
+  - 'const defaultSubTipsColumn: RTableColumnType = {'
+  - '  title: ''状态副文案'','
+  - '  dataIndex: CABINET_V1_SUB_TIPS_KEY,'
+  - '  width: 380,'
+  - '  hideInSearch: true,'
+  - '};'
+  - ''
+  - 'const selfPickupSubTipsColumns: RTableColumnType[] = ['
+  - '    title: ''状态副文案（共享租用柜1.0）'','
+  - '    dataIndex: CABINET_V1_SUB_TIPS_KEY,'
+  - '    width: 240,'
+  - '    title: ''状态副文案（共享租用柜2.0）'','
+  - '    dataIndex: CABINET_V2_SUB_TIPS_KEY,'
+  - '    width: 240,'
+  - '    customRender: ({ text, record }) => (isAutoSubTextV2(record) ? AUTO_SUB_TEXT_V2_TEXT
+    : text || ''--''),'
+  - '];'
+  - ''
+  - 'const trailingStatusTableColumns: RTableColumnType[] = ['
+  - /**
+  - ' * @description 根据计划类型获取状态信息表格列，到柜自提计划展示两个柜版本的状态副文案'
+  - ' */'
+  - 'export const getStatusTableColumns = (planType?: number): RTableColumnType[]
+    => ['
+  - '  ...baseStatusTableColumns,'
+  - '  timeShowColumn,'
+  - '  orderStatusColumn,'
+  - '  ...(isSelfPickupPlan(planType) ? selfPickupSubTipsColumns : [defaultSubTipsColumn]),'
+  - '  ...trailingStatusTableColumns,'
+  - '];'
+  - ''
+  - const createSubTipsFormItem = (
+  - '  key: string,'
+  - '  label: string,'
+  - '  placeholder: string,'
+  - '  isSelfPickup = false,'
+  - '  autoControlled = false,'
+  - '): FormGroupItem => {'
+  - '  const getIsAuto = (deps: any[] = []) => autoControlled && Boolean(deps[0]);'
+  - '  return {'
+  - '    key,'
+  - '    label,'
+  - '    fragmentKey: ''renderTextarea'','
+  - '    originProps: deps => ({'
+  - '      required: !getIsAuto(deps),'
+  - '      labelCol: { span: isSelfPickup ? 11 : 6 },'
+  - '      wrapperCol: { span: isSelfPickup ? 13 : 18 },'
+  - '      labelAlign: ''right'','
+  - '    }),'
+  - '    elProps: deps => {'
+  - '      const isAuto = getIsAuto(deps);'
+  - '      return {'
+  - '        placeholder: isAuto ? AUTO_SUB_TEXT_V2_TEXT : placeholder,'
+  - '        required: !isAuto,'
+  - '        disabled: isAuto,'
+  - '        maxlength: 50,'
+  - '        showCount: !isAuto,'
+  - '        autoSize: { minRows: 1, maxRows: 3 },'
+  - '      };'
+  - '    },'
+  - '  };'
+  - '};'
+  - ''
+  - /**
+  - ' * @description 根据计划类型获取状态信息表单配置'
+  - ' */'
+  - 'export const getStatusFormGroup = (planType?: number): FormGroupItem[] => ['
+  - '  ...(isSelfPickupPlan(planType)'
+  - '    ? ['
+  - '        createSubTipsFormItem('
+  - '          CABINET_V1_SUB_TIPS_KEY,'
+  - '          ''状态副文案（共享租用柜1.0）'','
+  - '          ''请输入状态副文案（共享租用柜1.0）'','
+  - '          true,'
+  - '        ),'
+  - '        createSubTipsFormItem('
+  - '          CABINET_V2_SUB_TIPS_KEY,'
+  - '          ''状态副文案（共享租用柜2.0）'','
+  - '          ''请输入状态副文案（共享租用柜2.0）'','
+  - '          true,'
+  - '          true,'
+  - '        ),'
+  - '      ]'
+  - '    : [createSubTipsFormItem(CABINET_V1_SUB_TIPS_KEY, ''状态副文案'', ''请输入状态副文案'')]),'
+  - ''
+  - '  planType: number;'
+  - ''
+  - export interface StatusInfoRecord {
+  - '  id: number;'
+  - '  order_status: number;'
+  - '  order_status_name?: string;'
+  - '  order_sub_status?: number;'
+  - '  sub_status_name: string;'
+  - '  show_button: number;'
+  - '  time_effect_switch: number;'
+  - '  is_cabinet?: number;'
+  - '  sub_text?: string;'
+  - '  sub_text_v2?: string;'
+  - '}'
+  removed:
+  - import { useRoute } from 'vue-router';
+  - import { getOrderConfigDictApi } from './service';
+  - export const getRouteInfo = () => {
+  - '  const route = useRoute();'
+  - '  const { pageType } = route.params;'
+  - '  const pageTypeNumber = Number(pageType);'
+  - '  return {'
+  - '    pageTypeNumber,'
+  - '  };'
+  - '};'
+  - 'const containerTypeTextMap: Record<number, string> = {'
+  - '  1: ''共享租用柜1.0'','
+  - '  3: ''共享租用柜2.0'','
+  - '};'
+  - 'export const statusTableColumns: RTableColumnType[] = ['
+  - '    dataIndex: ''order_sub_status_name'','
+  - '    valueType: ''select'','
+  - ''
+  - '    search: {'
+  - '      transform: (value: string) => ({ sub_status: value }),'
+  - '    },'
+  - '    formFieldProps: {'
+  - '      colProps: { xl: 15, xxl: 15, md: 15, sm: 15 },'
+  - '      setOption: async () => {'
+  - '        const { pageTypeNumber } = getRouteInfo();'
+  - '        const res = await getOrderConfigDictApi({ page_type: pageTypeNumber });'
+  - '        return res.data.order_status_info.map(item => ({'
+  - '          label: item.value,'
+  - '          value: item.key,'
+  - '        }));'
+  - '      },'
+  - '      elProps: {'
+  - '        mode: ''multiple'','
+  - '        showSearch: true,'
+  - '        filterOption: (input, option) => {'
+  - '          return option.label.toLowerCase().indexOf(input.toLowerCase()) >= 0;'
+  - '        },'
+  - '      },'
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    title: ''后台订单状态'','
+  - '    dataIndex: ''order_status_name'','
+  - '    ellipsis: true,'
+  - '    width: 140,'
+  - '    title: ''共享租用柜类型'','
+  - '    dataIndex: ''container_type'','
+  - '    width: 140,'
+  - '    customRender: ({ text }) => containerTypeTextMap[text as number] ?? '''','
+  - '    title: ''状态副文案'','
+  - '    dataIndex: ''sub_tips'','
+  - '    width: 380,'
+  - ''
+  - ''
+  - 'export const formGroup: FormGroupItem[] = ['
+  - '      disabled: true,'
+  - '  {'
+  - '    key: ''is_client_show'','
+  - '    label: ''取消原因展示'','
+  - '    fragmentKey: ''renderSwitch'','
+  - '    elProps: {'
+  - '      checkedValue: 1,'
+  - '      unCheckedValue: 0,'
+  - '      style: {'
+  - '        width: ''unset'','
+  - '      },'
+  - '    },'
+  - '    display: formState => formState.order_status === 21,'
+  - '  },'
+  - '  {'
+  - '    key: ''container_type'','
+  - '    label: ''共享租用柜类型'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      labelCol: { span: 6 },'
+  - '      wrapperCol: { span: 18 },'
+  - '      labelAlign: ''right'','
+  - '    },'
+  - '    elProps: {'
+  - '      placeholder: ''请选择共享租用柜类型'','
+  - '      allowClear: true,'
+  - '    },'
+  - '    setOption: () =>'
+  - '      Object.entries(containerTypeTextMap).map(([value, label]) => ({'
+  - '        label,'
+  - '        value: Number(value),'
+  - '      })),'
+  - '    display: formState => formState.order_status === 5,'
+  - '  },'
+  - '  {'
+  - '    key: ''sub_tips'','
+  - '    label: ''状态副文案'','
+  - '    fragmentKey: ''renderTextarea'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelCol: { span: 6 },'
+  - '      wrapperCol: { span: 18 },'
+  - '      labelAlign: ''right'','
+  - '    },'
+  - '    elProps: {'
+  - '      placeholder: ''请输入状态副文案'','
+  - '      required: true,'
+  - '      maxlength: 30,'
+  - '      showCount: true,'
+  - '      autoSize: { minRows: 1, maxRows: 3 },'
+  - '    },'
+  - '  },'
+  changedSymbols:
+  - symbol: isSelfPickupPlan
+    changedLines: 3
+    span:
+    - 15
+    - 17
+  - symbol: isCabinetStatusRow
+    changedLines: 11
+    span:
+    - 18
+    - 29
+  - symbol: isAutoSubTextV2
+    changedLines: 36
+    span:
+    - 30
+    - 81
+  - symbol: customRender
+    changedLines: 7
+    span:
+    - 82
+    - 110
+  - symbol: getStatusTableColumns
+    changedLines: 8
+    span:
+    - 111
+    - 118
+  - symbol: createSubTipsFormItem
+    changedLines: 7
+    span:
+    - 119
+    - 125
+  - symbol: getIsAuto
+    changedLines: 28
+    span:
+    - 126
+    - 153
+  - symbol: getStatusFormGroup
+    changedLines: 33
+    span:
+    - 154
+    - 209
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/state-information/index.vue
+  added:
+  - '    :table-props="{ search: false, tableProps: { pagination: false, scroll: {
+    y: 600 } } }"'
+  - '      <template v-if="column.dataIndex === TIME_SHOW_KEY">'
+  - '        <a-switch'
+  - '          v-if="Number(record[TIME_EFFECT_SWITCH_KEY]) === 1"'
+  - '          :checked="Number(record[TIME_SHOW_KEY])"'
+  - '          :checked-value="1"'
+  - '          :loading="timeShowLoadingId === record.id"'
+  - '          :un-checked-value="0"'
+  - '          @change="checked => timeShowChange(record, checked)"'
+  - '        />'
+  - '        <span v-else>/</span>'
+  - '      </template>'
+  - '    :form-dependencies="{ [CABINET_V2_SUB_TIPS_KEY]: [editingIsAutoSubTextV2]
+    }"'
+  - import { computed, type PropType, ref } from 'vue';
+  - import {
+  - '  AUTO_SUB_TEXT_V2_TEXT,'
+  - '  CABINET_V1_SUB_TIPS_KEY,'
+  - '  CABINET_V2_SUB_TIPS_KEY,'
+  - '  type DrawerInfoType,'
+  - '  getStatusFormGroup,'
+  - '  getStatusTableColumns,'
+  - '  isAutoSubTextV2,'
+  - '  isCabinetStatusRow,'
+  - '  SELF_PICKUP_PLAN_TYPE,'
+  - '  type StatusInfoRecord,'
+  - '  TIME_EFFECT_SWITCH_KEY,'
+  - '  TIME_SHOW_KEY,'
+  - '} from ''./config'';'
+  - import { getStatusListApi, updateStatusInfoApi, updateStatusShowButtonApi } from
+    './service';
+  - '    type: Object as PropType<DrawerInfoType>,'
+  - const currentStatusIsCabinet = ref(isCabinetStatusRow(undefined, props.drawerInfo.planType));
+  - const statusTableColumns = computed(() =>
+  - '  getStatusTableColumns(currentStatusIsCabinet.value ? SELF_PICKUP_PLAN_TYPE
+    : undefined),'
+  - );
+  - const formGroup = computed(() =>
+  - '  getStatusFormGroup(currentStatusIsCabinet.value ? SELF_PICKUP_PLAN_TYPE : undefined),'
+  - );
+  - ''
+  - const getStatusList = async () => {
+  - '  const res = await getStatusListApi({'
+  - '    module_id: props.drawerInfo.moduleId,'
+  - '  });'
+  - '  const list = (Array.isArray(res.data) ? res.data : res.data?.data || res.data?.list
+    || []) as StatusInfoRecord[];'
+  - '  const cabinetRow = list.find(item => item.is_cabinet !== undefined && item.is_cabinet
+    !== null);'
+  - '  if (cabinetRow) {'
+  - '    currentStatusIsCabinet.value = isCabinetStatusRow(cabinetRow.is_cabinet,
+    props.drawerInfo.planType);'
+  - '  return { ...res, data: list };'
+  - '};'
+  - /** 当前编辑行是否为共享租用柜2.0自动获取副文案 */
+  - const editingIsAutoSubTextV2 = ref(false);
+  - 'const editHandler = (record: StatusInfoRecord) => {'
+  - '  currentStatusIsCabinet.value = isCabinetStatusRow(record.is_cabinet, props.drawerInfo.planType);'
+  - '  editingIsAutoSubTextV2.value = isAutoSubTextV2(record);'
+  - '  const fields: Record<string, any> = {'
+  - '    order_status: record.order_status,'
+  - '    status_name: record.sub_status_name,'
+  - '    [CABINET_V1_SUB_TIPS_KEY]: record[CABINET_V1_SUB_TIPS_KEY],'
+  - '  };'
+  - '  if (currentStatusIsCabinet.value) {'
+  - '    fields[CABINET_V2_SUB_TIPS_KEY] = editingIsAutoSubTextV2.value'
+  - '      ? AUTO_SUB_TEXT_V2_TEXT'
+  - '      : record[CABINET_V2_SUB_TIPS_KEY];'
+  - '  }'
+  - '  refRModalForm.value?.open(({ setFieldsValue }) => {'
+  - '    setFieldsValue(fields);'
+  - ''
+  - const timeShowLoadingId = ref<number | null>(null);
+  - 'const timeShowChange = async (record: any, checked: any) => {'
+  - '  if (Number(record[TIME_EFFECT_SWITCH_KEY]) !== 1) {'
+  - '    return;'
+  - '  }'
+  - '  timeShowLoadingId.value = record.id;'
+  - '  try {'
+  - '    await updateStatusShowButtonApi({ id: record.id, [TIME_SHOW_KEY]: Number(checked)
+    });'
+  - '    message.success(''操作成功'');'
+  - '    drawerTableRef.value?.getTableList();'
+  - '  } finally {'
+  - '    timeShowLoadingId.value = null;'
+  - '  }'
+  - '};'
+  - ''
+  - '  const submitParams: Record<string, any> = {'
+  - '    [CABINET_V1_SUB_TIPS_KEY]: params[CABINET_V1_SUB_TIPS_KEY],'
+  - '  };'
+  - '  // 自动获取状态下副文案由系统生成，不提交该字段'
+  - '  if (currentStatusIsCabinet.value && !editingIsAutoSubTextV2.value) {'
+  - '    submitParams[CABINET_V2_SUB_TIPS_KEY] = params[CABINET_V2_SUB_TIPS_KEY];'
+  - '  }'
+  - '  await updateStatusInfoApi(submitParams);'
+  removed:
+  - '    :table-props="{ search: true, tableProps: { scroll: { y: 600 } } }"'
+  - import { type PropType,ref } from 'vue';
+  - import { type DrawerInfoType,formGroup, statusTableColumns } from './config';
+  - import { getStatusListApi, updateStatusInfoApi } from './service';
+  - ''
+  - '    type: Object as () => PropType<DrawerInfoType>,'
+  - ' const getStatusList= (params:any)=>{'
+  - return getStatusListApi({
+  - '  page_no:params.page,'
+  - '  page_size:params.page_size,'
+  - '  sub_status:params.sub_status,'
+  - '  module_id:props.drawerInfo.moduleId'
+  - '  })'
+  - 'const editHandler = (record: any) => {'
+  - '  refRModalForm.value?.open(({setFieldsValue }) => {'
+  - '    setFieldsValue({'
+  - '      order_status: record.order_status,'
+  - '      status_name: record.order_sub_status_name,'
+  - '      sub_tips: record.sub_tips,'
+  - '      is_client_show: record.is_client_show,'
+  - '      container_type: record.container_type || null,'
+  - '    });'
+  - '  await updateStatusInfoApi({'
+  - '    sub_tips: params.sub_tips,'
+  - '    is_client_show: params.is_client_show,'
+  - '    container_type: params.container_type || 0,'
+  - '  });'
+  changedSymbols:
+  - symbol: default
+    changedLines: 8
+    span:
+    - 72
+    - 83
+  - symbol: getStatusList
+    changedLines: 4
+    span:
+    - 84
+    - 87
+  - symbol: list
+    changedLines: 2
+    span:
+    - 88
+    - 89
+  - symbol: if
+    changedLines: 6
+    span:
+    - 90
+    - 99
+  - symbol: editHandler
+    changedLines: 8
+    span:
+    - 100
+    - 108
+  - symbol: if
+    changedLines: 9
+    span:
+    - 109
+    - 121
+  - symbol: timeShowChange
+    changedLines: 14
+    span:
+    - 122
+    - 135
+  - symbol: onSubmit
+    changedLines: 4
+    span:
+    - 136
+    - 141
+  - symbol: if
+    changedLines: 4
+    span:
+    - 142
+    - 149
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/state-information/service.ts
+  added:
+  - ''
+  - '  return GET(''/order/OrderConfigRegionModuleStatus/query'', params, {'
+  - '  return POST(''/order/OrderConfigRegionModuleStatus/update'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 更新时效展示开关
+  - 'export function updateStatusShowButtonApi(params: { id: number; show_button:
+    number }) {'
+  - '  return POST(''/order/OrderConfigRegionModuleStatus/updateShowButton'', params,
+    {'
+  - ''
+  - 'export function getOrderConfigDictApi(params?: any) {'
+  - '  return GET(''/order/OrderConfigRegion/dict'', params, {'
+  removed:
+  - '  return GET(''/order/OrderConfigModuleStatusInfo/query'', params, {'
+  - '  return POST(''/order/OrderConfigModuleStatusInfo/update'', params, {'
+  - 'export function getOrderConfigDictApi(params: any) {'
+  - '  return GET(''/order/orderConfigDict'', params, {'
+  changedSymbols:
+  - symbol: getStatusListApi
+    changedLines: 1
+    span:
+    - 4
+    - 10
+  - symbol: updateStatusInfoApi
+    changedLines: 6
+    span:
+    - 11
+    - 17
+  - symbol: updateStatusShowButtonApi
+    changedLines: 3
+    span:
+    - 18
+    - 24
+  - symbol: getOrderConfigDictApi
+    changedLines: 2
+    span:
+    - 25
+    - 29
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/submitted-successful-configuration/components/state-information/config.ts
+  added:
+  - import { useRoute } from 'vue-router';
+  - import type { FormGroupItem, RTableColumnType } from 'rrz-web-design';
+  - ''
+  - import { getOrderConfigDictApi } from './service';
+  - export const getRouteInfo = () => {
+  - '  const route = useRoute();'
+  - '  const { pageType } = route.params;'
+  - '  const pageTypeNumber = Number(pageType);'
+  - '  return {'
+  - '    pageTypeNumber,'
+  - '  };'
+  - '};'
+  - 'const containerTypeTextMap: Record<number, string> = {'
+  - '  1: ''共享租用柜1.0'','
+  - '  3: ''共享租用柜2.0'','
+  - '};'
+  - ''
+  - 'export const statusTableColumns: RTableColumnType[] = ['
+  - '  {'
+  - '    title: ''序号'','
+  - '    dataIndex: ''_index'','
+  - '    hideInSearch: true,'
+  - '    width: 70,'
+  - '  },'
+  - '  {'
+  - '    title: ''状态名称'','
+  - '    dataIndex: ''order_sub_status_name'','
+  - '    valueType: ''select'','
+  - '    width: 110,'
+  - ''
+  - '    search: {'
+  - '      transform: (value: string) => ({ sub_status: value }),'
+  - '    },'
+  - '    formFieldProps: {'
+  - '      colProps: { xl: 15, xxl: 15, md: 15, sm: 15 },'
+  - '      setOption: async () => {'
+  - '        const { pageTypeNumber } = getRouteInfo();'
+  - '        const res = await getOrderConfigDictApi({ page_type: pageTypeNumber });'
+  - '        return res.data.order_status_info.map(item => ({'
+  - '          label: item.value,'
+  - '          value: item.key,'
+  - '        }));'
+  - '      },'
+  - '      elProps: {'
+  - '        mode: ''multiple'','
+  - '        showSearch: true,'
+  - '        filterOption: (input, option) => {'
+  - '          return option.label.toLowerCase().indexOf(input.toLowerCase()) >= 0;'
+  - '        },'
+  - '      },'
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    title: ''后台订单状态'','
+  - '    dataIndex: ''order_status_name'','
+  - '    ellipsis: true,'
+  - '    width: 140,'
+  - '    hideInSearch: true,'
+  - '  },'
+  - '  {'
+  - '    title: ''共享租用柜类型'','
+  - '    dataIndex: ''container_type'','
+  - '    width: 140,'
+  - '    hideInSearch: true,'
+  - '    customRender: ({ text }) => containerTypeTextMap[text as number] ?? '''','
+  - '  },'
+  - '  {'
+  - '    title: ''状态副文案'','
+  - '    dataIndex: ''sub_tips'','
+  - '    width: 380,'
+  - '    hideInSearch: true,'
+  - '  },'
+  - '  {'
+  - '    title: ''修改时间'','
+  - '    dataIndex: ''updated_at'','
+  - '    width: 180,'
+  - '    valueType: ''date'','
+  - '    hideInSearch: true,'
+  - '  },'
+  - '  {'
+  - '    title: ''修改人'','
+  - '    dataIndex: ''updated_by_name'','
+  - '    width: 110,'
+  - ''
+  - '    hideInSearch: true,'
+  - '  },'
+  - '  {'
+  - '    title: ''操作'','
+  - '    dataIndex: ''operation'','
+  - '    width: 100,'
+  - ''
+  - '    fixed: ''right'','
+  - '  },'
+  - '];'
+  - ''
+  - 'export const formGroup: FormGroupItem[] = ['
+  - '  {'
+  - '    key: ''status_name'','
+  - '    label: ''状态名称'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      disabled: true,'
+  - '      labelCol: { span: 6 },'
+  - '      wrapperCol: { span: 18 },'
+  - '      labelAlign: ''right'','
+  - '    },'
+  - '    fragmentKey: ''renderInput'','
+  - '    elProps: {'
+  - '      placeholder: ''请选择状态名称'','
+  - '      required: true,'
+  - '      disabled: true,'
+  - '    },'
+  - '  },'
+  - '  {'
+  - '    key: ''is_client_show'','
+  - '    label: ''取消原因展示'','
+  - '    fragmentKey: ''renderSwitch'','
+  - '    elProps: {'
+  - '      checkedValue: 1,'
+  - '      unCheckedValue: 0,'
+  - '      style: {'
+  - '        width: ''unset'','
+  - '      },'
+  - '    },'
+  - '    display: formState => formState.order_status === 21,'
+  - '  },'
+  - '  {'
+  - '    key: ''container_type'','
+  - '    label: ''共享租用柜类型'','
+  - '    fragmentKey: ''renderSelect'','
+  - '    originProps: {'
+  - '      labelCol: { span: 6 },'
+  - '      wrapperCol: { span: 18 },'
+  - '      labelAlign: ''right'','
+  - '    },'
+  - '    elProps: {'
+  - '      placeholder: ''请选择共享租用柜类型'','
+  - '      allowClear: true,'
+  - '    },'
+  - '    setOption: () =>'
+  - '      Object.entries(containerTypeTextMap).map(([value, label]) => ({'
+  - '        label,'
+  - '        value: Number(value),'
+  - '      })),'
+  - '    display: formState => formState.order_status === 5,'
+  - '  },'
+  - '  {'
+  - '    key: ''sub_tips'','
+  - '    label: ''状态副文案'','
+  - '    fragmentKey: ''renderTextarea'','
+  - '    originProps: {'
+  - '      required: true,'
+  - '      labelCol: { span: 6 },'
+  - '      wrapperCol: { span: 18 },'
+  - '      labelAlign: ''right'','
+  - '    },'
+  - '    elProps: {'
+  - '      placeholder: ''请输入状态副文案'','
+  - '      required: true,'
+  - '      maxlength: 30,'
+  - '      showCount: true,'
+  - '      autoSize: { minRows: 1, maxRows: 3 },'
+  - '    },'
+  - '  },'
+  - '];'
+  - export interface DrawerInfoType {
+  - '  portName: string;'
+  - '  planId: number;'
+  - '  moduleId: number;'
+  - '  moduleName: string;'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getRouteInfo
+    changedLines: 27
+    span:
+    - 5
+    - 31
+  - symbol: transform
+    changedLines: 4
+    span:
+    - 32
+    - 35
+  - symbol: setOption
+    changedLines: 11
+    span:
+    - 36
+    - 46
+  - symbol: filterOption
+    changedLines: 18
+    span:
+    - 47
+    - 64
+  - symbol: customRender
+    changedLines: 75
+    span:
+    - 65
+    - 139
+  - symbol: setOption
+    changedLines: 32
+    span:
+    - 140
+    - 171
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/submitted-successful-configuration/components/state-information/index.vue
+  added:
+  - <template>
+  - '  <RDrawerTable'
+  - '    ref="drawerTableRef"'
+  - '    v-model:open="visible"'
+  - '    :api="getStatusList"'
+  - '    :columns="statusTableColumns"'
+  - '    :table-props="{ search: true, tableProps: { scroll: { y: 600 } } }"'
+  - '    :title="props.drawerInfo.moduleName"'
+  - '    width="50%"'
+  - '  >'
+  - '    <template #tableBodyCell="{ column, record }">'
+  - '      <template v-if="column.dataIndex === ''operation''">'
+  - '        <a-space>'
+  - '          <span'
+  - '            class="edit-btn"'
+  - '            @click="editHandler(record)"'
+  - '          > 编辑 </span>'
+  - '        </a-space>'
+  - '      </template>'
+  - '    </template>'
+  - '  </RDrawerTable>'
+  - '  <RModalForm'
+  - '    ref="refRModalForm"'
+  - '    :form-group="formGroup"'
+  - '    :submit="onSubmit"'
+  - '    title="编辑"'
+  - '  />'
+  - </template>
+  - ''
+  - <script setup lang="ts">
+  - import { type PropType,ref } from 'vue';
+  - import { message } from 'ant-design-vue';
+  - import type { RDrawerTableInstance, RModalFormInstance } from 'rrz-web-design';
+  - import { RDrawerTable, RModalForm } from 'rrz-web-design';
+  - ''
+  - import { type DrawerInfoType,formGroup, statusTableColumns } from './config';
+  - import { getStatusListApi, updateStatusInfoApi } from './service';
+  - ''
+  - ''
+  - defineEmits(['refreshTable']);
+  - const props = defineProps({
+  - '  drawerInfo: {'
+  - '    type: Object as () => PropType<DrawerInfoType>,'
+  - '    required: true,'
+  - '  },'
+  - '  rowInfo: {'
+  - '    type: Object,'
+  - '    default: () => ({}),'
+  - '  },'
+  - '});'
+  - ''
+  - ' const getStatusList= (params:any)=>{'
+  - return getStatusListApi({
+  - '  page_no:params.page,'
+  - '  page_size:params.page_size,'
+  - '  sub_status:params.sub_status,'
+  - '  module_id:props.drawerInfo.moduleId'
+  - '  })'
+  - '  }'
+  - ''
+  - const refRModalForm = ref<RModalFormInstance>();
+  - const currentEditingId = ref<number>(0);
+  - 'const editHandler = (record: any) => {'
+  - '  currentEditingId.value = record.id;'
+  - '  refRModalForm.value?.open(({setFieldsValue }) => {'
+  - '    setFieldsValue({'
+  - '      order_status: record.order_status,'
+  - '      status_name: record.order_sub_status_name,'
+  - '      sub_tips: record.sub_tips,'
+  - '      is_client_show: record.is_client_show,'
+  - '      container_type: record.container_type || null,'
+  - '    });'
+  - '  });'
+  - '};'
+  - ''
+  - const drawerTableRef = ref<RDrawerTableInstance | null>(null);
+  - 'const onSubmit = async (params: any) => {'
+  - '  await updateStatusInfoApi({'
+  - '    id: currentEditingId.value,'
+  - '    sub_tips: params.sub_tips,'
+  - '    is_client_show: params.is_client_show,'
+  - '    container_type: params.container_type || 0,'
+  - '  });'
+  - '  drawerTableRef.value?.getTableList();'
+  - '  message.success(''编辑成功'');'
+  - '};'
+  - const visible = ref(false);
+  - const open = () => {
+  - '  visible.value = true;'
+  - '};'
+  - defineExpose({
+  - '  open,'
+  - '});'
+  - </script>
+  - <style scoped lang="scss">
+  - .edit-btn {
+  - '  color: #1890ff;'
+  - '  cursor: pointer;'
+  - '}'
+  - </style>
+  removed: []
+  changedSymbols:
+  - symbol: default
+    changedLines: 4
+    span:
+    - 48
+    - 51
+  - symbol: getStatusList
+    changedLines: 11
+    span:
+    - 52
+    - 62
+  - symbol: editHandler
+    changedLines: 14
+    span:
+    - 63
+    - 76
+  - symbol: onSubmit
+    changedLines: 11
+    span:
+    - 77
+    - 87
+  - symbol: open
+    changedLines: 13
+    span:
+    - 88
+    - 100
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-stage/operations/strategy-management/page-configuration/submitted-successful-configuration/components/state-information/service.ts
+  added:
+  - import { GET, POST } from '@/services/api';
+  - // 订单配置模块状态信息列表
+  - 'export function getStatusListApi(params: any) {'
+  - '  return GET(''/order/OrderConfigModuleStatusInfo/query'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - ''
+  - // 更新订单配置模块状态信息
+  - 'export function updateStatusInfoApi(params: any) {'
+  - '  return POST(''/order/OrderConfigModuleStatusInfo/update'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  - // 订单配置字典
+  - 'export function getOrderConfigDictApi(params: any) {'
+  - '  return GET(''/order/orderConfigDict'', params, {'
+  - '    hostType: ''Golang'','
+  - '  });'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getStatusListApi
+    changedLines: 7
+    span:
+    - 3
+    - 9
+  - symbol: updateStatusInfoApi
+    changedLines: 6
+    span:
+    - 10
+    - 15
+  - symbol: getOrderConfigDictApi
+    changedLines: 5
+    span:
+    - 16
+    - 20
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/router/routers-stage/operations.ts
+  added:
+  - '      import(''@/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/port-name/index.vue''),'
+  - '      ''/operations/strategy-management/page-configuration/order-detail-page-configuration/edit-plan/:terminalName/:planName/:planId/:planType/:pageType'','
+  - '      import(''@/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/index.vue''),'
+  removed:
+  - '      import(''@/pages-stage/operations/strategy-management/page-configuration/components/port-name/index.vue''),'
+  - '      ''/operations/strategy-management/page-configuration/order-detail-page-configuration/edit-plan/:pageType/:terminalName/:planName/:planId'','
+  - '      import(''@/pages-stage/operations/strategy-management/page-configuration/components/edit-plan/index.vue''),'
+  changedSymbols:
+  - symbol: component
+    changedLines: 1
+    span:
+    - 2378
+    - 2387
+  - symbol: component
+    changedLines: 1
+    span:
+    - 2388
+    - 2397
+  - symbol: component
+    changedLines: 1
+    span:
+    - 2398
+    - 2406
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+changes:
+- area: 页面路由与入口
+  files:
+  - src/router/routers-stage/operations.ts
+  logic: 订单详情页配置路由迁到 order-detail-page-configuration 子目录；编辑计划路由参数由 :pageType/:terminalName/:planName/:planId
+    改为 :terminalName/:planName/:planId/:planType/:pageType（pageType 从第 2 位移到末位）。
+  business: 运营从策略管理进入订单详情页配置的入口地址与参数位次变化。
+- area: 编辑计划主页面
+  files:
+  - src/pages-stage/operations/strategy-management/page-configuration/components/edit-plan/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/data.d.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/edit-plan/service.ts
+  logic: 新增 845 行编辑计划页与 service.ts：query/create/delete/updateSort/updateStatus/copy
+    全部打真实接口（未见 mock）；updateSort 只接收 second_ids 与 third_ids，copy 入参为 source_module_id
+    + target_terminal_ids[] + target_plan_ids[]。
+  business: 运营在端口+计划维度编辑三区域模块、调整排序与复制配置的主工作面。
+- area: 状态信息与时效配置
+  files:
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/state-information/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/state-information/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/state-information/service.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/submitted-successful-configuration/components/state-information/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/submitted-successful-configuration/components/state-information/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/submitted-successful-configuration/components/state-information/service.ts
+  logic: 状态信息组件 config.ts 重写（+145/-107）：状态名称、时效展示、状态副文案等字段调整；C 端按 config.sub_status/title/sub_text
+    归一后渲染。
+  business: 决定 C 端订单状态区的状态名称、时效拼接与副文案。
+- area: 业务与流程指引
+  files:
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/components/business-editor/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/components/business-editor/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/components/business-editor/service.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/business-guidance/service.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/components/edit/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/components/edit/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/components/edit/service.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/process-guidance/service.ts
+  logic: 新增流程指引与业务指引配置组件（含 business-editor），按模块配置指引文案与入口。
+  business: 影响 C 端第二/三区域指引类模块的展示内容。
+- area: 运营内容模块配置
+  files:
+  - src/pages-stage/operations/strategy-management/page-configuration/components/advertisement-image/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/components/advertisement-image/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/components/suggestion-editor/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/components/suggestion-editor/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/marketing-suggestion/service.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/port-name/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/port-name/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/port-name/service.ts
+  logic: 新增营销建议、广告图、端口名称等配置组件，沿用既有表单域与校验。
+  business: 对应第二区域营销建议、广告图与端口选择的配置范围。
+- area: 配套类型、样式与注册文件
+  files:
+  - src/pages-stage/operations/strategy-management/page-configuration/components/port-configuration/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/service-guarantee/config.ts
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/service-guarantee/index.vue
+  - src/pages-stage/operations/strategy-management/page-configuration/order-detail-page-configuration/components/service-guarantee/service.ts
+  logic: 上述能力的配套文件（类型定义、样式、入口注册与测试），不承载独立业务行为。
+  business: 不单独构成业务能力变化，随主链路回归。
+affected:
+- entry: 运营后台 → 策略管理 → 页面配置 → 订单详情页配置（三区域模块编辑、复制配置、状态信息、营销建议、广告图）
+  testcaseIds:
+  - asset-tc-req-20261112-order-detail-youhua-detail-regions-001
+  - asset-tc-req-20261112-order-detail-youhua-detail-regions-002
+  - asset-tc-req-20261112-order-detail-youhua-detail-regions-003
+  - asset-tc-req-20261112-order-detail-youhua-detail-regions-004
+  - asset-tc-req-20261112-order-detail-youhua-detail-regions-005
+  - asset-tc-req-20261112-order-detail-youhua-detail-regions-006
+  - asset-tc-req-20261112-order-detail-youhua-detail-regions-007
+  - asset-tc-req-20261112-order-detail-youhua-detail-regions-008
+  - asset-tc-req-20261112-order-detail-youhua-detail-copy-001
+  - asset-tc-req-20261112-order-detail-youhua-detail-copy-002
+  - asset-tc-req-20261112-order-detail-youhua-detail-copy-003
+  - asset-tc-req-20261112-order-detail-youhua-detail-copy-004
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-001
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-002
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-003
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-004
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-005
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-006
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-001
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-002
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-003
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-004
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-005
+  - asset-tc-req-20261112-order-detail-youhua-todo-001
+  - asset-tc-req-20261112-order-detail-youhua-todo-002
+  - asset-tc-req-20261112-order-detail-youhua-todo-003
+  - asset-tc-req-20261112-order-detail-youhua-todo-004
+  - asset-tc-req-20261112-order-detail-youhua-todo-005
+  - asset-tc-req-20261112-order-detail-youhua-todo-006
+  - asset-tc-req-20261112-order-detail-youhua-marketing-ad-001
+  - asset-tc-req-20261112-order-detail-youhua-marketing-ad-002
+  - asset-tc-req-20261112-order-detail-youhua-marketing-ad-003
+  - asset-tc-req-20261112-order-detail-youhua-marketing-ad-004
+  - asset-tc-req-20261112-order-detail-youhua-marketing-ad-005
+  - asset-tc-req-20261112-order-detail-youhua-service-guard-001
+  - asset-tc-req-20261112-order-detail-youhua-service-guard-002
+  - asset-tc-req-20261112-order-detail-youhua-service-guard-003
+  - asset-tc-req-20261112-order-detail-youhua-service-guard-004
+risks:
+- risk: 复制配置的前端入参是 target_plan_ids[]，未见排除当前计划的过滤；后端 copyMatch 也只跳过 terminalID==sourceTerminalID，未见
+    TargetPlanID!=SourcePlanID 校验
+  trigger: 运营在复制弹窗里同时选中源计划本身
+  consequence: 把当前计划复制回自己，产生重复模块或覆盖当前配置，与「计划必须排除当前计划」的口径冲突
+  level: high
+- risk: updateSort 接口只接收 second_ids 与 third_ids，第一区域没有排序入口；若编辑计划页仍对第一区域渲染拖拽控件
+  trigger: 运营尝试拖动第一区域模块
+  consequence: 操作静默失效或接口报错，且容易误以为第一区域可调序
+  level: medium
+- risk: 编辑计划路由参数位次改变（pageType 由第 2 位移到末位）
+  trigger: 使用改版前收藏的配置页链接或其它系统按旧参数顺序跳转
+  consequence: 进入错误的端口/计划配置，误改他人配置
+  level: medium
+- risk: 状态信息 config.ts 重写改变了字段口径（sub_status/title/sub_text 等），历史 plan 的存量配置兼容性未在差分中体现
+  trigger: 打开改版前创建的端口/计划
+  consequence: 状态名称、时效或副文案为空或回落默认值
+  level: medium
+testSuggestions:
+- 【必测主流程】在编辑计划页对第二区域新增/删除模块、调整排序并保存，核对后台列表与 C 端 regions 顺序一致。
+- 【必测主流程】复制配置分别按整端口与单模块执行，核对目标端口/计划的模块组合。
+- 【影响范围回归】改版前创建的端口/计划在新配置页打开、保存后，状态信息与营销建议配置不丢字段。
+- 【边界与异常】复制时把目标计划选成源计划、把目标端口选成源端口，确认是否被拦截或静默跳过。
+- 【边界与异常】对第一区域尝试拖拽/删除，确认接口拒绝且前端有明确提示。
+- 【验证缺口】旧格式路由链接（pageType 在第二位）实际跳转结果需人工验证。
+verification: 静态推断
+analysisWarnings:
+- 仓库为部分克隆（promisor），已跳过跨文件消费者搜索：调用链结论来自接口/组件名推断，需全量克隆或本地检出后重跑才能拿到搜索证据。
+summary: admin_vue 侧新增独立的订单详情页配置子模块：编辑计划页（845 行）承载三区域模块增删与排序，service 全部打真实接口；updateSort
+  只接受第二/第三区域 id（第一区域不可调序在接口层成立），copy 入参为 target_terminal_ids[] 与 target_plan_ids[]
+  且未见排除当前计划。状态信息组件改写时效与副文案字段，另新增业务指引、营销建议、广告图配置。风险集中在复制范围校验、路由参数位次变化与历史配置兼容。
+analysisStatus: agent_authored
+pendingAgent: []
+id: asset-5d2f28df8d
+type: code_review
+requirementId: REQ-20261112-order_detail_youhua
+title: admin_vue 后台订单详情配置模块化
+verificationGaps:
+- 未运行前端，页面交互与路由跳转均为静态推断。
+- 仓库为部分克隆，跨文件消费者搜索已跳过，调用链依据符号与方法名推断。
+- 历史 plan 的存量配置未取真实数据核对。
+changeTypeSummary:
+  behavior: 38
+mergeArtifactCount: 0
+reviewNotes:
+- 结论为静态推断：仅读分支差异与关键文件，未运行服务、未做真实环境验证。
+relatedTestcaseCount: 38

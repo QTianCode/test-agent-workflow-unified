@@ -1,0 +1,4568 @@
+baseBranch: origin/develop
+changeBranch: refs/review/uni_app
+diffEvidence:
+- file: src/api/modules/order.ts
+  added:
+  - ''
+  - '  fetchOrderConfigRegionPageInfo: (params: any) => {'
+  - '    return useAuth(() =>'
+  - '      post({'
+  - '        urlType: ''swoole'','
+  - '        url: ''orderConfigRegion/pageInfo'','
+  - '        data: params,'
+  - '        errorToast: false,'
+  - '        loadingToast: false,'
+  - '      }),'
+  - '    );'
+  - '  },'
+  removed: []
+  changedSymbols:
+  - symbol: fetchOrderPageModuleConfig
+    changedLines: 1
+    span:
+    - 1480
+    - 1491
+  - symbol: fetchOrderConfigRegionPageInfo
+    changedLines: 11
+    span:
+    - 1492
+    - 1503
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/components/freight-content-panel/freight-content-panel.vue
+  added:
+  - '  border-radius: 24rpx;'
+  - '          font-size: 28rpx;'
+  - '          color: rgba(32, 32, 32, 0.65);'
+  - '          line-height: 44rpx;'
+  - '          font-weight: 400;'
+  - '          font-size: 28rpx;'
+  - '          line-height: 44rpx;'
+  removed:
+  - '  border-radius: 20rpx;'
+  - '          color: rgba(32, 32, 32, 0.65);'
+  - '          font-size: 26rpx;'
+  - '          line-height: 40rpx;'
+  - '          font-size: 26rpx;'
+  - '          line-height: 40rpx;'
+  changedSymbols:
+  - symbol: goInstantPage
+    changedLines: 7
+    span:
+    - 35
+    - 188
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: shared
+- file: src/components/wx-components/service-detail.vue
+  added:
+  - '}'
+  - ''
+  - .self-pickup-box-delivery-row + .self-pickup-box-delivery-row {
+  - '  margin-top: 24rpx;'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  - '  font-size: 22rpx;'
+  - '  line-height: 32rpx;'
+  removed:
+  - '  margin-bottom: 16rpx;'
+  - '  font-size: 26rpx;'
+  - '  font-size: 26rpx;'
+  changedSymbols:
+  - symbol: handleCloseBenefitModal
+    changedLines: 12
+    span:
+    - 83
+    - 741
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: shared
+- file: src/pages-order/order-detail/components/module-items/break-contract.vue
+  added:
+  - <script lang="ts" setup>
+  - import { ref, computed } from 'vue';
+  - ''
+  - const props = defineProps({
+  - '  orderProps: {'
+  - '    type: Object,'
+  - '    default: () => ({}),'
+  - '  },'
+  - '  isSmallCabinetHourlyRental: {'
+  - '    type: Boolean,'
+  - '    default: false,'
+  - '  },'
+  - '});'
+  - ''
+  - const is_zhima800 = computed(() => {
+  - '  let brandIdentity = false;'
+  - '  // #ifdef MP-LENOVO || MP-SAMSUNG || MP-OPPO || MP-VIVO || MP-XIAOMI || MP-HONOR
+    || MP-HUAWEI || MP-VIVO-RENT'
+  - '  brandIdentity = props.orderProps.is_zhima800 || false;'
+  - '  // #endif'
+  - '  return brandIdentity;'
+  - '});'
+  - ''
+  - // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  - const emits = defineEmits(['gatewayHandler']);
+  - const breakContractActive = ref<boolean>(true);
+  - '// #ifdef MP-TOUTIAO-V2 || MP-JD'
+  - breakContractActive.value = true;
+  - '// #endif'
+  - function toggleBreakContract() {
+  - '  breakContractActive.value = !breakContractActive.value;'
+  - '}'
+  - </script>
+  - ''
+  - <template>
+  - '  <view'
+  - '    class="break-contract"'
+  - '  >'
+  - '    <view class="title flex-wrap flex-x-justify">'
+  - '      <view class="tip flex-wrap flex-y-center">'
+  - '        关于违约'
+  - '      </view>'
+  - '      <view'
+  - '        class="show-more flex-wrap flex-y-center"'
+  - '        @tap="toggleBreakContract"'
+  - '      >'
+  - '        {{ !breakContractActive ? ''展开'' : ''收起'' }}'
+  - '        <r-icon'
+  - '          color="#202020"'
+  - '          size="32"'
+  - '          :type="`rrz-${!breakContractActive ? ''right'' : ''up''}`"'
+  - '        />'
+  - '      </view>'
+  - '    </view>'
+  - '    <view'
+  - '      v-if="is_zhima800 && !isSmallCabinetHourlyRental"'
+  - '      :class="[''text'', breakContractActive ? ''active'' : ''hide'']"'
+  - '    >'
+  - '      <view class="paragraph">'
+  - '        逾期归还违约责任'
+  - '      </view>'
+  - '      <text>'
+  - '        体验订单成立后，用户应当诚信履约，按期归还体验产品。如用户未能在体验期限届满后归还体验产品的，视为用户延长体验期限，用户应当向商家支付相应的续期体验费用（99元/7天，不可拆分，仅限延期一次）。\n'
+  - '        如用户在延长体验期限届满后仍不归还体验产品的，视为用户构成违约，自延长体验期限届满的次日起90天内，用户应按照续期体验费用价格标准上浮30%支付逾期违约金；超过90天仍未归还的，视为用户拒不归还体验产品，用户应按照商品零售价-已扣款支付金额，向商家支付违约金。'
+  - '      </text>'
+  - '      <view class="paragraph">'
+  - '        关于提前归还体验产品'
+  - '      </view>'
+  - '      <text>'
+  - '        用户在体验期满前，可以选择提前归还体验产品，提前归还体验产品的不构成违约，但已经支付的体验费用不支持退还。'
+  - '      </text>'
+  - '    </view>'
+  - '    <view'
+  - '      v-else'
+  - '      :class="[''text'', breakContractActive ? ''active'' : ''hide'']"'
+  - '    >'
+  - '      <!--  #ifndef MP-TOUTIAO-V2 || MP-JD -->'
+  - '      <view'
+  - '        v-if="!isSmallCabinetHourlyRental"'
+  - '        class="paragraph"'
+  - '      >'
+  - '        一、逾期交租/归还违约责任'
+  - '      </view>'
+  - '      <text v-if="!isSmallCabinetHourlyRental">'
+  - '        租用订单成立后，用户需诚实履约，否则当用户存在违约行为（如逾期交租、逾期归还）且达到《租用服务协议》约定的用户已无归还租用物可能性的情形时，商家可要求用户向其赔偿并支付赔偿款：\n'
+  - '        （1）发现乙方违约时租用期限未届满的，乙方应付赔偿款为发现乙方违约时对应租期的商品的当期残值，同时乙方仍需结清发现乙方违约之日及之前所有未支付的租金及其违约金（如有）（如订单有已冻结押金，则可用于抵扣赔偿款）。\n'
+  - '        （2）发现乙方违约时租用期限届满的，乙方应付赔偿款为商品的到期残值，同时乙方仍需结清租用期限到期前所有未支付的租金及其违约金（如有）（如订单有已冻结押金，则可用于抵扣赔偿款）。\n'
+  - '        订单到期时商家会提醒用户如期归还商品；对于商家承诺上门取货但未按指定日期取货的，不视为超期归还。\n'
+  - '        （1）若用户在租用期限届满后未及时归还商品，亦未进行购买、续租等任一操作的，商家有权继续按照《租用服务协议》约定的租金标准向用户收取租金，且每逾期一天，商家可按照日租金的万分之二向用户收取违约金。\n'
+  - '        （2）若用户逾期归还租用物超过15天的，且经商家或平台通知后2个自然日内用户仍未归还商品的，即视为用户无法归还商品，商家可以要求用户支付赔偿款，若用户有支付押金的，商家可以将押金抵扣作为赔偿款，如押金不足以抵扣全部赔偿款的，用户仍应支付剩余款项。赔偿款=商品的到期残值金额。'
+  - '      </text>'
+  - '      <!--  #endif -->'
+  - '      <view'
+  - '        v-if="breakContractActive && !isSmallCabinetHourlyRental"'
+  - '        class="paragraph"'
+  - '      >'
+  - '        <!--  #ifndef MP-TOUTIAO-V2 || MP-JD -->'
+  - '        <rich-text :nodes="orderProps.breach_official_bold[0] || ''''" />'
+  - '        <!--  #endif -->'
+  - '        <!--  #ifdef MP-TOUTIAO-V2 || MP-JD -->'
+  - '        <rich-text :nodes="orderProps.breach_official_bold[0]?.replace(`二、`,
+    '''') || ''''" />'
+  - '        <!--  #endif -->'
+  - '      </view>'
+  - '      <view'
+  - '        v-if="breakContractActive && !isSmallCabinetHourlyRental"'
+  - '        class="content"'
+  - '      >'
+  - '        <rich-text :nodes="orderProps.breach_official_bold[1] || ''''" />'
+  - '      </view>'
+  - '      <!--  #ifndef MP-TOUTIAO-V2 || MP-JD -->'
+  - '      <view class="paragraph">'
+  - '        {{ isSmallCabinetHourlyRental ? ''一、共享租用柜违约说明'' : ''三、共享租用柜违约说明'' }}'
+  - '      </view>'
+  - '      <!--  #endif -->'
+  - '      <!--  #ifdef MP-TOUTIAO-V2 || MP-JD -->'
+  - '      <view class="paragraph">'
+  - '        {{ isSmallCabinetHourlyRental ? ''一、共享租用柜违约说明'' : ''二、逾期交租/归还违约责任'' }}'
+  - '      </view>'
+  - '      <!--  #endif -->'
+  - '      <!-- eslint-disable vue/singleline-html-element-content-newline -->'
+  - '      <view class="contract-level-2">'
+  - '        （一）小时租订单（线下扫码租用，配送方式为「到柜自提」）'
+  - '      </view>'
+  - '      <view class="contract-level-3">'
+  - '        1. 逾期归还违约金'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          用户应在实际租用时长超过<text class="contract-strong">168小时（7天）</text>后及时归还租用物。'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          <text class="contract-strong">免费归还期：</text>实际租用时长超过168小时当日和次日为免费归还时间。'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          <text class="contract-strong">违约金计算：</text>未在免费归还时间内归还租用物的，应按本协议约定的租金计算方式支付未按时归还期间的违约金，违约金按日计算：'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-text">'
+  - '          <text class="contract-strong">日违约金 = 每小时租金 × 24小时</text>'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          商家有权向平台申请自用户绑定账户中扣除相应的违约金。'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-level-3">'
+  - '        2. 视为无法归还的处理'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          经商家或平台多次书面通知，用户仍未归还租用物或支付违约金的，视为用户已无法归还租用物，赔偿款＝租用物总价值－已付租金－已付押金；'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          商家可直接向平台申请扣除用户押金，用以抵扣违约金及相关损失费用。'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-level-3">'
+  - '        3. 强制归还与赔偿'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          租用物实际租用时长超过168小时后，用户仍未及时归还租用物的，商家有权要求用户立即归还租用物；'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          用户经商家或平台通知后<text class="contract-strong">30个自然日内</text>仍未归还租用物，视为用户已无法归还租用物，应按本协议第12.4条的约定支付赔偿款；'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          同时商家可直接向平台申请扣除用户押金，用以抵扣赔偿款。'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-level-2">'
+  - '        （二）日租订单（线上小程序租用，配送方式为「到柜自提」）'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          若超过自提时间<text class="contract-strong">24小时内</text>到柜取货，需支付订单总租金的<text
+    class="contract-strong">30%</text>作为违约金，支付完成后方可开柜取货；'
+  - '        </view>'
+  - '      </view>'
+  - '      <view class="contract-list-item">'
+  - '        <view class="contract-list-dot" />'
+  - '        <view class="contract-list-text">'
+  - '          若在商品物流运输过程中取消订单，需支付订单总租金的<text class="contract-strong">30%</text>作为违约金。'
+  - '        </view>'
+  - '      </view>'
+  - '      <!-- eslint-enable vue/singleline-html-element-content-newline -->'
+  - '      <view'
+  - '        v-if="orderProps.breach_official_bold[2]"'
+  - '        class="footer"'
+  - '        style="display: inline-block"'
+  - '      >'
+  - '        <rich-text :nodes="orderProps.breach_official_bold[2] || ''''" />'
+  - '      </view>'
+  - '    </view>'
+  - '  </view>'
+  - </template>
+  - ''
+  - <style scoped>
+  - .break-contract {
+  - '  margin: 0 20rpx 40rpx;'
+  - '  padding: 24rpx;'
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: 400;'
+  - '  font-size: 26rpx;'
+  - '  line-height: 36rpx;'
+  - '  background: #fff;'
+  - '  border-radius: 24rpx;'
+  - '  box-shadow: 0 0 12px 0 rgba(32, 32, 32, 0.02);'
+  - '}'
+  - ''
+  - .break-contract .title {
+  - '  display: flex;'
+  - '}'
+  - ''
+  - .break-contract .title .tip {
+  - '  color: #202020;'
+  - '  font-weight: 500;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  - '}'
+  - ''
+  - .break-contract .icon-alert {
+  - '  display: inline-block;'
+  - '  width: 28rpx;'
+  - '  height: 28rpx;'
+  - '  margin-right: 8rpx;'
+  - '  vertical-align: middle;'
+  - '}'
+  - ''
+  - .break-contract .icon-arrow-down {
+  - '  display: inline-block;'
+  - '  width: 28rpx;'
+  - '  height: 28rpx;'
+  - '  margin-left: 8rpx;'
+  - '  vertical-align: middle;'
+  - '}'
+  - ''
+  - .show-more {
+  - '  color: #202020;'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  font-family: PingFangSC-Regular, PingFang SC;'
+  - '  line-height: 44rpx;'
+  - '}'
+  - ''
+  - .break-contract .text .light {
+  - '  color: #28d0ca;'
+  - '  font-weight: 600;'
+  - '}'
+  - ''
+  - .break-contract .text.hide {
+  - '  display: -webkit-box;'
+  - '  overflow: hidden;'
+  - '  text-overflow: ellipsis;'
+  - '  -webkit-line-clamp: 4;'
+  - '  -webkit-box-orient: vertical;'
+  - '}'
+  - ''
+  - .break-contract .text .paragraph {
+  - '  margin-top: 16rpx;'
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: bold;'
+  - '  font-size: 26rpx;'
+  - '  font-family: PingFangSC-Regular, PingFang SC;'
+  - '  line-height: 40rpx;'
+  - '}'
+  - ''
+  - .break-contract .text .content {
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: 400;'
+  - '  font-size: 26rpx;'
+  - '  font-family: PingFang SC, PingFangSC;'
+  - '  line-height: 40rpx;'
+  - '}'
+  - ''
+  - .break-contract .text .footer {
+  - '  margin-top: 16rpx;'
+  - '  padding: 16rpx;'
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: 400;'
+  - '  font-size: 26rpx;'
+  - '  font-family: PingFangSC-Regular, PingFang SC;'
+  - '  line-height: 40rpx;'
+  - '  background: #f6f8f8;'
+  - '  border-radius: 16rpx;'
+  - '}'
+  - ''
+  - .break-contract .contract-level-2,
+  - .break-contract .contract-level-3 {
+  - '  font-weight: bold;'
+  - '}'
+  - ''
+  - .break-contract .contract-level-3 {
+  - '  padding-left: 4rpx;'
+  - '}'
+  - ''
+  - .break-contract .contract-list-item {
+  - '  display: flex;'
+  - '  align-items: flex-start;'
+  - '  margin-top: 4rpx;'
+  - '  padding-left: 28rpx;'
+  - '}'
+  - ''
+  - .break-contract .contract-list-dot {
+  - '  flex: 0 0 auto;'
+  - '  box-sizing: border-box;'
+  - '  width: 12rpx;'
+  - '  height: 12rpx;'
+  - '  margin: 12rpx 12rpx 0 6rpx;'
+  - '  border: 2rpx solid rgba(32, 32, 32, 0.65);'
+  - '  border-radius: 50%;'
+  - '}'
+  - ''
+  - .break-contract .contract-list-text {
+  - '  flex: 1;'
+  - '  min-width: 0;'
+  - '}'
+  - ''
+  - .break-contract .contract-strong {
+  - '  font-weight: bold;'
+  - '}'
+  - </style>
+  removed: []
+  changedSymbols:
+  - symbol: default
+    changedLines: 22
+    span:
+    - 7
+    - 28
+  - symbol: toggleBreakContract
+    changedLines: 314
+    span:
+    - 29
+    - 342
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/module-items/business-guide.vue
+  added:
+  - // self::OrderConfigBusinessGroupBuy => 'group_invite', // 拼团租
+  - import { goToGroupBuyPage } from '@/micro-module/marketing-activity';
+  - '    groupBuyInfo?: any;'
+  - '    groupBuyInfo: () => ({}),'
+  - 'const BUSINESS_GUIDE_PRIORITY_COLORS: Record<number, string> = {'
+  - '  1: ''#FF1E1E'','
+  - '  2: ''#F66F33'','
+  - '  3: ''#00C8BE'','
+  - '};'
+  - const DEFAULT_BUSINESS_GUIDE_PRIORITY_COLOR = '#00C8BE';
+  - ''
+  - const isBusinessGuideExpanded = ref(false);
+  - const hiddenBusinessGuideCount = ref(0);
+  - '  const moduleConfig = module.config || {};'
+  - '  const businessGuideConfig = Array.isArray(moduleConfig)'
+  - '    ? moduleConfig'
+  - '    : Array.isArray(moduleConfig.business_guide)'
+  - '    ? moduleConfig.business_guide'
+  - '    : [];'
+  - '  if (!businessGuideConfig.length) {'
+  - '    hiddenBusinessGuideCount.value = 0;'
+  - '    isBusinessGuideExpanded.value = false;'
+  - '  const _businessGuide = deepClone(businessGuideConfig);'
+  - '    group_invite: ''https://img1.rrzuji.cn/uploads/scheme/2511/25/m/sd3TP7L04sRlaKR8Wpk0.png'','
+  - '    if (item.main_text !== undefined) {'
+  - '      item.text = item.main_text;'
+  - '    }'
+  - '    if (item.btn_text !== undefined) {'
+  - '      item.name = item.btn_text;'
+  - '    }'
+  - '    if (item.btn_enable !== undefined) {'
+  - '      item.btn_enable = Number(item.btn_enable) === 1;'
+  - '    }'
+  - '    item.priorityColor = BUSINESS_GUIDE_PRIORITY_COLORS[Number(item.priority)]
+    || DEFAULT_BUSINESS_GUIDE_PRIORITY_COLOR;'
+  - '    item.hasPayMoney = item.payMoney !== null && item.payMoney !== undefined
+    && item.payMoney !== '''';'
+  - '    } else if (item.key === ''group_invite'') {'
+  - '      const groupBuyData = props.groupBuyInfo || {};'
+  - '      const groupStatus = Number(groupBuyData.group_status);'
+  - '      const remainingCount = Number(groupBuyData.group_size) - Number(groupBuyData.current_size);'
+  - ''
+  - '      if ([1, 2].includes(groupStatus) && ![1, 21, 22, 23].includes(Number(props.orderProps.order_status)))
+    {'
+  - '        item.remainingCount = remainingCount > 0 ? remainingCount : 0;'
+  - '        item.sub_text ='
+  - '          item.remainingCount > 0 ? ''拼团中，订单需邀请 '' + item.remainingCount + ''
+    人成团后发货'' : ''拼团成功'';'
+  - '        item.name = item.remainingCount > 0 ? ''去邀请'' : ''去查看'';'
+  - '        item.btn_enable = true;'
+  - '        showBusinessGuide.push(item);'
+  - '      }'
+  - '  hiddenBusinessGuideCount.value = Math.max(showBusinessGuide.length - 5, 0);'
+  - '  isBusinessGuideExpanded.value = hiddenBusinessGuideCount.value ? isBusinessGuideExpanded.value
+    : false;'
+  - '    activeRentModule.hasPayMoney ='
+  - '      activeRentModule.payMoney !== null && activeRentModule.payMoney !== undefined
+    && activeRentModule.payMoney !== '''';'
+  - '  [() => props.module, () => props.orderProps, () => props.groupBuyInfo],'
+  - function expandBusinessGuide() {
+  - '  isBusinessGuideExpanded.value = true;'
+  - '}'
+  - ''
+  - function collapseBusinessGuide() {
+  - '  isBusinessGuideExpanded.value = false;'
+  - '}'
+  - ''
+  - '  if (business.key === ''group_invite'') {'
+  - '    goToGroupBuyPage(props.groupBuyInfo || {});'
+  - '  } else if (business.key === ''free_deposit_apply'') {'
+  - '          v-for="(item, index) in businessGuide"'
+  - '          v-show="isBusinessGuideExpanded || index < 5"'
+  - '          <view'
+  - '            class="priority-line"'
+  - '            :style="{ backgroundColor: item.priorityColor }"'
+  - '          />'
+  - ''
+  - '          <view class="business-main">'
+  - '            <view class="right-region">'
+  - '              <view class="title-text">'
+  - '                <text class="title-label">'
+  - '                  {{ item.text }}'
+  - '                </text>'
+  - '                  v-if="item.hasPayMoney"'
+  - '                  class="title-price"'
+  - '                  :style="{ color: item.priorityColor }"'
+  - '                <r-tag'
+  - '                  v-if="item.vasEffectText"'
+  - '                  color="primary"'
+  - '                  custom-style="margin-left: 8rpx"'
+  - '                  type="fill-light"'
+  - '                >'
+  - '                  服务保障中'
+  - '                </r-tag>'
+  - '              <view class="sub-title-text">'
+  - '                {{ item.sub_text }}'
+  - ''
+  - '            <r-button'
+  - '              v-if="item.btn_enable && item.name"'
+  - '              :custom-style="{'
+  - '                backgroundColor: item.priorityColor,'
+  - '                borderColor: item.priorityColor,'
+  - '              }"'
+  - '              inline'
+  - '              size="mini"'
+  - '              type="primary"'
+  - '              @click="justDoIt(item)"'
+  - '            >'
+  - '              {{ item.name }}'
+  - '            </r-button>'
+  - '          </view>'
+  - '        </view>'
+  - ''
+  - '        <view'
+  - '          v-if="hiddenBusinessGuideCount > 0"'
+  - '          class="business-guide-footer"'
+  - '        >'
+  - '          <view'
+  - '            class="business-guide-footer-action"'
+  - '            @click="expandBusinessGuide"'
+  - '          >'
+  - '            <text>更多{{ hiddenBusinessGuideCount }}项待处理</text>'
+  - '            <view class="business-guide-footer-arrow" />'
+  - '          <view'
+  - '            class="business-guide-footer-action"'
+  - '            @click="collapseBusinessGuide"'
+  - '            <text>收起</text>'
+  - '            <view class="business-guide-footer-arrow is-up" />'
+  - '          </view>'
+  - '    overflow: hidden;'
+  - '    background: #fff;'
+  - '    border-radius: 20rpx;'
+  - '    box-shadow: 0 4rpx 16rpx rgba(32, 32, 32, 0.05);'
+  - '  }'
+  - '  .business-list {'
+  - '    background: #fff;'
+  - '  }'
+  - '  .business-item {'
+  - '    display: flex;'
+  - '    align-items: center;'
+  - '    padding: 24rpx 24rpx 24rpx 0;'
+  - '    border-bottom: 2rpx solid rgba(32, 32, 32, 0.06);'
+  - '  }'
+  - ''
+  - '  .priority-line {'
+  - '    flex-shrink: 0;'
+  - '    width: 8rpx;'
+  - '    height: 84rpx;'
+  - '    margin-right: 24rpx;'
+  - '    border-radius: 4rpx;'
+  - '  }'
+  - ''
+  - '  .business-main {'
+  - '    display: flex;'
+  - '    flex: 1;'
+  - '    align-items: center;'
+  - '    justify-content: space-between;'
+  - '    min-width: 0;'
+  - '  }'
+  - ''
+  - '  .right-region {'
+  - '    flex: 1;'
+  - '    min-width: 0;'
+  - '    margin-right: 16rpx;'
+  - '  }'
+  - ''
+  - '  .title-text {'
+  - '    display: flex;'
+  - '    align-items: center;'
+  - '    min-width: 0;'
+  - '    color: #202020;'
+  - '    font-weight: 500;'
+  - '    font-size: 26rpx;'
+  - '    font-family: PingFangSC, PingFang SC;'
+  - '    line-height: 40rpx;'
+  - '  }'
+  - ''
+  - '  .title-label {'
+  - '    flex-shrink: 1;'
+  - '    overflow: hidden;'
+  - '    white-space: nowrap;'
+  - '    text-overflow: ellipsis;'
+  - '  }'
+  - ''
+  - '  .title-price {'
+  - '    flex-shrink: 0;'
+  - '    margin-left: 8rpx;'
+  - '    font-weight: 500;'
+  - '  }'
+  - ''
+  - '  .sub-title-text {'
+  - '    margin-top: 4rpx;'
+  - '    overflow: hidden;'
+  - '    color: #9b9b9b;'
+  - '    font-weight: 400;'
+  - '    font-size: 26rpx;'
+  - '    font-family: PingFangSC, PingFang SC;'
+  - '    line-height: 40rpx;'
+  - '    white-space: nowrap;'
+  - '    text-overflow: ellipsis;'
+  - '  }'
+  - ''
+  - '  .business-guide-footer {'
+  - '    display: flex;'
+  - '    align-items: center;'
+  - '    justify-content: center;'
+  - '    height: 72rpx;'
+  - '    color: rgba(32, 32, 32, 0.45);'
+  - '    font-weight: 400;'
+  - '    font-size: 24rpx;'
+  - '    font-family: PingFangSC, PingFang SC;'
+  - '  }'
+  - ''
+  - '  .business-guide-footer-action {'
+  - '    display: flex;'
+  - '    align-items: center;'
+  - '  }'
+  - ''
+  - '  .business-guide-footer-action + .business-guide-footer-action {'
+  - '    margin-left: 24rpx;'
+  - '  }'
+  - ''
+  - '  .business-guide-footer-arrow {'
+  - '    width: 12rpx;'
+  - '    height: 12rpx;'
+  - '    margin-left: 10rpx;'
+  - '    border-top: 2rpx solid rgba(32, 32, 32, 0.45);'
+  - '    border-right: 2rpx solid rgba(32, 32, 32, 0.45);'
+  - '    transform: rotate(45deg);'
+  - '  }'
+  - ''
+  - '  .business-guide-footer-arrow.is-up {'
+  - '    transform: rotate(-45deg);'
+  removed:
+  - '  if (!module.config || !module.config.business_guide.length) {'
+  - '  const _businessGuide = deepClone(module.config.business_guide);'
+  - '  [() => props.module, () => props.orderProps],'
+  - '  if (business.key === ''free_deposit_apply'') {'
+  - '      <view class="title">'
+  - '        <image'
+  - '          mode="scaleToFill"'
+  - '          src="https://img1.rrzuji.cn/uploads/scheme/2503/07/m/5Spw7LLWgwIqsyUwhogZ.png"'
+  - '          style="width: 28rpx; height: 28rpx; margin-right: 4rpx"'
+  - '        />'
+  - '        {{ module.config.business_guide_text }}'
+  - '      </view>'
+  - ''
+  - '          v-for="item in businessGuide"'
+  - '          <view class="right-region">'
+  - '            <view class="title-text">'
+  - '              <image'
+  - '                class="business-icon"'
+  - '                mode="scaleToFill"'
+  - '                :src="item.icon"'
+  - '              />'
+  - '              <view v-if="[''active_rent''].includes(item.key)">'
+  - '                <text>{{ item.text }}</text>'
+  - '                  v-if="item.payMoney !== null"'
+  - '                  style="margin-left: 8rpx; color: #f33848"'
+  - '              <view'
+  - '                v-else'
+  - '                style="margin-left: 8rpx"'
+  - '              >'
+  - '                {{ item.text }}'
+  - '              <r-tag'
+  - '                v-if="item.vasEffectText"'
+  - '                color="primary"'
+  - '                custom-style="margin-left: 8rpx"'
+  - '                type="fill-light"'
+  - '              >'
+  - '                服务保障中'
+  - '              </r-tag>'
+  - '            </view>'
+  - '            <view class="sub-title-text">'
+  - '              {{ item.sub_text }}'
+  - '          <r-button'
+  - '            v-if="item.btn_enable && item.name"'
+  - '            inline'
+  - '            size="mini"'
+  - '            type="primary"'
+  - '            @click="justDoIt(item)"'
+  - '            {{ item.name }}'
+  - '          </r-button>'
+  - '    padding: 18rpx 8rpx 8rpx;'
+  - '    background: $business-guide-box-background;'
+  - '    border-radius: 24rpx 24rpx 24rpx 24rpx;'
+  - ''
+  - '    .title {'
+  - '      display: flex;'
+  - '      align-items: center;'
+  - '      color: #fff;'
+  - '      font-weight: 400;'
+  - '      font-size: 24rpx;'
+  - '      font-family: PingFangSC, PingFang SC;'
+  - '      line-height: 36rpx;'
+  - '    }'
+  - '    .business-list {'
+  - '      margin-top: 16rpx;'
+  - '      padding-left: 24rpx;'
+  - '      background: #fff;'
+  - '      border-radius: 20rpx 20rpx 20rpx 20rpx;'
+  - ''
+  - '      .business-item {'
+  - '        display: flex;'
+  - '        align-items: center;'
+  - '        justify-content: space-between;'
+  - '        padding: 24rpx 24rpx 24rpx 0;'
+  - '        border-bottom: 2rpx dashed rgba(32, 32, 32, 0.06);'
+  - ''
+  - '        .right-region {'
+  - '          flex: 1 0 0;'
+  - '          min-width: 0;'
+  - '          margin-right: 8rpx;'
+  - '        }'
+  - ''
+  - '        .title-text {'
+  - '          display: flex;'
+  - '          align-items: center;'
+  - '          min-width: 0;'
+  - '          color: #202020;'
+  - '          font-weight: 500;'
+  - '          font-size: 28rpx;'
+  - '          font-family: PingFangSC, PingFang SC;'
+  - '          line-height: 44rpx;'
+  - ''
+  - '          .business-icon {'
+  - '            width: 36rpx;'
+  - '            height: 36rpx;'
+  - '          }'
+  - '        }'
+  - ''
+  - '        .sub-title-text {'
+  - '          color: rgba(32, 32, 32, 0.45);'
+  - '          font-weight: 400;'
+  - '          font-size: 24rpx;'
+  - '          font-family: PingFangSC, PingFang SC;'
+  - '          line-height: 44rpx;'
+  - '        }'
+  - '      }'
+  - '      .business-item:last-child {'
+  - '        border-bottom: none;'
+  - '      }'
+  - '    }'
+  changedSymbols:
+  - symbol: groupBuyInfo
+    changedLines: 10
+    span:
+    - 45
+    - 67
+  - symbol: initBusinessGuideData
+    changedLines: 6
+    span:
+    - 75
+    - 82
+  - symbol: if
+    changedLines: 5
+    span:
+    - 83
+    - 111
+  - symbol: if
+    changedLines: 3
+    span:
+    - 112
+    - 114
+  - symbol: if
+    changedLines: 3
+    span:
+    - 115
+    - 117
+  - symbol: if
+    changedLines: 5
+    span:
+    - 118
+    - 127
+  - symbol: if
+    changedLines: 13
+    span:
+    - 142
+    - 168
+  - symbol: if
+    changedLines: 2
+    span:
+    - 186
+    - 197
+  - symbol: if
+    changedLines: 3
+    span:
+    - 198
+    - 220
+  - symbol: expandBusinessGuide
+    changedLines: 4
+    span:
+    - 221
+    - 224
+  - symbol: collapseBusinessGuide
+    changedLines: 4
+    span:
+    - 225
+    - 228
+  - symbol: if
+    changedLines: 3
+    span:
+    - 238
+    - 240
+  - symbol: if
+    changedLines: 163
+    span:
+    - 687
+    - 1083
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/module-items/marketing-suggest.vue
+  added:
+  - <script setup lang="ts">
+  - import { computed, onUnmounted, ref, watch } from 'vue';
+  - import { openPage } from '@/navigate/open-page';
+  - import { payVas } from '@/utils/vas-pay';
+  - import { checkVasModuleDisplay, isVasPendingPay } from '@/utils/vas-utils';
+  - '// #ifdef APP-PLUS || MP-WEIXIN || H5-GOOFISH || MP-TOUTIAO-V2'
+  - import RenewConfirmPopup from './rent-coupon-entry/components/renew-confirm-popup.vue';
+  - '// #endif'
+  - ''
+  - const SUGGEST_TYPE = {
+  - '  RENEW_GUIDE: 1,'
+  - '  VAS_ADD: 2,'
+  - '};'
+  - const RENEW_COUPON_TITLE = '起租日前专享续租券';
+  - const RENEW_COUPON_SUB_TITLE = '仅限起租日前，起租日后将按正常日租金续租';
+  - ''
+  - let supportsRenewCoupon = false;
+  - '// #ifdef APP-PLUS || MP-WEIXIN || H5-GOOFISH || MP-TOUTIAO-V2'
+  - supportsRenewCoupon = true;
+  - '// #endif'
+  - ''
+  - const props = withDefaults(
+  - '  defineProps<{'
+  - '    module?: Record<string, any>;'
+  - '    orderStatus?: number | string;'
+  - '    orderId?: string | number;'
+  - '    dateStart?: string | number;'
+  - '    dateEnd?: string | number;'
+  - '    logisticInfo?: Record<string, any>;'
+  - '    timeStart?: string | number;'
+  - '    timeEnd?: string | number;'
+  - '    dayRental?: string | number;'
+  - '  }>(),'
+  - '  {'
+  - '    module: () => ({}),'
+  - '    orderStatus: 0,'
+  - '    orderId: '''','
+  - '    dateStart: '''','
+  - '    dateEnd: '''','
+  - '    logisticInfo: () => ({}),'
+  - '    timeStart: '''','
+  - '    timeEnd: '''','
+  - '    dayRental: 0,'
+  - '  },'
+  - );
+  - ''
+  - const emit = defineEmits<{
+  - '  (event: ''update''): void;'
+  - '}>();'
+  - ''
+  - 'const toNumber = (value: any, fallback = 0) => {'
+  - '  const number = Number(value);'
+  - '  return Number.isNaN(number) ? fallback : number;'
+  - '};'
+  - ''
+  - 'const toMoneyNumber = (value: any, fallback = 0) => {'
+  - '  const normalizedValue = typeof value === ''string'' ? value.replace(/[^\d.-]/g,
+    '''') : value;'
+  - '  return toNumber(normalizedValue, fallback);'
+  - '};'
+  - ''
+  - 'const roundMoney = (value: any) => Math.round((toMoneyNumber(value) + Number.EPSILON)
+    * 100) / 100;'
+  - 'const formatMoney = (value: any) => roundMoney(value).toFixed(2);'
+  - ''
+  - 'const getCouponDiscountPermyriad = (coupon?: Record<string, any>) => toMoneyNumber(coupon?.discounts,
+    0);'
+  - ''
+  - 'const getCouponDiscountRate = (coupon?: Record<string, any>) => {'
+  - '  const discountValue = getCouponDiscountPermyriad(coupon);'
+  - '  return discountValue > 0 ? discountValue / 10000 : 1;'
+  - '};'
+  - ''
+  - 'const getCouponDayLimit = (coupon?: Record<string, any>) => Math.ceil(toNumber(coupon?.limit,
+    0));'
+  - ''
+  - 'const isCouponAvailable = (coupon: Record<string, any>, renewDays: number) =>
+    {'
+  - '  if (!coupon || !renewDays) {'
+  - '    return false;'
+  - '  }'
+  - '  return renewDays >= getCouponDayLimit(coupon);'
+  - '};'
+  - ''
+  - 'const getCouponPayAmount = (coupon: Record<string, any> | null, originalAmount:
+    number) => {'
+  - '  const discountValue = getCouponDiscountPermyriad(coupon || undefined);'
+  - '  if (!(discountValue > 0) || originalAmount <= 0) {'
+  - '    return roundMoney(originalAmount);'
+  - '  }'
+  - '  return roundMoney((originalAmount * discountValue) / 10000);'
+  - '};'
+  - ''
+  - 'const getCouponDiscountAmount = (coupon: Record<string, any> | null, originalAmount:
+    number) => {'
+  - '  return roundMoney(Math.max(0, originalAmount - getCouponPayAmount(coupon, originalAmount)));'
+  - '};'
+  - ''
+  - const getBestCoupon = (
+  - '  coupons: Record<string, any>[] = [],'
+  - '  renewDays: number,'
+  - '  originalAmount: number | null = null,'
+  - ) => {
+  - '  const availableCoupons = coupons.filter(coupon => isCouponAvailable(coupon,
+    renewDays));'
+  - '  let bestCoupon: Record<string, any> | null = null;'
+  - '  availableCoupons.forEach(coupon => {'
+  - '    if (!originalAmount) {'
+  - '      if (!bestCoupon || getCouponDiscountRate(coupon) < getCouponDiscountRate(bestCoupon))
+    {'
+  - '        bestCoupon = coupon;'
+  - '      }'
+  - '      return;'
+  - '    }'
+  - '    const payAmount = getCouponPayAmount(coupon, originalAmount);'
+  - '    const bestPayAmount = bestCoupon ? getCouponPayAmount(bestCoupon, originalAmount)
+    : Infinity;'
+  - '    if (payAmount < bestPayAmount) {'
+  - '      bestCoupon = coupon;'
+  - '    }'
+  - '  });'
+  - '  return bestCoupon;'
+  - '};'
+  - ''
+  - 'const hasAvailableCoupon = (coupons: Record<string, any>[] = [], renewDays: number)
+    =>'
+  - '  Boolean(getBestCoupon(coupons, renewDays));'
+  - ''
+  - 'const getFallbackFixedRenewDayOption = (data: Record<string, any> = {}) => {'
+  - '  const fallbackDayList = (data.coupons || [])'
+  - '    .filter((coupon: Record<string, any>) => getCouponDiscountPermyriad(coupon)
+    > 0)'
+  - '    .map((coupon: Record<string, any>) => getCouponDayLimit(coupon))'
+  - '    .filter((renewDays: number) => renewDays && hasAvailableCoupon(data.coupons
+    || [], renewDays))'
+  - '    .sort((a: number, b: number) => a - b);'
+  - '  return fallbackDayList[0] || 0;'
+  - '};'
+  - ''
+  - 'const getValidFixedRenewDayOptions = (renewLeaseDiscount: Record<string, any>
+    = {}) => {'
+  - '  const fixedRenewDayOptions = (renewLeaseDiscount.fixed_renew_day_options ||
+    [])'
+  - '    .map((day: any) => toNumber(day, 0))'
+  - '    .filter((renewDays: number) => renewDays && hasAvailableCoupon(renewLeaseDiscount.coupons
+    || [], renewDays));'
+  - ''
+  - '  if (fixedRenewDayOptions.length) {'
+  - '    return fixedRenewDayOptions;'
+  - '  }'
+  - '  const fallbackRenewDay = getFallbackFixedRenewDayOption(renewLeaseDiscount);'
+  - '  return fallbackRenewDay ? [fallbackRenewDay] : [];'
+  - '};'
+  - ''
+  - 'const getRenewPriceDetail = (renewLeaseDiscount: Record<string, any> = {}, renewDays:
+    number) => {'
+  - '  const dayRental = roundMoney(renewLeaseDiscount.min_day_rental);'
+  - '  const originalAmount = roundMoney(dayRental * renewDays);'
+  - '  const coupon = getBestCoupon(renewLeaseDiscount.coupons || [], renewDays, originalAmount);'
+  - '  const discountRate = getCouponDiscountRate(coupon || undefined);'
+  - '  const payAmount = getCouponPayAmount(coupon, originalAmount);'
+  - '  const discountAmount = getCouponDiscountAmount(coupon, originalAmount);'
+  - ''
+  - '  return {'
+  - '    renewDays,'
+  - '    coupon,'
+  - '    discountRate,'
+  - '    originalAmount: formatMoney(originalAmount),'
+  - '    discountAmount: formatMoney(discountAmount),'
+  - '    payAmount: formatMoney(Math.max(0, payAmount)),'
+  - '  };'
+  - '};'
+  - ''
+  - const isBetterRenewPlan = (
+  - '  priceDetail: ReturnType<typeof getRenewPriceDetail>,'
+  - '  bestPlan: ReturnType<typeof getRenewPriceDetail> | null,'
+  - ) => {
+  - '  if (!bestPlan) {'
+  - '    return true;'
+  - '  }'
+  - '  if (priceDetail.discountRate !== bestPlan.discountRate) {'
+  - '    return priceDetail.discountRate < bestPlan.discountRate;'
+  - '  }'
+  - '  return toNumber(priceDetail.discountAmount) > toNumber(bestPlan.discountAmount);'
+  - '};'
+  - ''
+  - 'const getBestRenewPlan = (renewLeaseDiscount: Record<string, any> = {}) => {'
+  - '  const renewDaysList = getValidFixedRenewDayOptions(renewLeaseDiscount);'
+  - '  let bestPlan: ReturnType<typeof getRenewPriceDetail> | null = null;'
+  - '  renewDaysList.forEach((renewDays: number) => {'
+  - '    const priceDetail = getRenewPriceDetail(renewLeaseDiscount, renewDays);'
+  - '    if (!priceDetail.renewDays) {'
+  - '      return;'
+  - '    }'
+  - '    if (isBetterRenewPlan(priceDetail, bestPlan)) {'
+  - '      bestPlan = priceDetail;'
+  - '    }'
+  - '  });'
+  - '  return bestPlan || getRenewPriceDetail(renewLeaseDiscount, toNumber(renewDaysList[0],
+    0));'
+  - '};'
+  - ''
+  - 'const getCountdownEndAt = (config: Record<string, any> = {}) =>'
+  - '  Number(config.pay_deadline_at || config.countdown_end_time || 0);'
+  - ''
+  - 'const getLeftSeconds = (endAt: number) => {'
+  - '  if (!endAt) {'
+  - '    return 0;'
+  - '  }'
+  - '  const endAtMillisecond = endAt > 1000000000000 ? endAt : endAt * 1000;'
+  - '  return Math.max(0, Math.floor((endAtMillisecond - Date.now()) / 1000));'
+  - '};'
+  - ''
+  - 'const formatExpireParts = (leftSeconds: number) => {'
+  - '  if (leftSeconds <= 0) {'
+  - '    return [];'
+  - '  }'
+  - '  const hour = Math.floor(leftSeconds / 3600);'
+  - '  const minute = Math.floor((leftSeconds % 3600) / 60);'
+  - '  const second = leftSeconds % 60;'
+  - '  return [hour, minute, second].map(item => String(item).padStart(2, ''0''));'
+  - '};'
+  - ''
+  - const moduleConfig = computed(() => (props.module && props.module.config) || {});
+  - ''
+  - const suggestConfigs = computed(() =>
+  - '  (moduleConfig.value.list || [])'
+  - '    .filter((item: any) => item && item.key)'
+  - '    .slice()'
+  - '    .sort((a: any, b: any) => toNumber(a.sort) - toNumber(b.sort)),'
+  - );
+  - ''
+  - const renewSuggestConfig = computed(() => {
+  - '  if (!supportsRenewCoupon) {'
+  - '    return undefined;'
+  - '  }'
+  - '  return suggestConfigs.value.find((item: any) => toNumber(item.suggest_type)
+    === SUGGEST_TYPE.RENEW_GUIDE);'
+  - '});'
+  - ''
+  - const renewConfig = computed(() => moduleConfig.value.renew_lease_discount);
+  - const renewPriceDetail = computed(() => getBestRenewPlan(renewConfig.value));
+  - ''
+  - const renewPopupVisible = ref(false);
+  - const hasTrackedEntryExposure = ref(false);
+  - const activityExpiredHandled = ref(false);
+  - const couponCountdownText = ref('');
+  - const paying = ref(false);
+  - 'let countdownTimer: ReturnType<typeof setInterval> | null = null;'
+  - ''
+  - 'const isActivityExpired = (config: Record<string, any> = renewConfig.value) =>
+    {'
+  - '  const endAt = getCountdownEndAt(config);'
+  - '  return Boolean(endAt && getLeftSeconds(endAt) <= 0);'
+  - '};'
+  - ''
+  - const renewVisible = computed(() =>
+  - '  Boolean('
+  - '    supportsRenewCoupon &&'
+  - '      renewConfig.value &&'
+  - '      renewPriceDetail.value.renewDays &&'
+  - '      renewConfig.value.min_day_rental &&'
+  - '      !activityExpiredHandled.value &&'
+  - '      !isActivityExpired(),'
+  - '  ),'
+  - );
+  - ''
+  - const vasSuggestConfig = computed(() =>
+  - '  suggestConfigs.value.find((item: any) => toNumber(item.suggest_type) === SUGGEST_TYPE.VAS_ADD),'
+  - );
+  - ''
+  - const vasConfig = computed(() => moduleConfig.value.vas_list || {});
+  - ''
+  - const vasDisplay = computed(() => {
+  - '  const display = checkVasModuleDisplay(vasConfig.value.order_list, props.orderStatus);'
+  - '  return {'
+  - '    ...display,'
+  - '    showAddEntry: Boolean(vasConfig.value.vas_product_count && display.showAddEntry),'
+  - '    servicesSummary: display.servicesSummary || ''增值服务'','
+  - '  };'
+  - '});'
+  - ''
+  - 'const pendingOrders = computed(() => (vasConfig.value.order_list || []).filter((order:
+    any) => isVasPendingPay(order)));'
+  - ''
+  - 'const buildRenewItem = (config: Record<string, any>) => {'
+  - '  const discountAmount = toMoneyNumber(renewPriceDetail.value.discountAmount);'
+  - '  const originalAmount = toMoneyNumber(renewPriceDetail.value.originalAmount);'
+  - '  const payAmount = toMoneyNumber(renewPriceDetail.value.payAmount);'
+  - '  return {'
+  - '    type: ''renew'','
+  - '    key: config.key || ''renew_guide'','
+  - '    title: RENEW_COUPON_TITLE,'
+  - '    tag: discountAmount > 0 ? `最高省¥${renewPriceDetail.value.discountAmount}`
+    : '''','
+  - '    buttonText: ''去续租'','
+  - '    desc: RENEW_COUPON_SUB_TITLE,'
+  - '    pricePrefix: `续${renewPriceDetail.value.renewDays}天仅需`,'
+  - '    price: `¥${renewPriceDetail.value.payAmount}`,'
+  - '    originalPrice: originalAmount > payAmount ? `¥${renewPriceDetail.value.originalAmount}`
+    : '''','
+  - '  };'
+  - '};'
+  - ''
+  - 'const buildVasItem = (config: Record<string, any>) => {'
+  - '  if (vasDisplay.value.showPendingCard) {'
+  - '    return {'
+  - '      type: ''vas'','
+  - '      key: config.key || ''vas_add'','
+  - '      title: vasDisplay.value.servicesSummary || ''增值服务'','
+  - '      tag: ''待支付'','
+  - '      buttonText: ''去支付'','
+  - '      desc: ''服务暂未生效，70%用户已支付费用'','
+  - '      pricePrefix: ''待支付'','
+  - '      price: `¥${vasDisplay.value.totalAmount}`,'
+  - '      originalPrice: '''','
+  - '      action: ''pay'','
+  - '    };'
+  - '  }'
+  - '  if (vasDisplay.value.showAddEntry) {'
+  - '    return {'
+  - '      type: ''vas'','
+  - '      key: config.key || ''vas_add'','
+  - '      title: ''追加服务'','
+  - '      tag: ''限时加购'','
+  - '      buttonText: ''去追加'','
+  - '      desc: ''限时加购服务，立享租期全程护航。'','
+  - '      pricePrefix: '''','
+  - '      price: '''','
+  - '      originalPrice: '''','
+  - '      action: ''add'','
+  - '    };'
+  - '  }'
+  - '  return null;'
+  - '};'
+  - ''
+  - const marketingList = computed(() => {
+  - '  const itemMap: Record<number, any> = {};'
+  - '  if (renewVisible.value && renewSuggestConfig.value) {'
+  - '    itemMap[SUGGEST_TYPE.RENEW_GUIDE] = buildRenewItem(renewSuggestConfig.value);'
+  - '  }'
+  - '  if (vasSuggestConfig.value) {'
+  - '    const vasItem = buildVasItem(vasSuggestConfig.value);'
+  - '    if (vasItem) {'
+  - '      itemMap[SUGGEST_TYPE.VAS_ADD] = vasItem;'
+  - '    }'
+  - '  }'
+  - '  return suggestConfigs.value.map((item: any) => itemMap[toNumber(item.suggest_type)]).filter(Boolean);'
+  - '});'
+  - ''
+  - const coupon = computed(() => ({
+  - '  title: RENEW_COUPON_TITLE,'
+  - '  subTitle: RENEW_COUPON_SUB_TITLE,'
+  - '  priceDetail: {'
+  - '    renewDays: renewPriceDetail.value.renewDays,'
+  - '    payAmount: renewPriceDetail.value.payAmount,'
+  - '    originalAmount: renewPriceDetail.value.originalAmount,'
+  - '    discountAmount: renewPriceDetail.value.discountAmount,'
+  - '  },'
+  - '  renewDayText: renewPriceDetail.value.renewDays || ''--'','
+  - '  renewLeaseDiscount: renewConfig.value,'
+  - '}));'
+  - ''
+  - const clearCountdownTimer = () => {
+  - '  if (countdownTimer) {'
+  - '    clearInterval(countdownTimer);'
+  - '    countdownTimer = null;'
+  - '  }'
+  - '};'
+  - ''
+  - 'const syncCountdown = (parts: string[]) => {'
+  - '  couponCountdownText.value = parts.length ? `剩余${parts.join('':'')}` : '''';'
+  - '};'
+  - ''
+  - const handleActivityExpired = (forceToast = false) => {
+  - '  if (activityExpiredHandled.value) {'
+  - '    return;'
+  - '  }'
+  - '  activityExpiredHandled.value = true;'
+  - '  const shouldShowToast = forceToast || renewPopupVisible.value;'
+  - '  clearCountdownTimer();'
+  - '  syncCountdown([]);'
+  - '  renewPopupVisible.value = false;'
+  - '  if (shouldShowToast) {'
+  - '    uni.showToast({'
+  - '      icon: ''none'','
+  - '      title: ''当前活动已结束'','
+  - '    });'
+  - '  }'
+  - '};'
+  - ''
+  - const startCountdown = () => {
+  - '  if (!supportsRenewCoupon) {'
+  - '    syncCountdown([]);'
+  - '    return;'
+  - '  }'
+  - '  clearCountdownTimer();'
+  - '  const endAt = getCountdownEndAt(renewConfig.value);'
+  - '  if (!endAt) {'
+  - '    syncCountdown([]);'
+  - '    return;'
+  - '  }'
+  - '  const updateCountdown = () => {'
+  - '    const leftSeconds = getLeftSeconds(endAt);'
+  - '    if (leftSeconds <= 0) {'
+  - '      handleActivityExpired();'
+  - '      return;'
+  - '    }'
+  - '    syncCountdown(formatExpireParts(leftSeconds));'
+  - '  };'
+  - '  updateCountdown();'
+  - '  if (getLeftSeconds(endAt) > 0) {'
+  - '    countdownTimer = setInterval(updateCountdown, 1000);'
+  - '  }'
+  - '};'
+  - ''
+  - const getTrackParams = () => ({
+  - '  customProperties: {'
+  - '    dynamicIntProps: {'
+  - '      order_status: Number(props.orderStatus),'
+  - '    },'
+  - '  },'
+  - '});'
+  - ''
+  - const trackEntryExposure = () => {
+  - '  if (hasTrackedEntryExposure.value) {'
+  - '    return;'
+  - '  }'
+  - '  hasTrackedEntryExposure.value = true;'
+  - '  (uni as any).sensors?.track?.({ key: ''$RenewCouponEntryExposure'', ...getTrackParams()
+    });'
+  - '};'
+  - ''
+  - const handleCouponTap = () => {
+  - '  if (isActivityExpired()) {'
+  - '    handleActivityExpired(true);'
+  - '    return;'
+  - '  }'
+  - '  (uni as any).sensors?.track?.({ key: ''$RenewCouponEntryClick'', ...getTrackParams()
+    });'
+  - '  renewPopupVisible.value = true;'
+  - '};'
+  - ''
+  - const payPending = async () => {
+  - '  if (paying.value) {'
+  - '    return;'
+  - '  }'
+  - '  paying.value = true;'
+  - '  try {'
+  - '    await payVas({'
+  - '      source: ''order-detail'','
+  - '      rentOrderId: props.orderId || '''','
+  - '      vasOrderId: pendingOrders.value[0]?.vas_order_id || '''','
+  - '      payRequest: {'
+  - '        rent_order_id: props.orderId || '''','
+  - '      },'
+  - '    });'
+  - '    emit(''update'');'
+  - '  } catch (error: any) {'
+  - '    uni.showToast({'
+  - '      icon: ''none'','
+  - '      title: error?.message || ''支付未完成'','
+  - '    });'
+  - '  } finally {'
+  - '    paying.value = false;'
+  - '  }'
+  - '};'
+  - ''
+  - const addVas = () => {
+  - '  openPage(''/pages-order/vas-purchase/vas-purchase'', {'
+  - '    rent_order_id: props.orderId || '''','
+  - '  });'
+  - '};'
+  - ''
+  - 'const handleSuggestionTap = (item: Record<string, any>) => {'
+  - '  if (item.type === ''renew'') {'
+  - '    handleCouponTap();'
+  - '    return;'
+  - '  }'
+  - '  if (item.type === ''vas'') {'
+  - '    if (item.action === ''pay'') {'
+  - '      payPending();'
+  - '    } else if (item.action === ''add'') {'
+  - '      addVas();'
+  - '    }'
+  - '  }'
+  - '};'
+  - ''
+  - watch(
+  - '  renewVisible,'
+  - '  visible => {'
+  - '    if (visible) {'
+  - '      trackEntryExposure();'
+  - '    } else {'
+  - '      hasTrackedEntryExposure.value = false;'
+  - '    }'
+  - '  },'
+  - '  {'
+  - '    immediate: true,'
+  - '  },'
+  - );
+  - ''
+  - watch(
+  - '  [() => props.module, () => props.orderStatus],'
+  - '  () => {'
+  - '    activityExpiredHandled.value = false;'
+  - '    renewPopupVisible.value = false;'
+  - '    startCountdown();'
+  - '  },'
+  - '  {'
+  - '    immediate: true,'
+  - '    deep: true,'
+  - '  },'
+  - );
+  - ''
+  - onUnmounted(() => {
+  - '  clearCountdownTimer();'
+  - '});'
+  - </script>
+  - ''
+  - <template>
+  - '  <view'
+  - '    v-if="marketingList.length"'
+  - '    class="marketing-suggest"'
+  - '  >'
+  - '    <view class="marketing-suggest__card">'
+  - '      <view class="marketing-suggest__content">'
+  - '        <view'
+  - '          v-for="(item, index) in marketingList"'
+  - '          :key="item.key"'
+  - '        >'
+  - '          <view'
+  - '            v-if="index > 0"'
+  - '            class="marketing-suggest__divider"'
+  - '          />'
+  - '          <view class="marketing-suggest__item">'
+  - '            <view class="marketing-suggest__header">'
+  - '              <view class="marketing-suggest__title-wrap">'
+  - '                <text class="marketing-suggest__title">'
+  - '                  {{ item.title }}'
+  - '                </text>'
+  - '                <r-tag'
+  - '                  v-if="item.tag"'
+  - '                  color="warning"'
+  - '                  custom-style="flex-shrink:0;margin-left:16rpx;padding:0 8rpx;color:#f66f33;font-size:20rpx;line-height:32rpx;white-space:nowrap;background:rgba(246,111,51,0.1);border-radius:8rpx"'
+  - '                  type="fill-light"'
+  - '                >'
+  - '                  {{ item.tag }}'
+  - '                </r-tag>'
+  - '              </view>'
+  - '              <r-button'
+  - '                custom-style="flex-shrink:0;box-sizing:border-box;min-width:112rpx;height:48rpx;padding:0
+    20rpx;color:#fff;font-weight:500;font-size:24rpx;line-height:48rpx;text-align:center;background:#f66f33;border-radius:24rpx;box-shadow:0
+    4rpx 12rpx rgba(255,111,51,0.2)"'
+  - '                inline'
+  - '                size="mini"'
+  - '                type="default"'
+  - '                @click="handleSuggestionTap(item)"'
+  - '              >'
+  - '                {{ item.buttonText }}'
+  - '              </r-button>'
+  - '            </view>'
+  - ''
+  - '            <view class="marketing-suggest__desc">'
+  - '              {{ item.desc }}'
+  - '            </view>'
+  - ''
+  - '            <view'
+  - '              v-if="item.pricePrefix || item.price"'
+  - '              class="marketing-suggest__price-line"'
+  - '            >'
+  - '              <text'
+  - '                v-if="item.pricePrefix"'
+  - '                class="marketing-suggest__price-prefix"'
+  - '              >'
+  - '                {{ item.pricePrefix }}'
+  - '              </text>'
+  - '              <text'
+  - '                v-if="item.price"'
+  - '                class="marketing-suggest__price"'
+  - '              >'
+  - '                {{ item.price }}'
+  - '              </text>'
+  - '              <text'
+  - '                v-if="item.originalPrice"'
+  - '                class="marketing-suggest__original-price"'
+  - '              >'
+  - '                {{ item.originalPrice }}'
+  - '              </text>'
+  - '              <text'
+  - '                v-if="item.type === ''renew'' && couponCountdownText"'
+  - '                class="marketing-suggest__countdown"'
+  - '              >'
+  - '                {{ couponCountdownText }}后失效'
+  - '              </text>'
+  - '            </view>'
+  - '          </view>'
+  - '        </view>'
+  - '      </view>'
+  - '    </view>'
+  - ''
+  - '    <!-- #ifdef APP-PLUS || MP-WEIXIN || H5-GOOFISH || MP-TOUTIAO-V2 -->'
+  - '    <RenewConfirmPopup'
+  - '      v-if="renewVisible"'
+  - '      v-model:visible="renewPopupVisible"'
+  - '      :countdown-text="couponCountdownText"'
+  - '      :date-end="dateEnd"'
+  - '      :date-start="dateStart"'
+  - '      :day-rental="dayRental"'
+  - '      :default-renew-days="coupon.priceDetail.renewDays"'
+  - '      :logistic-info="logisticInfo"'
+  - '      :order-id="orderId"'
+  - '      :order-status="Number(orderStatus)"'
+  - '      :renew-lease-discount="coupon.renewLeaseDiscount"'
+  - '      :time-end="timeEnd"'
+  - '      :time-start="timeStart"'
+  - '      @activity-expired="handleActivityExpired"'
+  - '      @success="emit(''update'')"'
+  - '    />'
+  - '    <!-- #endif -->'
+  - '  </view>'
+  - </template>
+  - ''
+  - <style scoped lang="scss">
+  - .marketing-suggest {
+  - '  margin: 20rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__card {
+  - '  padding: 2rpx;'
+  - '  background: linear-gradient(168deg, #fff0e0 0%, #fffbf7 100%);'
+  - '  border: 4rpx solid #ff6536;'
+  - '  border-radius: 24rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__content {
+  - '  overflow: hidden;'
+  - '  background: #fff;'
+  - '  background: linear-gradient(168deg, #fff0e0 0%, #fffbf7 100%);'
+  - '  border-radius: 22rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__item {
+  - '  padding: 24rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__divider {
+  - '  margin: 0 24rpx;'
+  - '  border-top: 2rpx dashed rgba(246, 111, 51, 0.25);'
+  - '}'
+  - ''
+  - .marketing-suggest__header {
+  - '  display: flex;'
+  - '  align-items: center;'
+  - '  justify-content: space-between;'
+  - '}'
+  - ''
+  - .marketing-suggest__title-wrap {
+  - '  display: flex;'
+  - '  flex: 1;'
+  - '  align-items: center;'
+  - '  min-width: 0;'
+  - '  margin-right: 16rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__title {
+  - '  min-width: 0;'
+  - '  overflow: hidden;'
+  - '  color: #202020;'
+  - '  font-weight: 500;'
+  - '  font-size: 26rpx;'
+  - '  line-height: 40rpx;'
+  - '  white-space: nowrap;'
+  - '  text-overflow: ellipsis;'
+  - '}'
+  - ''
+  - .marketing-suggest__desc {
+  - '  margin-top: 4rpx;'
+  - '  color: rgba(32, 32, 32, 0.45);'
+  - '  font-weight: 400;'
+  - '  font-size: 26rpx;'
+  - '  line-height: 40rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__price-line {
+  - '  display: flex;'
+  - '  align-items: baseline;'
+  - '  min-width: 0;'
+  - '  margin-top: 10rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__price-prefix {
+  - '  flex-shrink: 0;'
+  - '  color: #471b00;'
+  - '  font-weight: 400;'
+  - '  font-size: 24rpx;'
+  - '  line-height: 36rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__price {
+  - '  flex-shrink: 0;'
+  - '  margin-left: 4rpx;'
+  - '  color: #f66f33;'
+  - '  font-weight: 500;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 36rpx;'
+  - '}'
+  - ''
+  - .marketing-suggest__original-price {
+  - '  flex-shrink: 0;'
+  - '  margin-left: 8rpx;'
+  - '  color: rgba(32, 32, 32, 0.45);'
+  - '  font-weight: 400;'
+  - '  font-size: 22rpx;'
+  - '  line-height: 36rpx;'
+  - '  text-decoration: line-through;'
+  - '}'
+  - ''
+  - .marketing-suggest__countdown {
+  - '  margin-left: 8rpx;'
+  - '  color: #ff3f3f;'
+  - '  font-size: 22rpx;'
+  - '  line-height: 32rpx;'
+  - '}'
+  - </style>
+  removed: []
+  changedSymbols:
+  - symbol: module
+    changedLines: 5
+    span:
+    - 35
+    - 39
+  - symbol: logisticInfo
+    changedLines: 11
+    span:
+    - 40
+    - 50
+  - symbol: toNumber
+    changedLines: 5
+    span:
+    - 51
+    - 55
+  - symbol: toMoneyNumber
+    changedLines: 5
+    span:
+    - 56
+    - 60
+  - symbol: roundMoney
+    changedLines: 1
+    span:
+    - 61
+    - 61
+  - symbol: formatMoney
+    changedLines: 2
+    span:
+    - 62
+    - 63
+  - symbol: getCouponDiscountPermyriad
+    changedLines: 2
+    span:
+    - 64
+    - 65
+  - symbol: getCouponDiscountRate
+    changedLines: 5
+    span:
+    - 66
+    - 70
+  - symbol: getCouponDayLimit
+    changedLines: 2
+    span:
+    - 71
+    - 72
+  - symbol: isCouponAvailable
+    changedLines: 1
+    span:
+    - 73
+    - 73
+  - symbol: if
+    changedLines: 6
+    span:
+    - 74
+    - 79
+  - symbol: getCouponPayAmount
+    changedLines: 8
+    span:
+    - 80
+    - 87
+  - symbol: getCouponDiscountAmount
+    changedLines: 4
+    span:
+    - 88
+    - 91
+  - symbol: getBestCoupon
+    changedLines: 8
+    span:
+    - 92
+    - 99
+  - symbol: if
+    changedLines: 8
+    span:
+    - 100
+    - 107
+  - symbol: if
+    changedLines: 7
+    span:
+    - 108
+    - 114
+  - symbol: hasAvailableCoupon
+    changedLines: 3
+    span:
+    - 115
+    - 117
+  - symbol: getFallbackFixedRenewDayOption
+    changedLines: 1
+    span:
+    - 118
+    - 118
+  - symbol: fallbackDayList
+    changedLines: 8
+    span:
+    - 119
+    - 126
+  - symbol: getValidFixedRenewDayOptions
+    changedLines: 1
+    span:
+    - 127
+    - 127
+  - symbol: fixedRenewDayOptions
+    changedLines: 4
+    span:
+    - 128
+    - 131
+  - symbol: if
+    changedLines: 7
+    span:
+    - 132
+    - 138
+  - symbol: getRenewPriceDetail
+    changedLines: 18
+    span:
+    - 139
+    - 156
+  - symbol: isBetterRenewPlan
+    changedLines: 4
+    span:
+    - 157
+    - 160
+  - symbol: if
+    changedLines: 3
+    span:
+    - 161
+    - 163
+  - symbol: if
+    changedLines: 6
+    span:
+    - 164
+    - 169
+  - symbol: getBestRenewPlan
+    changedLines: 5
+    span:
+    - 170
+    - 174
+  - symbol: if
+    changedLines: 10
+    span:
+    - 175
+    - 184
+  - symbol: getCountdownEndAt
+    changedLines: 3
+    span:
+    - 185
+    - 187
+  - symbol: getLeftSeconds
+    changedLines: 1
+    span:
+    - 188
+    - 188
+  - symbol: if
+    changedLines: 7
+    span:
+    - 189
+    - 195
+  - symbol: formatExpireParts
+    changedLines: 1
+    span:
+    - 196
+    - 196
+  - symbol: if
+    changedLines: 19
+    span:
+    - 197
+    - 215
+  - symbol: if
+    changedLines: 16
+    span:
+    - 216
+    - 231
+  - symbol: isActivityExpired
+    changedLines: 33
+    span:
+    - 232
+    - 264
+  - symbol: buildRenewItem
+    changedLines: 17
+    span:
+    - 265
+    - 281
+  - symbol: buildVasItem
+    changedLines: 1
+    span:
+    - 282
+    - 282
+  - symbol: if
+    changedLines: 14
+    span:
+    - 283
+    - 296
+  - symbol: if
+    changedLines: 19
+    span:
+    - 297
+    - 315
+  - symbol: if
+    changedLines: 3
+    span:
+    - 316
+    - 318
+  - symbol: if
+    changedLines: 2
+    span:
+    - 319
+    - 320
+  - symbol: if
+    changedLines: 20
+    span:
+    - 321
+    - 340
+  - symbol: clearCountdownTimer
+    changedLines: 1
+    span:
+    - 341
+    - 341
+  - symbol: if
+    changedLines: 6
+    span:
+    - 342
+    - 347
+  - symbol: syncCountdown
+    changedLines: 4
+    span:
+    - 348
+    - 351
+  - symbol: handleActivityExpired
+    changedLines: 1
+    span:
+    - 352
+    - 352
+  - symbol: if
+    changedLines: 8
+    span:
+    - 353
+    - 360
+  - symbol: if
+    changedLines: 8
+    span:
+    - 361
+    - 368
+  - symbol: startCountdown
+    changedLines: 1
+    span:
+    - 369
+    - 369
+  - symbol: if
+    changedLines: 6
+    span:
+    - 370
+    - 375
+  - symbol: if
+    changedLines: 4
+    span:
+    - 376
+    - 379
+  - symbol: updateCountdown
+    changedLines: 2
+    span:
+    - 380
+    - 381
+  - symbol: if
+    changedLines: 12
+    span:
+    - 382
+    - 393
+  - symbol: getTrackParams
+    changedLines: 8
+    span:
+    - 394
+    - 401
+  - symbol: trackEntryExposure
+    changedLines: 1
+    span:
+    - 402
+    - 402
+  - symbol: if
+    changedLines: 7
+    span:
+    - 403
+    - 409
+  - symbol: handleCouponTap
+    changedLines: 9
+    span:
+    - 410
+    - 418
+  - symbol: payPending
+    changedLines: 1
+    span:
+    - 419
+    - 419
+  - symbol: if
+    changedLines: 24
+    span:
+    - 420
+    - 443
+  - symbol: addVas
+    changedLines: 6
+    span:
+    - 444
+    - 449
+  - symbol: handleSuggestionTap
+    changedLines: 1
+    span:
+    - 450
+    - 450
+  - symbol: if
+    changedLines: 4
+    span:
+    - 451
+    - 454
+  - symbol: if
+    changedLines: 1
+    span:
+    - 455
+    - 455
+  - symbol: if
+    changedLines: 11
+    span:
+    - 456
+    - 466
+  - symbol: if
+    changedLines: 232
+    span:
+    - 467
+    - 698
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/module-items/order-progress.vue
+  added:
+  - <script setup lang="ts">
+  - import { computed, getCurrentInstance, nextTick, onMounted, ref, watch } from
+    'vue';
+  - import { getWxYoungThemeColor } from '@/utils/wx-young-theme';
+  - ''
+  - const NODE_WIDTH = 144;
+  - ''
+  - const props = defineProps<{
+  - '  module: Record<string, any>;'
+  - '}>();'
+  - ''
+  - const instance = getCurrentInstance();
+  - const firstItemStyle = ref<Record<string, string>>({});
+  - const firstSegmentStyle = ref<Record<string, string>>({});
+  - ''
+  - const progressNodes = computed(() => {
+  - '  const config = props.module?.config || {};'
+  - '  const rawNodes = Array.isArray(config.nodes) ? config.nodes : [];'
+  - '  const currentNodeType = config.current_node_type;'
+  - '  const currentDisplayIndex ='
+  - '    currentNodeType === null || currentNodeType === undefined || currentNodeType
+    === '''''
+  - '      ? -1'
+  - '      : rawNodes.findIndex((node: any) => node.node_type === currentNodeType);'
+  - ''
+  - '  return rawNodes.map((node: any, index: number) => ({'
+  - '    node_type: node.node_type,'
+  - '    name: node.name,'
+  - '    active: currentDisplayIndex >= 0 && index <= currentDisplayIndex,'
+  - '    leftLineActive: currentDisplayIndex >= 0 && index > 0 && index <= currentDisplayIndex,'
+  - '    rightLineActive: currentDisplayIndex >= 0 && index < currentDisplayIndex,'
+  - '  }));'
+  - '});'
+  - ''
+  - const trackWidth = computed(() => progressNodes.value.length * NODE_WIDTH);
+  - const activeColor = getWxYoungThemeColor('#00c8be');
+  - ''
+  - const updateFirstItemSpacing = () => {
+  - '  const nodeCount = progressNodes.value.length;'
+  - '  if (nodeCount < 2) {'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  nextTick(() => {'
+  - '    const query = uni.createSelectorQuery().in(instance?.proxy);'
+  - '    query.selectAll(''.order-progress__item'').boundingClientRect();'
+  - '    query.exec(result => {'
+  - '      const itemRects = result?.[0] as UniApp.NodeInfo[] | undefined;'
+  - '      if (!itemRects || itemRects.length < 2) {'
+  - '        return;'
+  - '      }'
+  - ''
+  - '      const firstItemWidth = Number(itemRects[0].width);'
+  - '      const secondItemWidth = Number(itemRects[1].width);'
+  - '      if (!firstItemWidth || !secondItemWidth) {'
+  - '        return;'
+  - '      }'
+  - ''
+  - '      const spacing = ((secondItemWidth - firstItemWidth) * (nodeCount - 1))
+    / (2 * nodeCount - 1);'
+  - '      if (!spacing) {'
+  - '        return;'
+  - '      }'
+  - '      const spacingOffset = spacing >= 0 ? `+ ${spacing}px` : `- ${Math.abs(spacing)}px`;'
+  - ''
+  - '      firstItemStyle.value = { marginRight: `${spacing}px` };'
+  - '      firstSegmentStyle.value = { width: `calc(50% - 14rpx ${spacingOffset})`
+    };'
+  - '    });'
+  - '  });'
+  - '};'
+  - ''
+  - watch(progressNodes, () => {
+  - '  firstItemStyle.value = {};'
+  - '  firstSegmentStyle.value = {};'
+  - '  updateFirstItemSpacing();'
+  - '});'
+  - ''
+  - onMounted(updateFirstItemSpacing);
+  - </script>
+  - ''
+  - <template>
+  - '  <view'
+  - '    v-if="progressNodes.length"'
+  - '    class="order-progress"'
+  - '  >'
+  - '    <scroll-view'
+  - '      class="order-progress__scroll"'
+  - '      :enable-flex="true"'
+  - '      :scroll-x="true"'
+  - '      :show-scrollbar="false"'
+  - '    >'
+  - '      <view'
+  - '        class="order-progress__track"'
+  - '        :style="{ width: trackWidth + ''rpx'' }"'
+  - '      >'
+  - '        <view'
+  - '          v-for="(item, index) in progressNodes"'
+  - '          :key="item.node_type"'
+  - '          :class="['
+  - '            ''order-progress__item'','
+  - '            {'
+  - '              ''order-progress__item--first'': index === 0,'
+  - '              ''order-progress__item--active'': item.active,'
+  - '            },'
+  - '          ]"'
+  - '          :style="index === 0 ? firstItemStyle : {}"'
+  - '        >'
+  - '          <view'
+  - '            v-if="index > 0"'
+  - '            :class="['
+  - '              ''order-progress__line'','
+  - '              ''order-progress__line--left'','
+  - '              { ''order-progress__line--active'': item.leftLineActive },'
+  - '            ]"'
+  - '            :style="item.leftLineActive ? { backgroundColor: activeColor } :
+    {}"'
+  - '          />'
+  - '          <view'
+  - '            class="order-progress__dot"'
+  - '            :style="item.active ? { backgroundColor: activeColor } : {}"'
+  - '          />'
+  - '          <view'
+  - '            v-if="index < progressNodes.length - 1"'
+  - '            :class="['
+  - '              ''order-progress__line'','
+  - '              ''order-progress__line--right'','
+  - '              { ''order-progress__line--active'': item.rightLineActive },'
+  - '            ]"'
+  - '            :style="[item.rightLineActive ? { backgroundColor: activeColor }
+    : {}, index === 0 ? firstSegmentStyle : {}]"'
+  - '          />'
+  - '          <text class="order-progress__label">'
+  - '            {{ item.name }}'
+  - '          </text>'
+  - '        </view>'
+  - '      </view>'
+  - '    </scroll-view>'
+  - '  </view>'
+  - </template>
+  - ''
+  - <style scoped lang="scss">
+  - .order-progress {
+  - '  margin-bottom: 24rpx;'
+  - '  padding-left: 40rpx;'
+  - '  overflow: hidden;'
+  - '}'
+  - ''
+  - .order-progress__scroll {
+  - '  width: 100%;'
+  - '  white-space: nowrap;'
+  - '}'
+  - ''
+  - .order-progress__scroll::-webkit-scrollbar {
+  - '  display: none;'
+  - '  width: 0;'
+  - '  height: 0;'
+  - '  color: transparent;'
+  - '}'
+  - ''
+  - .order-progress__track {
+  - '  display: flex;'
+  - '  align-items: flex-start;'
+  - '  min-width: 100%;'
+  - '}'
+  - ''
+  - .order-progress__item {
+  - '  position: relative;'
+  - '  display: flex;'
+  - '  flex: 1 0 144rpx;'
+  - '  flex-direction: column;'
+  - '  align-items: center;'
+  - '  min-width: 144rpx;'
+  - '}'
+  - ''
+  - .order-progress__line {
+  - '  position: absolute;'
+  - '  top: 11rpx;'
+  - '  z-index: 1;'
+  - '  width: calc(50% - 14rpx);'
+  - '  height: 4rpx;'
+  - '  background: rgba(32, 32, 32, 0.15);'
+  - '}'
+  - ''
+  - .order-progress__line--left {
+  - '  left: 0;'
+  - '}'
+  - ''
+  - .order-progress__line--right {
+  - '  right: 0;'
+  - '}'
+  - ''
+  - .order-progress__dot {
+  - '  position: relative;'
+  - '  z-index: 2;'
+  - '  width: 16rpx;'
+  - '  height: 16rpx;'
+  - '  margin-top: 4rpx;'
+  - '  background: rgba(32, 32, 32, 0.15);'
+  - '  border-radius: 50%;'
+  - '}'
+  - ''
+  - .order-progress__label {
+  - '  margin-top: 16rpx;'
+  - '  color: rgba(32, 32, 32, 0.45);'
+  - '  font-size: 24rpx;'
+  - '  line-height: 36rpx;'
+  - '  white-space: nowrap;'
+  - '}'
+  - ''
+  - .order-progress__item--active .order-progress__label {
+  - '  color: rgba(32, 32, 32, 0.85);'
+  - '  font-weight: 500;'
+  - '}'
+  - ''
+  - .order-progress__item--first {
+  - '  flex: 0 0 auto;'
+  - '  min-width: 0;'
+  - '}'
+  - ''
+  - .order-progress__item--first .order-progress__line--right {
+  - '  right: auto;'
+  - '  left: calc(50% + 14rpx);'
+  - '}'
+  - </style>
+  removed: []
+  changedSymbols:
+  - symbol: updateFirstItemSpacing
+    changedLines: 2
+    span:
+    - 36
+    - 37
+  - symbol: if
+    changedLines: 9
+    span:
+    - 38
+    - 46
+  - symbol: if
+    changedLines: 6
+    span:
+    - 47
+    - 52
+  - symbol: if
+    changedLines: 4
+    span:
+    - 53
+    - 56
+  - symbol: spacing
+    changedLines: 1
+    span:
+    - 57
+    - 57
+  - symbol: if
+    changedLines: 162
+    span:
+    - 58
+    - 219
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/module-items/report-middle.vue
+  added:
+  - '          {{ rewardReport.content }}'
+  - '      font-size: 24rpx;'
+  - '      color: #ff1e1e;'
+  - '      line-height: 36rpx;'
+  removed:
+  - '          举报'
+  - '      <view class="vigilant-desc">'
+  - '        {{ rewardReport.content }}'
+  - '      </view>'
+  - '      color: #ff4d4f;'
+  - '      font-weight: 500;'
+  - '      font-size: 26rpx;'
+  - '      line-height: 40rpx;'
+  - '    }'
+  - ''
+  - '    .vigilant-desc {'
+  - '      color: #ff1e1e;'
+  - '      font-size: 26rpx;'
+  - '      line-height: 40rpx;'
+  changedSymbols:
+  - symbol: goRewardReport
+    changedLines: 4
+    span:
+    - 15
+    - 86
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/order-address.vue
+  added:
+  - import { ref, PropType, watch, computed, getCurrentInstance, nextTick, onMounted,
+    onUnmounted, reactive } from 'vue';
+  - import { debounce, isEmpty } from '@/utils/utils';
+  - import dayjs from 'dayjs';
+  - import { openPage } from '@/navigate/open-page';
+  - '  navBarHeight: {'
+  - '    type: Number,'
+  - '    default: 0,'
+  - '  },'
+  - '  navigationBarBgColor: {'
+  - '    type: String,'
+  - '    default: ''rgba(255, 255, 255, 0)'','
+  - '  },'
+  - const instance = getCurrentInstance();
+  - const stickyHeaderHeight = ref(0);
+  - const isEmptyFaceAudit = ref(false); // 为 false 时显示面审预约
+  - const weekMap = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  - const selectDateList = ref<any>([]); // 预约日期
+  - const selectedValues = ref<any>(null); // 选中值
+  - const pickerVisible = ref(false);
+  - const onlyShowBtnText = ref(false);
+  - ''
+  - const faceAudit = computed(() => props.module?.config?.face_audit || {});
+  - ''
+  - // 获取时间 如周一 05-18
+  - 'const getDateLabel = (date: string) => {'
+  - '  const today = dayjs().startOf(''day'');'
+  - '  const diffDays = dayjs(date).startOf(''day'').diff(today, ''day'');'
+  - '  if (diffDays === 0) {'
+  - '    return `${date}（今天）`;'
+  - '  }'
+  - '  if (diffDays === 1) {'
+  - '    return `${date}（明天）`;'
+  - '  }'
+  - '  if (diffDays === 2) {'
+  - '    return `${date}（后天）`;'
+  - '  }'
+  - '  return `${date} （${weekMap[dayjs(date).day()]}）`;'
+  - '};'
+  - ''
+  - 'const getDateList = (startTime: string) => {'
+  - '  const today = dayjs().startOf(''day'');'
+  - '  const baseDate = dayjs(startTime).startOf(''day'');'
+  - '  return Array.from({ length: 7 }, (_, index) => {'
+  - '    const currentDate = baseDate.add(index, ''day'');'
+  - '    if (currentDate.isBefore(today)) {'
+  - '      return null;'
+  - '    }'
+  - '    const date = currentDate.format(''YYYY-MM-DD'');'
+  - '    return {'
+  - '      label: getDateLabel(date),'
+  - '      value: date,'
+  - '    };'
+  - '  }).filter(Boolean);'
+  - '};'
+  - ''
+  - const initFaceAudit = () => {
+  - '  const audit = faceAudit.value;'
+  - '  const isEmptyData = isEmpty(audit);'
+  - ''
+  - '  selectedValues.value = null;'
+  - '  selectDateList.value = [];'
+  - '  onlyShowBtnText.value = false;'
+  - '  isEmptyFaceAudit.value = isEmptyData;'
+  - '  if (isEmptyData) {'
+  - '    pickerVisible.value = false;'
+  - '    return;'
+  - '  }'
+  - ''
+  - '  if (!isEmpty(audit.appointment_time)) {'
+  - '    selectedValues.value = audit.appointment_time.date;'
+  - '  }'
+  - ''
+  - '  if (audit.show_btn && audit.earliest_appointment_time_text) {'
+  - '    selectDateList.value = getDateList(audit.earliest_appointment_time_text)
+    || [];'
+  - '  }'
+  - ''
+  - '  if (audit.btn_type === ''appointment_time_not_generated'') {'
+  - '    onlyShowBtnText.value = true;'
+  - '  }'
+  - '};'
+  - ''
+  - 'const handleVisibleChange = (visible: boolean) => {'
+  - '  pickerVisible.value = visible;'
+  - '};'
+  - ''
+  - const handleModify = () => {
+  - '  if (onlyShowBtnText.value) {'
+  - '    return;'
+  - '  }'
+  - '  if (faceAudit.value.btn_type === ''pay_and_appoint'') {'
+  - '    openPage(''/pages-sub/order-bill-detail/order-bill-detail'', {'
+  - '      order_id: props.orderProps.order_id,'
+  - '    });'
+  - '    return;'
+  - '  }'
+  - '  handleVisibleChange(true);'
+  - '};'
+  - ''
+  - const openPicker = () => {
+  - '  if (isEmptyFaceAudit.value || !faceAudit.value.show_btn) {'
+  - '    return;'
+  - '  }'
+  - '  pickerVisible.value = true;'
+  - '};'
+  - ''
+  - 'const handlePickerOk = async (selected: any) => {'
+  - '  const params = {'
+  - '    user_id: props.orderProps.user_id,'
+  - '    face_audit_order_id: faceAudit.value.face_audit_order_id,'
+  - '    date: selected,'
+  - '  };'
+  - '  await order.updateOfflineTime(params);'
+  - '  uni.showToast({'
+  - '    title: ''预约成功'','
+  - '    icon: ''none'','
+  - '  });'
+  - '  handleVisibleChange(false);'
+  - '  emits(''pageUpdate'');'
+  - '};'
+  - ''
+  - watch(() => props.module, initFaceAudit, {
+  - '  immediate: true,'
+  - '  deep: true,'
+  - '});'
+  - ''
+  - const measureStickyHeaderHeight = () => {
+  - '  nextTick(() => {'
+  - '    const query = uni.createSelectorQuery().in(instance?.proxy);'
+  - '    query.select(''.status-info-sticky'').boundingClientRect();'
+  - '    query.exec(result => {'
+  - '      const rect = result?.[0] as UniApp.NodeInfo | undefined;'
+  - '      if (!rect?.height) {'
+  - '        return;'
+  - '      }'
+  - '      stickyHeaderHeight.value = rect.height;'
+  - '    });'
+  - '  });'
+  - '};'
+  - ''
+  - watch(
+  - '  () => ['
+  - '    props.module,'
+  - '    props.orderProps.btn_group,'
+  - '    props.orderProps.order_status_text,'
+  - '    props.orderProps.down_time.status,'
+  - '    surplus_time.value,'
+  - '  ],'
+  - '  measureStickyHeaderHeight,'
+  - '  { deep: true },'
+  - );
+  - ''
+  - '  measureStickyHeaderHeight();'
+  - ''
+  - defineExpose({
+  - '  openPicker,'
+  - '  handleVisibleChange,'
+  - '});'
+  - '    <view'
+  - '      class="status-info-sticky-placeholder"'
+  - '      :style="stickyHeaderHeight ? { height: `${stickyHeaderHeight}px` } : {}"'
+  - '    />'
+  - '    <view'
+  - '      class="status-info-sticky"'
+  - '      :style="{ top: `${navBarHeight}px`, backgroundColor: navigationBarBgColor
+    }"'
+  - '    >'
+  - '        <view'
+  - '          v-if="!isEmptyFaceAudit && (faceAudit.show_btn || onlyShowBtnText)"'
+  - '          class="modify-btn"'
+  - '          @tap="handleModify"'
+  - '          {{ faceAudit.btn_text }}'
+  - '          <r-icon'
+  - '            v-if="!onlyShowBtnText"'
+  - '            custom-style="font-size: 28rpx"'
+  - '            type="right"'
+  - '          />'
+  - '        </view>'
+  - '    </view>'
+  - '    <view class="order-status-address">'
+  - '      <view class="status-sub-info">'
+  - '          <!-- 标签 -->'
+  - '          <block>'
+  - '            <!-- 已经支付一期账单才显示 -->'
+  - '  <r-picker'
+  - '    v-if="!isEmptyFaceAudit"'
+  - '    :options="selectDateList"'
+  - '    title="选择上门取件时间"'
+  - '    use-content-slot'
+  - '    :value="selectedValues"'
+  - '    :visible="pickerVisible"'
+  - '    @ok="handlePickerOk"'
+  - '    @visible-change="handleVisibleChange"'
+  - '  >'
+  - '    <template #content>'
+  - '      <view />'
+  - '    </template>'
+  - '  </r-picker>'
+  - ''
+  - .status-info-sticky {
+  - '  position: fixed;'
+  - '  right: 0;'
+  - '  left: 0;'
+  - '  z-index: 9;'
+  - '  padding: 24rpx 20rpx 16rpx 44rpx;'
+  - '}'
+  - ''
+  - .status-info-sticky-placeholder {
+  - '  height: 76rpx;'
+  - '}'
+  - ''
+  - '  padding: 0 20rpx 0 44rpx;'
+  - .modify-btn {
+  - '  display: inline-flex;'
+  - '  align-items: center;'
+  - '  margin-left: 8rpx;'
+  - '  padding: 0 7rpx;'
+  - '  color: #202020;'
+  - '  font-size: 24rpx;'
+  - '  line-height: 36rpx;'
+  - '  vertical-align: middle;'
+  - '  background-color: #00c8be;'
+  - '  border-radius: 8rpx;'
+  - '  cursor: pointer;'
+  - '}'
+  - ''
+  removed:
+  - import { ref, PropType, watch, computed, onMounted, onUnmounted, reactive } from
+    'vue';
+  - import { debounce } from '@/utils/utils';
+  - const hasActionBtn = computed(() => {
+  - '  const { btn_group = [] } = props.orderProps || {};'
+  - '  if (!btn_group?.length) {'
+  - '    return false;'
+  - '  }'
+  - '  const hasActionBtn = btn_group.some('
+  - '    (item: any) => item.name === ''撤销申请'' || (surplus_time.value > 0 && item.key
+    === ''pay'' && showPay.value),'
+  - '  );'
+  - '  return hasActionBtn;'
+  - '});'
+  - ''
+  - const showStatusTagsInSubInfo = computed(() => {
+  - '  return ('
+  - '    hasActionBtn.value ||'
+  - '    surplus_time.value > 0 ||'
+  - '    Boolean(props.orderProps.down_time?.status) ||'
+  - '    (!props.orderProps.down_time?.status &&'
+  - '      props.orderProps.show_apply_cancel_time === 1 &&'
+  - '      props.orderProps.apply_cancel_down_time > 0)'
+  - '  );'
+  - '});'
+  - ''
+  - '    <view class="order-status-address">'
+  - '        <!-- 已经支付一期账单才显示 -->'
+  - '        <!-- 标签 如果不存在倒计时、支付按钮，则把标签放在此处 -->'
+  - '        <r-tag'
+  - '          v-if="canRenderPreOrderStockTip && !showStatusTagsInSubInfo"'
+  - '          custom-style="color: #fff;margin-left: 8rpx"'
+  - '        >'
+  - '          {{ orderProps.pre_ordered_stock?.content }}'
+  - '        </r-tag>'
+  - ''
+  - '        <!-- 极速发货标签 -->'
+  - '        <r-tag'
+  - '          v-if="orderProps?.fast_send && !showStatusTagsInSubInfo"'
+  - '          custom-style="background-color: #0D2A71; margin-left: 8rpx"'
+  - '        >'
+  - '          {{ orderProps?.fast_send }}'
+  - '        </r-tag>'
+  - ''
+  - '        <!-- 是否面审订单-上门交付 -->'
+  - '        <r-tag'
+  - '          v-if="module.config?.extra?.is_offline_audit && !showStatusTagsInSubInfo"'
+  - '          custom-style="background-color: #0D2A71; margin-left: 8rpx"'
+  - '          上门交付'
+  - '        </r-tag>'
+  - '      <view'
+  - '        v-if="module.config.sub_tips || showStatusTagsInSubInfo"'
+  - '        class="status-sub-info"'
+  - '      >'
+  - '          <!-- 标签 如果存在倒计时、支付按钮，则把标签放在此处 -->'
+  - '          <block v-if="showStatusTagsInSubInfo">'
+  - '  padding: 20rpx 20rpx 0 44rpx;'
+  - '  margin-top: 16rpx;'
+  changedSymbols:
+  - symbol: default
+    changedLines: 10
+    span:
+    - 33
+    - 75
+  - symbol: if
+    changedLines: 10
+    span:
+    - 107
+    - 134
+  - symbol: getDateLabel
+    changedLines: 3
+    span:
+    - 135
+    - 137
+  - symbol: if
+    changedLines: 3
+    span:
+    - 138
+    - 140
+  - symbol: if
+    changedLines: 3
+    span:
+    - 141
+    - 143
+  - symbol: if
+    changedLines: 6
+    span:
+    - 144
+    - 149
+  - symbol: getDateList
+    changedLines: 16
+    span:
+    - 150
+    - 165
+  - symbol: initFaceAudit
+    changedLines: 8
+    span:
+    - 166
+    - 173
+  - symbol: if
+    changedLines: 9
+    span:
+    - 174
+    - 182
+  - symbol: if
+    changedLines: 4
+    span:
+    - 183
+    - 186
+  - symbol: if
+    changedLines: 5
+    span:
+    - 187
+    - 191
+  - symbol: handleVisibleChange
+    changedLines: 4
+    span:
+    - 192
+    - 195
+  - symbol: handleModify
+    changedLines: 1
+    span:
+    - 196
+    - 196
+  - symbol: if
+    changedLines: 3
+    span:
+    - 197
+    - 199
+  - symbol: if
+    changedLines: 9
+    span:
+    - 200
+    - 208
+  - symbol: openPicker
+    changedLines: 1
+    span:
+    - 209
+    - 209
+  - symbol: if
+    changedLines: 6
+    span:
+    - 210
+    - 215
+  - symbol: handlePickerOk
+    changedLines: 20
+    span:
+    - 216
+    - 253
+  - symbol: measureStickyHeaderHeight
+    changedLines: 6
+    span:
+    - 629
+    - 634
+  - symbol: if
+    changedLines: 21
+    span:
+    - 635
+    - 657
+  - symbol: if
+    changedLines: 72
+    span:
+    - 658
+    - 1198
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/order-deposit.vue
+  added:
+  - '  <!-- 新押金模块 -->'
+  - '  <!-- 快手保持，其他变更 -->'
+  - '  <!-- #ifdef MP-KUAISHOU -->'
+  - '  <view'
+  - '    class="flex-wrap flex-x-justify"'
+  - '    style="margin-bottom: 24rpx"'
+  - '  >'
+  - '    <view class="text_type major flex-wrap flex-y-center">'
+  - '      <text class="text-bold-label">'
+  - '        冻结押金'
+  - '      </text>'
+  - '      <view'
+  - '        v-if="orderProps.is_effective_order === 1"'
+  - '        data-type="4"'
+  - '        style="margin-left: 4rpx"'
+  - '        @click="openNewAlert"'
+  - '      >'
+  - '        <r-icon'
+  - '          color="rgba(32, 32, 32, 0.65)"'
+  - '          size="16px"'
+  - '          type="rrz-help"'
+  - '        />'
+  - '      </view>'
+  - '      <view'
+  - '        v-if="'
+  - '          (!+orderProps.deposit_has_pay && orderProps.order_status >= 20 && orderProps.is_effective_order
+    === 1) ||'
+  - '            (+orderProps.deposit_has_pay && +orderProps.deposit_has_refund)'
+  - '        "'
+  - '        style="margin-left: 8rpx"'
+  - '      >'
+  - '        <r-tag type="outline">'
+  - '          已解冻'
+  - '        </r-tag>'
+  - '      </view>'
+  - '      <block v-else-if="orderProps.is_effective_order === 1">'
+  - '        <view style="margin-left: 8rpx">'
+  - '            已冻结'
+  - '      </block>'
+  - '    </view>'
+  - '    <view class="text-bold">'
+  - '      <view v-if="orderProps.is_effective_order !== 1">'
+  - '        待评估'
+  - '      <view v-else>'
+  - '        ¥{{ orderProps.is_effective_order === 1 ? orderProps.deposit_has_pay
+    : orderProps.deposit_money }}'
+  - '  </view>'
+  - '  <!-- #endif -->'
+  - '  <!-- #ifndef MP-KUAISHOU -->'
+  - '  <view'
+  - '    class="flex-wrap flex-x-justify"'
+  - '    style="margin-bottom: 24rpx"'
+  - '  >'
+  - '    <view class="text_type major flex-wrap flex-y-center">'
+  - '      <text class="text-bold-label">'
+  - '        冻结押金'
+  - '      </text>'
+  - '      <r-tag'
+  - '        v-if="!!+orderProps.deposit_unfreeze_amount"'
+  - '        custom-style="margin-left: 8rpx"'
+  - '        type="outline"'
+  - '      >'
+  - '        解冻￥{{ orderProps.deposit_unfreeze_amount }}'
+  - '      </r-tag>'
+  - '    </view>'
+  - '      class="text-bold"'
+  - '      style="line-height: 28rpx"'
+  - '      @click="goToDepositFlow"'
+  - '      <view v-if="orderProps.is_effective_order !== 1">'
+  - '        待评估'
+  - '        v-else'
+  - '        class="flex-wrap flex-y-center bold-number-text"'
+  - '        <text>'
+  - '          ¥{{ orderProps.is_effective_order === 1 ? orderProps.deposit_has_pay
+    : orderProps.deposit_money }}'
+  - '        </text>'
+  - '        <r-icon'
+  - '          v-if="orderProps.show_deposit_detail"'
+  - '          color="#6f6f6f"'
+  - '          size="32"'
+  - '          type="right"'
+  - '        />'
+  - '  </view>'
+  - '  <!-- #endif -->'
+  - '  <view class="deposit-detail-box">'
+  - '    <view class="deposit-detail-item">'
+  - '      <view class="deposit-detail-item-label">'
+  - '      <view class="deposit-detail-item-value">'
+  - '    <view class="deposit-detail-item">'
+  - '      <view class="deposit-detail-item-label">'
+  - '          <r-icon type="rrz-help" />'
+  - '      <view class="deposit-detail-item-value">'
+  - '  </view>'
+  - '  <!-- 如下代码实际上已被废弃。依据是：order-detail中使用order-deposit组件时使用条件编译的方式排除了微信端口 -->'
+  removed:
+  - '  <r-container custom-style="margin: 0 20rpx 20rpx">'
+  - '    <!-- 新押金模块 -->'
+  - '    <!-- 快手保持，其他变更 -->'
+  - '    <!-- #ifdef MP-KUAISHOU -->'
+  - '    <view'
+  - '      class="flex-wrap flex-x-justify"'
+  - '      style="margin-bottom: 24rpx"'
+  - '    >'
+  - '      <view class="text_type major flex-wrap flex-y-center">'
+  - '        <text class="text-bold">'
+  - '          冻结押金'
+  - '        </text>'
+  - '        <view'
+  - '          v-if="orderProps.is_effective_order === 1"'
+  - '          data-type="4"'
+  - '          style="margin-left: 4rpx"'
+  - '          @click="openNewAlert"'
+  - '        >'
+  - '          <r-icon'
+  - '            color="rgba(32, 32, 32, 0.65)"'
+  - '            size="16px"'
+  - '            type="rrz-help"'
+  - '          />'
+  - '        </view>'
+  - '        <view'
+  - '          v-if="'
+  - '            (!+orderProps.deposit_has_pay && orderProps.order_status >= 20 &&
+    orderProps.is_effective_order === 1) ||'
+  - '              (+orderProps.deposit_has_pay && +orderProps.deposit_has_refund)'
+  - '          "'
+  - '          style="margin-left: 8rpx"'
+  - '        >'
+  - '            已解冻'
+  - '        <block v-else-if="orderProps.is_effective_order === 1">'
+  - '          <view style="margin-left: 8rpx">'
+  - '            <r-tag type="outline">'
+  - '              已冻结'
+  - '            </r-tag>'
+  - '          </view>'
+  - '        </block>'
+  - '      <view class="text-bold">'
+  - '        <view v-if="orderProps.is_effective_order !== 1">'
+  - '          待评估'
+  - '        </view>'
+  - '        <view v-else>'
+  - '          ¥{{ orderProps.is_effective_order === 1 ? orderProps.deposit_has_pay
+    : orderProps.deposit_money }}'
+  - '        </view>'
+  - '    <!-- #endif -->'
+  - '    <!-- #ifndef MP-KUAISHOU -->'
+  - '      class="flex-wrap flex-x-justify"'
+  - '      style="margin-bottom: 24rpx"'
+  - '      <view class="text_type major flex-wrap flex-y-center">'
+  - '        <text class="text-bold">'
+  - '          冻结押金'
+  - '        </text>'
+  - '        <r-tag'
+  - '          v-if="!!+orderProps.deposit_unfreeze_amount"'
+  - '          custom-style="margin-left: 8rpx"'
+  - '          type="outline"'
+  - '        >'
+  - '          解冻￥{{ orderProps.deposit_unfreeze_amount }}'
+  - '        </r-tag>'
+  - '        class="text-bold"'
+  - '        style="line-height: 28rpx"'
+  - '        @click="goToDepositFlow"'
+  - '        <view v-if="orderProps.is_effective_order !== 1">'
+  - '          待评估'
+  - '        </view>'
+  - '        <view'
+  - '          v-else'
+  - '          class="flex-wrap flex-y-center bold-number-text"'
+  - '        >'
+  - '          <text>'
+  - '            ¥{{ orderProps.is_effective_order === 1 ? orderProps.deposit_has_pay
+    : orderProps.deposit_money }}'
+  - '          </text>'
+  - '          <r-icon'
+  - '            v-if="orderProps.show_deposit_detail"'
+  - '            color="#6f6f6f"'
+  - '            size="32"'
+  - '            type="right"'
+  - '          />'
+  - '        </view>'
+  - '    <!-- #endif -->'
+  - '    <view'
+  - '      class="flex-wrap flex-x-justify"'
+  - '      style="margin-bottom: 24rpx"'
+  - '    >'
+  - '      <view class="text_type text_type1 text-title">'
+  - '      <view class="text_type major text_type3 text-value">'
+  - '    <view class="flex-wrap flex-x-justify">'
+  - '      <view class="text_type text_type1 flex-wrap flex-y-center text-title">'
+  - '          <r-icon'
+  - '            color="rgba(32, 32, 32, 0.65)"'
+  - '            size="16px"'
+  - '            type="rrz-help"'
+  - '          />'
+  - '      <view class="text_type major text_type3 text-value">'
+  - '  </r-container>'
+  changedSymbols:
+  - symbol: if
+    changedLines: 91
+    span:
+    - 52
+    - 400
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/order-other.vue
+  added:
+  - '          class="text_type text_type2 flex-wrap flex-y-center flex-right"'
+  - '    <view class="order-other-content">'
+  - '        v-if="orderProps.order_data.user_email"'
+  - '        class="box-remake radius-12 flex-wrap flex-direction-column margin_20"'
+  - '        <view class="flex-wrap flex-y-center">'
+  - '          <view'
+  - '            class="title"'
+  - '            style="width: 120rpx; white-space: nowrap"'
+  - '          >'
+  - '            个人邮箱'
+  - '          <view'
+  - '            class="remake-inp"'
+  - '            style="margin-left: auto"'
+  - '          >'
+  - '            {{ orderProps.order_data.user_email || ''无'' }}'
+  - '        <view class="flex-wrap remake-tips">'
+  - '          <view class="mail-desc">'
+  - '            *为保障您的权益，租用合同和账单将通过邮件的方式发送至您邮箱'
+  - '        <view class="flex-wrap flex-y-center">'
+  - '          <view'
+  - '            class="text_type text_type2 title"'
+  - '            style="color: rgba(32, 32, 32, 0.65)"'
+  - '          >'
+  - '            备注'
+  - '          <view'
+  - '            class="remake-inp"'
+  - '            style="margin-left: auto; text-align: right"'
+  - '          >'
+  - '            <text>{{ orderProps.remark || ''无'' }}</text>'
+  removed:
+  - ''
+  - const breakContractActive = ref<boolean>(true);
+  - '// #ifdef MP-TOUTIAO-V2 || MP-JD'
+  - breakContractActive.value = true;
+  - '// #endif'
+  - function showBreakContract() {
+  - '  breakContractActive.value = !breakContractActive.value;'
+  - '}'
+  - '    <view'
+  - '      v-if="orderProps.huabei_fenqi == 1"'
+  - '      class="order-other-content"'
+  - '    >'
+  - '      huabei_fenqi'
+  - '    </view>'
+  - '    <view'
+  - '      v-else'
+  - '      class="order-other-content"'
+  - '    >'
+  - '      <view'
+  - '        v-if="orderProps.order_data.user_email"'
+  - '        class="box-remake radius-12 flex-wrap flex-direction-column margin_20"'
+  - '      >'
+  - '        <view class="flex-wrap flex-y-center">'
+  - '          <view'
+  - '            class="title"'
+  - '            style="width: 120rpx; white-space: nowrap"'
+  - '          >'
+  - '            个人邮箱'
+  - '          </view>'
+  - '          <view'
+  - '            class="remake-inp"'
+  - '            style="margin-left: auto"'
+  - '          >'
+  - '            {{ orderProps.order_data.user_email || ''无'' }}'
+  - '          </view>'
+  - '        </view>'
+  - '        <view class="flex-wrap remake-tips">'
+  - '          <view class="mail-desc">'
+  - '            *为保障您的权益，租用合同和账单将通过邮件的方式发送至您邮箱'
+  - '          </view>'
+  - '        </view>'
+  - '        <view class="flex-wrap flex-y-center">'
+  - '          <view'
+  - '            class="text_type text_type2 title"'
+  - '            style="color: rgba(32, 32, 32, 0.65)"'
+  - '          >'
+  - '            备注'
+  - '          </view>'
+  - '          <view'
+  - '            class="remake-inp"'
+  - '            style="margin-left: auto; text-align: right"'
+  - '          >'
+  - '            <text>{{ orderProps.remark || ''无'' }}</text>'
+  - '          </view>'
+  - '        </view>'
+  - '      </view>'
+  - '    </view>'
+  - ''
+  - '          class="text_type text_type2 flex-con flex-wrap flex-y-center flex-right"'
+  - '    <view class="break-contract">'
+  - '      <view class="title flex-wrap flex-x-justify">'
+  - '        <view class="tip flex-wrap flex-y-center">'
+  - '          关于违约'
+  - '        </view>'
+  - '        <view'
+  - '          class="show-more flex-wrap flex-y-center"'
+  - '          @tap="showBreakContract"'
+  - '        >'
+  - '          {{ !breakContractActive ? ''展开'' : ''收起'' }}'
+  - '          <r-icon'
+  - '            color="#202020"'
+  - '            size="32"'
+  - '            :type="`rrz-${!breakContractActive ? ''right'' : ''up''}`"'
+  - '          />'
+  - '        </view>'
+  - '      </view>'
+  - '      <view'
+  - '        v-if="is_zhima800 && !isSmallCabinetHourlyRental"'
+  - '        :class="[''text'', breakContractActive ? ''active'' : ''hide'']"'
+  - '      >'
+  - '        <view class="paragraph">'
+  - '          逾期归还违约责任'
+  - '        </view>'
+  - '        <text>'
+  - '          体验订单成立后，用户应当诚信履约，按期归还体验产品。如用户未能在体验期限届满后归还体验产品的，视为用户延长体验期限，用户应当向商家支付相应的续期体验费用（99元/7天，不可拆分，仅限延期一次）。\n'
+  - '          如用户在延长体验期限届满后仍不归还体验产品的，视为用户构成违约，自延长体验期限届满的次日起90天内，用户应按照续期体验费用价格标准上浮30%支付逾期违约金；超过90天仍未归还的，视为用户拒不归还体验产品，用户应按照商品零售价-已扣款支付金额，向商家支付违约金。'
+  - '        </text>'
+  - '        <view class="paragraph">'
+  - '          关于提前归还体验产品'
+  - '        </view>'
+  - '        <text>'
+  - '          用户在体验期满前，可以选择提前归还体验产品，提前归还体验产品的不构成违约，但已经支付的体验费用不支持退还。'
+  - '        </text>'
+  - '      </view>'
+  - '        v-else'
+  - '        :class="[''text'', breakContractActive ? ''active'' : ''hide'']"'
+  - '        <!--  #ifndef MP-TOUTIAO-V2 || MP-JD -->'
+  - '        <view'
+  - '          v-if="!isSmallCabinetHourlyRental"'
+  - '          class="paragraph"'
+  - '        >'
+  - '          一、逾期交租/归还违约责任'
+  - '        </view>'
+  - '        <text v-if="!isSmallCabinetHourlyRental">'
+  - '          租用订单成立后，用户需诚实履约，否则当用户存在违约行为（如逾期交租、逾期归还）且达到《租用服务协议》约定的用户已无归还租用物可能性的情形时，商家可要求用户向其赔偿并支付赔偿款：\n'
+  - '          （1）发现乙方违约时租用期限未届满的，乙方应付赔偿款为发现乙方违约时对应租期的商品的当期残值，同时乙方仍需结清发现乙方违约之日及之前所有未支付的租金及其违约金（如有）（如订单有已冻结押金，则可用于抵扣赔偿款）。\n'
+  - '          （2）发现乙方违约时租用期限届满的，乙方应付赔偿款为商品的到期残值，同时乙方仍需结清租用期限到期前所有未支付的租金及其违约金（如有）（如订单有已冻结押金，则可用于抵扣赔偿款）。\n'
+  - '          订单到期时商家会提醒用户如期归还商品；对于商家承诺上门取货但未按指定日期取货的，不视为超期归还。\n'
+  - '          （1）若用户在租用期限届满后未及时归还商品，亦未进行购买、续租等任一操作的，商家有权继续按照《租用服务协议》约定的租金标准向用户收取租金，且每逾期一天，商家可按照日租金的万分之二向用户收取违约金。\n'
+  - '          （2）若用户逾期归还租用物超过15天的，且经商家或平台通知后2个自然日内用户仍未归还商品的，即视为用户无法归还商品，商家可以要求用户支付赔偿款，若用户有支付押金的，商家可以将押金抵扣作为赔偿款，如押金不足以抵扣全部赔偿款的，用户仍应支付剩余款项。赔偿款=商品的到期残值金额。'
+  - '        </text>'
+  - '        <!--  #endif -->'
+  - '        <view'
+  - '          v-if="breakContractActive && !isSmallCabinetHourlyRental"'
+  - '          class="paragraph"'
+  - '        >'
+  - '          <!--  #ifndef MP-TOUTIAO-V2 || MP-JD -->'
+  - '          <rich-text :nodes="orderProps.breach_official_bold[0] || ''''" />'
+  - '          <!--  #endif -->'
+  - '          <!--  #ifdef MP-TOUTIAO-V2 || MP-JD -->'
+  - '          <rich-text :nodes="orderProps.breach_official_bold[0]?.replace(`二、`,
+    '''') || ''''" />'
+  - '          <!--  #endif -->'
+  - '        </view>'
+  - '        <view'
+  - '          v-if="breakContractActive && !isSmallCabinetHourlyRental"'
+  - '          class="content"'
+  - '        >'
+  - '          <rich-text :nodes="orderProps.breach_official_bold[1] || ''''" />'
+  - '        </view>'
+  - '        <!--  #ifndef MP-TOUTIAO-V2 || MP-JD -->'
+  - '        <view class="paragraph">'
+  - '          {{ isSmallCabinetHourlyRental ? ''一、共享租用柜违约说明'' : ''三、共享租用柜违约说明'' }}'
+  - '        </view>'
+  - '        <!--  #endif -->'
+  - '        <!--  #ifdef MP-TOUTIAO-V2 || MP-JD -->'
+  - '        <view class="paragraph">'
+  - '          {{ isSmallCabinetHourlyRental ? ''一、共享租用柜违约说明'' : ''二、逾期交租/归还违约责任''
+    }}'
+  - '        </view>'
+  - '        <!--  #endif -->'
+  - '        <!-- eslint-disable vue/singleline-html-element-content-newline -->'
+  - '        <view class="contract-level-2"> （一）小时租订单（线下扫码租用，配送方式为「到柜自提」） </view>'
+  - '        <view class="contract-level-3"> 1. 逾期归还违约金 </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text">'
+  - '            用户应在实际租用时长超过<text class="contract-strong">168小时（7天）</text>后及时归还租用物。'
+  - '          </view>'
+  - '        </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text">'
+  - '            <text class="contract-strong">免费归还期：</text>实际租用时长超过168小时当日和次日为免费归还时间。'
+  - '          </view>'
+  - '        </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text">'
+  - '            <text class="contract-strong">违约金计算：</text>未在免费归还时间内归还租用物的，应按本协议约定的租金计算方式支付未按时归还期间的违约金，违约金按日计算：'
+  - '          </view>'
+  - '        </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-text">'
+  - '            <text class="contract-strong">日违约金 = 每小时租金 × 24小时</text>'
+  - '          </view>'
+  - '        </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text"> 商家有权向平台申请自用户绑定账户中扣除相应的违约金。 </view>'
+  - '        </view>'
+  - '        <view class="contract-level-3"> 2. 视为无法归还的处理 </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text">'
+  - '            经商家或平台多次书面通知，用户仍未归还租用物或支付违约金的，视为用户已无法归还租用物，赔偿款＝租用物总价值－已付租金－已付押金；'
+  - '        </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text"> 商家可直接向平台申请扣除用户押金，用以抵扣违约金及相关损失费用。
+    </view>'
+  - '        </view>'
+  - '        <view class="contract-level-3"> 3. 强制归还与赔偿 </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text">'
+  - '            租用物实际租用时长超过168小时后，用户仍未及时归还租用物的，商家有权要求用户立即归还租用物；'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text">'
+  - '            用户经商家或平台通知后<text class="contract-strong">30个自然日内</text>仍未归还租用物，视为用户已无法归还租用物，应按本协议第12.4条的约定支付赔偿款；'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text"> 同时商家可直接向平台申请扣除用户押金，用以抵扣赔偿款。 </view>'
+  - '        </view>'
+  - '        <view class="contract-level-2"> （二）日租订单（线上小程序租用，配送方式为「到柜自提」） </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text">'
+  - '            若超过自提时间<text class="contract-strong">24小时内</text>到柜取货，需支付订单总租金的<text'
+  - '              class="contract-strong"'
+  - '            >'
+  - '              30%'
+  - '            </text>作为违约金，支付完成后方可开柜取货；'
+  - '        </view>'
+  - '        <view class="contract-list-item">'
+  - '          <view class="contract-list-dot" />'
+  - '          <view class="contract-list-text">'
+  - '            若在商品物流运输过程中取消订单，需支付订单总租金的<text class="contract-strong">30%</text>作为违约金。'
+  - '        <!-- eslint-enable vue/singleline-html-element-content-newline -->'
+  - '        <view'
+  - '          v-if="orderProps.breach_official_bold[2]"'
+  - '          class="footer"'
+  - '          style="display: inline-block"'
+  - '        >'
+  - '          <rich-text :nodes="orderProps.breach_official_bold[2] || ''''" />'
+  - '        </view>'
+  - .break-contract {
+  - '  margin: 0 20rpx 40rpx;'
+  - '  padding: 24rpx;'
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: 400;'
+  - '  font-size: 26rpx;'
+  - '  line-height: 36rpx;'
+  - '  background: #fff;'
+  - '  border-radius: 24rpx;'
+  - '  box-shadow: 0 0 12px 0 rgba(32, 32, 32, 0.02);'
+  - '}'
+  - ''
+  - .break-contract .title {
+  - '  display: flex;'
+  - '}'
+  - ''
+  - .break-contract .title .tip {
+  - '  color: #202020;'
+  - '  font-weight: 500;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  - '}'
+  - ''
+  - .break-contract .icon-alert {
+  - '  display: inline-block;'
+  - '  width: 28rpx;'
+  - '  height: 28rpx;'
+  - '  margin-right: 8rpx;'
+  - '  vertical-align: middle;'
+  - '}'
+  - ''
+  - .break-contract .icon-arrow-down {
+  - '  display: inline-block;'
+  - '  width: 28rpx;'
+  - '  height: 28rpx;'
+  - '  margin-left: 8rpx;'
+  - '  vertical-align: middle;'
+  - '}'
+  - ''
+  - .show-more {
+  - '  color: #202020;'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  font-family: PingFangSC-Regular, PingFang SC;'
+  - '  line-height: 44rpx;'
+  - '}'
+  - ''
+  - .break-contract .text .light {
+  - '  color: #28d0ca;'
+  - '  font-weight: 600;'
+  - '}'
+  - ''
+  - .break-contract .text.hide {
+  - '  display: -webkit-box;'
+  - '  overflow: hidden;'
+  - '  text-overflow: ellipsis;'
+  - '  -webkit-line-clamp: 4;'
+  - '  -webkit-box-orient: vertical;'
+  - '}'
+  - ''
+  - .break-contract .text .paragraph {
+  - '  margin-top: 16rpx;'
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: bold;'
+  - '  font-size: 26rpx;'
+  - '  font-family: PingFangSC-Regular, PingFang SC;'
+  - '  line-height: 40rpx;'
+  - '}'
+  - ''
+  - .break-contract .text .content {
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: 400;'
+  - '  font-size: 26rpx;'
+  - '  font-family: PingFang SC, PingFangSC;'
+  - '  line-height: 40rpx;'
+  - '}'
+  - ''
+  - .break-contract .text .footer {
+  - '  margin-top: 16rpx;'
+  - '  padding: 16rpx;'
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: 400;'
+  - '  font-size: 26rpx;'
+  - '  font-family: PingFangSC-Regular, PingFang SC;'
+  - '  line-height: 40rpx;'
+  - '  background: #f6f8f8;'
+  - '  border-radius: 16rpx;'
+  - '}'
+  - ''
+  - .break-contract .contract-level-2,
+  - .break-contract .contract-level-3 {
+  - '  font-weight: bold;'
+  - '}'
+  - ''
+  - .break-contract .contract-level-3 {
+  - '  padding-left: 4rpx;'
+  - '}'
+  - ''
+  - .break-contract .contract-list-item {
+  - '  display: flex;'
+  - '  align-items: flex-start;'
+  - '  margin-top: 4rpx;'
+  - '  padding-left: 28rpx;'
+  - '}'
+  - ''
+  - .break-contract .contract-list-dot {
+  - '  flex: 0 0 auto;'
+  - '  box-sizing: border-box;'
+  - '  width: 12rpx;'
+  - '  height: 12rpx;'
+  - '  margin: 12rpx 12rpx 0 6rpx;'
+  - '  border: 2rpx solid rgba(32, 32, 32, 0.65);'
+  - '  border-radius: 50%;'
+  - '}'
+  - ''
+  - .break-contract .contract-list-text {
+  - '  flex: 1;'
+  - '  min-width: 0;'
+  - '}'
+  - ''
+  - .break-contract .contract-strong {
+  - '  font-weight: bold;'
+  - '}'
+  - ''
+  changedSymbols:
+  - symbol: goCancelLog
+    changedLines: 29
+    span:
+    - 314
+    - 822
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/order-parts.vue
+  added:
+  - "\uFEFF<script lang=\"ts\" setup>"
+  - import { getAccessoryCount } from '@/utils/accessory';
+  - ''
+  - '      <view'
+  - '        v-if="accessoryData?.return?.list?.length"'
+  - '        class="parts-group"'
+  - '      >'
+  - '        <view class="parts-heading">'
+  - '          <view class="parts-heading-main">'
+  - '            <r-icon'
+  - '              custom-style="margin-right: 8rpx;"'
+  - '              size="20px"'
+  - '              type="return-goods"'
+  - '            />'
+  - '            <text class="parts-heading-label">'
+  - '              需归还'
+  - '            </text>'
+  - '            <!-- #ifndef MP-TOUTIAO || MP-JD -->'
+  - '            <text class="parts-heading-tip">'
+  - '              （订单购买后，此配件无需归还）'
+  - '            </text>'
+  - '            <!-- #endif -->'
+  - '          </view>'
+  - '          <text class="parts-heading-count">'
+  - '            共{{ getAccessoryCount(accessoryData.return.list) }}件'
+  - '        <view class="parts-panel">'
+  - '          <view'
+  - '            v-for="(item, index) in accessoryData.return.list"'
+  - '            :key="index"'
+  - '            class="parts-item"'
+  - '            :class="{ ''parts-item-first'': index === 0 }"'
+  - '          >'
+  - '            <view class="part-name">'
+  - '              {{ item.accessory_name }}'
+  - '              <r-tag'
+  - '                v-if="item.accessory_type === 3"'
+  - '                style="display: inline-flex; margin-left: 8rpx"'
+  - '                type="fill-light"'
+  - '              >'
+  - '                租满{{ item.rent_full_days }}天即送（含续租）'
+  - '              </r-tag>'
+  - '            </view>'
+  - '            <view class="part-value">'
+  - '              <text>*{{ item.quantity }}</text>'
+  - '            </view>'
+  - '      </view>'
+  - ''
+  - '      <view'
+  - '        v-if="accessoryData?.no_return?.list?.length"'
+  - '        class="parts-group"'
+  - '      >'
+  - '        <view class="parts-heading">'
+  - '          <view class="parts-heading-main">'
+  - '            <r-icon'
+  - '              custom-style="margin-right: 8rpx;"'
+  - '              size="20px"'
+  - '              type="not-return-goods"'
+  - '            />'
+  - '            <text class="parts-heading-label">'
+  - '              无需归还'
+  - '            </text>'
+  - '            <text class="parts-heading-tip">'
+  - '              （符合租满即送条件）'
+  - '            </text>'
+  - '          </view>'
+  - '          <text class="parts-heading-count">'
+  - '            共{{ getAccessoryCount(accessoryData.no_return.list) }}件'
+  - '        <view class="parts-panel">'
+  - '          <view'
+  - '            v-for="(item, index) in accessoryData.no_return.list"'
+  - '            :key="index"'
+  - '            class="parts-item"'
+  - '            :class="{ ''parts-item-first'': index === 0 }"'
+  - '          >'
+  - '            <view class="part-name">'
+  - '              {{ item.accessory_name }}'
+  - '              <r-tag'
+  - '                v-if="item.accessory_type === 3"'
+  - '                style="display: inline-flex; margin-left: 8rpx"'
+  - '                type="fill-light"'
+  - '              >'
+  - '                租满{{ item.rent_full_days }}天即送（含续租）'
+  - '              </r-tag>'
+  - '            </view>'
+  - '            <view class="part-value">'
+  - '              <text>*{{ item.quantity }}</text>'
+  - '            </view>'
+  - '      </view>'
+  - ''
+  - '      <view'
+  - '        v-if="accessoryData?.gift?.list?.length"'
+  - '        class="parts-group"'
+  - '      >'
+  - '        <view class="parts-heading">'
+  - '          <view class="parts-heading-main">'
+  - '            <r-icon'
+  - '              custom-style="margin-right: 8rpx;"'
+  - '              size="20px"'
+  - '              type="gift"'
+  - '            />'
+  - '            <text class="parts-heading-label">'
+  - '              赠品'
+  - '            </text>'
+  - '          <text class="parts-heading-count">'
+  - '            共{{ getAccessoryCount(accessoryData.gift.list) }}件'
+  - '          </text>'
+  - '        </view>'
+  - '        <view class="parts-panel">'
+  - '          <view'
+  - '            v-for="(item, index) in accessoryData.gift.list"'
+  - '            :key="index"'
+  - '            class="parts-item"'
+  - '            :class="{ ''parts-item-first'': index === 0 }"'
+  - '          >'
+  - '            <view class="part-name">'
+  - '              {{ item.accessory_name }}'
+  - '            </view>'
+  - '            <view class="part-value">'
+  - '              <text>*{{ item.quantity }}</text>'
+  - '            </view>'
+  - '      </view>'
+  - '  .parts-group + .parts-group {'
+  - '    margin-top: 20rpx;'
+  - '  }'
+  - ''
+  - '  .parts-heading {'
+  - '    display: flex;'
+  - '    align-items: flex-start;'
+  - '    justify-content: space-between;'
+  - '    font-weight: 400;'
+  - '  }'
+  - '  .parts-heading-main {'
+  - '    display: flex;'
+  - '    flex: 1;'
+  - '    flex-wrap: wrap;'
+  - '    align-items: center;'
+  - '    min-width: 0;'
+  - '  .parts-heading-label {'
+  - '    font-weight: 500;'
+  - '  }'
+  - ''
+  - '  .parts-heading-tip {'
+  - '    color: rgba(32, 32, 32, 0.45);'
+  - '    font-weight: 400;'
+  - '  }'
+  - ''
+  - '  .parts-heading-count {'
+  - '    flex-shrink: 0;'
+  - '    margin-left: 16rpx;'
+  - '    font-weight: 500;'
+  - '    white-space: nowrap;'
+  - '  }'
+  - ''
+  - '  .parts-panel {'
+  - '    background: #f6f7f8;'
+  - '    border-radius: 20rpx;'
+  - '  }'
+  - '  .parts-item {'
+  - '    display: flex;'
+  - '    align-items: flex-start;'
+  - '    justify-content: space-between;'
+  - '    margin-top: 20rpx;'
+  - '  }'
+  - ''
+  - '  .parts-item-first {'
+  - '    margin-top: 0;'
+  - '  }'
+  - '  .part-name {'
+  - '    flex: 1;'
+  - '    min-width: 0;'
+  - '    font-weight: 400;'
+  - '    font-size: 26rpx;'
+  - '    color: rgba(32, 32, 32, 0.65);'
+  - '    line-height: 40rpx;'
+  - '    word-break: break-all;'
+  - '  }'
+  - '  .part-value {'
+  - '    display: flex;'
+  - '    flex-shrink: 0;'
+  - '    align-items: center;'
+  - '    margin-left: 32rpx;'
+  - '    font-weight: 400;'
+  - '    font-size: 26rpx;'
+  - '    color: rgba(32, 32, 32, 0.65);'
+  - '    line-height: 40rpx;'
+  - '    white-space: nowrap;'
+  removed:
+  - <script lang="ts" setup>
+  - '    content-style="padding-top: 8rpx"'
+  - '    :divider="false"'
+  - '    title="商品配件"'
+  - '      <block v-if="accessoryData?.return?.list?.length">'
+  - '        <view class="flex-wrap flex-y-center parts-title">'
+  - '          <r-icon'
+  - '            custom-style="margin-right: 8rpx;"'
+  - '            size="20px"'
+  - '            type="return-goods"'
+  - '          />'
+  - '          需归还'
+  - '          <!-- #ifndef MP-TOUTIAO || MP-JD -->'
+  - '          <text class="parts-title-tip">'
+  - '            （订单购买后，此配件无需归还）'
+  - '          <!-- #endif -->'
+  - '        <view'
+  - '          v-for="(item, index) in accessoryData.return.list"'
+  - '          :key="index"'
+  - '          class="flex-wrap flex-y-center parts-item"'
+  - '        >'
+  - '          <view class="part-name">'
+  - '            {{ item.accessory_name }}'
+  - '            <r-tag'
+  - '              v-if="item.accessory_type === 3"'
+  - '              style="display: inline-flex; margin-left: 8rpx"'
+  - '              type="fill-light"'
+  - '            >'
+  - '              租满{{ item.rent_full_days }}天即送（含续租）'
+  - '            </r-tag>'
+  - '          </view>'
+  - '          <view class="part-price">'
+  - '            <text>*{{ item.quantity }}</text>'
+  - '      </block>'
+  - '      <block v-if="accessoryData?.no_return?.list?.length">'
+  - '        <view'
+  - '          class="flex-wrap flex-y-center parts-title"'
+  - '          style="margin-top: 20rpx"'
+  - '        >'
+  - '          <r-icon'
+  - '            custom-style="margin-right: 8rpx;"'
+  - '            size="20px"'
+  - '            type="not-return-goods"'
+  - '          />'
+  - '          无需归还'
+  - '          <text class="parts-title-tip">'
+  - '            （符合租满即送条件）'
+  - '        <view'
+  - '          v-for="(item, index) in accessoryData.no_return.list"'
+  - '          :key="index"'
+  - '          class="flex-wrap flex-y-center parts-item"'
+  - '        >'
+  - '          <view class="part-name">'
+  - '            {{ item.accessory_name }}'
+  - '            <r-tag'
+  - '              v-if="item.accessory_type === 3"'
+  - '              style="display: inline-flex; margin-left: 8rpx"'
+  - '              type="fill-light"'
+  - '            >'
+  - '              租满{{ item.rent_full_days }}天即送（含续租）'
+  - '            </r-tag>'
+  - '          <view class="part-price">'
+  - '            <text>*{{ item.quantity }}</text>'
+  - '          </view>'
+  - '        </view>'
+  - '      </block>'
+  - '      <block v-if="accessoryData?.gift?.list?.length">'
+  - '        <view'
+  - '          class="flex-wrap flex-y-center parts-title"'
+  - '          style="margin-top: 20rpx"'
+  - '        >'
+  - '          <r-icon'
+  - '            custom-style="margin-right: 8rpx;"'
+  - '            size="20px"'
+  - '            type="gift"'
+  - '          />'
+  - '          赠品'
+  - '        <view'
+  - '          v-for="(item, index) in accessoryData.gift.list"'
+  - '          :key="index"'
+  - '          class="flex-wrap flex-y-center parts-item"'
+  - '        >'
+  - '          <view class="part-name">'
+  - '            {{ item.accessory_name }}'
+  - '          <view class="part-price">'
+  - '            <text>*{{ item.quantity }}</text>'
+  - '      </block>'
+  - '  .parts-title {'
+  - '    font-weight: 500;'
+  - '    .parts-title-tip {'
+  - '      color: rgba(32, 32, 32, 0.45);'
+  - '      font-weight: 400;'
+  - '      font-size: 28rpx;'
+  - '      font-family: PingFangSC, PingFang SC;'
+  - '      line-height: 40rpx;'
+  - '    }'
+  - '  .parts-item {'
+  - '    justify-content: space-between;'
+  - '    background: #f6f8f8;'
+  - '    border-radius: 24rpx 24rpx 24rpx 24rpx;'
+  - '    .part-name {'
+  - '      color: #202020;'
+  - '      font-weight: 400;'
+  - '      font-size: 26rpx;'
+  - '      font-family: PingFangSC, PingFang SC;'
+  - '      line-height: 34rpx;'
+  - '    }'
+  - '    .part-price {'
+  - '      margin-left: 48rpx;'
+  - '      color: #202020;'
+  - '      font-weight: 400;'
+  - '      font-size: 26rpx;'
+  - '      font-family: PingFangSC, PingFang SC;'
+  - '      line-height: 34rpx;'
+  - '      .price {'
+  - '        text-decoration: line-through;'
+  - '      }'
+  - '    }'
+  changedSymbols:
+  - symbol: default
+    changedLines: 183
+    span:
+    - 7
+    - 234
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/order-rent-deposit.scss
+  added:
+  - // .order-rent-box,
+  - // .order-deposit-box {
+  - '//   margin: 0 20rpx 20rpx;'
+  - '//   overflow: hidden;'
+  - '//   background-color: #fff;'
+  - '//   border-radius: 24rpx;'
+  - // }
+  - // .rent-new .real-pay {
+  - '//   margin: 0 24rpx;'
+  - // }
+  - '  // margin: 0rpx 24rpx;'
+  - .text-bold-label {
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  - '}'
+  - ''
+  - '}'
+  - ''
+  - .self-pickup-box-delivery-row + .self-pickup-box-delivery-row {
+  - '  margin-top: 24rpx;'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  - '  font-size: 22rpx;'
+  - '  line-height: 32rpx;'
+  - '  text-align: right;'
+  - '}'
+  - ''
+  - .deposit-detail-box {
+  - '  padding: 16rpx;'
+  - '  background: #f6f8f8;'
+  - '  border-radius: 24rpx;'
+  - '}'
+  - ''
+  - .deposit-detail-box .deposit-detail-item {
+  - '  display: flex;'
+  - '  align-items: center;'
+  - '  justify-content: space-between;'
+  - '  margin-bottom: 24rpx;'
+  - '}'
+  - ''
+  - .deposit-detail-box .deposit-detail-item:last-child {
+  - '  margin-bottom: 0;'
+  - '}'
+  - ''
+  - .deposit-detail-box .deposit-detail-item .deposit-detail-item-label {
+  - '  display: flex;'
+  - '  align-items: center;'
+  - '  color: rgba(32, 32, 32, 0.65);'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  - '}'
+  - ''
+  - .deposit-detail-box .deposit-detail-item .deposit-detail-item-value {
+  - '  display: flex;'
+  - '  align-items: center;'
+  - '  color: #202020;'
+  - '  font-weight: 400;'
+  - '  font-size: 28rpx;'
+  - '  line-height: 44rpx;'
+  removed:
+  - .order-rent-box,
+  - .order-deposit-box {
+  - '  margin: 0 20rpx 20rpx;'
+  - '  overflow: hidden;'
+  - '  background-color: #fff;'
+  - '  border-radius: 24rpx;'
+  - '}'
+  - '  padding: 24rpx 0 24rpx;'
+  - .rent-new .real-pay {
+  - '  margin: 0 24rpx;'
+  - '}'
+  - '  margin: 0rpx 24rpx;'
+  - '  margin-bottom: 16rpx;'
+  - '  font-size: 26rpx;'
+  - '  font-size: 26rpx;'
+  changedSymbols: []
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/components/order-rent.vue
+  added:
+  - '  <view class="rent-new">'
+  - '          <!-- 微信端口独有的押金项展示 -->'
+  - '          <!-- 分割线 -->'
+  - '          <view'
+  - '            v-if="'
+  - '              config.terminal === ''wx.mini'' &&'
+  - '                orderProps.order_status !== 1 &&'
+  - '                [140, 142, 143].includes(orderProps.created_by)'
+  - '            "'
+  - '            style="margin: 24rpx 0 0; border-top: 2rpx dashed #f2f2f2"'
+  - '          />'
+  - ''
+  - '          <!-- 分割线 -->'
+  - '          <view style="margin: 24rpx 0 0; border-top: 2rpx dashed #f2f2f2" />'
+  - ''
+  - '              :custom-style="{ marginTop: ''16rpx'' }"'
+  removed:
+  - '  <view class="order-rent-box rent-new">'
+  - '              :custom-style="{ marginTop: ''8rpx'' }"'
+  changedSymbols:
+  - symbol: openServiceDetail
+    changedLines: 16
+    span:
+    - 230
+    - 860
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages-order/order-detail/order-detail.vue
+  added:
+  - import BreakContract from './components/module-items/break-contract.vue';
+  - import OrderProgress from './components/module-items/order-progress.vue';
+  - import MarketingSuggest from './components/module-items/marketing-suggest.vue';
+  - const navigationBarBgColor = computed(() =>
+  - '  IS_WX_YOUNG'
+  - '    ? `rgba(231, 231, 246, ${scrollProgress.value.toFixed(2)})`'
+  - '    : `rgba(255, 255, 255, ${scrollProgress.value.toFixed(2)})`,'
+  - );
+  - const orderAddressRef = ref<InstanceType<typeof orderAddress> | null>(null);
+  - 'const setOrderAddressRef = (ref: InstanceType<typeof orderAddress>) => {'
+  - '  orderAddressRef.value = ref;'
+  - '      orderAddressRef.value?.openPicker();'
+  - const regionOneModules = ref<any[]>([]);
+  - const regionTwoModules = ref<any[]>([]);
+  - const regionThreeModules = ref<any[]>([]);
+  - '    const pageModuleRes = await order.fetchOrderConfigRegionPageInfo({'
+  - '      order_id,'
+  - '    const regions = pageModuleRes?.data?.data?.regions || [];'
+  - '    const normalizeModule = (module: any) => {'
+  - '      if (module.key !== ''order_status'') {'
+  - '        return module;'
+  - '      const moduleConfig = module.config || {};'
+  - '      return {'
+  - '        ...module,'
+  - '        config: {'
+  - '          ...moduleConfig,'
+  - '          order_sub_status: moduleConfig.sub_status,'
+  - '          order_sub_status_text: moduleConfig.title,'
+  - '          sub_tips: moduleConfig.sub_text,'
+  - '        },'
+  - '      };'
+  - '    };'
+  - '    const getRegionModules = (regionType: number) => {'
+  - '      const region = regions.find((item: any) => Number(item.region_type) ===
+    regionType);'
+  - '      const modules = (region && region.modules) || [];'
+  - '      return modules'
+  - '        .slice()'
+  - '        .sort((a: any, b: any) => Number(a.sort) - Number(b.sort))'
+  - '        .map(normalizeModule);'
+  - '    };'
+  - '    regionOneModules.value = getRegionModules(1);'
+  - '    regionTwoModules.value = getRegionModules(2);'
+  - '    regionThreeModules.value = getRegionModules(3);'
+  - '    regionOneModules.value = [];'
+  - '    regionTwoModules.value = [];'
+  - '    regionThreeModules.value = [];'
+  - '  const { logistic_info, order_status } = orderProps.value;'
+  - '  const { return_at, shipping_at } = logistic_info;'
+  - '  // if (order_status === 4 && dayjs.unix(date_end).diff(dayjs(), ''days'') <=
+    30) {'
+  - '  //   const timeRentalLatestReturnText = isSmallCabinetHourlyRental.value'
+  - '  //     ? getTimeRentalLatestReturnText(orderProps.value.self_pick_info)'
+  - '  //     : '''';'
+  - '  //   if (timeRentalLatestReturnText) {'
+  - '  //     deliveryText = timeRentalLatestReturnText;'
+  - '  //   } else {'
+  - '  //     deliveryText = `最晚 ${dayjs.unix(date_end).add(1, ''day'').format(''YYYY.MM.DD'')}
+    23:59:59前归还`;'
+  - '  //     if (support_renewal) {'
+  - '  //       deliveryText += ''/续租'';'
+  - '  //     }'
+  - '  //     const canBuyout = Number(show_ori_deposit) !== 1 && Number(buyout) >
+    0;'
+  - '  //     if (canBuyout) {'
+  - '  //       deliveryText += ''/购买'';'
+  - '  //     }'
+  - '  //   }'
+  - '  // }'
+  - '  orderAddressRef.value?.openPicker();'
+  - '    :background="navigationBarBgColor"'
+  - '        <!-- 区域1：订单状态与进度 -->'
+  - '          v-for="moduleItem in regionOneModules"'
+  - '          :key="''region-1-'' + moduleItem.key"'
+  - '          <template v-if="moduleItem.key === ''order_status''">'
+  - '              :ref="ref => setOrderAddressRef(ref as InstanceType<typeof orderAddress>)"'
+  - '              :nav-bar-height="navBarHeight"'
+  - '              :navigation-bar-bg-color="navigationBarBgColor"'
+  - '          <!-- 订单进度条 -->'
+  - '          <OrderProgress'
+  - '            v-if="moduleItem.key === ''order_progress''"'
+  - '        </template>'
+  - ''
+  - '        <!-- 区域2：待办与服务引导 -->'
+  - '        <template'
+  - '          v-for="moduleItem in regionTwoModules"'
+  - '          :key="''region-2-'' + moduleItem.key"'
+  - '        >'
+  - '            v-if="moduleItem.key === ''todo'' && !isOrderTransactionFinishedOrClosed(orderProps.order_status)"'
+  - '            :group-buy-info="groupBuyInfo"'
+  - '          <!-- 新版订单详情后台配置先不加app_coupon_promotion -->'
+  - '          <MarketingSuggest'
+  - '            v-if="moduleItem.key === ''marketing''"'
+  - '            :module="moduleItem"'
+  - '              moduleItem.key === ''store_pickup'' &&'
+  - '              moduleItem.key === ''cabinet_pickup'' &&'
+  - '          <OfflineAudit'
+  - '            v-if="moduleItem.key === ''offline_audit''"'
+  - '            :module="moduleItem"'
+  - '            :order-id="orderProps.order_id"'
+  - '            :user-id="orderProps.user_id"'
+  - '            @update-data="update"'
+  - '          />'
+  - '          <!-- 广告 -->'
+  - '          <Advertisement'
+  - '            v-if="moduleItem.key === ''advertisement''"'
+  - '            :module="moduleItem"'
+  - '          />'
+  - '        <!-- 区域3：订单主体内容 -->'
+  - '        <template'
+  - '          v-for="moduleItem in regionThreeModules"'
+  - '          :key="''region-3-'' + moduleItem.key"'
+  - '          <!-- 举报入口 -->'
+  - '          <ReportMiddle'
+  - '            v-if="moduleItem.key === ''report_agency'' && !is_zhima800"'
+  - '            :reward-report="orderProps.reward_report"'
+  - '          />'
+  - '          <!-- 联想线下门店信息 -->'
+  - '          <!-- #ifdef MP-LENOVO -->'
+  - '          <view'
+  - '            v-if="moduleItem.key === ''lenovo_store''"'
+  - '            class="lenovo-info-box"'
+  - '          >'
+  - '            <LenovoShopInfo'
+  - '              :lenovo-info-data="orderProps.third_party_store_order"'
+  - '              :order-id="orderProps.order_id"'
+  - '            />'
+  - '          </view>'
+  - '          <!-- #endif -->'
+  - '          <!-- 订单商品 -->'
+  - '          <order-item'
+  - '            v-if="moduleItem.key === ''order_card''"'
+  - '            :ref="ref => setRentItemRef(ref as InstanceType<typeof orderItem>)"'
+  - '            :is-small-cabinet-hourly-rental="isSmallCabinetHourlyRental"'
+  - '            :logistics-data="logisticsData"'
+  - '            :order-item-props="orderProps"'
+  - '            :self-pick-phone="orderProps.phone"'
+  - '            :show-address-real-tips="showAddressRealTips"'
+  - '            @custom-service-popup="openService"'
+  - '            @page-update="update"'
+  - '            @trigger-overdue-tip="triggerOverdueTip"'
+  - '          />'
+  - '          <!-- 微信端口的订单在其他端口不可操作 -->'
+  - '          <ExpireScheme'
+  - '            v-if="isMemberPointOrderTerminalWithoutZhima800 && moduleItem.key
+    === ''after_rent_plan''"'
+  - '            :order-item-props="orderProps"'
+  - '            @trigger-overdue-tip="triggerOverdueTip"'
+  - '          />'
+  - '          <!-- 微信端口的订单在其他端口不可操作 -->'
+  - '          <ExpireScheme'
+  - '            v-if="!isMemberPointOrderTerminalWithoutZhima800 && moduleItem.key
+    === ''after_rent_plan''"'
+  - '            :auto-renew-protocol="autoRenewProtocol"'
+  - '            :order-item-props="orderProps"'
+  - '            :parent-instance="instance"'
+  - '            @trigger-overdue-tip="triggerOverdueTip"'
+  - '            @update="update"'
+  - '          />'
+  - '          <r-container'
+  - '            v-if="moduleItem.key === ''amount_info''"'
+  - '            custom-style="margin: 0 20rpx 20rpx"'
+  - '          >'
+  - '            <view v-if="isSmallCabinetHourlyRental">'
+  - '              <view class="cabinet-v2-detail-time-rent-info">'
+  - '                <view'
+  - '                  class="cabinet-v2-detail-summary-row cabinet-v2-detail-summary-row-primary
+    flex-wrap flex-y-center flex-x-justify"'
+  - '                  <view class="cabinet-v2-detail-summary-title">'
+  - '                    需付租金'
+  - '                  </view>'
+  - '                  <view class="cabinet-v2-detail-summary-value flex-wrap flex-y-center">'
+  - '                    <text'
+  - '                      v-if="cabinetV2TimeRentInfo.needPayRentStatusText"'
+  - '                      class="cabinet-v2-detail-rent-status"'
+  - '                    >'
+  - '                      {{ cabinetV2TimeRentInfo.needPayRentStatusText }}'
+  - '                    </text>'
+  - '                    <text style="font-size: 32rpx; font-family: DINCondensed-Bold">'
+  - '                      {{ cabinetV2TimeRentInfo.needPayRentText }}'
+  - '                    </text>'
+  - '                  </view>'
+  - '                </view>'
+  - '                <view class="cabinet-v2-detail-summary-row flex-wrap flex-y-center
+    flex-x-justify">'
+  - '                  <view class="cabinet-v2-detail-summary-label">'
+  - '                    租用时长{{'
+  - '                      cabinetV2TimeRentInfo.capDurationLabelText'
+  - '                        ? `(${cabinetV2TimeRentInfo.capDurationLabelText})`'
+  - '                        : '''''
+  - '                    }}'
+  - '                  </view>'
+  - '                  <view class="cabinet-v2-detail-summary-text">'
+  - '                    {{ cabinetV2TimeRentInfo.actualRentalDurationText }}'
+  - '                  </view>'
+  - '                </view>'
+  - '                <view class="cabinet-v2-detail-summary-row flex-wrap flex-y-center
+    flex-x-justify">'
+  - '                  <view class="cabinet-v2-detail-summary-label">'
+  - '                    总租金{{'
+  - '                      cabinetV2TimeRentInfo.totalRentStatusText ? `(${cabinetV2TimeRentInfo.totalRentStatusText})`
+    : '''''
+  - '                    }}'
+  - '                  </view>'
+  - '                  <view class="cabinet-v2-detail-summary-text">'
+  - '                    {{ cabinetV2TimeRentInfo.totalRentText }}'
+  - '                  </view>'
+  - '                </view>'
+  - '                <view'
+  - '                  v-if="orderProps.order_status !== 1 && [140, 142, 143].includes(orderProps.created_by)"'
+  - '                  class="cabinet-v2-detail-summary-row flex-wrap flex-y-center
+    flex-x-justify"'
+  - '                  <view class="cabinet-v2-detail-summary-label">'
+  - '                    冻结押金'
+  - '                    <r-tag'
+  - '                      v-if="!!+orderProps.deposit_unfreeze_amount"'
+  - '                      custom-style="margin-left: 8rpx"'
+  - '                      type="outline"'
+  - '                    >'
+  - '                      解冻￥{{ orderProps.deposit_unfreeze_amount }}'
+  - '                    </r-tag>'
+  - '                  </view>'
+  - '                  <view'
+  - '                    class="cabinet-v2-detail-summary-text flex-wrap flex-y-center"'
+  - '                    @click="goToDepositFlow"'
+  - '                  >'
+  - '                    ¥{{ orderProps.deposit_has_pay }}'
+  - '                    <r-icon'
+  - '                      v-if="orderProps.show_deposit_detail"'
+  - '                      color="#6f6f6f"'
+  - '                      size="32"'
+  - '                      type="right"'
+  - '                    />'
+  - '                  </view>'
+  - '                </view>'
+  - '              <view style="margin-top: 16rpx">'
+  - '                <CabinetV2TimeRentRule :short-rental-data="orderProps.self_pick_info?.short_rental_data"
+    />'
+  - '            <!-- 订单租金 -->'
+  - '            <order-rent'
+  - '              v-if="!isSmallCabinetHourlyRental"'
+  - '              :group-buy-info="groupBuyInfo"'
+  - '              :order-props="orderProps"'
+  - '              :zima-discount-info="zimaDiscountInfo"'
+  - '              @open-alert-handler="openAlertHandler"'
+  - '              @open-service-detail="openServiceDetail"'
+  - '            />'
+  - '            <!-- app端暂时屏蔽增值服务模块 -->'
+  - '            <!-- #ifdef APP-PLUS -->'
+  - '            <!-- <order-service'
+  - '            <!-- #endif -->'
+  - '            <!-- 非app、头条，其他端口展示 -->'
+  - '            <!-- #ifndef APP-PLUS || MP-TOUTIAO -->'
+  - '            <order-service'
+  - '              v-if="!isSmallCabinetHourlyRental"'
+  - '              :broken-data="orderProps.broken_data"'
+  - '              :order-id="orderProps.order_id"'
+  - '            />'
+  - '            <!-- #endif -->'
+  - '            <!-- #ifndef MP-WEIXIN || MP-WX-YOUNG || MP-WX-ENTERPRISE -->'
+  - '            <!-- 分割线 -->'
+  - '            <view style="margin: 24rpx 0; border-top: 2rpx dashed #f2f2f2" />'
+  - '            <!-- 订单押金 -->'
+  - '            <order-deposit'
+  - '              v-if="!isSmallCabinetHourlyRental"'
+  - '              :order-props="orderProps"'
+  - '              @open-alert-handler="openAlertHandler"'
+  - '            />'
+  - '            <!-- #endif -->'
+  - '            <!-- #ifndef MP-TOUTIAO-V2 || MP-JD || MP-WX-YOUNG -->'
+  - '            <view'
+  - '              v-if="'
+  - '                !isSmallCabinetHourlyRental &&'
+  - '                  orderProps.show_ori_deposit !== 1 &&'
+  - '                  orderProps.buyout > 0 &&'
+  - '                  !(is_zhima800 && is_vivo)'
+  - '              "'
+  - '            >'
+  - '              <!-- 分割线 -->'
+  - '              <view style="margin: 24rpx 0; border-top: 2rpx dashed #f2f2f2"
+    />'
+  - '              <view class="flex-wrap buy-header">'
+  - '                <view class="flex-wrap flex-y-center buy-title">'
+  - '                  到期可申请购买'
+  - '                  <view'
+  - '                    class="icon-quesion"'
+  - '                    data-type="2"'
+  - '                    @tap="openAlertHandler"'
+  - '                  >'
+  - '                    <r-icon'
+  - '                      v-if="!orderProps.is_renew_order"'
+  - '                      color="rgba(32,32,32,0.45)"'
+  - '                      size="16px"'
+  - '                      type="rrz-help"'
+  - '                    />'
+  - '                  </view>'
+  - '                </view>'
+  - '                  v-if="orderProps.style_purchase_status"'
+  - '                  class="flex-wrap flex-y-center buy-title-value"'
+  - '                  查看 <r-icon type="right" />'
+  - '                </view>'
+  - '                <view'
+  - '                  v-else'
+  - '                  class="buy-title-value"'
+  - '                >'
+  - '                  ¥{{ orderProps.buyout_add_money >= 0 ? orderProps.buyout_add_money
+    : ''0.00'' }}'
+  - '              <view class="buy-tips">'
+  - '                {{ buyoutPriceTipText }}'
+  - '            <!-- #endif -->'
+  - '          </r-container>'
+  - '          <!-- 配件清单模块 -->'
+  - '          <order-parts'
+  - '            v-if="moduleItem.key === ''packing_list''"'
+  - '            :accessory-data="displayAccessoryData"'
+  - '          />'
+  - '          <!-- 举证信息模块 -->'
+  - '          <order-other'
+  - '            v-if="moduleItem.key === ''evidence''"'
+  - '            :cabinet-v2-pickup-open-time="cabinetV2PickupOpenTime"'
+  - '            :express-info="expressInfo"'
+  - '            :is-small-cabinet-hourly-rental="isSmallCabinetHourlyRental"'
+  - '            :order-props="orderProps"'
+  - '            @gateway-handler="gatewayHandler"'
+  - '          />'
+  - '          <!-- 增值服务信息 -->'
+  - '          <VasListModule'
+  - '            v-if="moduleItem.key === ''value_added''"'
+  - '            :order-props="orderProps"'
+  - '            @open-intro="vasIntroPopupRef?.open($event)"'
+  - '          />'
+  - '          <!-- 违约信息模块 -->'
+  - '          <break-contract'
+  - '            v-if="moduleItem.key === ''breach_copy''"'
+  - '            :is-small-cabinet-hourly-rental="isSmallCabinetHourlyRental"'
+  - '            :order-props="orderProps"'
+  - '            @gateway-handler="gatewayHandler"'
+  - '          />'
+  - ''
+  - '          <!-- 交易视频记录 -->'
+  - '          <trade-video-info'
+  - '            v-if="'
+  - '              moduleItem.key === ''delivery_sign_voucher'' &&'
+  - '                orderProps.order_video &&'
+  - '                orderProps.order_video.receive_video_upload'
+  - '            "'
+  - '            :container-type="Number(orderProps.self_pick_info?.container_type)
+    || 0"'
+  - '            :order-id="orderProps.order_id"'
+  - '            :upload-data="orderProps.order_video.receive_video_upload"'
+  - '            @page-update="update"'
+  - '          />'
+  - '        </template>'
+  - '  margin-bottom: 16rpx;'
+  - '    color: rgba(32, 32, 32, 0.65);'
+  - '    font-weight: 400;'
+  - '    font-size: 28rpx;'
+  - '    line-height: 44rpx;'
+  - '  }'
+  - ''
+  - '  .buy-title-value {'
+  - '  padding: 16rpx;'
+  - '  text-align: left;'
+  - '  background: #f6f8f8;'
+  - '  border-radius: 20rpx;'
+  removed:
+  - import Performance from './components/module-items/performance.vue';
+  - import Process from './components/module-items/process.vue';
+  - import VasModule from './components/module-items/vas-module.vue';
+  - '  getTimeRentalLatestReturnText,'
+  - import { EGroupBuyStatus } from '@/micro-module/marketing-activity';
+  - import GroupBuyBanner from '@/micro-module/marketing-activity/group-buy/components/banner.vue';
+  - '// #ifdef APP-PLUS || MP-WEIXIN || H5-GOOFISH || MP-TOUTIAO-V2'
+  - import RentCouponEntry from './components/module-items/rent-coupon-entry/rent-coupon-entry.vue';
+  - '// #endif'
+  - const performanceRef = ref<InstanceType<typeof Performance> | null>(null);
+  - 'const setPerformanceRef = (ref: InstanceType<typeof Performance>) => {'
+  - '  performanceRef.value = ref;'
+  - '      performanceRef.value?.openPicker();'
+  - const moduleList = ref<any[]>([]);
+  - '    const pageModuleRes = await order.fetchOrderPageModuleConfig({'
+  - '      order_id: order_id,'
+  - '      page_type: 2, // 1:提交成功页；2:订单详情页'
+  - '    const remoteModuleList = pageModuleRes.data.data || [];'
+  - '    moduleList.value = remoteModuleList;'
+  - '    const processItem = moduleList.value.find((item: any) => item.key === ''process'');'
+  - '    if (processItem && processItem.config && processItem.config.node_guide) {'
+  - '      const currNode = processItem.config.curr_node;'
+  - '      const currIndex = processItem.config.node_guide.findIndex((item: any) =>
+    item.node === currNode);'
+  - '      if (currIndex !== -1) {'
+  - '        processItem.config.node_guide.forEach((itm: any, index: number) => {'
+  - '          if (index <= currIndex) {'
+  - '            itm.isFinished = true;'
+  - '          }'
+  - '          // 抖音端口不能出现购买字眼，因此需要因此掉'
+  - '          // #ifdef MP-TOUTIAO-V2'
+  - '          if (itm.title.indexOf(''/购买'') !== -1) {'
+  - '            itm.title = itm.title.replace(''/购买'', '''');'
+  - '          } else if (itm.title.indexOf(''购买'') !== -1) {'
+  - '            itm.title = itm.title.replace(''购买'', '''');'
+  - '          }'
+  - '          // #endif'
+  - '        });'
+  - '    }'
+  - '    moduleList.value = [];'
+  - '  const { logistic_info, order_status, support_renewal, show_ori_deposit, buyout
+    } = orderProps.value;'
+  - '  const { date_end, return_at, shipping_at } = logistic_info;'
+  - '  if (order_status === 4 && dayjs.unix(date_end).diff(dayjs(), ''days'') <= 30)
+    {'
+  - '    const timeRentalLatestReturnText = isSmallCabinetHourlyRental.value'
+  - '      ? getTimeRentalLatestReturnText(orderProps.value.self_pick_info)'
+  - '      : '''';'
+  - '    if (timeRentalLatestReturnText) {'
+  - '      deliveryText = timeRentalLatestReturnText;'
+  - '    } else {'
+  - '      deliveryText = `最晚 ${dayjs.unix(date_end).add(1, ''day'').format(''YYYY.MM.DD'')}
+    23:59:59前归还`;'
+  - '      if (support_renewal) {'
+  - '        deliveryText += ''/续租'';'
+  - '      }'
+  - '      const canBuyout = Number(show_ori_deposit) !== 1 && Number(buyout) > 0;'
+  - '      if (canBuyout) {'
+  - '        deliveryText += ''/购买'';'
+  - '      }'
+  - '    }'
+  - '  }'
+  - '  performanceRef.value?.openPicker();'
+  - '    :background="'
+  - '      IS_WX_YOUNG'
+  - '        ? `rgba(231, 231, 246, ${scrollProgress.toFixed(2)})`'
+  - '        : `rgba(255, 255, 255, ${scrollProgress.toFixed(2)})`'
+  - '    "'
+  - '          v-for="moduleItem in moduleList"'
+  - '          :key="moduleItem.key"'
+  - '          <template v-if="moduleItem.key === ''status_info''">'
+  - '          <!-- 拼团-banner -->'
+  - '          <view'
+  - '            v-if="'
+  - '              moduleItem.key === ''group_buy'' &&'
+  - '                ![1, 21, 22, 23].includes(orderProps.order_status) &&'
+  - '                [EGroupBuyStatus.PENDING, EGroupBuyStatus.ONGOING].includes(groupBuyInfo?.group_status)'
+  - '            "'
+  - '            style="position: relative; margin: 20rpx"'
+  - '          >'
+  - '            <GroupBuyBanner'
+  - '              bordered'
+  - '              custom-style="border: 2rpx solid #FFFFFF; margin-top: 0;"'
+  - '              :group-buy-info="groupBuyInfo"'
+  - '            />'
+  - '          </view>'
+  - '          <!-- 订单进度-流程指引 -->'
+  - '          <Process'
+  - '            v-if="moduleItem.key === ''process''"'
+  - '            v-if="moduleItem.key === ''business_guide'' && !isOrderTransactionFinishedOrClosed(orderProps.order_status)"'
+  - ''
+  - '          <!-- #ifdef APP-PLUS || MP-WEIXIN || H5-GOOFISH || MP-TOUTIAO-V2 -->'
+  - '          <RentCouponEntry'
+  - '            v-if="moduleItem.key === ''renew_lease_discount''"'
+  - '            :module-list="moduleList"'
+  - '            @success="update"'
+  - '          />'
+  - '          <!-- #endif -->'
+  - '          <!-- 订单商品 -->'
+  - '          <order-item'
+  - '            v-if="moduleItem.key === ''order_info''"'
+  - '            :ref="ref => setRentItemRef(ref as InstanceType<typeof orderItem>)"'
+  - '            :is-small-cabinet-hourly-rental="isSmallCabinetHourlyRental"'
+  - '            :logistics-data="logisticsData"'
+  - '            :order-item-props="orderProps"'
+  - '            :self-pick-phone="orderProps.phone"'
+  - '            :show-address-real-tips="showAddressRealTips"'
+  - '            @custom-service-popup="openService"'
+  - '            @page-update="update"'
+  - '            @trigger-overdue-tip="triggerOverdueTip"'
+  - '          />'
+  - '          <VasModule'
+  - '            v-if="moduleItem.key === ''vas_list''"'
+  - '            :module="moduleItem"'
+  - '            :order-id="orderProps.order_id"'
+  - '            :order-status="orderProps.order_status"'
+  - ''
+  - '          <!-- 微信端口的订单在其他端口不可操作 -->'
+  - '          <ExpireScheme'
+  - '            v-if="isMemberPointOrderTerminalWithoutZhima800 && moduleItem.key
+    === ''order_info''"'
+  - '            :order-item-props="orderProps"'
+  - '            @trigger-overdue-tip="triggerOverdueTip"'
+  - '          />'
+  - ''
+  - '          <!-- 举报入口 -->'
+  - '          <ReportMiddle'
+  - '            v-if="moduleItem.key === ''report_middle''"'
+  - '            :reward-report="orderProps.reward_report"'
+  - '          />'
+  - '          <!-- 履约时效 -->'
+  - '          <Performance'
+  - '            v-if="moduleItem.key === ''performance''"'
+  - '            :ref="ref => setPerformanceRef(ref as InstanceType<typeof Performance>)"'
+  - '            :delivery-text="expressInfo.deliveryText"'
+  - '            :module="moduleItem"'
+  - '            :order-id="orderProps.order_id"'
+  - '            :user-id="orderProps.user_id"'
+  - '            @update-data="update"'
+  - '          />'
+  - '          <!-- 联想线下门店信息 -->'
+  - '          <!-- #ifdef MP-LENOVO -->'
+  - '          <view'
+  - '            v-if="moduleItem.key === ''lenovo_store''"'
+  - '            class="lenovo-info-box"'
+  - '          >'
+  - '            <LenovoShopInfo'
+  - '              :lenovo-info-data="orderProps.third_party_store_order"'
+  - '              :order-id="orderProps.order_id"'
+  - '            />'
+  - '          </view>'
+  - '          <!-- #endif -->'
+  - '          <!-- 广告 -->'
+  - '          <Advertisement'
+  - '            v-if="moduleItem.key === ''advertisement''"'
+  - '            :module="moduleItem"'
+  - '          />'
+  - ''
+  - ''
+  - '              moduleItem.key === ''self_pickup'' &&'
+  - ''
+  - '          <OfflineAudit'
+  - '            v-if="moduleItem.key === ''offline_audit''"'
+  - '            :module="moduleItem"'
+  - '            :order-id="orderProps.order_id"'
+  - '            :user-id="orderProps.user_id"'
+  - '            @update-data="update"'
+  - '          />'
+  - ''
+  - '              moduleItem.key === ''self_pickup_cabinet'' &&'
+  - '        <!-- 交易视频记录 -->'
+  - '        <trade-video-info'
+  - '          v-if="orderProps.order_video && orderProps.order_video.receive_video_upload"'
+  - '          :container-type="Number(orderProps.self_pick_info?.container_type)
+    || 0"'
+  - '          :order-id="orderProps.order_id"'
+  - '          :upload-data="orderProps.order_video.receive_video_upload"'
+  - '          @page-update="update"'
+  - '        />'
+  - '        <!-- 微信端口的订单在其他端口不可操作 -->'
+  - '        <ExpireScheme'
+  - '          v-if="!isMemberPointOrderTerminalWithoutZhima800"'
+  - '          :auto-renew-protocol="autoRenewProtocol"'
+  - '          :order-item-props="orderProps"'
+  - '          :parent-instance="instance"'
+  - '          @trigger-overdue-tip="triggerOverdueTip"'
+  - '          @update="update"'
+  - '        />'
+  - ''
+  - '        <r-container'
+  - '          v-if="isSmallCabinetHourlyRental"'
+  - '          custom-style="margin: 0 20rpx 20rpx"'
+  - '          <view class="cabinet-v2-detail-time-rent-info">'
+  - '            <view'
+  - '              class="cabinet-v2-detail-summary-row cabinet-v2-detail-summary-row-primary
+    flex-wrap flex-y-center flex-x-justify"'
+  - '            >'
+  - '              <view class="cabinet-v2-detail-summary-title">'
+  - '                需付租金'
+  - '              </view>'
+  - '              <view class="cabinet-v2-detail-summary-value flex-wrap flex-y-center">'
+  - '                <text'
+  - '                  v-if="cabinetV2TimeRentInfo.needPayRentStatusText"'
+  - '                  class="cabinet-v2-detail-rent-status"'
+  - '                  {{ cabinetV2TimeRentInfo.needPayRentStatusText }}'
+  - '                </text>'
+  - '                <text style="font-size: 32rpx; font-family: DINCondensed-Bold">'
+  - '                  {{ cabinetV2TimeRentInfo.needPayRentText }}'
+  - '                </text>'
+  - '              </view>'
+  - '            </view>'
+  - '            <view class="cabinet-v2-detail-summary-row flex-wrap flex-y-center
+    flex-x-justify">'
+  - '              <view class="cabinet-v2-detail-summary-label">'
+  - '                租用时长{{'
+  - '                  cabinetV2TimeRentInfo.capDurationLabelText ? `(${cabinetV2TimeRentInfo.capDurationLabelText})`
+    : '''''
+  - '                }}'
+  - '              </view>'
+  - '              <view class="cabinet-v2-detail-summary-text">'
+  - '                {{ cabinetV2TimeRentInfo.actualRentalDurationText }}'
+  - '              </view>'
+  - '            </view>'
+  - '            <view class="cabinet-v2-detail-summary-row flex-wrap flex-y-center
+    flex-x-justify">'
+  - '              <view class="cabinet-v2-detail-summary-label">'
+  - '                总租金{{'
+  - '                  cabinetV2TimeRentInfo.totalRentStatusText ? `(${cabinetV2TimeRentInfo.totalRentStatusText})`
+    : '''''
+  - '                }}'
+  - '              </view>'
+  - '              <view class="cabinet-v2-detail-summary-text">'
+  - '                {{ cabinetV2TimeRentInfo.totalRentText }}'
+  - '              </view>'
+  - '            </view>'
+  - '            <view'
+  - '              v-if="orderProps.order_status !== 1 && [140, 142, 143].includes(orderProps.created_by)"'
+  - '              class="cabinet-v2-detail-summary-row flex-wrap flex-y-center flex-x-justify"'
+  - '            >'
+  - '              <view class="cabinet-v2-detail-summary-label">'
+  - '                冻结押金'
+  - '                <r-tag'
+  - '                  v-if="!!+orderProps.deposit_unfreeze_amount"'
+  - '                  custom-style="margin-left: 8rpx"'
+  - '                  type="outline"'
+  - '                  解冻￥{{ orderProps.deposit_unfreeze_amount }}'
+  - '                </r-tag>'
+  - '              <view'
+  - '                class="cabinet-v2-detail-summary-text flex-wrap flex-y-center"'
+  - '                @click="goToDepositFlow"'
+  - '              >'
+  - '                ¥{{ orderProps.deposit_has_pay }}'
+  - '                <r-icon'
+  - '                  v-if="orderProps.show_deposit_detail"'
+  - '                  color="#6f6f6f"'
+  - '                  size="32"'
+  - '                  type="right"'
+  - '                />'
+  - '          </view>'
+  - '        </r-container>'
+  - ''
+  - '        <r-container'
+  - '          v-if="isSmallCabinetHourlyRental"'
+  - '          custom-style="margin: 0 20rpx 20rpx"'
+  - '        >'
+  - '          <CabinetV2TimeRentRule :short-rental-data="orderProps.self_pick_info?.short_rental_data"
+    />'
+  - '        </r-container>'
+  - ''
+  - '        <!-- 订单租金 -->'
+  - '        <order-rent'
+  - '          v-if="!isSmallCabinetHourlyRental"'
+  - '          :group-buy-info="groupBuyInfo"'
+  - '          :order-props="orderProps"'
+  - '          :zima-discount-info="zimaDiscountInfo"'
+  - '          @open-alert-handler="openAlertHandler"'
+  - '          @open-service-detail="openServiceDetail"'
+  - '        />'
+  - '        <!-- app端暂时屏蔽增值服务模块 -->'
+  - '        <!-- #ifdef APP-PLUS -->'
+  - '        <!-- <order-service'
+  - '        <!-- #endif -->'
+  - '        <!-- 非app、头条，其他端口展示 -->'
+  - '        <!-- #ifndef APP-PLUS || MP-TOUTIAO -->'
+  - '        <order-service'
+  - '          v-if="!isSmallCabinetHourlyRental"'
+  - '          :broken-data="orderProps.broken_data"'
+  - '          :order-id="orderProps.order_id"'
+  - '        />'
+  - '        <!-- #endif -->'
+  - '        <!-- #ifndef MP-WEIXIN || MP-WX-YOUNG || MP-WX-ENTERPRISE -->'
+  - '        <!-- 订单押金 -->'
+  - '        <order-deposit'
+  - '          v-if="!isSmallCabinetHourlyRental"'
+  - '          :order-props="orderProps"'
+  - '          @open-alert-handler="openAlertHandler"'
+  - '        />'
+  - '        <!-- #endif -->'
+  - '        <VasListModule'
+  - '          :order-props="orderProps"'
+  - '          @open-intro="vasIntroPopupRef?.open($event)"'
+  - '        />'
+  - '        <!-- #ifndef MP-TOUTIAO-V2 || MP-JD || MP-WX-YOUNG -->'
+  - '        <r-container'
+  - '          v-if="'
+  - '            !isSmallCabinetHourlyRental &&'
+  - '              orderProps.show_ori_deposit !== 1 &&'
+  - '              orderProps.buyout > 0 &&'
+  - '              !(is_zhima800 && is_vivo)'
+  - '          "'
+  - '          custom-style="margin: 0 20rpx 20rpx"'
+  - '        >'
+  - '          <view>'
+  - '            <view class="flex-wrap buy-header">'
+  - '              <view class="flex-wrap flex-y-center buy-title">'
+  - '                到期可申请购买'
+  - '                  class="icon-quesion"'
+  - '                  <r-icon'
+  - '                    v-if="!orderProps.is_renew_order"'
+  - '                    color="rgba(32,32,32,0.45)"'
+  - '                    size="16px"'
+  - '                    type="rrz-help"'
+  - '                  />'
+  - '              <view'
+  - '                v-if="orderProps.style_purchase_status"'
+  - '                class="flex-wrap flex-y-center buy-title"'
+  - '                data-type="2"'
+  - '                @tap="openAlertHandler"'
+  - '              >'
+  - '                查看 <r-icon type="right" />'
+  - '              </view>'
+  - '              <view'
+  - '                v-else'
+  - '                class="buy-title"'
+  - '              >'
+  - '                ¥{{ orderProps.buyout_add_money >= 0 ? orderProps.buyout_add_money
+    : ''0.00'' }}'
+  - '            <view class="buy-tips">'
+  - '              {{ buyoutPriceTipText }}'
+  - '            </view>'
+  - '          </view>'
+  - '        </r-container>'
+  - '        <!-- #endif -->'
+  - '        <order-parts :accessory-data="displayAccessoryData" />'
+  - '        <!-- 其他，备注、邮箱等 -->'
+  - '        <order-other'
+  - '          :cabinet-v2-pickup-open-time="cabinetV2PickupOpenTime"'
+  - '          :express-info="expressInfo"'
+  - '          :is-small-cabinet-hourly-rental="isSmallCabinetHourlyRental"'
+  - '          :order-props="orderProps"'
+  - '          @gateway-handler="gatewayHandler"'
+  - '        />'
+  - '  padding-top: 20rpx;'
+  - '  margin-bottom: 8rpx;'
+  - '    font-family: PingFangSC, PingFang SC;'
+  - '  font-family: PingFangSC, PingFang SC;'
+  changedSymbols:
+  - symbol: if
+    changedLines: 5
+    span:
+    - 190
+    - 232
+  - symbol: if
+    changedLines: 1
+    span:
+    - 326
+    - 352
+  - symbol: setOrderAddressRef
+    changedLines: 2
+    span:
+    - 353
+    - 354
+  - symbol: if
+    changedLines: 1
+    span:
+    - 355
+    - 375
+  - symbol: if
+    changedLines: 3
+    span:
+    - 563
+    - 610
+  - symbol: setPageMouduleConfig
+    changedLines: 3
+    span:
+    - 611
+    - 617
+  - symbol: normalizeModule
+    changedLines: 1
+    span:
+    - 618
+    - 618
+  - symbol: if
+    changedLines: 13
+    span:
+    - 619
+    - 632
+  - symbol: getRegionModules
+    changedLines: 2
+    span:
+    - 633
+    - 634
+  - symbol: modules
+    changedLines: 12
+    span:
+    - 635
+    - 665
+  - symbol: getOrderExpressInfo
+    changedLines: 2
+    span:
+    - 1279
+    - 1291
+  - symbol: if
+    changedLines: 17
+    span:
+    - 1295
+    - 1328
+  - symbol: openPerformanceReserve
+    changedLines: 1
+    span:
+    - 1666
+    - 1669
+  - symbol: if
+    changedLines: 284
+    span:
+    - 1671
+    - 2819
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: src/pages/order-affirm/components/order-info.vue
+  added:
+  - '}'
+  - ''
+  - .self-pickup-box-delivery-row + .self-pickup-box-delivery-row {
+  - '  margin-top: 16rpx;'
+  removed:
+  - '  margin-bottom: 16rpx;'
+  changedSymbols:
+  - symbol: handleCloseBenefitModal
+    changedLines: 4
+    span:
+    - 159
+    - 1203
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+changes:
+- area: 订单详情页主结构
+  files:
+  - src/pages-order/order-detail/order-detail.vue
+  logic: 重构为三区域数组渲染：regions 为空取 []，按 region_type 拆分，匹配不到得 []（与小程序同构）。
+  business: App/uni-app 订单详情页改由后台配置驱动。
+- area: 新增模块组件
+  files:
+  - src/pages-order/order-detail/components/module-items/break-contract.vue
+  - src/pages-order/order-detail/components/module-items/business-guide.vue
+  - src/pages-order/order-detail/components/module-items/marketing-suggest.vue
+  - src/pages-order/order-detail/components/module-items/order-progress.vue
+  - src/pages-order/order-detail/components/module-items/report-middle.vue
+  logic: 新增营销建议、违约说明（break-contract 342 行）、业务指引、订单进度组件；举报中介组件精简（+4/-14）。
+  business: 第二/三区域的营销建议、违约文案、进度展示改由新组件承载。
+- area: 金额与订单信息区块
+  files:
+  - src/pages-order/order-detail/components/order-address.vue
+  - src/pages-order/order-detail/components/order-deposit.vue
+  - src/pages-order/order-detail/components/order-other.vue
+  - src/pages-order/order-detail/components/order-parts.vue
+  - src/pages-order/order-detail/components/order-rent-deposit.scss
+  - src/pages-order/order-detail/components/order-rent.vue
+  logic: 金额相关组件重构（order-parts +186/-118、押金 +91/-97、租金 +16/-2、地址 +224/-56）；order-other
+    精简 +29/-338，原下方服务入口移除。
+  business: 对应金额模块合并、原服务入口删除与地址展示。
+- area: 配套类型、样式与注册文件
+  files:
+  - src/api/modules/order.ts
+  - src/components/freight-content-panel/freight-content-panel.vue
+  - src/components/wx-components/service-detail.vue
+  - src/pages/order-affirm/components/order-info.vue
+  logic: 上述能力的配套文件（类型定义、样式、入口注册与测试），不承载独立业务行为。
+  business: 不单独构成业务能力变化，随主链路回归。
+affected:
+- entry: App / uni-app → 订单详情页（三区域动态渲染、金额与押金区、营销建议、违约说明）
+  testcaseIds:
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-001
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-002
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-003
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-004
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-005
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-006
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-007
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-008
+  - asset-tc-req-20261112-order-detail-youhua-c-regions-001
+  - asset-tc-req-20261112-order-detail-youhua-c-regions-002
+  - asset-tc-req-20261112-order-detail-youhua-c-regions-003
+  - asset-tc-req-20261112-order-detail-youhua-c-regions-004
+  - asset-tc-req-20261112-order-detail-youhua-c-regions-005
+  - asset-tc-req-20261112-order-detail-youhua-c-regions-006
+  - asset-tc-req-20261112-order-detail-youhua-c-regions-007
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-001
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-002
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-003
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-004
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-005
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-006
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-001
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-002
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-003
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-004
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-005
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-006
+risks:
+- risk: order-detail.vue 与小程序同构：regions 为空得到空数组，无兜底分支
+  trigger: 新端口未配置模块
+  consequence: 三区域为空，仅状态区可见
+  level: high
+- risk: order-other 精简 +29/-338，原页面下方服务入口被移除
+  trigger: 用户从原入口进入服务保障/服务履约
+  consequence: 入口断链，无法查看服务履约信息
+  level: high
+- risk: 金额区重构（order-parts/order-deposit/order-rent）后押金、租金、购买价的合计与展示口径变化
+  trigger: 订单同时存在押金、租金与到期购买价
+  consequence: 金额展示与账单不一致
+  level: medium
+- risk: break-contract.vue 新增违约说明组件，但 PRD 的「关于违约文案」模块是否即此组件未在代码中体现
+  trigger: 核对违约文案来源
+  consequence: 违约文案可能与后台配置不一致
+  level: low
+testSuggestions:
+- 【必测主流程】三区域动态渲染顺序与配置一致，营销建议、违约说明、进度组件正常展示。
+- 【必测主流程】金额区合并后首期租金、总租金、押金、到期购买价与账单一致。
+- 【影响范围回归】原下方服务入口移除后，服务保障/服务履约仍可从新模块进入。
+- 【边界与异常】regions 为空、模块缺字段、金额字段缺失时的兜底。
+- 【边界与异常】地址修改、订单配件等既有交互回归。
+- 【验证缺口】App/uni-app 真机未验证，吸顶与覆盖行为无法从差分判定。
+verification: 静态推断
+analysisWarnings:
+- 仓库为部分克隆（promisor），已跳过跨文件消费者搜索：调用链结论来自接口/组件名推断，需全量克隆或本地检出后重跑才能拿到搜索证据。
+summary: uni_app 同构改造三区域动态渲染，新增营销建议、违约说明、业务指引、进度组件；金额与押金区重构、order-other 精简 338 行导致原下方服务入口移除。风险集中在空配置无兜底、服务入口断链与金额口径变化。
+analysisStatus: agent_authored
+pendingAgent: []
+id: asset-26488eb2c2
+type: code_review
+requirementId: REQ-20261112-order_detail_youhua
+title: uni_app 订单详情模块化
+verificationGaps:
+- 未在 App/uni-app 真机运行，交互与吸顶未验证。
+- 金额口径未与账单核对。
+- 部分克隆下跳过消费者搜索。
+changeTypeSummary:
+  behavior: 14
+  shared: 2
+mergeArtifactCount: 0
+reviewNotes:
+- 结论为静态推断：仅读分支差异与关键文件，未运行服务、未做真实环境验证。
+relatedTestcaseCount: 27

@@ -1,0 +1,46 @@
+id: asset-tc-req-20261112-order-detail-youhua-detail-regions-003
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-detail-regions
+title: 订单详情页三区域划分与模块归属-验收03
+scenarioType: negative
+priority: P0
+expectedResult: 修改排序只能在同一区域内调整，跨区域拖拽必须被拒绝且不改变模块归属
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单详情页配置页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 修改排序
+- step: 3
+  action: click
+  target:
+    kind: nl
+    description: 把一个第二区域模块拖动到第一区域位置
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 第二区域模块无法落入第一区域，排序只在同一区域内生效
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」，第二区域至少配置两个模块
+acceptanceIndex: 2
+acceptanceText: 修改排序只能在同一区域内调整顺序，任何跨区域调序都必须被禁止
+acceptanceRefs:
+- C-212
+- C-201
+sourceClaimIds:
+- C-212
+- C-201
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 跨区域调序被拒绝
+confidence: confirmed

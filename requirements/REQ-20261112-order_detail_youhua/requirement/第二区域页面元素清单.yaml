@@ -1,0 +1,201 @@
+id: asset-ui-006
+type: ui_inventory
+requirementId: REQ-20261112-order_detail_youhua
+title: 第二区域页面元素清单
+page: 第二区域
+source:
+  kind: axure-yuque
+  image: images/第一区域/u21.png
+  pages:
+  - 第二区域
+  offCanvasImages: []
+elements:
+- name: 分为三个区域，第二区域的列表不写死，需要手动添加
+  type: text
+  text: 分为三个区域，第二区域的列表不写死，需要手动添加
+  status: visual_required
+  evidence: &id001
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 分为三个区域，第二区域的列表不写死，需要手动添加
+    confidence: 1.0
+  confidence: 1.0
+- name: 选择第二区域后，模块类型可以下拉选中添加
+  type: text
+  text: 选择第二区域后，模块类型可以下拉选中添加
+  status: visual_required
+  evidence: &id002
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 选择第二区域后，模块类型可以下拉选中添加
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 序号 | 模块类型 | 状态 | 修改时间 | 修改人 | 操作 |'
+  type: text
+  text: '| 序号 | 模块类型 | 状态 | 修改时间 | 修改人 | 操作 |'
+  status: visual_required
+  evidence: &id003
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 序号 | 模块类型 | 状态 | 修改时间 | 修改人 | 操作 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 1 | 待办项 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 复制配置 删除 |'
+  type: text
+  text: '| 1 | 待办项 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 复制配置 删除 |'
+  status: visual_required
+  evidence: &id004
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 1 | 待办项 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 复制配置 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 2 | 营销建议 | | | | 编辑 复制配置 删除 |'
+  type: text
+  text: '| 2 | 营销建议 | | | | 编辑 复制配置 删除 |'
+  status: visual_required
+  evidence: &id005
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 2 | 营销建议 | | | | 编辑 复制配置 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 3 | 微信账单提醒 | | | | 删除 |'
+  type: text
+  text: '| 3 | 微信账单提醒 | | | | 删除 |'
+  status: visual_required
+  evidence: &id006
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 3 | 微信账单提醒 | | | | 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 4 | 线下面审信息 | | | | 删除 |'
+  type: text
+  text: '| 4 | 线下面审信息 | | | | 删除 |'
+  status: visual_required
+  evidence: &id007
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 4 | 线下面审信息 | | | | 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 5 | 闪送信息 | | | | 删除 |'
+  type: text
+  text: '| 5 | 闪送信息 | | | | 删除 |'
+  status: visual_required
+  evidence: &id008
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 5 | 闪送信息 | | | | 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 6 | 门店自提信息 | | | | 删除 |'
+  type: text
+  text: '| 6 | 门店自提信息 | | | | 删除 |'
+  status: visual_required
+  evidence: &id009
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 6 | 门店自提信息 | | | | 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 7 | 到柜自提信息 | | | | 删除 |'
+  type: text
+  text: '| 7 | 到柜自提信息 | | | | 删除 |'
+  status: visual_required
+  evidence: &id010
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 7 | 到柜自提信息 | | | | 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 8 | 广告图 | | | | 编辑 复制配置 删除 |'
+  type: text
+  text: '| 8 | 广告图 | | | | 编辑 复制配置 删除 |'
+  status: visual_required
+  evidence: &id011
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 8 | 广告图 | | | | 编辑 复制配置 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+claims:
+- id: C-349
+  text: 分为三个区域，第二区域的列表不写死，需要手动添加
+  classification: fact
+  evidence: *id001
+  conflicts_with: []
+  page: 第二区域
+- id: C-350
+  text: 选择第二区域后，模块类型可以下拉选中添加
+  classification: fact
+  evidence: *id002
+  conflicts_with: []
+  page: 第二区域
+- id: C-351
+  text: '| 序号 | 模块类型 | 状态 | 修改时间 | 修改人 | 操作 |'
+  classification: fact
+  evidence: *id003
+  conflicts_with: []
+  page: 第二区域
+- id: C-352
+  text: '| 1 | 待办项 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 复制配置 删除 |'
+  classification: fact
+  evidence: *id004
+  conflicts_with: []
+  page: 第二区域
+- id: C-353
+  text: '| 2 | 营销建议 | | | | 编辑 复制配置 删除 |'
+  classification: fact
+  evidence: *id005
+  conflicts_with: []
+  page: 第二区域
+- id: C-354
+  text: '| 3 | 微信账单提醒 | | | | 删除 |'
+  classification: fact
+  evidence: *id006
+  conflicts_with: []
+  page: 第二区域
+- id: C-355
+  text: '| 4 | 线下面审信息 | | | | 删除 |'
+  classification: fact
+  evidence: *id007
+  conflicts_with: []
+  page: 第二区域
+- id: C-356
+  text: '| 5 | 闪送信息 | | | | 删除 |'
+  classification: fact
+  evidence: *id008
+  conflicts_with: []
+  page: 第二区域
+- id: C-357
+  text: '| 6 | 门店自提信息 | | | | 删除 |'
+  classification: fact
+  evidence: *id009
+  conflicts_with: []
+  page: 第二区域
+- id: C-358
+  text: '| 7 | 到柜自提信息 | | | | 删除 |'
+  classification: fact
+  evidence: *id010
+  conflicts_with: []
+  page: 第二区域
+- id: C-359
+  text: '| 8 | 广告图 | | | | 编辑 复制配置 删除 |'
+  classification: fact
+  evidence: *id011
+  conflicts_with: []
+  page: 第二区域
+analysisStatus: needs_agent_review

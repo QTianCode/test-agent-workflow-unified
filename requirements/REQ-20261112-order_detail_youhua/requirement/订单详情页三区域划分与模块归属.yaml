@@ -1,0 +1,1418 @@
+id: asset-req-detail-regions
+type: requirement
+requirementId: REQ-20261112-order_detail_youhua
+title: 订单详情页三区域划分与模块归属
+page: 第一区域
+source:
+  kind: axure-yuque
+  path: source/prd.normalized.md
+  pages:
+  - 订单详情页配置
+  - 第一区域
+  - 第二区域
+  - 第三区域
+claims:
+- id: C-165
+  text: 添加模块
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 添加模块
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 添加模块
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 添加模块
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-166
+  text: 第二区域
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 第二区域
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 第二区域
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 第二区域
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-167
+  text: '* 选择区域：'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: '* 选择区域：'
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '* 选择区域：'
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '* 选择区域：'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-168
+  text: 【弹窗：运营/策略管理/ 订单详情页配置】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：运营/策略管理/ 订单详情页配置】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：运营/策略管理/ 订单详情页配置】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：运营/策略管理/ 订单详情页配置】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-169
+  text: 运营/策略管理/ 订单详情页配置
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 运营/策略管理/ 订单详情页配置
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 运营/策略管理/ 订单详情页配置
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 运营/策略管理/ 订单详情页配置
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-170
+  text: 人人租小程序-通用
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 人人租小程序-通用
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 人人租小程序-通用
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 人人租小程序-通用
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-171
+  text: '* 模块类型：'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: '* 模块类型：'
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '* 模块类型：'
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '* 模块类型：'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-172
+  text: 分为三个区域，第一区域的列表数据写死
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 分为三个区域，第一区域的列表数据写死
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-173
+  text: 【弹窗：第二区域】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：第二区域】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：第二区域】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：第二区域】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-174
+  text: 第一区域
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 第一区域
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 第一区域
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 第一区域
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-175
+  text: 第三区域
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 第三区域
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 第三区域
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 第三区域
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-176
+  text: 只允许选择第二区域
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 只允许选择第二区域
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 只允许选择第二区域
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-177
+  text: '| 序号 | 模块类型 | 修改时间 | 修改人 | 操作 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: '| 序号 | 模块类型 | 修改时间 | 修改人 | 操作 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-178
+  text: '| 1 | 订单状态 | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 复制配置 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: '| 1 | 订单状态 | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 复制配置 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-179
+  text: '| 2 | 订单进度 | | | 编辑 复制配置 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: '| 2 | 订单进度 | | | 编辑 复制配置 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-180
+  text: '| 3 | 服务保障 | | | 编辑 复制配置 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: '| 3 | 服务保障 | | | 编辑 复制配置 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-181
+  text: 【弹窗：订单状态】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：订单状态】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：订单状态】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：订单状态】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-182
+  text: 订单状态
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 订单状态
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 订单状态
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 订单状态
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 订单状态
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-183
+  text: 【弹窗：待办项】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：待办项】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：待办项】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：待办项】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-184
+  text: 待办项
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 待办项
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 待办项
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 待办项
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 待办项
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-185
+  text: 【弹窗：订单卡片】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：订单卡片】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：订单卡片】
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 【弹窗：订单卡片】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：订单卡片】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-186
+  text: 订单卡片
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 订单卡片
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 订单卡片
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 订单卡片
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 订单卡片
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-187
+  text: 【弹窗：订单进度】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：订单进度】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：订单进度】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：订单进度】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-188
+  text: 订单进度
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 订单进度
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 订单进度
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 订单进度
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 订单进度
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-189
+  text: 【弹窗：营销建议】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：营销建议】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：营销建议】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：营销建议】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-190
+  text: 营销建议
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 营销建议
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 营销建议
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 营销建议
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 营销建议
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-191
+  text: 【弹窗：举报中介入口】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：举报中介入口】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：举报中介入口】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：举报中介入口】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-192
+  text: 举报中介入口
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 举报中介入口
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 举报中介入口
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 举报中介入口
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-193
+  text: 【弹窗：服务保障】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：服务保障】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：服务保障】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：服务保障】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-194
+  text: 服务保障
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 服务保障
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 服务保障
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 服务保障
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 服务保障
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-195
+  text: 【弹窗：线下面审信息】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：线下面审信息】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：线下面审信息】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：线下面审信息】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-196
+  text: 【弹窗：租后方案推荐】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：租后方案推荐】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：租后方案推荐】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：租后方案推荐】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-197
+  text: 租后方案推荐
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 租后方案推荐
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 租后方案推荐
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 租后方案推荐
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 租后方案推荐
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-198
+  text: 【弹窗：金额信息】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：金额信息】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：金额信息】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：金额信息】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-199
+  text: 金额信息
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 金额信息
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 金额信息
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 金额信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 金额信息
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-200
+  text: 【弹窗：闪送信息】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：闪送信息】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：闪送信息】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：闪送信息】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-201
+  text: 第一区域不可调序
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 第一区域不可调序
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 第一区域不可调序
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 第一区域不可调序
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-202
+  text: 【弹窗：增值服务】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：增值服务】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：增值服务】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：增值服务】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-203
+  text: 增值服务
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 增值服务
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 增值服务
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 增值服务
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 增值服务
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-204
+  text: 【弹窗：门店自提信息】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：门店自提信息】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：门店自提信息】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：门店自提信息】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-205
+  text: 【弹窗：包装清单】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：包装清单】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：包装清单】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：包装清单】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-206
+  text: 包装清单
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 包装清单
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 包装清单
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 包装清单
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 包装清单
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-207
+  text: 【弹窗：到柜自提信息】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：到柜自提信息】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：到柜自提信息】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：到柜自提信息】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-208
+  text: 【弹窗：换货记录】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：换货记录】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：换货记录】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：换货记录】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-209
+  text: 换货记录
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 换货记录
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 换货记录
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 换货记录
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 换货记录
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-210
+  text: 【弹窗：存证信息】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：存证信息】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：存证信息】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：存证信息】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-211
+  text: 存证信息
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 存证信息
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 存证信息
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 存证信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 存证信息
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-212
+  text: 修改排序只能修改同个区域里的顺序
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 修改排序只能修改同个区域里的顺序
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 修改排序只能修改同个区域里的顺序
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 修改排序只能修改同个区域里的顺序
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-213
+  text: 【弹窗：关于违约文案】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：关于违约文案】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：关于违约文案】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：关于违约文案】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-214
+  text: 关于违约文案
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 关于违约文案
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 关于违约文案
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 关于违约文案
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 关于违约文案
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域
+- id: C-264
+  text: 分为三个区域，第三区域的列表数据写死
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 分为三个区域，第三区域的列表数据写死
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-265
+  text: '| 序号 | 模块类型 | 修改时间 | 修改人 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 序号 | 模块类型 | 修改时间 | 修改人 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-266
+  text: '| 1 | 订单卡片 | 2025-07-18 17:30:08 | 游瑞岚 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 1 | 订单卡片 | 2025-07-18 17:30:08 | 游瑞岚 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-267
+  text: '| 2 | 举报中介入口 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 2 | 举报中介入口 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-268
+  text: '| 3 | 发货签收凭证 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 3 | 发货签收凭证 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-269
+  text: '| 4 | 租后方案推荐 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 4 | 租后方案推荐 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-270
+  text: '| 5 | 金额信息 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 5 | 金额信息 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-271
+  text: '| 6 | 增值服务 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 6 | 增值服务 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-272
+  text: '| 7 | 包装清单 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 7 | 包装清单 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-273
+  text: '| 8 | 换货记录 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 8 | 换货记录 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-274
+  text: '| 9 | 存证信息 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 9 | 存证信息 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-275
+  text: '| 10 | 关于违约文案 | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: '| 10 | 关于违约文案 | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-276
+  text: 若有不在列表的内容，大概率是已弃用的（可以发我确认），后台列表不展示，小程序直接堆在最后即可
+  classification: fact
+  evidence:
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 若有不在列表的内容，大概率是已弃用的（可以发我确认），后台列表不展示，小程序直接堆在最后即可
+    confidence: 1.0
+  conflicts_with: []
+  page: 第三区域
+- id: C-349
+  text: 分为三个区域，第二区域的列表不写死，需要手动添加
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 分为三个区域，第二区域的列表不写死，需要手动添加
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-350
+  text: 选择第二区域后，模块类型可以下拉选中添加
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 选择第二区域后，模块类型可以下拉选中添加
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-351
+  text: '| 序号 | 模块类型 | 状态 | 修改时间 | 修改人 | 操作 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 序号 | 模块类型 | 状态 | 修改时间 | 修改人 | 操作 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-352
+  text: '| 1 | 待办项 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 复制配置 删除 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 1 | 待办项 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 复制配置 删除 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-353
+  text: '| 2 | 营销建议 | | | | 编辑 复制配置 删除 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 2 | 营销建议 | | | | 编辑 复制配置 删除 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-354
+  text: '| 3 | 微信账单提醒 | | | | 删除 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 3 | 微信账单提醒 | | | | 删除 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-355
+  text: '| 4 | 线下面审信息 | | | | 删除 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 4 | 线下面审信息 | | | | 删除 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-356
+  text: '| 5 | 闪送信息 | | | | 删除 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 5 | 闪送信息 | | | | 删除 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-357
+  text: '| 6 | 门店自提信息 | | | | 删除 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 6 | 门店自提信息 | | | | 删除 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-358
+  text: '| 7 | 到柜自提信息 | | | | 删除 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 7 | 到柜自提信息 | | | | 删除 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+- id: C-359
+  text: '| 8 | 广告图 | | | | 编辑 复制配置 删除 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: '| 8 | 广告图 | | | | 编辑 复制配置 删除 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 第二区域
+acceptance:
+- 后台订单详情页配置必须划分第一、第二、第三三个区域，第一区域与第三区域的模块列表由系统内置
+- 第一区域与第三区域不得新增模块，添加模块仅能在第二区域进行
+- 修改排序只能在同一区域内调整顺序，任何跨区域调序都必须被禁止
+- 第一区域必须固定包含订单状态、订单进度、服务保障三个模块，且不可调整顺序
+- 第三区域内置模块必须包含订单卡片、举报中介入口、金额信息、增值服务、包装清单、换货记录、存证信息与关于违约文案
+- 第三区域中不在内置列表的模块必须按已弃用处理，后台不展示、小程序堆到最后展示
+- 第二区域模块行必须提供编辑、复制配置与删除操作
+- 添加模块时必须先选择区域，且该区域固定为第二区域
+acceptanceTypes:
+- fact
+- confirmed
+- fact
+- fact
+- fact
+- fact
+- fact
+- confirmed
+acceptanceRefs:
+- - C-172
+  - C-264
+- - C-176
+  - C-349
+- - C-212
+  - C-201
+- - C-178
+  - C-179
+  - C-180
+  - C-201
+- - C-266
+  - C-267
+  - C-270
+  - C-271
+  - C-275
+- - C-276
+- - C-352
+  - C-359
+- - C-167
+  - C-176
+scenarios:
+- type: functional
+  description: 运营在第二区域添加「广告图」模块后，列表必须按添加顺序展示，且该行提供编辑、复制配置与删除操作
+  refs:
+  - C-359
+  - C-350
+- type: negative
+  description: 在第一区域或第三区域发起添加模块时，系统应拒绝该操作，不得改变区域内置模块列表
+  refs:
+  - C-176
+  - C-172
+  - C-264
+- type: boundary
+  description: 第二区域列表为空时，仍需允许添加第一个模块，且不得回退成内置模块列表
+  refs:
+  - C-349
+- type: degradation
+  description: 第三区域出现列表外模块时，后台必须隐藏该模块且不阻断保存，小程序侧堆到最后渲染
+  refs:
+  - C-276
+risk:
+  businessImpact: high
+  failureProbability: medium
+  changeSensitivity: high
+  dataSensitivity: low
+  rationale:
+  - 三区域可配置范围不同，配置越界会影响全部小程序端订单详情页的模块顺序。
+  - 第一区域写死与第二区域可增删并存，入口若只做前端隐藏而缺服务端校验，仍可能被绕过。
+  - 第三区域列表外模块按已弃用处理，缺少人工确认入口时可能误删仍在使用的模块。
+  score: 9
+openQuestions:
+- 新建端口时第一区域的三个内置模块是否自动继承当前配置，未写清。
+- 第三区域列表外模块的「已弃用」判定依据与人工确认入口未写清。
+- 第二区域模块数量上限与排序是否支持拖拽，未写清。
+assumptions: []
+analysisStatus: agent_authored

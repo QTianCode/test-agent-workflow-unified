@@ -1,0 +1,59 @@
+id: asset-tc-req-20261112-order-detail-youhua-todo-002
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-todo
+title: 订单详情页待办项配置-验收02
+scenarioType: boundary
+priority: P1
+expectedResult: 主文案与副文案上限 20 字符、按钮文案上限 5 字符，超限不允许添加
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 待办项编辑弹窗已打开
+- step: 2
+  action: type
+  target:
+    kind: text
+    text: 主文案
+  value:
+    kind: input
+    name: 21个字符的主文案
+- step: 3
+  action: type
+  target:
+    kind: text
+    text: 按钮文案
+  value:
+    kind: input
+    name: 6个字符的按钮文案
+- step: 4
+  action: click
+  target:
+    kind: text
+    text: 添加
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 主文案超过 20 字符、按钮文案超过 5 字符时被截断或提示超限
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 1
+acceptanceText: 待办项添加时必须同时填完主文案、副文案与按钮文案，三者长度上限分别为 20、20、5 个字符
+acceptanceRefs:
+- C-092
+- C-114
+- C-119
+sourceClaimIds:
+- C-092
+- C-114
+- C-119
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 三段文案长度上限 20/20/5
+confidence: confirmed

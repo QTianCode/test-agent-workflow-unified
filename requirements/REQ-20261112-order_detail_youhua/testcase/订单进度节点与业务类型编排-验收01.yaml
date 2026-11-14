@@ -1,0 +1,43 @@
+id: asset-tc-req-20261112-order-detail-youhua-order-progress-001
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-order-progress
+title: 订单进度节点与业务类型编排-验收01
+scenarioType: functional
+priority: P1
+expectedResult: 订单进度首节点提交成功与末节点交易完成必须固定，不可调序也不可删除
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单进度编辑页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 订单进度编辑
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 提交成功与交易完成固定，不提供拖动与删除入口
+- kind: visible
+  locator:
+    kind: text
+    text: 提交成功
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 0
+acceptanceText: 订单进度首节点「提交成功」与末节点「交易完成」必须固定，不可调序也不可删除
+acceptanceRefs:
+- C-469
+sourceClaimIds:
+- C-469
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 首尾节点固定不可编辑
+confidence: confirmed

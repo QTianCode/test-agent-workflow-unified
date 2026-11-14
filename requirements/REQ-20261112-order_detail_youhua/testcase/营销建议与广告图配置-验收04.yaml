@@ -1,0 +1,53 @@
+id: asset-tc-req-20261112-order-detail-youhua-marketing-ad-004
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-marketing-ad
+title: 营销建议与广告图配置-验收04
+scenarioType: negative
+priority: P1
+expectedResult: 广告图图片地址必须以 https 开头，填写 http 地址时保存必须被拦截
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 广告图编辑弹窗已打开
+- step: 2
+  action: type
+  target:
+    kind: text
+    text: 图片地址
+  value:
+    kind: input
+    name: http 开头的图片地址
+- step: 3
+  action: click
+  target:
+    kind: text
+    text: 保存
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 保存被拦截并提示图片地址需为 https 开头
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 3
+acceptanceText: 广告图图片地址必须以 https 开头，跳转方式选择小程序链接时 path 与 appid 必须填写
+acceptanceRefs:
+- C-064
+- C-074
+- C-075
+- C-076
+sourceClaimIds:
+- C-064
+- C-074
+- C-075
+- C-076
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 非 https 图片地址被拦截
+confidence: confirmed

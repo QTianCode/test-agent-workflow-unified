@@ -1,0 +1,201 @@
+id: asset-ui-008
+type: ui_inventory
+requirementId: REQ-20261112-order_detail_youhua
+title: 营销建议页面元素清单
+page: 营销建议
+source:
+  kind: axure-yuque
+  image: source/prd/营销建议.html
+  pages:
+  - 营销建议
+  offCanvasImages: []
+elements:
+- name: 添加营销建议
+  type: text
+  text: 添加营销建议
+  status: ready
+  evidence: &id001
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 添加营销建议
+    confidence: 1.0
+  confidence: 1.0
+- name: 营销建议编辑
+  type: text
+  text: 营销建议编辑
+  status: ready
+  evidence: &id002
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 营销建议编辑
+    confidence: 1.0
+  confidence: 1.0
+- name: '* 营销建议：'
+  type: text
+  text: '* 营销建议：'
+  status: ready
+  evidence: &id003
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: '* 营销建议：'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 排序 | 营销建议 | 状态 | 修改时间 | 修改人 | 操作 |'
+  type: text
+  text: '| 排序 | 营销建议 | 状态 | 修改时间 | 修改人 | 操作 |'
+  status: ready
+  evidence: &id004
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: '| 排序 | 营销建议 | 状态 | 修改时间 | 修改人 | 操作 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 1 | 起租日前引导续租 | | 2025-07-18 17:30:08 | 游瑞岚 | 删除 |'
+  type: text
+  text: '| 1 | 起租日前引导续租 | | 2025-07-18 17:30:08 | 游瑞岚 | 删除 |'
+  status: ready
+  evidence: &id005
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: '| 1 | 起租日前引导续租 | | 2025-07-18 17:30:08 | 游瑞岚 | 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 2 | 增值服务追加 | | | | 删除 |'
+  type: text
+  text: '| 2 | 增值服务追加 | | | | 删除 |'
+  status: ready
+  evidence: &id006
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: '| 2 | 增值服务追加 | | | | 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 3 | APP租金券引流 | | | | 删除 |'
+  type: text
+  text: '| 3 | APP租金券引流 | | | | 删除 |'
+  status: ready
+  evidence: &id007
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: '| 3 | APP租金券引流 | | | | 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: 这一项还没加
+  type: text
+  text: 这一项还没加
+  status: ready
+  evidence: &id008
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 这一项还没加
+    confidence: 1.0
+  confidence: 1.0
+- name: 支持添加、开关、删除、调序
+  type: text
+  text: 支持添加、开关、删除、调序
+  status: ready
+  evidence: &id009
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 支持添加、开关、删除、调序
+    confidence: 1.0
+  confidence: 1.0
+- name: 起租日前引导续租
+  type: text
+  text: 起租日前引导续租
+  status: ready
+  evidence: &id010
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 起租日前引导续租
+    confidence: 1.0
+  confidence: 1.0
+- name: 增值服务追加
+  type: text
+  text: 增值服务追加
+  status: ready
+  evidence: &id011
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 增值服务追加
+    confidence: 1.0
+  confidence: 1.0
+claims:
+- id: C-386
+  text: 添加营销建议
+  classification: fact
+  evidence: *id001
+  conflicts_with: []
+  page: 营销建议
+- id: C-387
+  text: 营销建议编辑
+  classification: fact
+  evidence: *id002
+  conflicts_with: []
+  page: 营销建议
+- id: C-388
+  text: '* 营销建议：'
+  classification: fact
+  evidence: *id003
+  conflicts_with: []
+  page: 营销建议
+- id: C-389
+  text: '| 排序 | 营销建议 | 状态 | 修改时间 | 修改人 | 操作 |'
+  classification: fact
+  evidence: *id004
+  conflicts_with: []
+  page: 营销建议
+- id: C-390
+  text: '| 1 | 起租日前引导续租 | | 2025-07-18 17:30:08 | 游瑞岚 | 删除 |'
+  classification: fact
+  evidence: *id005
+  conflicts_with: []
+  page: 营销建议
+- id: C-391
+  text: '| 2 | 增值服务追加 | | | | 删除 |'
+  classification: fact
+  evidence: *id006
+  conflicts_with: []
+  page: 营销建议
+- id: C-392
+  text: '| 3 | APP租金券引流 | | | | 删除 |'
+  classification: fact
+  evidence: *id007
+  conflicts_with: []
+  page: 营销建议
+- id: C-393
+  text: 这一项还没加
+  classification: fact
+  evidence: *id008
+  conflicts_with: []
+  page: 营销建议
+- id: C-394
+  text: 支持添加、开关、删除、调序
+  classification: fact
+  evidence: *id009
+  conflicts_with: []
+  page: 营销建议
+- id: C-395
+  text: 起租日前引导续租
+  classification: fact
+  evidence: *id010
+  conflicts_with: []
+  page: 营销建议
+- id: C-396
+  text: 增值服务追加
+  classification: fact
+  evidence: *id011
+  conflicts_with: []
+  page: 营销建议
+analysisStatus: needs_agent_review

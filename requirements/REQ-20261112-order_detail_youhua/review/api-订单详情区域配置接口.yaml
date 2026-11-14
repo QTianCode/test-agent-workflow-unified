@@ -1,0 +1,4211 @@
+baseBranch: origin/develop
+changeBranch: refs/review/api
+diffEvidence:
+- file: App/DAO/OrderConfig/OrderConfigRegionModuleAdvertisementDao.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域模块-广告图Dao'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/20'
+  - ' */'
+  - ''
+  - namespace App\DAO\OrderConfig;
+  - ''
+  - use App\DAO\BaseDAO;
+  - ''
+  - class OrderConfigRegionModuleAdvertisementDao extends BaseDAO
+  - '{'
+  - '    protected $tableName = ''order_config_region_module_advertisement'';'
+  - ''
+  - '    protected $connectionName = ''order'';'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/DAO/OrderConfig/OrderConfigRegionModuleDao.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域模块Dao'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\DAO\OrderConfig;
+  - ''
+  - use App\DAO\BaseDAO;
+  - ''
+  - class OrderConfigRegionModuleDao extends BaseDAO
+  - '{'
+  - '    protected $tableName = ''order_config_region_module'';'
+  - ''
+  - '    protected $connectionName = ''order'';'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/DAO/OrderConfig/OrderConfigRegionModuleGuaranteeDao.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域模块-服务保障Dao'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\DAO\OrderConfig;
+  - ''
+  - use App\DAO\BaseDAO;
+  - ''
+  - class OrderConfigRegionModuleGuaranteeDao extends BaseDAO
+  - '{'
+  - '    protected $tableName = ''order_config_region_module_guarantee'';'
+  - ''
+  - '    protected $connectionName = ''order'';'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/DAO/OrderConfig/OrderConfigRegionModuleMarketingDao.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域模块-营销建议Dao'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\DAO\OrderConfig;
+  - ''
+  - use App\DAO\BaseDAO;
+  - ''
+  - class OrderConfigRegionModuleMarketingDao extends BaseDAO
+  - '{'
+  - '    protected $tableName = ''order_config_region_module_marketing'';'
+  - ''
+  - '    protected $connectionName = ''order'';'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/DAO/OrderConfig/OrderConfigRegionModuleProgressDao.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域模块-订单进度Dao'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\DAO\OrderConfig;
+  - ''
+  - use App\DAO\BaseDAO;
+  - ''
+  - class OrderConfigRegionModuleProgressDao extends BaseDAO
+  - '{'
+  - '    protected $tableName = ''order_config_region_module_progress'';'
+  - ''
+  - '    protected $connectionName = ''order'';'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/DAO/OrderConfig/OrderConfigRegionModuleStatusDao.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域模块-订单状态Dao'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\DAO\OrderConfig;
+  - ''
+  - use App\DAO\BaseDAO;
+  - ''
+  - class OrderConfigRegionModuleStatusDao extends BaseDAO
+  - '{'
+  - '    protected $tableName = ''order_config_region_module_status'';'
+  - ''
+  - '    protected $connectionName = ''order'';'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/DAO/OrderConfig/OrderConfigRegionModuleTodoDao.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域模块-待办项Dao'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\DAO\OrderConfig;
+  - ''
+  - use App\DAO\BaseDAO;
+  - ''
+  - class OrderConfigRegionModuleTodoDao extends BaseDAO
+  - '{'
+  - '    protected $tableName = ''order_config_region_module_todo'';'
+  - ''
+  - '    protected $connectionName = ''order'';'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/DIC/Sql/Order/DicOrderBuyout.php
+  added:
+  - '    /**'
+  - '     * 与购买按钮「申请购买中」同一口径。'
+  - '     * 见 RRZCommonTrait::getBtnForBuyout 的「买断申请（申请中）」分支。'
+  - '     *'
+  - '     * @param mixed $buttonEvent'
+  - '     * @return bool'
+  - '     */'
+  - '    public static function isApplyingBuyoutButtonEvent($buttonEvent): bool'
+  - '    {'
+  - '        return in_array((int)$buttonEvent, ['
+  - '            self::BUTTON_EVENT_CURRENT_PENDING_MERCHANT,'
+  - '            self::BUTTON_EVENT_EXPIRED_PENDING_MERCHANT,'
+  - '            self::BUTTON_EVENT_CURRENT_PENDING_PLATFORM,'
+  - '            self::BUTTON_EVENT_CURRENT_PLATFORM_REJECTED,'
+  - '            self::BUTTON_EVENT_EXPIRED_PENDING_PLATFORM,'
+  - '            self::BUTTON_EVENT_EXPIRED_PLATFORM_REJECTED,'
+  - '        ], true);'
+  - '    }'
+  - ''
+  removed: []
+  changedSymbols:
+  - symbol: isValidApplyType
+    changedLines: 7
+    span:
+    - 77
+    - 98
+  - symbol: isApplyingBuyoutButtonEvent
+    changedLines: 12
+    span:
+    - 99
+    - 270
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: config
+- file: App/DIC/Sql/OrderConfig/DicOrderConfigModuleStatusInfo.php
+  added:
+  - ''
+  - '    /**'
+  - '     * 与旧状态模块 GetOrderSubStatusTips 一致。柜2.0 先取本表，没有再取柜1.0，再取默认文案。'
+  - '     */'
+  - '    const SubTextCabinetV2Map = ['
+  - '        self::OrderSubStatusWaitRiskCheck => ''订单审核中，请耐心等候'','
+  - '        self::OrderSubStatusWaitDelivery => ''您的订单审核已通过，正在为您匹配库存'','
+  - '        self::OrderSubStatusWaitStockUp => ''您的订单审核已通过，正在为您匹配库存'','
+  - '        self::OrderSubStatusWaitReceive => ''请及时开柜取货，{$T}后未开柜将自动取消'','
+  - '        self::OrderSubStatusWaitReturnRent => ''您的商品正在租用中，请留意最大租用时长，按时归还'','
+  - '        self::OrderSubStatusOverdue => ''您的订单租用时长已达上限{$T}小时，请尽快归还'','
+  - '        self::OrderSubStatusReturning => ''归还凭证24h内审核，通过后3个工作日内退款，请耐心等待'','
+  - '    ];'
+  - ''
+  - '    const SubTextCabinetV1Map = ['
+  - '        self::OrderSubStatusWaitRiskApplyCancel => ''正在处理您的取消申请，请耐心等候'','
+  - '        self::OrderSubStatusWaitDeliveryApplyCancel => ''正在处理您的取消申请，请耐心等候'','
+  - '        self::OrderSubStatusWaitReceive => ''您的订单已到柜，请注意开柜签收，谢谢~'','
+  - '        self::OrderSubStatusWaitReceiveApplyCancel => ''正在处理您的取消申请，请耐心等候'','
+  - '    ];'
+  - ''
+  - '    const SubTextDefaultMap = ['
+  - '        self::OrderSubStatusWaitPay => ''您的订单还未进行押金减免，请及时处理'','
+  - '        self::OrderSubStatusWaitRiskCheck => ''审核发货预计要0.5-3个工作日，请您保持手机畅通'','
+  - '        self::OrderSubStatusWaitRiskApplyCancel => ''正在处理您的取消申请，请保持手机畅通，耐心等候'','
+  - '        self::OrderSubStatusWaitDelivery => ''您的订单审核已通过，商家处理发货中，请保持手机畅通，耐心等候'','
+  - '        self::OrderSubStatusWaitDeliveryApplyCancel => ''正在处理您的取消申请，请保持手机畅通，耐心等候'','
+  - '        self::OrderSubStatusChangeServer => ''原商家可能无法如期发货，正在您匹配新的商家'','
+  - '        self::OrderSubStatusWaitStockUp => ''您的订单正在备货中，请耐心等候'','
+  - '        self::OrderSubStatusWaitDeliveryTime => ''请尽快预约上门交付时间'','
+  - '        self::OrderSubStatusWaitReceive => ''您的订单已发货，请注意签收，谢谢~'','
+  - '        self::OrderSubStatusWaitReceiveApplyCancel => ''正在处理您的取消申请，请保持手机畅通，耐心等候'','
+  - '        self::OrderSubStatusWaitReturnRent => ''您的商品正在租用中，请留意租期，按时归还'','
+  - '        self::OrderSubStatusWaitReturn => ''您的订单已到期，记得按时归还哦'','
+  - '        self::OrderSubStatusApplyBuyout => ''您已提交买断申请，请保持手机畅通'','
+  - '        self::OrderSubStatusOverdue => ''您的订单已逾期，请尽快归还'','
+  - '        self::OrderSubStatusReturning => ''商品检测无误后，订单将完结，如有押金冻结将在3个工作日内原路退还'','
+  - '        self::OrderSubStatusLogisticsSigned => ''您归还的物品已签收，正在进行商家/平台验机，如无问题，您耐心等待'','
+  - '        self::OrderSubStatusQualityConfirm => ''您归还的商品已完成验机，商家正在核对处理结果，保障您的权益'','
+  - '        self::OrderSubStatusCompensationConfirm => ''您存在赔付单待确认，处理完成后即可完结订单'','
+  - '        self::OrderSubStatusCompleteReturn => ''您的订单已完结，如有押金冻结将在3个工作日内原路退还'','
+  - '        self::OrderSubStatusCompleteBuyout => ''您的订单已完结，如有押金冻结将在3个工作日内原路退还'','
+  - '        self::OrderSubStatusClose => ''您的订单已取消，如有支付金额将在3个工作日内原路退还'','
+  - '    ];'
+  - ''
+  - '    /**'
+  - '     * 柜2.0 副文案自动取值，口径同旧状态模块。'
+  - '     *'
+  - '     * @param int $subStatus'
+  - '     * @return string'
+  - '     */'
+  - '    public static function getCabinetV2SubText($subStatus)'
+  - '    {'
+  - '        if (isset(self::SubTextCabinetV2Map[$subStatus])) {'
+  - '            return self::SubTextCabinetV2Map[$subStatus];'
+  - '        }'
+  - '        if (isset(self::SubTextCabinetV1Map[$subStatus])) {'
+  - '            return self::SubTextCabinetV1Map[$subStatus];'
+  - '        }'
+  - ''
+  - '        return self::SubTextDefaultMap[$subStatus] ?? '''';'
+  - '    }'
+  removed: []
+  changedSymbols:
+  - symbol: getCabinetV2SubText
+    changedLines: 11
+    span:
+    - 203
+    - 214
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: config
+- file: App/DIC/Sql/OrderConfig/DicOrderConfigRegion.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域配置字典。与旧 DicOrderConfigModule 分开。'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\DIC\Sql\OrderConfig;
+  - ''
+  - class DicOrderConfigRegion
+  - '{'
+  - '    const PlanVersionV2 = 2;'
+  - ''
+  - '    const StatusEnable = 1;'
+  - '    const StatusDisable = 2;'
+  - ''
+  - '    const RegionTypeFirst = 1;'
+  - '    const RegionTypeSecond = 2;'
+  - '    const RegionTypeThird = 3;'
+  - ''
+  - '    const ModuleTypeOrderStatus = 1;'
+  - '    const ModuleTypeOrderProgress = 2;'
+  - '    const ModuleTypeServiceGuarantee = 3;'
+  - '    const ModuleTypeTodo = 4;'
+  - '    const ModuleTypeMarketing = 5;'
+  - '    const ModuleTypeOfflineAudit = 6;'
+  - '    const ModuleTypeFlashExpress = 7;'
+  - '    const ModuleTypeStorePickup = 8;'
+  - '    const ModuleTypeCabinetPickup = 9;'
+  - '    const ModuleTypeOrderCard = 10;'
+  - '    const ModuleTypeReportAgency = 11;'
+  - '    const ModuleTypeAfterRentPlan = 12;'
+  - '    const ModuleTypeAmountInfo = 13;'
+  - '    const ModuleTypeValueAdded = 14;'
+  - '    const ModuleTypePackingList = 15;'
+  - '    const ModuleTypeExchangeRecord = 16;'
+  - '    const ModuleTypeEvidence = 17;'
+  - '    const ModuleTypeBreachCopy = 18;'
+  - '    const ModuleTypeAdvertisement = 19;'
+  - '    const ModuleTypeBillGoRent = 20;'
+  - '    const ModuleTypeDeliverySignVoucher = 21;'
+  - '    const ModuleTypeCarStore = 22;'
+  - ''
+  - '    const ModuleTypeKeyMap = ['
+  - '        self::ModuleTypeOrderStatus => ''order_status'','
+  - '        self::ModuleTypeOrderProgress => ''order_progress'','
+  - '        self::ModuleTypeServiceGuarantee => ''service_guarantee'','
+  - '        self::ModuleTypeTodo => ''todo'','
+  - '        self::ModuleTypeMarketing => ''marketing'','
+  - '        self::ModuleTypeOfflineAudit => ''offline_audit'','
+  - '        self::ModuleTypeFlashExpress => ''flash_express'','
+  - '        self::ModuleTypeStorePickup => ''store_pickup'','
+  - '        self::ModuleTypeCabinetPickup => ''cabinet_pickup'','
+  - '        self::ModuleTypeOrderCard => ''order_card'','
+  - '        self::ModuleTypeReportAgency => ''report_agency'','
+  - '        self::ModuleTypeAfterRentPlan => ''after_rent_plan'','
+  - '        self::ModuleTypeAmountInfo => ''amount_info'','
+  - '        self::ModuleTypeValueAdded => ''value_added'','
+  - '        self::ModuleTypePackingList => ''packing_list'','
+  - '        self::ModuleTypeExchangeRecord => ''exchange_record'','
+  - '        self::ModuleTypeEvidence => ''evidence'','
+  - '        self::ModuleTypeBreachCopy => ''breach_copy'','
+  - '        self::ModuleTypeAdvertisement => ''advertisement'','
+  - '        self::ModuleTypeBillGoRent => ''bill_go_rent'','
+  - '        self::ModuleTypeDeliverySignVoucher => ''delivery_sign_voucher'','
+  - '        self::ModuleTypeCarStore => ''car_store'','
+  - '    ];'
+  - ''
+  - '    const ProgressNodeSubmitSuccess = 1;'
+  - '    const ProgressNodeOrderAudit = 2;'
+  - '    const ProgressNodePayRent = 3;'
+  - '    const ProgressNodeOrderShip = 4;'
+  - '    const ProgressNodeStartRent = 5;'
+  - '    const ProgressNodeLatestReturn = 6;'
+  - '    const ProgressNodeInspectConfirm = 7;'
+  - '    const ProgressNodeTradeComplete = 8;'
+  - '    const ProgressNodeFlashAccept = 9;'
+  - '    const ProgressNodeFlashDeliver = 10;'
+  - '    const ProgressNodeGenPickupCode = 11;'
+  - '    const ProgressNodeDoorPickup = 12;'
+  - '    const ProgressNodeFaceOpenCabinet = 13;'
+  - '    const ProgressNodeCabinetReturn = 14;'
+  - '    const ProgressNodeRentDeduct = 15;'
+  - ''
+  - '    const ProgressNodeNameMap = ['
+  - '        self::ProgressNodeSubmitSuccess => ''提交成功'','
+  - '        self::ProgressNodeOrderAudit => ''订单审核'','
+  - '        self::ProgressNodePayRent => ''支付租金'','
+  - '        self::ProgressNodeOrderShip => ''订单发货'','
+  - '        self::ProgressNodeStartRent => ''开始租用'','
+  - '        self::ProgressNodeLatestReturn => ''最晚x.x归还'','
+  - '        self::ProgressNodeInspectConfirm => ''检测确认'','
+  - '        self::ProgressNodeTradeComplete => ''交易完成'','
+  - '        self::ProgressNodeFlashAccept => ''闪送接单'','
+  - '        self::ProgressNodeFlashDeliver => ''闪送配送'','
+  - '        self::ProgressNodeGenPickupCode => ''生成取货码'','
+  - '        self::ProgressNodeDoorPickup => ''上门自提'','
+  - '        self::ProgressNodeFaceOpenCabinet => ''开柜验货'','
+  - '        self::ProgressNodeCabinetReturn => ''到柜归还'','
+  - '        self::ProgressNodeRentDeduct => ''租金扣款'','
+  - '    ];'
+  - ''
+  - '    const ProgressConfigTypeNormal = 0;'
+  - '    const ProgressConfigTypeCabinetV1 = 1;'
+  - '    const ProgressConfigTypeCabinetV2 = 2;'
+  - ''
+  - '    const StatusTimeEffectSubStatus = ['
+  - '        DicOrderConfigModuleStatusInfo::OrderSubStatusWaitRiskCheck,'
+  - '        DicOrderConfigModuleStatusInfo::OrderSubStatusWaitDelivery,'
+  - '        DicOrderConfigModuleStatusInfo::OrderSubStatusWaitStockUp,'
+  - '        DicOrderConfigModuleStatusInfo::OrderSubStatusWaitReceive,'
+  - '        DicOrderConfigModuleStatusInfo::OrderSubStatusWaitReturn,'
+  - '    ];'
+  - ''
+  - '    const GuaranteeStyleNone = 0;'
+  - '    const GuaranteeStyleOne = 1;'
+  - '    const GuaranteeStyleTwo = 2;'
+  - '    const GuaranteeStyleThree = 3;'
+  - ''
+  - '    const GuaranteeStyleNameMap = ['
+  - '        self::GuaranteeStyleNone => ''未选择'','
+  - '        self::GuaranteeStyleOne => ''样式一'','
+  - '        self::GuaranteeStyleTwo => ''样式二'','
+  - '        self::GuaranteeStyleThree => ''样式三'','
+  - '    ];'
+  - ''
+  - '    const TodoTypeGroupInvite = 1;'
+  - '    const TodoTypeOverduePay = 2;'
+  - '    const TodoTypeAfterSaleCompensate = 3;'
+  - '    const TodoTypeInterceptFreight = 4;'
+  - '    const TodoTypeMissingAccessory = 5;'
+  - '    const TodoTypeQualityMissing = 6;'
+  - '    const TodoTypeSelfRisk = 7;'
+  - '    const TodoTypeActiveRent = 8;'
+  - '    const TodoTypeVasPay = 9;'
+  - '    const TodoTypeActivePay = 10;'
+  - '    const TodoTypeNotarize = 11;'
+  - '    const TodoTypeFaceActive = 12;'
+  - '    const TodoTypeUploadIdCard = 13;'
+  - '    const TodoTypeUserLockOrder = 14;'
+  - '    const TodoTypeFreeDeposit = 15;'
+  - '    const TodoTypeCreditInfo = 16;'
+  - '    const TodoTypeUploadVoucher = 17;'
+  - '    const TodoTypeUpdateRentTermConfirm = 18;'
+  - ''
+  - '    const TodoTypeNameMap = ['
+  - '        self::TodoTypeGroupInvite => ''拼团邀请'','
+  - '        self::TodoTypeOverduePay => ''逾期支付'','
+  - '        self::TodoTypeAfterSaleCompensate => ''售后赔付单'','
+  - '        self::TodoTypeInterceptFreight => ''拦截运费支付'','
+  - '        self::TodoTypeMissingAccessory => ''漏寄配件'','
+  - '        self::TodoTypeQualityMissing => ''质检缺少信息'','
+  - '        self::TodoTypeSelfRisk => ''自助风控'','
+  - '        self::TodoTypeActiveRent => ''主动交租'','
+  - '        self::TodoTypeVasPay => ''增值服务支付'','
+  - '        self::TodoTypeActivePay => ''主动付押'','
+  - '        self::TodoTypeNotarize => ''协议公证'','
+  - '        self::TodoTypeFaceActive => ''当面激活'','
+  - '        self::TodoTypeUploadIdCard => ''上传身份证'','
+  - '        self::TodoTypeUserLockOrder => ''用户锁单入口'','
+  - '        self::TodoTypeFreeDeposit => ''免押申请'','
+  - '        self::TodoTypeCreditInfo => ''增信资料'','
+  - '        self::TodoTypeUploadVoucher => ''上传凭证'','
+  - '        self::TodoTypeUpdateRentTermConfirm => ''修改租期确认'','
+  - '    ];'
+  - ''
+  - '    const TodoTypeKeyMap = ['
+  - '        self::TodoTypeGroupInvite => ''group_invite'','
+  - '        self::TodoTypeOverduePay => ''overdue_pay'','
+  - '        self::TodoTypeAfterSaleCompensate => ''after_sale_compensate'','
+  - '        self::TodoTypeInterceptFreight => ''intercept_freight'','
+  - '        self::TodoTypeMissingAccessory => ''missing_accessory'','
+  - '        self::TodoTypeQualityMissing => ''quality_inspection_missing_info'','
+  - '        self::TodoTypeSelfRisk => ''interactive_risk'','
+  - '        self::TodoTypeActiveRent => ''active_rent'','
+  - '        self::TodoTypeVasPay => ''vas_pay'','
+  - '        self::TodoTypeActivePay => ''active_pay'','
+  - '        self::TodoTypeNotarize => ''sign_notarization'','
+  - '        self::TodoTypeFaceActive => ''user_face_activation'','
+  - '        self::TodoTypeUploadIdCard => ''upload_id_card'','
+  - '        self::TodoTypeUserLockOrder => ''user_lock_order'','
+  - '        self::TodoTypeFreeDeposit => ''free_deposit_apply'','
+  - '        self::TodoTypeCreditInfo => ''increase_credit'','
+  - '        self::TodoTypeUploadVoucher => ''upload_voucher'','
+  - '        self::TodoTypeUpdateRentTermConfirm => ''update_rent_term_confirm'','
+  - '    ];'
+  - ''
+  - '    const MarketingSuggestTypeRenewGuide = 1;'
+  - '    const MarketingSuggestTypeVasAdd = 2;'
+  - ''
+  - '    const MarketingSuggestTypeNameMap = ['
+  - '        self::MarketingSuggestTypeRenewGuide => ''起租日前引导续租'','
+  - '        self::MarketingSuggestTypeVasAdd => ''增值服务添加'','
+  - '    ];'
+  - '}'
+  removed: []
+  changedSymbols: []
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: config
+- file: App/HttpController/Individual/OrderConfigRegion.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域配置'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\HttpController\Individual;
+  - ''
+  - use App\EIO\AliPay\ApiIndividualEio;
+  - use App\HttpController\BaseController;
+  - use App\Service\Order\OrderConfig\OrderConfigRegionService;
+  - use App\Validation\OrderConfig\OrderConfigRegionValidation;
+  - ''
+  - class OrderConfigRegion extends BaseController
+  - '{'
+  - '    const APP_WGT_VERSION_THRESHOLD = ''3.18.79'';'
+  - '    const MINI_VERSION_THRESHOLD = ''3.8.48'';'
+  - ''
+  - '    protected $actionConfig = ['
+  - '        ''public'' => []'
+  - '    ];'
+  - ''
+  - '    /**'
+  - '     * 订单详情页区域模块'
+  - '     *'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function pageInfo()'
+  - '    {'
+  - '        $params = $this->request()->getRequestParam();'
+  - '        OrderConfigRegionValidation::create()->validate(''pageInfo'', $params);'
+  - ''
+  - '        $userId = ApiIndividualEio::checkSignature();'
+  - '        $miniVersion = $params[''mini_version''] ?? '''';'
+  - '        $appWgtVersion = $params[''app_wgt_version''] ?? '''';'
+  - '        if ((version_compare($appWgtVersion, self::APP_WGT_VERSION_THRESHOLD,
+    ''>='') ||'
+  - '                version_compare($miniVersion, self::MINI_VERSION_THRESHOLD, ''>=''))
+    &&'
+  - '            is_array($userId)'
+  - '        ) {'
+  - '            return $this->apiResponse()->setStatus(20001)->setMessage(''亲，您还未登录哦！'')->noContent();'
+  - '        }'
+  - ''
+  - '        $resp = (new OrderConfigRegionService())->pageInfo($params);'
+  - '        return $this->apiResponse()->array($resp);'
+  - '    }'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: pageInfo
+    changedLines: 19
+    span:
+    - 32
+    - 50
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/Service/Order/OrderConfig/OrderConfigRegionExtraService.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域配置：保障、待办、营销、广告图'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\Service\Order\OrderConfig;
+  - ''
+  - use App\Common\Tools\Debug;
+  - use App\DAO\Order\OrderEditTenancyApply\TblOrderEditTenancyApplyDao;
+  - use App\DAO\Order\RenewOrderRelationshipDao;
+  - use App\DAO\OrderConfig\OrderConfigRegionModuleAdvertisementDao;
+  - use App\DAO\OrderConfig\OrderConfigRegionModuleGuaranteeDao;
+  - use App\DAO\OrderConfig\OrderConfigRegionModuleMarketingDao;
+  - use App\DAO\OrderConfig\OrderConfigRegionModuleTodoDao;
+  - use App\DAO\RentSvc\RentSvcTagSnapshotDao;
+  - use App\DAO\RentTagAgreementOrder\RentTagAgreementOrderDao;
+  - use App\DIC\Api\GoServiceApi\GoVasApi;
+  - use App\DIC\Sql\Order\DicRenewOrderRelationship;
+  - use App\DIC\Sql\Order\DicV2Order;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigModuleBusinessGuide;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigRegion;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigTerminal;
+  - use App\DIC\Sql\WorkOrder\DicNewWorkOrder;
+  - use App\DIC\Sql\RentTagAgreement\DicRentTagAgreementTopSetSnapshot;
+  - use App\DIC\Sql\RentTagAgreementOrder\DicRentTagAgreementOrder;
+  - use App\Service\MarketingActivity\MarketingActivityService;
+  - use App\Service\Order\V2OrderDataService;
+  - use App\Service\RentTagAgreementOrder\AgreementTopSetService;
+  - ''
+  - class OrderConfigRegionExtraService
+  - '{'
+  - '    private const VAS_ORDER_STATUS_PENDING_PAY = 10;'
+  - '    private const VAS_ORDER_STATUS_CLOSED = 99;'
+  - '    private const VAS_ORDER_CREATE_SOURCE_PLACE_ORDER = ''1'';'
+  - '    private const VAS_SERVICE_STATUS_CANCELED = 6;'
+  - ''
+  - '    private $order;'
+  - '    private $terminal;'
+  - '    private $pageType;'
+  - '    private $guideHit = null;'
+  - '    private $guideText = [];'
+  - '    private $guideSubText = [];'
+  - '    private $guideExtra = [];'
+  - '    private $guideService = null;'
+  - '    private $rentTermApplyLoaded = false;'
+  - '    private $rentTermApply = [];'
+  - ''
+  - '    /**'
+  - '     * @param array $order'
+  - '     * @param string $terminal'
+  - '     * @param int $pageType'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function __construct(array $order, $terminal, $pageType = DicOrderConfigTerminal::PageTypeOrderDetail)'
+  - '    {'
+  - '        $this->order = $order;'
+  - '        $this->terminal = $terminal;'
+  - '        $this->pageType = $pageType;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 服务保障样式。按租期选长租/短租配置。'
+  - '     *'
+  - '     * @param int $moduleId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function guarantee($moduleId)'
+  - '    {'
+  - '        $row = OrderConfigRegionModuleGuaranteeDao::queryOne('
+  - '            [''module_id'' => $moduleId, ''is_deleted'' => 0],'
+  - '            ''long_rent_style,short_rent_style'''
+  - '        ) ?: [];'
+  - '        $isShortRent = (new BusinessGuideService($this->order, $this->terminal,
+    $this->pageType))->getRentalType() == 2;'
+  - '        $style = $isShortRent'
+  - '            ? (int)($row[''short_rent_style''] ?? 0)'
+  - '            : (int)($row[''long_rent_style''] ?? 0);'
+  - '        $showSlider = (int)($this->order[''order_status''] ?? 0) === DicV2Order::ORDER_STATUS_NO_PAY
+    ? 0 : 1;'
+  - ''
+  - '        return ['
+  - '            ''style'' => $style,'
+  - '            ''style_name'' => DicOrderConfigRegion::GuaranteeStyleNameMap[$style]
+    ?? '''','
+  - '            ''is_short_rent'' => $isShortRent ? 1 : 0,'
+  - '            ''show_slider'' => $showSlider,'
+  - '            ''service_agreement_top'' => $showSlider ? $this->buildServiceAgreementTop()
+    : [],'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 广告图。字段与旧 comm_json 一致：cover/type/link/path/appId/extraData。'
+  - '     *'
+  - '     * @param int $moduleId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    public function advertisement($moduleId)'
+  - '    {'
+  - '        $row = OrderConfigRegionModuleAdvertisementDao::queryOne('
+  - '            [''module_id'' => $moduleId, ''is_deleted'' => 0],'
+  - '            ''cover,jump_type,link,path,app_id,extra_data'''
+  - '        ) ?: [];'
+  - ''
+  - '        return ['
+  - '            ''cover'' => $row[''cover''] ?? '''','
+  - '            ''type'' => (int)($row[''jump_type''] ?? 0),'
+  - '            ''link'' => $row[''link''] ?? '''','
+  - '            ''path'' => $row[''path''] ?? '''','
+  - '            ''appId'' => $row[''app_id''] ?? '''','
+  - '            ''extraData'' => $row[''extra_data''] ?? '''','
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 当前订单命中的待办。未命中的不返回。'
+  - '     *'
+  - '     * @param int $moduleId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function todos($moduleId)'
+  - '    {'
+  - '        $rows = OrderConfigRegionModuleTodoDao::queryAll('
+  - '            ['
+  - '                ''module_id'' => $moduleId,'
+  - '                ''status'' => DicOrderConfigRegion::StatusEnable,'
+  - '                ''is_deleted'' => 0,'
+  - '            ],'
+  - '            ''id,todo_type,priority,main_text,sub_text,btn_text,sort'','
+  - '            ''priority asc,sort asc'''
+  - '        ) ?? [];'
+  - '        if (empty($rows)) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $this->loadGuideHit($rows);'
+  - '        $list = [];'
+  - '        foreach ($rows as $row) {'
+  - '            $todoType = (int)$row[''todo_type''];'
+  - '            if (!$this->todoHit($todoType)) {'
+  - '                continue;'
+  - '            }'
+  - '            $list[] = $this->formatTodo($row);'
+  - '        }'
+  - ''
+  - '        return $list;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 已开启且当前订单可展示的营销建议。'
+  - '     *'
+  - '     * @param int $moduleId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function marketings($moduleId)'
+  - '    {'
+  - '        $rows = OrderConfigRegionModuleMarketingDao::queryAll('
+  - '            ['
+  - '                ''module_id'' => $moduleId,'
+  - '                ''status'' => DicOrderConfigRegion::StatusEnable,'
+  - '                ''is_deleted'' => 0,'
+  - '            ],'
+  - '            ''id,suggest_type,sort'','
+  - '            ''sort asc'''
+  - '        ) ?? [];'
+  - ''
+  - '        $list = [];'
+  - '        foreach ($rows as $row) {'
+  - '            $suggestType = (int)$row[''suggest_type''];'
+  - '            if (!$this->marketingHit($suggestType)) {'
+  - '                continue;'
+  - '            }'
+  - '            $list[] = ['
+  - '                ''suggest_type'' => $suggestType,'
+  - '                ''key'' => $suggestType == DicOrderConfigRegion::MarketingSuggestTypeRenewGuide
+    ? ''renew_guide'' : ''vas_add'','
+  - '                ''name'' => DicOrderConfigRegion::MarketingSuggestTypeNameMap[$suggestType]
+    ?? '''','
+  - '                ''sort'' => (int)$row[''sort''],'
+  - '            ];'
+  - '        }'
+  - ''
+  - '        return ['
+  - '            ''list'' => $list,'
+  - '            ''vas_list'' => $this->buildVasList(),'
+  - '            ''renew_lease_discount'' => (new RenewLeaseDiscountModuleService($this->order,
+    $this->terminal))->getConfig(),'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $rows'
+  - '     * @return void'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function loadGuideHit(array $rows)'
+  - '    {'
+  - '        $businessTypes = [];'
+  - '        foreach ($rows as $row) {'
+  - '            $mapped = $this->todoBusinessType((int)$row[''todo_type'']);'
+  - '            if ($mapped > 0) {'
+  - '                $businessTypes[] = $mapped;'
+  - '            }'
+  - '        }'
+  - '        $this->guideService = new BusinessGuideService($this->order, $this->terminal,
+    $this->pageType);'
+  - '        $this->guideHit = $this->guideService->checkBusinessGuide(array_values(array_unique($businessTypes)));'
+  - '        $this->guideText = $this->guideService->getBusinessText();'
+  - '        $this->guideSubText = $this->guideService->getBusinessSubText();'
+  - '        $this->guideExtra = $this->guideService->getBusinessExtraData();'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 新区待办类型对应旧业务引导类型。0 表示走自己的判定。'
+  - '     *'
+  - '     * @param int $todoType'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function todoBusinessType($todoType)'
+  - '    {'
+  - '        $map = ['
+  - '            DicOrderConfigRegion::TodoTypeOverduePay => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeOverduePay,'
+  - '            DicOrderConfigRegion::TodoTypeAfterSaleCompensate => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeAfterSaleCompensate,'
+  - '            DicOrderConfigRegion::TodoTypeInterceptFreight => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeInterceptFreight,'
+  - '            DicOrderConfigRegion::TodoTypeMissingAccessory => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeMissingAccessory,'
+  - '            DicOrderConfigRegion::TodoTypeQualityMissing => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeQualityInspectionMissingInfo,'
+  - '            DicOrderConfigRegion::TodoTypeSelfRisk => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeInteractiveRisk,'
+  - '            DicOrderConfigRegion::TodoTypeActiveRent => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeActiveRent,'
+  - '            DicOrderConfigRegion::TodoTypeActivePay => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeActivePay,'
+  - '            DicOrderConfigRegion::TodoTypeNotarize => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeSignNotarize,'
+  - '            DicOrderConfigRegion::TodoTypeFaceActive => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeFaceActive,'
+  - '            DicOrderConfigRegion::TodoTypeUploadIdCard => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeUploadIdCard,'
+  - '            DicOrderConfigRegion::TodoTypeUserLockOrder => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeUserLockOrder,'
+  - '            DicOrderConfigRegion::TodoTypeFreeDeposit => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeFreeDepositApply,'
+  - '            DicOrderConfigRegion::TodoTypeCreditInfo => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeAddCreditInfo,'
+  - '            DicOrderConfigRegion::TodoTypeUploadVoucher => DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeUploadVoucher,'
+  - '        ];'
+  - ''
+  - '        return $map[$todoType] ?? 0;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $todoType'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function todoHit($todoType)'
+  - '    {'
+  - '        $mapped = $this->todoBusinessType($todoType);'
+  - '        if ($mapped > 0) {'
+  - '            return !empty($this->guideHit[$mapped]);'
+  - '        }'
+  - '        if ($todoType == DicOrderConfigRegion::TodoTypeGroupInvite) {'
+  - '            return $this->hitGroupInvite();'
+  - '        }'
+  - '        if ($todoType == DicOrderConfigRegion::TodoTypeVasPay) {'
+  - '            return $this->hitVasPay();'
+  - '        }'
+  - '        if ($todoType == DicOrderConfigRegion::TodoTypeUpdateRentTermConfirm)
+    {'
+  - '            return !empty($this->pendingRentTermApply());'
+  - '        }'
+  - ''
+  - '        return false;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $row'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function formatTodo(array $row)'
+  - '    {'
+  - '        $todoType = (int)$row[''todo_type''];'
+  - '        $mapped = $this->todoBusinessType($todoType);'
+  - '        $mainText = (string)($row[''main_text''] ?? '''');'
+  - '        $subText = (string)($row[''sub_text''] ?? '''');'
+  - '        if ($mapped > 0 && in_array($mapped, DicOrderConfigModuleBusinessGuide::$autoTextBusinessTypes,
+    true)) {'
+  - '            $auto = (string)($this->guideText[$mapped] ?? '''');'
+  - '            if ($auto !== '''') {'
+  - '                $mainText = $auto;'
+  - '            }'
+  - '        }'
+  - '        if ($mapped > 0 && in_array($mapped, DicOrderConfigModuleBusinessGuide::$autoSubTextBusinessTypes,
+    true)) {'
+  - '            $auto = (string)($this->guideSubText[$mapped] ?? '''');'
+  - '            if ($auto !== '''') {'
+  - '                $subText = $auto;'
+  - '            }'
+  - '        }'
+  - '        $extraData = [];'
+  - '        if ($mapped > 0 && in_array($mapped, DicOrderConfigModuleBusinessGuide::$extraDataTypes,
+    true)) {'
+  - '            $extraData = $this->guideExtra[$mapped] ?? [];'
+  - '        }'
+  - '        if ($mapped == DicOrderConfigModuleBusinessGuide::OrderConfigBusinessTypeSignNotarize)
+    {'
+  - '            $extraData = $this->guideExtra[$mapped] ?? [];'
+  - '        }'
+  - '        if ($todoType == DicOrderConfigRegion::TodoTypeUpdateRentTermConfirm)
+    {'
+  - '            $extraData = $this->rentTermConfirmExtra();'
+  - '        }'
+  - ''
+  - '        return ['
+  - '            ''todo_type'' => $todoType,'
+  - '            ''key'' => DicOrderConfigRegion::TodoTypeKeyMap[$todoType] ?? '''','
+  - '            ''name'' => DicOrderConfigRegion::TodoTypeNameMap[$todoType] ?? '''','
+  - '            ''priority'' => (int)$row[''priority''],'
+  - '            ''main_text'' => $mainText,'
+  - '            ''sub_text'' => $subText,'
+  - '            ''btn_text'' => (string)($row[''btn_text''] ?? ''''),'
+  - '            ''btn_enable'' => ($mapped > 0 && $this->guideService) ? (int)$this->guideService->canPayBusinessGuide($mapped)
+    : 1,'
+  - '            ''sort'' => (int)$row[''sort''],'
+  - '            ''extra_data'' => $extraData,'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 最新一条修改租期申请处于待处理或处理中时才展示。'
+  - '     *'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/11/06'
+  - '     */'
+  - '    private function pendingRentTermApply()'
+  - '    {'
+  - '        if ($this->rentTermApplyLoaded) {'
+  - '            return $this->rentTermApply;'
+  - '        }'
+  - ''
+  - '        $this->rentTermApplyLoaded = true;'
+  - '        $orderId = $this->order[''order_id''] ?? 0;'
+  - '        if (empty($orderId)) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $apply = TblOrderEditTenancyApplyDao::getLatestByOrderId('
+  - '            $orderId,'
+  - '            ''a.id, a.time_start_after, a.time_end_after, w.status as work_status'''
+  - '        );'
+  - '        $workStatus = (int)($apply[''work_status''] ?? 0);'
+  - '        if (empty($apply) || !in_array($workStatus, [DicNewWorkOrder::INTER_STATUS_WAIT,
+    DicNewWorkOrder::INTER_STATUS_DEAL], true)) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $this->rentTermApply = $apply;'
+  - ''
+  - '        return $apply;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/11/06'
+  - '     */'
+  - '    private function rentTermConfirmExtra()'
+  - '    {'
+  - '        $apply = $this->pendingRentTermApply();'
+  - ''
+  - '        return ['
+  - '            ''time_start'' => !empty($apply[''time_start_after'']) ? date(''Y.m.d'',
+    $apply[''time_start_after'']) : '''','
+  - '            ''time_end'' => !empty($apply[''time_end_after'']) ? date(''Y.m.d'',
+    $apply[''time_end_after'']) : '''','
+  - '            ''apply_id'' => (int)($apply[''id''] ?? 0),'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $suggestType'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function marketingHit($suggestType)'
+  - '    {'
+  - '        if ($suggestType == DicOrderConfigRegion::MarketingSuggestTypeRenewGuide)
+    {'
+  - '            $timeStart = (int)($this->order[''time_start''] ?? 0);'
+  - ''
+  - '            return $timeStart > 0 && time() < $timeStart;'
+  - '        }'
+  - '        if ($suggestType == DicOrderConfigRegion::MarketingSuggestTypeVasAdd)
+    {'
+  - '            return $this->canShowVas();'
+  - '        }'
+  - ''
+  - '        return false;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function hitGroupInvite()'
+  - '    {'
+  - '        $result = MarketingActivityService::getOrderResult($this->order[''order_id'']
+    ?? 0);'
+  - '        $groupBuy = $result[''group_buy''] ?? [];'
+  - '        if (empty($groupBuy)) {'
+  - '            return false;'
+  - '        }'
+  - ''
+  - '        return (int)($groupBuy[''group_size''] ?? 0) > (int)($groupBuy[''current_size'']
+    ?? 0);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function hitVasPay()'
+  - '    {'
+  - '        if (!$this->canShowVas()) {'
+  - '            return false;'
+  - '        }'
+  - '        try {'
+  - '            $vasData = GoVasApi::create()->getByRentOrderId((int)($this->order[''order_id'']
+    ?? 0), 10, (string)$this->terminal);'
+  - '        } catch (\Throwable $e) {'
+  - '            return false;'
+  - '        }'
+  - ''
+  - '        return !empty($vasData[''list'']);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function canShowVas()'
+  - '    {'
+  - '        $status = (int)($this->order[''order_status''] ?? 0);'
+  - ''
+  - '        return in_array($status, ['
+  - '            DicV2Order::ORDER_STATUS_NO_PAY,'
+  - '            DicV2Order::ORDER_STATUS_WAIT_SEND,'
+  - '            DicV2Order::ORDER_STATUS_WAIT_RISK,'
+  - '            DicV2Order::ORDER_STATUS_WAIT_RECEIVE,'
+  - '        ], true);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 营销模块 VAS 数据。逻辑对齐旧 moduleInfo 的 getVasModuleInfo。'
+  - '     *'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function buildVasList()'
+  - '    {'
+  - '        $vasList = [];'
+  - '        $vasProductCount = 0;'
+  - '        $orderId = (int)($this->order[''order_id''] ?? 0);'
+  - '        if (!$this->canShowVas() || $orderId <= 0) {'
+  - '            return ['
+  - '                ''order_list'' => $vasList,'
+  - '                ''vas_product_count'' => $vasProductCount,'
+  - '            ];'
+  - '        }'
+  - ''
+  - '        try {'
+  - '            if ($this->shouldBlockVasAppendForRenewOrder($orderId)) {'
+  - '                return ['
+  - '                    ''order_list'' => [],'
+  - '                    ''vas_product_count'' => 0,'
+  - '                ];'
+  - '            }'
+  - '            $vasInfo = $this->formatVasOrderInfo('
+  - '                GoVasApi::create()->getByRentOrderId($orderId, 0, (string)$this->terminal)'
+  - '            );'
+  - '            $vasList = $vasInfo[''list''];'
+  - '            $vasProductCount = $vasInfo[''product_count''];'
+  - '        } catch (\Throwable $e) {'
+  - '            Debug::error([''message'' => $e->getMessage(), ''order_id'' => $orderId],
+    ''vas_result_module_query_error'');'
+  - '        }'
+  - ''
+  - '        return ['
+  - '            ''order_list'' => $vasList,'
+  - '            ''vas_product_count'' => $vasProductCount,'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $orderId'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function shouldBlockVasAppendForRenewOrder($orderId)'
+  - '    {'
+  - '        $renewOrder = RenewOrderRelationshipDao::queryOne([''order_id'' => $orderId],
+    ''original_order_id'') ?: [];'
+  - '        if (!empty($renewOrder[''original_order_id'']) && (string)$renewOrder[''original_order_id'']
+    !== (string)$orderId) {'
+  - '            return true;'
+  - '        }'
+  - ''
+  - '        $where = [''order_status'' => [DicRenewOrderRelationship::ORDER_STATUS_CANCEL,
+    ''<>'']];'
+  - '        $lastOrderRenew = RenewOrderRelationshipDao::queryOne($where + [''last_order_id''
+    => $orderId], ''order_id'');'
+  - '        if (!empty($lastOrderRenew)) {'
+  - '            return true;'
+  - '        }'
+  - '        $originalOrderRenew = RenewOrderRelationshipDao::queryOne($where + [''original_order_id''
+    => $orderId], ''order_id'');'
+  - ''
+  - '        return !empty($originalOrderRenew);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $vasData'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function formatVasOrderInfo(array $vasData)'
+  - '    {'
+  - '        $vasList = $vasData[''list''] ?? [];'
+  - '        $pendingPayList = array_values(array_filter($vasList, function ($item)
+    {'
+  - '            if (V2OrderDataService::isZhimaIphone18VasItem((array)$item)) {'
+  - '                return false;'
+  - '            }'
+  - '            return (int)($item[''order_status''] ?? 0) === self::VAS_ORDER_STATUS_PENDING_PAY'
+  - '                && $this->isVasOrderBlockingAppend($item);'
+  - '        }));'
+  - '        if (!empty($pendingPayList)) {'
+  - '            return [''list'' => $pendingPayList, ''product_count'' => 0];'
+  - '        }'
+  - ''
+  - '        $appendBlockingList = array_values(array_filter($vasList, function ($item)
+    {'
+  - '            return $this->isVasOrderBlockingAppend($item);'
+  - '        }));'
+  - '        if (!empty($appendBlockingList) || $this->hasFirstOrderCanceledVasHistory($vasList))
+    {'
+  - '            return [''list'' => [], ''product_count'' => 0];'
+  - '        }'
+  - ''
+  - '        return [''list'' => [], ''product_count'' => $vasData[''product_count'']
+    ?? 0];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $item'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function isVasOrderBlockingAppend(array $item)'
+  - '    {'
+  - '        return (int)($item[''order_status''] ?? 0) !== self::VAS_ORDER_STATUS_CLOSED'
+  - '            && (int)($item[''service_status''] ?? 0) !== self::VAS_SERVICE_STATUS_CANCELED;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $vasList'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function hasFirstOrderCanceledVasHistory(array $vasList)'
+  - '    {'
+  - '        foreach ($vasList as $item) {'
+  - '            if (!is_array($item)) {'
+  - '                continue;'
+  - '            }'
+  - '            if (strval($item[''create_source''] ?? '''') !== self::VAS_ORDER_CREATE_SOURCE_PLACE_ORDER)
+    {'
+  - '                continue;'
+  - '            }'
+  - '            $orderStatus = (int)($item[''order_status''] ?? 0);'
+  - '            $serviceStatus = (int)($item[''service_status''] ?? 0);'
+  - '            if ($orderStatus === self::VAS_ORDER_STATUS_CLOSED || $serviceStatus
+    === self::VAS_SERVICE_STATUS_CANCELED) {'
+  - '                return true;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        return false;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 服务保障置顶履约。逻辑对齐旧 moduleInfo 的 getServiceAgreementTop。'
+  - '     *'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function buildServiceAgreementTop()'
+  - '    {'
+  - '        $orderId = $this->order[''order_id''] ?? 0;'
+  - '        if ($orderId == 0) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $agreementList = RentTagAgreementOrderDao::queryAll('
+  - '            [''order_id'' => $orderId, ''tag_top_snap_id'' => [0, ''>'']],'
+  - '            ''tag_top_snap_id, tag_snap_id, status, agreement_id'''
+  - '        );'
+  - '        if (!$agreementList) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $tagSnapIds = array_column($agreementList, ''tag_snap_id'');'
+  - '        $tagTopSnapIds = array_column($agreementList, ''tag_top_snap_id'');'
+  - '        $agreementList = array_column($agreementList, null, ''agreement_id'');'
+  - '        $topList = AgreementTopSetService::getInstance()->getOrderTopAgreementBySnapId($tagTopSnapIds,
+    $orderId);'
+  - '        if (empty($topList)) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $tagIds = array_column($topList, ''tag_id'');'
+  - '        $tagList = RentSvcTagSnapshotDao::queryAll('
+  - '            [''auto_id'' => [$tagSnapIds, ''IN''], ''id'' => [$tagIds, ''IN'']],'
+  - '            ''id, name, desc_text, tag_text'''
+  - '        );'
+  - '        $tagList = array_column($tagList ?: [], null, ''id'');'
+  - ''
+  - '        $serviceAgreementTop = [];'
+  - '        $jumpPageMap = DicRentTagAgreementTopSetSnapshot::JUMP_PAGE_TYPE_URL_MAP;'
+  - '        $jumpWithParamsTypeList = DicRentTagAgreementTopSetSnapshot::JUMP_PAGE_TYPE_WITH_PARAM;'
+  - '        $jumpBillDetail = DicRentTagAgreementTopSetSnapshot::JUMP_PAGE_TYPE_BILL_DETAIL;'
+  - '        foreach ($topList as $top) {'
+  - '            $agreementOrder = $agreementList[$top[''agreement_id'']] ?? [];'
+  - '            $tag = $tagList[$top[''tag_id'']] ?? [];'
+  - '            if (empty($agreementOrder) || empty($tag)) {'
+  - '                Debug::errorSimple(['
+  - '                    ''topShow_errAgreementOrder'','
+  - '                    compact(''agreementOrder'', ''tag'', ''top'', ''agreementList'',
+    ''orderId''),'
+  - '                ], ''rentTagAgreement_err'');'
+  - '            }'
+  - ''
+  - '            $jumpType = $top[''jump_page_type''];'
+  - '            $link = $jumpPageMap[$jumpType] ?? '''';'
+  - '            if (in_array($jumpType, $jumpWithParamsTypeList)) {'
+  - '                if ($jumpType == $jumpBillDetail) {'
+  - '                    $link = str_replace(''{$order_id}'', $orderId, $link);'
+  - '                } else {'
+  - '                    $link = str_replace(''{$id}'', $top[''jump_page_value'']
+    ?? '''', $link);'
+  - '                }'
+  - '            }'
+  - ''
+  - '            $agreementStatus = $agreementOrder[''status''] ?? 0;'
+  - '            $serviceAgreementTop[] = ['
+  - '                ''tag_name'' => $tag[''name''] ?? '''','
+  - '                ''desc_text'' => $tag[''desc_text''] ?? '''','
+  - '                ''tag_text'' => $tag[''tag_text''] ?? '''','
+  - '                ''status_name'' => DicRentTagAgreementOrder::STATUS_MAP[$agreementStatus]
+    ?? ''待生效'','
+  - '                ''chin'' => ['
+  - '                    ''desc_text'' => $tag[''desc_text''] ?? '''','
+  - '                    ''button_name'' => $top[''btn_text''],'
+  - '                    ''link'' => $link,'
+  - '                    ''tag_link_url'' => $tag[''link_url''] ?? '''','
+  - '                ],'
+  - '            ];'
+  - '        }'
+  - ''
+  - '        return $serviceAgreementTop;'
+  - '    }'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: __construct
+    changedLines: 15
+    span:
+    - 58
+    - 72
+  - symbol: guarantee
+    changedLines: 29
+    span:
+    - 73
+    - 101
+  - symbol: advertisement
+    changedLines: 25
+    span:
+    - 102
+    - 126
+  - symbol: todos
+    changedLines: 17
+    span:
+    - 127
+    - 143
+  - symbol: foreach
+    changedLines: 19
+    span:
+    - 144
+    - 162
+  - symbol: marketings
+    changedLines: 13
+    span:
+    - 163
+    - 175
+  - symbol: foreach
+    changedLines: 26
+    span:
+    - 176
+    - 201
+  - symbol: loadGuideHit
+    changedLines: 3
+    span:
+    - 202
+    - 204
+  - symbol: foreach
+    changedLines: 2
+    span:
+    - 205
+    - 206
+  - symbol: if
+    changedLines: 19
+    span:
+    - 207
+    - 225
+  - symbol: todoBusinessType
+    changedLines: 29
+    span:
+    - 226
+    - 254
+  - symbol: todoHit
+    changedLines: 3
+    span:
+    - 255
+    - 257
+  - symbol: if
+    changedLines: 3
+    span:
+    - 258
+    - 260
+  - symbol: if
+    changedLines: 3
+    span:
+    - 261
+    - 263
+  - symbol: if
+    changedLines: 3
+    span:
+    - 264
+    - 266
+  - symbol: if
+    changedLines: 13
+    span:
+    - 267
+    - 279
+  - symbol: formatTodo
+    changedLines: 8
+    span:
+    - 280
+    - 287
+  - symbol: if
+    changedLines: 6
+    span:
+    - 288
+    - 293
+  - symbol: if
+    changedLines: 8
+    span:
+    - 294
+    - 301
+  - symbol: if
+    changedLines: 3
+    span:
+    - 302
+    - 304
+  - symbol: if
+    changedLines: 25
+    span:
+    - 305
+    - 329
+  - symbol: pendingRentTermApply
+    changedLines: 2
+    span:
+    - 330
+    - 331
+  - symbol: if
+    changedLines: 29
+    span:
+    - 332
+    - 360
+  - symbol: rentTermConfirmExtra
+    changedLines: 17
+    span:
+    - 361
+    - 377
+  - symbol: marketingHit
+    changedLines: 2
+    span:
+    - 378
+    - 379
+  - symbol: if
+    changedLines: 5
+    span:
+    - 380
+    - 384
+  - symbol: if
+    changedLines: 12
+    span:
+    - 385
+    - 396
+  - symbol: hitGroupInvite
+    changedLines: 16
+    span:
+    - 397
+    - 412
+  - symbol: hitVasPay
+    changedLines: 19
+    span:
+    - 413
+    - 431
+  - symbol: canShowVas
+    changedLines: 19
+    span:
+    - 432
+    - 450
+  - symbol: buildVasList
+    changedLines: 40
+    span:
+    - 451
+    - 490
+  - symbol: shouldBlockVasAppendForRenewOrder
+    changedLines: 23
+    span:
+    - 491
+    - 513
+  - symbol: formatVasOrderInfo
+    changedLines: 30
+    span:
+    - 514
+    - 543
+  - symbol: isVasOrderBlockingAppend
+    changedLines: 12
+    span:
+    - 544
+    - 555
+  - symbol: hasFirstOrderCanceledVasHistory
+    changedLines: 2
+    span:
+    - 556
+    - 557
+  - symbol: foreach
+    changedLines: 9
+    span:
+    - 558
+    - 566
+  - symbol: if
+    changedLines: 15
+    span:
+    - 567
+    - 581
+  - symbol: buildServiceAgreementTop
+    changedLines: 3
+    span:
+    - 582
+    - 584
+  - symbol: if
+    changedLines: 8
+    span:
+    - 585
+    - 592
+  - symbol: if
+    changedLines: 23
+    span:
+    - 593
+    - 615
+  - symbol: foreach
+    changedLines: 13
+    span:
+    - 616
+    - 628
+  - symbol: if
+    changedLines: 25
+    span:
+    - 629
+    - 653
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/Service/Order/OrderConfig/OrderConfigRegionProgressService.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域配置：订单进度当前节点'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/20'
+  - ' */'
+  - ''
+  - namespace App\Service\Order\OrderConfig;
+  - ''
+  - use App\DAO\Logistic\IssOrderDao;
+  - use App\DAO\Order\OrderLogisticsRelationDao;
+  - use App\DAO\Order\PickupLockerOpenLogDao;
+  - use App\DAO\Order\V2OrderBillDao;
+  - use App\DAO\V3Order\V3OrderExtDao;
+  - use App\DIC\Sql\Order\DicSelfPickupOrder;
+  - use App\DIC\Sql\Order\DicV2Order;
+  - use App\DIC\Sql\Order\DicV2OrderBill;
+  - use App\DIC\Sql\Order\DicV3OrderType;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigRegion;
+  - ''
+  - class OrderConfigRegionProgressService
+  - '{'
+  - '    /**'
+  - '     * 补齐进度点亮所需字段。'
+  - '     *'
+  - '     * @param array $nodeTypes'
+  - '     * @param array $order'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    public function hydrate(array $nodeTypes, array $order)'
+  - '    {'
+  - '        $orderId = (int)($order[''order_id''] ?? 0);'
+  - '        if ($orderId <= 0) {'
+  - '            return $order;'
+  - '        }'
+  - ''
+  - '        $types = array_map(''intval'', $nodeTypes);'
+  - '        if (array_intersect($types, ['
+  - '            DicOrderConfigRegion::ProgressNodeFlashAccept,'
+  - '            DicOrderConfigRegion::ProgressNodeFlashDeliver,'
+  - '        ])) {'
+  - '            $order = $this->hydrateFlash($orderId, $order);'
+  - '        }'
+  - '        if (in_array(DicOrderConfigRegion::ProgressNodeFaceOpenCabinet, $types,
+    true)) {'
+  - '            $order = $this->hydrateFaceOpenCabinet($orderId, $order);'
+  - '        }'
+  - '        if (in_array(DicOrderConfigRegion::ProgressNodeGenPickupCode, $types,
+    true)) {'
+  - '            $order = $this->hydratePickupCode($orderId, $order);'
+  - '        }'
+  - '        if (array_intersect($types, ['
+  - '            DicOrderConfigRegion::ProgressNodeCabinetReturn,'
+  - '            DicOrderConfigRegion::ProgressNodeRentDeduct,'
+  - '        ])) {'
+  - '            $order = $this->hydrateCabinetReturn($orderId, $order);'
+  - '        }'
+  - ''
+  - '        return $order;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 按配置节点装配点亮状态和当前节点。'
+  - '     *'
+  - '     * @param array $nodeTypes'
+  - '     * @param array $order'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    public function format(array $nodeTypes, array $order)'
+  - '    {'
+  - '        $waitPay = (int)($order[''order_status''] ?? 0) === DicV2Order::ORDER_STATUS_NO_PAY;'
+  - '        $nodes = [];'
+  - '        $lastLit = -1;'
+  - '        foreach ($nodeTypes as $index => $nodeType) {'
+  - '            $nodeType = (int)$nodeType;'
+  - '            $isLit = (!$waitPay && $this->isLit($nodeType, $order)) ? 1 : 0;'
+  - '            if ($isLit) {'
+  - '                $lastLit = $index;'
+  - '            }'
+  - '            $nodes[] = ['
+  - '                ''node_type'' => $nodeType,'
+  - '                ''name'' => $this->nodeName($nodeType, $order),'
+  - '                ''sort'' => $index + 1,'
+  - '                ''is_lit'' => $isLit,'
+  - '                ''is_current'' => 0,'
+  - '            ];'
+  - '        }'
+  - '        // 当前节点是最后一个命中的节点。它前面的节点都已经过了，保持点亮。'
+  - '        if ($lastLit >= 0) {'
+  - '            for ($i = 0; $i <= $lastLit; $i++) {'
+  - '                $nodes[$i][''is_lit''] = 1;'
+  - '                $nodes[$i][''is_current''] = $i === $lastLit ? 1 : 0;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        return ['
+  - '            ''nodes'' => $nodes,'
+  - '            ''current_node_type'' => $lastLit >= 0 ? (int)$nodes[$lastLit][''node_type'']
+    : 0,'
+  - '            ''show_bar'' => $waitPay ? 0 : 1,'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $nodeType'
+  - '     * @param array $order'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function isLit($nodeType, array $order)'
+  - '    {'
+  - '        $status = (int)($order[''order_status''] ?? 0);'
+  - '        $orderTypes = $order[''order_types''] ?? [];'
+  - ''
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeSubmitSuccess) {'
+  - '            return true;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeOrderAudit) {'
+  - '            // 待发货时审核已过，下一节点还没开始，进度停在订单审核'
+  - '            return $status == DicV2Order::ORDER_STATUS_WAIT_RISK'
+  - '                || $status == DicV2Order::ORDER_STATUS_WAIT_SEND;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodePayRent) {'
+  - '            return $status == DicV2Order::ORDER_STATUS_WAIT_SEND;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeOrderShip) {'
+  - '            return $status == DicV2Order::ORDER_STATUS_WAIT_RECEIVE;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeStartRent) {'
+  - '            return $status == DicV2Order::ORDER_STATUS_WAIT_RETURN;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeLatestReturn) {'
+  - '            $latestAt = $this->latestReturnAt($order);'
+  - '            return $status == DicV2Order::ORDER_STATUS_WAIT_RETURN && $latestAt
+    > 0 && time() >= $latestAt;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeInspectConfirm) {'
+  - '            return $status == DicV2Order::ORDER_STATUS_RETURNING;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeTradeComplete) {'
+  - '            return $status == DicV2Order::ORDER_STATUS_COMPLETE;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeFlashAccept) {'
+  - '            return $this->isFlashOrder($orderTypes) && !empty($order[''iss_order_accepted'']);'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeFlashDeliver) {'
+  - '            return $this->isFlashOrder($orderTypes) && !empty($order[''iss_order_delivery'']);'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeGenPickupCode) {'
+  - '            return $this->isDoorPickupOrder($orderTypes) && (int)($order[''gen_qr_code'']
+    ?? 0) == 1;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeDoorPickup) {'
+  - '            return $this->isDoorPickupOrder($orderTypes) && $status == DicV2Order::ORDER_STATUS_WAIT_RECEIVE;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeFaceOpenCabinet) {'
+  - '            if (!$this->isCabinetOrder($orderTypes)) {'
+  - '                return false;'
+  - '            }'
+  - '            // 待收货就是开柜取货这一步，开过柜之后继续点亮'
+  - '            return $status == DicV2Order::ORDER_STATUS_WAIT_RECEIVE || !empty($order[''face_open_cabinet'']);'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeCabinetReturn) {'
+  - '            return !empty($order[''is_self_pickup_v2'']) && (int)($order[''return_cabinet_at'']
+    ?? 0) > 0;'
+  - '        }'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeRentDeduct) {'
+  - '            return !empty($order[''is_self_pickup_v2'']) && !empty($order[''rent_deducted'']);'
+  - '        }'
+  - ''
+  - '        return false;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $nodeType'
+  - '     * @param array $order'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function nodeName($nodeType, array $order)'
+  - '    {'
+  - '        if ($nodeType == DicOrderConfigRegion::ProgressNodeLatestReturn) {'
+  - '            $latestAt = $this->latestReturnAt($order);'
+  - '            if ($latestAt > 0) {'
+  - '                return ''最晚'' . date(''n.j'', $latestAt) . ''归还'';'
+  - '            }'
+  - '        }'
+  - ''
+  - '        return DicOrderConfigRegion::ProgressNodeNameMap[$nodeType] ?? '''';'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 到期日+1 的 0 点。'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function latestReturnAt(array $order)'
+  - '    {'
+  - '        $timeEnd = (int)($order[''time_end''] ?? 0);'
+  - '        if ($timeEnd <= 0) {'
+  - '            return 0;'
+  - '        }'
+  - ''
+  - '        return (int)strtotime(date(''Y-m-d'', $timeEnd) . '' +1 day'');'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $orderTypes'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function isFlashOrder(array $orderTypes)'
+  - '    {'
+  - '        return in_array(DicV3OrderType::OrderTypeSameCityExpress, $orderTypes);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $orderTypes'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function isDoorPickupOrder(array $orderTypes)'
+  - '    {'
+  - '        return in_array(DicV3OrderType::OrderTypeSelfPickup, $orderTypes)'
+  - '            || in_array(DicV3OrderType::OrderTypeActivitySelfPickup, $orderTypes)'
+  - '            || in_array(DicV3OrderType::SELF_PICKUP_RENTAL_ORDER, $orderTypes);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $orderTypes'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function isCabinetOrder(array $orderTypes)'
+  - '    {'
+  - '        return in_array(DicV3OrderType::ORDER_TYPE_SELF_PICKUP_CABINET_SCAN,
+    $orderTypes)'
+  - '            || in_array(DicV3OrderType::ORDER_TYPE_SELF_PICKUP_CABINET_ONLINE,
+    $orderTypes)'
+  - '            || in_array(DicV3OrderType::ORDER_TYPE_CONTAINER_SMALL, $orderTypes)'
+  - '            || in_array(DicV3OrderType::ORDER_TYPE_CONTAINER_ORDER_V2, $orderTypes);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $orderId'
+  - '     * @param array $order'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function hydrateFlash($orderId, array $order)'
+  - '    {'
+  - '        $order[''iss_order_accepted''] = (int)($order[''iss_order_accepted'']
+    ?? 0);'
+  - '        $order[''iss_order_delivery''] = (int)($order[''iss_order_delivery'']
+    ?? 0);'
+  - '        $issOrder = OrderLogisticsRelationDao::getIssOrderNoByOrderId($orderId,
+    ''order_id,logistics_order_no'');'
+  - '        $issOrderNo = is_array($issOrder) ? ($issOrder[''logistics_order_no'']
+    ?? '''') : '''';'
+  - '        if ($issOrderNo === '''' || $issOrderNo === null) {'
+  - '            return $order;'
+  - '        }'
+  - '        $issOrder = IssOrderDao::getIssOrderData($issOrderNo, ''order_status'')
+    ?: [];'
+  - '        $issOrderStatus = (int)($issOrder[''order_status''] ?? 0);'
+  - '        if ($issOrderStatus >= 30) {'
+  - '            $order[''iss_order_accepted''] = 1;'
+  - '        }'
+  - '        if ($issOrderStatus >= 40) {'
+  - '            $order[''iss_order_delivery''] = 1;'
+  - '        }'
+  - ''
+  - '        return $order;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 上门自提取货码。字段在订单扩展表，主订单查询带不出来。'
+  - '     *'
+  - '     * @param int $orderId'
+  - '     * @param array $order'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/11/07 14:50'
+  - '     */'
+  - '    private function hydratePickupCode($orderId, array $order)'
+  - '    {'
+  - '        $ext = V3OrderExtDao::getOrderDetail($orderId, ''gen_qr_code'') ?: [];'
+  - '        $order[''gen_qr_code''] = (int)($ext[''gen_qr_code''] ?? 0);'
+  - ''
+  - '        return $order;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $orderId'
+  - '     * @param array $order'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function hydrateFaceOpenCabinet($orderId, array $order)'
+  - '    {'
+  - '        if (isset($order[''face_open_cabinet''])) {'
+  - '            return $order;'
+  - '        }'
+  - '        $row = PickupLockerOpenLogDao::findOneByCondition(['
+  - '            ''order_id'' => $orderId,'
+  - '            ''status'' => DicSelfPickupOrder::PICKUP_LOCKER_OPEN_STATUS_SUCCESS,'
+  - '        ], ''id,order_id,status'');'
+  - '        $order[''face_open_cabinet''] = !empty($row) ? 1 : 0;'
+  - ''
+  - '        return $order;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $orderId'
+  - '     * @param array $order'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/20'
+  - '     */'
+  - '    private function hydrateCabinetReturn($orderId, array $order)'
+  - '    {'
+  - '        if (!isset($order[''return_cabinet_at''])) {'
+  - '            $ext = V3OrderExtDao::getOrderDetail($orderId, ''return_cabinet_at'')
+    ?: [];'
+  - '            $order[''return_cabinet_at''] = (int)($ext[''return_cabinet_at'']
+    ?? 0);'
+  - '        }'
+  - '        if (isset($order[''rent_deducted''])) {'
+  - '            return $order;'
+  - '        }'
+  - ''
+  - '        $returnCabinetAt = (int)($order[''return_cabinet_at''] ?? 0);'
+  - '        $order[''rent_deducted''] = 0;'
+  - '        if ($returnCabinetAt <= 0) {'
+  - '            return $order;'
+  - '        }'
+  - ''
+  - '        $bill = V2OrderBillDao::create()'
+  - '            ->field(''id,status,pay_at,created_at'')'
+  - '            ->where([''order_id'' => $orderId])'
+  - '            ->order(''id'', ''DESC'')'
+  - '            ->limit(1)'
+  - '            ->findOne();'
+  - '        if (empty($bill)) {'
+  - '            return $order;'
+  - '        }'
+  - '        $createdAt = (int)($bill[''created_at''] ?? 0);'
+  - '        if (($createdAt <= 0 || $createdAt >= $returnCabinetAt)'
+  - '            && (int)($bill[''status''] ?? 0) === DicV2OrderBill::STATUS_PAYMENT_COMPLETED'
+  - '            && (int)($bill[''pay_at''] ?? 0) > 0) {'
+  - '            $order[''rent_deducted''] = 1;'
+  - '        }'
+  - ''
+  - '        return $order;'
+  - '    }'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: hydrate
+    changedLines: 3
+    span:
+    - 33
+    - 35
+  - symbol: if
+    changedLines: 36
+    span:
+    - 36
+    - 71
+  - symbol: format
+    changedLines: 5
+    span:
+    - 72
+    - 76
+  - symbol: foreach
+    changedLines: 3
+    span:
+    - 77
+    - 79
+  - symbol: if
+    changedLines: 12
+    span:
+    - 80
+    - 91
+  - symbol: if
+    changedLines: 1
+    span:
+    - 92
+    - 92
+  - symbol: for
+    changedLines: 20
+    span:
+    - 93
+    - 112
+  - symbol: isLit
+    changedLines: 5
+    span:
+    - 113
+    - 117
+  - symbol: if
+    changedLines: 3
+    span:
+    - 118
+    - 120
+  - symbol: if
+    changedLines: 5
+    span:
+    - 121
+    - 125
+  - symbol: if
+    changedLines: 3
+    span:
+    - 126
+    - 128
+  - symbol: if
+    changedLines: 3
+    span:
+    - 129
+    - 131
+  - symbol: if
+    changedLines: 3
+    span:
+    - 132
+    - 134
+  - symbol: if
+    changedLines: 4
+    span:
+    - 135
+    - 138
+  - symbol: if
+    changedLines: 3
+    span:
+    - 139
+    - 141
+  - symbol: if
+    changedLines: 3
+    span:
+    - 142
+    - 144
+  - symbol: if
+    changedLines: 3
+    span:
+    - 145
+    - 147
+  - symbol: if
+    changedLines: 3
+    span:
+    - 148
+    - 150
+  - symbol: if
+    changedLines: 3
+    span:
+    - 151
+    - 153
+  - symbol: if
+    changedLines: 3
+    span:
+    - 154
+    - 156
+  - symbol: if
+    changedLines: 7
+    span:
+    - 157
+    - 163
+  - symbol: if
+    changedLines: 3
+    span:
+    - 164
+    - 166
+  - symbol: if
+    changedLines: 14
+    span:
+    - 167
+    - 180
+  - symbol: nodeName
+    changedLines: 2
+    span:
+    - 181
+    - 182
+  - symbol: if
+    changedLines: 2
+    span:
+    - 183
+    - 184
+  - symbol: if
+    changedLines: 16
+    span:
+    - 185
+    - 200
+  - symbol: latestReturnAt
+    changedLines: 3
+    span:
+    - 201
+    - 203
+  - symbol: if
+    changedLines: 13
+    span:
+    - 204
+    - 216
+  - symbol: isFlashOrder
+    changedLines: 11
+    span:
+    - 217
+    - 227
+  - symbol: isDoorPickupOrder
+    changedLines: 13
+    span:
+    - 228
+    - 240
+  - symbol: isCabinetOrder
+    changedLines: 15
+    span:
+    - 241
+    - 255
+  - symbol: hydrateFlash
+    changedLines: 6
+    span:
+    - 256
+    - 261
+  - symbol: if
+    changedLines: 5
+    span:
+    - 262
+    - 266
+  - symbol: if
+    changedLines: 3
+    span:
+    - 267
+    - 269
+  - symbol: if
+    changedLines: 16
+    span:
+    - 270
+    - 285
+  - symbol: hydratePickupCode
+    changedLines: 15
+    span:
+    - 286
+    - 300
+  - symbol: hydrateFaceOpenCabinet
+    changedLines: 21
+    span:
+    - 301
+    - 321
+  - symbol: hydrateCabinetReturn
+    changedLines: 12
+    span:
+    - 322
+    - 333
+  - symbol: if
+    changedLines: 23
+    span:
+    - 334
+    - 356
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/Service/Order/OrderConfig/OrderConfigRegionService.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域配置'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\Service\Order\OrderConfig;
+  - ''
+  - use App\Common\Helpers\ArrayHelper;
+  - use App\Common\Tools\Debug;
+  - use App\Common\Tools\Redis\Redis;
+  - use App\DAO\Order\FaceAuditOrderDao;
+  - use App\DAO\Order\OrderOperationLogDao;
+  - use App\DAO\Order\OrderShortSkuSnapDao;
+  - use App\DAO\Order\TblOrderCancelApplyDao;
+  - use App\DAO\Order\V2OrderBillDao;
+  - use App\DAO\OrderConfig\OrderConfigPlanDao;
+  - use App\DAO\OrderConfig\OrderConfigRegionModuleDao;
+  - use App\DAO\OrderConfig\OrderConfigRegionModuleProgressDao;
+  - use App\DAO\OrderConfig\OrderConfigRegionModuleStatusDao;
+  - use App\DAO\OrderConfig\OrderConfigTerminalDao;
+  - use App\DAO\V3Order\V3OrderDao;
+  - use App\DAO\V3Order\V3OrderTypeDao;
+  - use App\DIC\Sql\Order\DicFaceAuditOrder;
+  - use App\DIC\Sql\Order\DicOrderOperationLog;
+  - use App\DIC\Sql\Order\DicV2Order;
+  - use App\DIC\Sql\Order\DicV2OrderBill;
+  - use App\DIC\Sql\Order\DicV3OrderType;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigModuleStatusInfo;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigPlan;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigRegion;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigTerminal;
+  - use App\Service\Order\FaceAuditOrderService;
+  - use App\Service\Order\OrderFlowV2\Handler\WaitReceive\WaitReceiveSelfPickupCabinetHandler;
+  - ''
+  - class OrderConfigRegionService
+  - '{'
+  - '    private $orderId;'
+  - '    private $terminal;'
+  - '    private $pageType;'
+  - '    private $order = [];'
+  - ''
+  - '    /**'
+  - '     * 订单详情页区域模块'
+  - '     *'
+  - '     * @param array $params'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function pageInfo($params = [])'
+  - '    {'
+  - '        $this->orderId = $params[''order_id''] ?? 0;'
+  - '        $this->terminal = $params[''terminal''] ?? DicV2Order::METHOD_ALIPAY_INDI;'
+  - '        $this->pageType = DicOrderConfigTerminal::PageTypeOrderDetail;'
+  - ''
+  - '        $planId = $this->getPlanId();'
+  - '        $this->loadOrder();'
+  - ''
+  - '        return [''data'' => [''regions'' => $this->buildRegions($planId)]];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 获取计划ID。订单类型匹配与旧 OrderConfigModuleService 相同，只查 plan_version=2。'
+  - '     *'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function getPlanId()'
+  - '    {'
+  - '        $cacheKey = "order_config_region:terminal:{$this->terminal}:{$this->pageType}";'
+  - '        $row = $this->cacheOrQuery($cacheKey, function () {'
+  - '            return OrderConfigTerminalDao::queryOne([''code'' => $this->terminal,
+    ''page_type'' => $this->pageType], ''id'');'
+  - '        });'
+  - '        if (!$row) {'
+  - '            httpErrorBadRequest(''该端口不支持'');'
+  - '        }'
+  - ''
+  - '        $cacheKey = "order_config_region:plan:{$row[''id'']}";'
+  - '        $plans = $this->cacheOrQuery($cacheKey, function () use ($row) {'
+  - '            $where = ['
+  - '                ''terminal_id'' => $row[''id''],'
+  - '                ''status'' => DicOrderConfigPlan::StatusEnable,'
+  - '                ''plan_version'' => DicOrderConfigRegion::PlanVersionV2,'
+  - '            ];'
+  - '            return OrderConfigPlanDao::queryAll($where, ''id,plan_type'', ''sort
+    asc,updated_at desc'') ?? [];'
+  - '        });'
+  - '        if (empty($plans)) {'
+  - '            httpErrorBadRequest(''该端口没有配置计划'');'
+  - '        }'
+  - ''
+  - '        $planType = $this->matchPlanType($plans);'
+  - '        $planMap = ArrayHelper::index($plans, ''plan_type'');'
+  - '        if (!isset($planMap[$planType])) {'
+  - '            httpErrorBadRequest(''该端口没有配置计划'');'
+  - '        }'
+  - ''
+  - '        return (int)($planMap[$planType][''id''] ?? 0);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 按订单类型匹配计划。顺序与旧 getPlanId 一致。'
+  - '     *'
+  - '     * @param array $plans'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function matchPlanType(array $plans)'
+  - '    {'
+  - '        $orderTypeRows = V3OrderTypeDao::queryAll([''order_id'' => $this->orderId],
+    ''order_id,order_type'');'
+  - '        $orderTypes = ArrayHelper::getColumn($orderTypeRows, ''order_type'');'
+  - '        $respType = DicOrderConfigPlan::PlanTypeDefault;'
+  - ''
+  - '        foreach ($plans as $plan) {'
+  - '            if ($plan[''plan_type''] == DicOrderConfigPlan::PlanTypeSelfPickup
+    &&'
+  - '                in_array(DicV3OrderType::OrderTypeSelfPickup, $orderTypes)) {'
+  - '                return DicOrderConfigPlan::PlanTypeSelfPickup;'
+  - '            }'
+  - '            if ($plan[''plan_type''] == DicOrderConfigPlan::PlanTypeActivitySelfPickup
+    &&'
+  - '                in_array(DicV3OrderType::OrderTypeActivitySelfPickup, $orderTypes))
+    {'
+  - '                return DicOrderConfigPlan::PlanTypeActivitySelfPickup;'
+  - '            }'
+  - '            if ($plan[''plan_type''] == DicOrderConfigPlan::PlanTypeFlashExpress
+    &&'
+  - '                in_array(DicV3OrderType::OrderTypeSameCityExpress, $orderTypes))
+    {'
+  - '                return DicOrderConfigPlan::PlanTypeFlashExpress;'
+  - '            }'
+  - '            if ($plan[''plan_type''] == DicOrderConfigPlan::PlanTypeZhima800
+    &&'
+  - '                in_array(DicV3OrderType::ZHIMA_800, $orderTypes)) {'
+  - '                return DicOrderConfigPlan::PlanTypeZhima800;'
+  - '            }'
+  - '            if ($plan[''plan_type''] == DicOrderConfigPlan::PlanTypeRentalSelfPickup
+    &&'
+  - '                in_array(DicV3OrderType::SELF_PICKUP_RENTAL_ORDER, $orderTypes))
+    {'
+  - '                return DicOrderConfigPlan::PlanTypeRentalSelfPickup;'
+  - '            }'
+  - '            if ($plan[''plan_type''] == DicOrderConfigPlan::PlanTypeCabinetSelfPickup
+    &&'
+  - '                (in_array(DicV3OrderType::ORDER_TYPE_SELF_PICKUP_CABINET_SCAN,
+    $orderTypes) ||'
+  - '                    in_array(DicV3OrderType::ORDER_TYPE_SELF_PICKUP_CABINET_ONLINE,
+    $orderTypes)) ||'
+  - '                in_array(DicV3OrderType::ORDER_TYPE_CONTAINER_SMALL, $orderTypes))
+    {'
+  - '                return DicOrderConfigPlan::PlanTypeCabinetSelfPickup;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        return $respType;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 组装三大区域。只返回启用模块。模块直接挂计划，按 region_type 分组。'
+  - '     *'
+  - '     * @param int $planId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function buildRegions($planId)'
+  - '    {'
+  - '        $moduleMap = $this->loadEnabledModules($planId);'
+  - ''
+  - '        $regions = [];'
+  - '        foreach ([DicOrderConfigRegion::RegionTypeFirst, DicOrderConfigRegion::RegionTypeSecond,
+    DicOrderConfigRegion::RegionTypeThird] as $regionType) {'
+  - '            $modules = [];'
+  - '            foreach ($moduleMap[$regionType] ?? [] as $module) {'
+  - '                if ($this->hideModule($module)) {'
+  - '                    continue;'
+  - '                }'
+  - '                $modules[] = $this->formatModule($module);'
+  - '            }'
+  - '            $regions[] = ['
+  - '                ''region_type'' => $regionType,'
+  - '                ''modules'' => $modules,'
+  - '            ];'
+  - '        }'
+  - ''
+  - '        return $regions;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 按计划加载启用模块，按区域类型分组'
+  - '     *'
+  - '     * @param int $planId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function loadEnabledModules($planId)'
+  - '    {'
+  - '        if (empty($planId)) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $rows = $this->cacheOrQuery("order_config_region:modules:{$planId}",
+    function () use ($planId) {'
+  - '            $where = ['
+  - '                ''plan_id'' => $planId,'
+  - '                ''status'' => DicOrderConfigRegion::StatusEnable,'
+  - '                ''is_deleted'' => 0,'
+  - '            ];'
+  - '            return OrderConfigRegionModuleDao::queryAll($where, ''id,region_type,module_type,sort'',
+    ''region_type asc,sort asc,updated_at desc'') ?? [];'
+  - '        });'
+  - ''
+  - '        $map = [];'
+  - '        foreach ($rows as $row) {'
+  - '            $map[(int)$row[''region_type'']][] = $row;'
+  - '        }'
+  - ''
+  - '        return $map;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 订单关闭不展示订单进度，其它状态整段进度都返回。'
+  - '     *'
+  - '     * @param array $module'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/30'
+  - '     */'
+  - '    private function hideModule(array $module)'
+  - '    {'
+  - '        if ((int)$module[''module_type''] !== DicOrderConfigRegion::ModuleTypeOrderProgress)
+    {'
+  - '            return false;'
+  - '        }'
+  - ''
+  - '        return in_array($this->order[''order_status''] ?? 0, DicV2Order::ORDER_STATUS_CLOSED_ARR);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 格式化单个模块'
+  - '     *'
+  - '     * @param array $module'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function formatModule(array $module)'
+  - '    {'
+  - '        $type = (int)$module[''module_type''];'
+  - ''
+  - '        return ['
+  - '            ''module_type'' => $type,'
+  - '            ''key'' => DicOrderConfigRegion::ModuleTypeKeyMap[$type] ?? '''','
+  - '            ''sort'' => (int)$module[''sort''],'
+  - '            ''config'' => $this->buildConfig($type, (int)$module[''id'']),'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 按模块类型装配内容。'
+  - '     *'
+  - '     * @param int $type'
+  - '     * @param int $moduleId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function buildConfig($type, $moduleId)'
+  - '    {'
+  - '        if ($type == DicOrderConfigRegion::ModuleTypeOrderStatus) {'
+  - '            return $this->buildStatusConfig($moduleId);'
+  - '        }'
+  - '        if ($type == DicOrderConfigRegion::ModuleTypeOrderProgress) {'
+  - '            return $this->buildProgressConfig($moduleId);'
+  - '        }'
+  - '        if ($type == DicOrderConfigRegion::ModuleTypeServiceGuarantee) {'
+  - '            return $this->extraService()->guarantee($moduleId);'
+  - '        }'
+  - '        if ($type == DicOrderConfigRegion::ModuleTypeTodo) {'
+  - '            return $this->extraService()->todos($moduleId);'
+  - '        }'
+  - '        if ($type == DicOrderConfigRegion::ModuleTypeMarketing) {'
+  - '            return $this->extraService()->marketings($moduleId);'
+  - '        }'
+  - '        if ($type == DicOrderConfigRegion::ModuleTypeAdvertisement) {'
+  - '            return $this->extraService()->advertisement($moduleId);'
+  - '        }'
+  - ''
+  - '        return [];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return OrderConfigRegionExtraService'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function extraService()'
+  - '    {'
+  - '        return new OrderConfigRegionExtraService($this->order, $this->terminal,
+    $this->pageType);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 订单状态'
+  - '     *'
+  - '     * @param int $moduleId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function buildStatusConfig($moduleId)'
+  - '    {'
+  - '        $rows = $this->cacheOrQuery("order_config_region:status:{$moduleId}",
+    function () use ($moduleId) {'
+  - '            $where = [''module_id'' => $moduleId, ''is_deleted'' => 0];'
+  - '            return OrderConfigRegionModuleStatusDao::queryAll($where, ''order_sub_status,show_button,sub_text,sub_text_v2'')
+    ?? [];'
+  - '        });'
+  - '        // 先装预约，子状态才能看到 appointment_time'
+  - '        $faceAudit = $this->buildFaceAudit();'
+  - '        $subStatus = (new StatusInfoService($this->order))->getSubStatus();'
+  - '        $row = ArrayHelper::index($rows, ''order_sub_status'')[$subStatus] ??
+    [];'
+  - '        $cabinetV2 = !empty($this->order[''is_self_pickup_v2'']);'
+  - '        $countdown = null;'
+  - '        if ($cabinetV2) {'
+  - '            $subText = DicOrderConfigModuleStatusInfo::getCabinetV2SubText($subStatus);'
+  - '            $subText = $this->applyCabinetV2SubText($subStatus, $subText, $countdown);'
+  - '        } else {'
+  - '            $subText = $row[''sub_text''] ?? '''';'
+  - '        }'
+  - '        $showTimeEffect = (int)($row[''show_button''] ?? 0);'
+  - '        if ($showTimeEffect && !in_array($subStatus, DicOrderConfigRegion::StatusTimeEffectSubStatus))
+    {'
+  - '            $showTimeEffect = 0;'
+  - '        }'
+  - ''
+  - '        $title = DicOrderConfigModuleStatusInfo::OrderSubStatusTextMap[$subStatus]
+    ?? '''';'
+  - '        $timeEffectText = '''';'
+  - '        if ($showTimeEffect) {'
+  - '            $timeEffectText = (new OrderConfigRegionTimeEffectService())->getText($this->order,
+    $subStatus);'
+  - '            if ($timeEffectText !== '''') {'
+  - '                $title = $title . ''，'' . $timeEffectText;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        $isOfflineAudit = !empty($this->order[''is_offline_audit'']) || !empty($this->order[''face_audit'']);'
+  - ''
+  - '        $resp = ['
+  - '            ''sub_status'' => $subStatus,'
+  - '            ''title'' => $title,'
+  - '            ''sub_text'' => $subText,'
+  - '            ''show_time_effect'' => $showTimeEffect,'
+  - '            ''time_effect_text'' => $timeEffectText,'
+  - '            ''face_audit'' => $faceAudit,'
+  - '            ''extra'' => ['
+  - '                ''is_offline_audit'' => $isOfflineAudit,'
+  - '                ''delivery_tag'' => $isOfflineAudit ? ''上门交付'' : '''','
+  - '            ],'
+  - '        ];'
+  - '        if ($countdown !== null) {'
+  - '            $resp[''countdown''] = $countdown;'
+  - '        }'
+  - ''
+  - '        return $resp;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 柜2.0 副文案动态值，与旧状态模块一致。'
+  - '     * 逾期中替换封顶小时；待收货保留 {$T}，另返回 countdown。'
+  - '     *'
+  - '     * @param int $subStatus'
+  - '     * @param string $subText'
+  - '     * @param int|null $countdown'
+  - '     * @return string'
+  - '     */'
+  - '    private function applyCabinetV2SubText($subStatus, $subText, &$countdown)'
+  - '    {'
+  - '        if ($subStatus === DicOrderConfigModuleStatusInfo::OrderSubStatusOverdue)
+    {'
+  - '            return $this->replaceMaxDuration($subText);'
+  - '        }'
+  - '        if ($subStatus === DicOrderConfigModuleStatusInfo::OrderSubStatusWaitReceive'
+  - '            && strpos($subText, DicOrderConfigModuleStatusInfo::SubTipsPlaceholder)
+    !== false) {'
+  - '            $countdown = $this->waitReceiveCountdown();'
+  - '        }'
+  - ''
+  - '        return $subText;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param string $subText'
+  - '     * @return string'
+  - '     */'
+  - '    private function replaceMaxDuration($subText)'
+  - '    {'
+  - '        if (strpos($subText, DicOrderConfigModuleStatusInfo::SubTipsPlaceholder)
+    === false) {'
+  - '            return $subText;'
+  - '        }'
+  - ''
+  - '        $maxDuration = (int)OrderShortSkuSnapDao::queryScalar([''order_id'' =>
+    $this->orderId], ''max_duration'');'
+  - '        if ($maxDuration <= 0) {'
+  - '            return $subText;'
+  - '        }'
+  - ''
+  - '        return str_replace(DicOrderConfigModuleStatusInfo::SubTipsPlaceholder,
+    (string)$maxDuration, $subText);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return int'
+  - '     */'
+  - '    private function waitReceiveCountdown()'
+  - '    {'
+  - '        $handler = new WaitReceiveSelfPickupCabinetHandler($this->order, ['
+  - '            ''order_types'' => $this->order[''order_types''] ?? [],'
+  - '        ]);'
+  - ''
+  - '        return $handler->getCountdown();'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 订单进度。返回当前订单该用的一套节点。'
+  - '     *'
+  - '     * @param int $moduleId'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function buildProgressConfig($moduleId)'
+  - '    {'
+  - '        $rows = $this->cacheOrQuery("order_config_region:progress:{$moduleId}",
+    function () use ($moduleId) {'
+  - '            $where = [''module_id'' => $moduleId, ''is_deleted'' => 0];'
+  - '            return OrderConfigRegionModuleProgressDao::queryAll($where, ''type,node_types'')
+    ?? [];'
+  - '        });'
+  - ''
+  - '        $configType = $this->progressConfigType();'
+  - '        $picked = [];'
+  - '        foreach ($rows as $row) {'
+  - '            if ((int)$row[''type''] === $configType) {'
+  - '                $picked = $row;'
+  - '                break;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        $ids = [];'
+  - '        if (!empty($picked[''node_types''])) {'
+  - '            $decoded = json_decode($picked[''node_types''], true);'
+  - '            if (is_array($decoded)) {'
+  - '                $ids = $decoded;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        $progress = new OrderConfigRegionProgressService();'
+  - '        $this->order = $progress->hydrate($ids, $this->order);'
+  - ''
+  - '        return $progress->format($ids, $this->order);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 柜 2.0 用柜2.0配置，其余到柜用柜1.0，非到柜用普通配置。'
+  - '     *'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function progressConfigType()'
+  - '    {'
+  - '        if (!empty($this->order[''is_self_pickup_v2''])) {'
+  - '            return DicOrderConfigRegion::ProgressConfigTypeCabinetV2;'
+  - '        }'
+  - ''
+  - '        $orderTypes = $this->order[''order_types''] ?? [];'
+  - '        if (in_array(DicV3OrderType::ORDER_TYPE_SELF_PICKUP_CABINET_SCAN, $orderTypes)
+    ||'
+  - '            in_array(DicV3OrderType::ORDER_TYPE_SELF_PICKUP_CABINET_ONLINE, $orderTypes)
+    ||'
+  - '            in_array(DicV3OrderType::ORDER_TYPE_CONTAINER_SMALL, $orderTypes))
+    {'
+  - '            return DicOrderConfigRegion::ProgressConfigTypeCabinetV1;'
+  - '        }'
+  - ''
+  - '        return DicOrderConfigRegion::ProgressConfigTypeNormal;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 加载订单。状态装配需要的字段。'
+  - '     *'
+  - '     * @return void'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function loadOrder()'
+  - '    {'
+  - '        $order = V3OrderDao::getOrderDetail([''order_id'' => $this->orderId]);'
+  - '        if (empty($order)) {'
+  - '            httpErrorBadRequest(''找不到订单'');'
+  - '        }'
+  - ''
+  - '        $orderTypes = ArrayHelper::getColumn('
+  - '            V3OrderTypeDao::queryAll([''order_id'' => $this->orderId], ''order_id,order_type'')
+    ?: [],'
+  - '            ''order_type'''
+  - '        );'
+  - '        $order[''order_types''] = $orderTypes;'
+  - '        $order[''is_self_pickup_v2''] = in_array(DicV3OrderType::ORDER_TYPE_CONTAINER_ORDER_V2,
+    $orderTypes);'
+  - '        $order[''is_offline_audit''] = in_array(DicV3OrderType::ORDER_TYPE_FACE_AUDIT_DOOR_SERVICE,
+    $orderTypes)'
+  - '            || in_array(DicV3OrderType::ORDER_TYPE_FACE_AUDIT_SELF_PICKUP, $orderTypes);'
+  - '        $applyCancel = TblOrderCancelApplyDao::queryOne([''order_id'' => $this->orderId,
+    ''status'' => 1], ''order_id'');'
+  - '        $order[''is_apply_cancel''] = !empty($applyCancel);'
+  - ''
+  - '        $this->order = $order;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 上门交付预约。逻辑对齐旧履约模块 getFaceAuditAppointmentInfo。'
+  - '     *'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function buildFaceAudit()'
+  - '    {'
+  - '        if (empty($this->order[''is_offline_audit''])) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $this->loadFaceAuditOrder();'
+  - ''
+  - '        return $this->getFaceAuditAppointmentInfo();'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 补齐面审预约所需字段。'
+  - '     *'
+  - '     * @return void'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function loadFaceAuditOrder()'
+  - '    {'
+  - '        $this->order[''face_audit''] = $this->getFaceAuditInfo();'
+  - '        $updateLogs = OrderOperationLogDao::queryAll(['
+  - '            ''order_id'' => $this->orderId,'
+  - '            ''action'' => DicOrderOperationLog::ActionFaceAuditUpdateTime,'
+  - '            ''role'' => DicOrderOperationLog::User,'
+  - '        ], ''order_id'');'
+  - '        $this->order[''face_audit_update_num''] = empty($updateLogs) ? 0 : count($updateLogs);'
+  - '        $firstBill = V2OrderBillDao::queryOne('
+  - '            [''order_id'' => $this->orderId, ''period_num'' => 1],'
+  - '            ''order_id,period_num,status,bill_money'''
+  - '        );'
+  - '        $this->order[''first_bill_status''] = $firstBill[''status''] ?? 0;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function getFaceAuditInfo()'
+  - '    {'
+  - '        $fields = ''id,order_id,appointment_time,audit_status,audit_result,delivery_user_id,face_auth_initiated,face_auth_result'';'
+  - '        $row = FaceAuditOrderDao::queryOne([''order_id'' => $this->orderId],
+    $fields, ''id desc'');'
+  - '        if (empty($row)) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $appointmentTime = [];'
+  - '        if (!empty($row[''appointment_time''])) {'
+  - '            $appointmentTime = json_decode($row[''appointment_time''], true);'
+  - '        }'
+  - ''
+  - '        return ['
+  - '            ''face_audit_order_id'' => $row[''id''],'
+  - '            ''appointment_time'' => $appointmentTime,'
+  - '            ''audit_status'' => $row[''audit_status''] ?? 0,'
+  - '            ''audit_result'' => $row[''audit_result''] ?? 0,'
+  - '            ''delivery_user_id'' => $row[''delivery_user_id''] ?? 0,'
+  - '            ''face_auth_initiated'' => $row[''face_auth_initiated''] ?? 0,'
+  - '            ''face_auth_result'' => $row[''face_auth_result''] ?? DicFaceAuditOrder::FACE_AUTH_RESULT_NONE,'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function getFaceAuditAppointmentInfo()'
+  - '    {'
+  - '        $resp = [];'
+  - '        $faceAudit = $this->order[''face_audit''] ?? [];'
+  - '        if (empty($faceAudit)) {'
+  - '            return $resp;'
+  - '        }'
+  - ''
+  - '        $enableOrderStatus = ['
+  - '            DicV2Order::ORDER_STATUS_WAIT_SEND,'
+  - '            DicV2Order::ORDER_STATUS_WAIT_RECEIVE,'
+  - '            DicV2Order::ORDER_STATUS_WAIT_RISK,'
+  - '        ];'
+  - '        if (!in_array($this->order[''order_status''], $enableOrderStatus)) {'
+  - '            return $resp;'
+  - '        }'
+  - ''
+  - '        $firstBillStatus = $this->order[''first_bill_status''] ?? 0;'
+  - '        $isFirstBillUnpaid = in_array($firstBillStatus, [DicV2OrderBill::STATUS_UNPAID,
+    DicV2OrderBill::STATUS_OVERDUE, 0]);'
+  - '        if (empty($faceAudit[''appointment_time''])) {'
+  - '            $resp = $faceAudit;'
+  - '            $resp[''show_btn''] = true;'
+  - '            if ($isFirstBillUnpaid) {'
+  - '                $resp[''btn_type''] = ''pay_and_appoint'';'
+  - '                $resp[''btn_text''] = ''支付租金并预约'';'
+  - '            } else {'
+  - '                $this->fillFaceAuditAppointmentRange($resp);'
+  - '            }'
+  - ''
+  - '            return $resp;'
+  - '        }'
+  - ''
+  - '        $resp = $faceAudit;'
+  - '        $updateNum = $this->order[''face_audit_update_num''] ?? 0;'
+  - '        $auditStatus = $faceAudit[''audit_status''] ?? DicFaceAuditOrder::AUDIT_STATUS_PENDING_ACCEPT;'
+  - '        $deliveryUserId = $faceAudit[''delivery_user_id''] ?? 0;'
+  - '        $this->fillFaceAuditAppointmentRange($resp, ''modify'');'
+  - '        $resp[''show_btn''] = true;'
+  - '        if ($updateNum >= 4 || ($auditStatus == DicFaceAuditOrder::AUDIT_STATUS_ACCEPTED
+    && $deliveryUserId > 0)) {'
+  - '            $resp[''show_btn''] = false;'
+  - '        }'
+  - '        if ((int)($resp[''earliest_appointment_time''] ?? 0) === 0) {'
+  - '            $resp[''show_btn''] = false;'
+  - '        }'
+  - ''
+  - '        return $resp;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $resp'
+  - '     * @param string $btnType'
+  - '     * @return void'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function fillFaceAuditAppointmentRange(array &$resp, $btnType = ''appoint'')'
+  - '    {'
+  - '        $appointmentDateRange = $this->getFaceAuditAppointmentDateRange();'
+  - '        $earliestAppointmentTime = (int)($appointmentDateRange[''earliest_appointment_time'']
+    ?? 0);'
+  - '        $resp[''earliest_appointment_time''] = $earliestAppointmentTime;'
+  - '        $resp[''earliest_appointment_time_text''] = (string)($appointmentDateRange[''earliest_appointment_time_text'']
+    ?? '''');'
+  - '        $resp[''error_message''] = (string)($appointmentDateRange[''error_message'']
+    ?? '''');'
+  - '        if ($earliestAppointmentTime === 0) {'
+  - '            Debug::logSimple(['
+  - '                ''order_id'' => $this->orderId,'
+  - '                ''user_id'' => $this->order[''user_id''] ?? 0,'
+  - '                ''appointment_date_range'' => $appointmentDateRange,'
+  - '            ], ''faceAuditAppointmentDateRange_zero'');'
+  - '            $resp[''show_btn''] = false;'
+  - '            $resp[''btn_type''] = ''appointment_time_not_generated'';'
+  - '            $resp[''btn_text''] = ''物流时效生成中'';'
+  - '            $resp[''show_tip''] = true;'
+  - '            return;'
+  - '        }'
+  - ''
+  - '        $resp[''btn_type''] = $btnType;'
+  - '        $resp[''btn_text''] = $btnType === ''modify'' ? ''去修改'' : ''去预约'';'
+  - '        if ($btnType === ''appoint'') {'
+  - '            $resp[''appointment_time_text''] = $resp[''earliest_appointment_time_text''];'
+  - '        }'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/16'
+  - '     */'
+  - '    private function getFaceAuditAppointmentDateRange()'
+  - '    {'
+  - '        $userId = (int)($this->order[''user_id''] ?? 0);'
+  - '        if ($userId <= 0) {'
+  - '            return [];'
+  - '        }'
+  - ''
+  - '        $resp = (new FaceAuditOrderService())->appointmentDateRange($userId,
+    ['
+  - '            ''order_id'' => (int)$this->orderId,'
+  - '        ]);'
+  - ''
+  - '        return $resp[''data''] ?? [];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 读缓存，没有则查库'
+  - '     *'
+  - '     * @param string $cacheKey'
+  - '     * @param callable $queryFn'
+  - '     * @param int $ttl'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function cacheOrQuery($cacheKey, callable $queryFn, $ttl = 600)'
+  - '    {'
+  - '        try {'
+  - '            $cached = Redis::create()->get($cacheKey);'
+  - '            if ($cached !== false) {'
+  - '                $data = json_decode($cached, true);'
+  - '                if (is_array($data)) {'
+  - '                    return $data;'
+  - '                }'
+  - '            }'
+  - '        } catch (\Throwable $e) {'
+  - '        }'
+  - ''
+  - '        $result = $queryFn();'
+  - '        if (!is_array($result)) {'
+  - '            $result = [];'
+  - '        }'
+  - ''
+  - '        try {'
+  - '            Redis::create()->setEx($cacheKey, $ttl, json_encode($result, JSON_UNESCAPED_UNICODE));'
+  - '        } catch (\Throwable $e) {'
+  - '        }'
+  - ''
+  - '        return $result;'
+  - '    }'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: pageInfo
+    changedLines: 19
+    span:
+    - 53
+    - 71
+  - symbol: getPlanId
+    changedLines: 6
+    span:
+    - 72
+    - 77
+  - symbol: if
+    changedLines: 34
+    span:
+    - 78
+    - 111
+  - symbol: matchPlanType
+    changedLines: 6
+    span:
+    - 112
+    - 117
+  - symbol: foreach
+    changedLines: 40
+    span:
+    - 118
+    - 157
+  - symbol: buildRegions
+    changedLines: 5
+    span:
+    - 158
+    - 162
+  - symbol: foreach
+    changedLines: 2
+    span:
+    - 163
+    - 164
+  - symbol: foreach
+    changedLines: 23
+    span:
+    - 165
+    - 187
+  - symbol: loadEnabledModules
+    changedLines: 16
+    span:
+    - 188
+    - 203
+  - symbol: foreach
+    changedLines: 15
+    span:
+    - 204
+    - 218
+  - symbol: hideModule
+    changedLines: 17
+    span:
+    - 219
+    - 235
+  - symbol: formatModule
+    changedLines: 21
+    span:
+    - 236
+    - 256
+  - symbol: buildConfig
+    changedLines: 2
+    span:
+    - 257
+    - 258
+  - symbol: if
+    changedLines: 3
+    span:
+    - 259
+    - 261
+  - symbol: if
+    changedLines: 3
+    span:
+    - 262
+    - 264
+  - symbol: if
+    changedLines: 3
+    span:
+    - 265
+    - 267
+  - symbol: if
+    changedLines: 3
+    span:
+    - 268
+    - 270
+  - symbol: if
+    changedLines: 3
+    span:
+    - 271
+    - 273
+  - symbol: if
+    changedLines: 12
+    span:
+    - 274
+    - 285
+  - symbol: extraService
+    changedLines: 13
+    span:
+    - 286
+    - 298
+  - symbol: buildStatusConfig
+    changedLines: 12
+    span:
+    - 299
+    - 310
+  - symbol: if
+    changedLines: 13
+    span:
+    - 311
+    - 323
+  - symbol: if
+    changedLines: 2
+    span:
+    - 324
+    - 325
+  - symbol: if
+    changedLines: 19
+    span:
+    - 326
+    - 344
+  - symbol: if
+    changedLines: 16
+    span:
+    - 345
+    - 360
+  - symbol: applyCabinetV2SubText
+    changedLines: 2
+    span:
+    - 361
+    - 362
+  - symbol: if
+    changedLines: 15
+    span:
+    - 363
+    - 377
+  - symbol: replaceMaxDuration
+    changedLines: 7
+    span:
+    - 378
+    - 384
+  - symbol: if
+    changedLines: 10
+    span:
+    - 385
+    - 394
+  - symbol: waitReceiveCountdown
+    changedLines: 17
+    span:
+    - 395
+    - 411
+  - symbol: buildProgressConfig
+    changedLines: 9
+    span:
+    - 412
+    - 420
+  - symbol: foreach
+    changedLines: 28
+    span:
+    - 421
+    - 448
+  - symbol: progressConfigType
+    changedLines: 23
+    span:
+    - 449
+    - 471
+  - symbol: loadOrder
+    changedLines: 28
+    span:
+    - 472
+    - 499
+  - symbol: buildFaceAudit
+    changedLines: 18
+    span:
+    - 500
+    - 517
+  - symbol: loadFaceAuditOrder
+    changedLines: 21
+    span:
+    - 518
+    - 538
+  - symbol: getFaceAuditInfo
+    changedLines: 29
+    span:
+    - 539
+    - 567
+  - symbol: getFaceAuditAppointmentInfo
+    changedLines: 22
+    span:
+    - 568
+    - 589
+  - symbol: if
+    changedLines: 33
+    span:
+    - 590
+    - 622
+  - symbol: fillFaceAuditAppointmentRange
+    changedLines: 7
+    span:
+    - 623
+    - 629
+  - symbol: if
+    changedLines: 15
+    span:
+    - 630
+    - 644
+  - symbol: if
+    changedLines: 10
+    span:
+    - 645
+    - 654
+  - symbol: getFaceAuditAppointmentDateRange
+    changedLines: 3
+    span:
+    - 655
+    - 657
+  - symbol: if
+    changedLines: 21
+    span:
+    - 658
+    - 678
+  - symbol: cacheOrQuery
+    changedLines: 4
+    span:
+    - 679
+    - 682
+  - symbol: if
+    changedLines: 22
+    span:
+    - 683
+    - 704
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/Service/Order/OrderConfig/OrderConfigRegionTimeEffectService.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域配置-时效文案'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\Service\Order\OrderConfig;
+  - ''
+  - use App\DAO\Order\FaceAuditOrderDao;
+  - use App\DAO\Order\TblOrderLogisticDao;
+  - use App\DAO\V3Order\V3OrderExtDao;
+  - use App\DIC\Sql\Order\DicTblOrderLogistic;
+  - use App\DIC\Sql\Order\DicV2Order;
+  - use App\DIC\Sql\Order\DicV3OrderType;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigModuleStatusInfo;
+  - ''
+  - class OrderConfigRegionTimeEffectService
+  - '{'
+  - '    /**'
+  - '     * 后台开启时效展示时，拼到状态名称后面的文案。'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @param int $subStatus'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function getText(array $order, $subStatus)'
+  - '    {'
+  - '        if ((int)$subStatus === DicOrderConfigModuleStatusInfo::OrderSubStatusWaitReturn)
+    {'
+  - '            return $this->waitReturnText($order);'
+  - '        }'
+  - ''
+  - '        $orderTypes = $order[''order_types''] ?? [];'
+  - '        $faceText = $this->faceAuditText($order, $orderTypes);'
+  - '        if ($faceText !== '''') {'
+  - '            return $faceText;'
+  - '        }'
+  - ''
+  - '        $dateMd = $this->pickupDateMd($order, $orderTypes);'
+  - '        if ($this->isCabinetHourly($orderTypes) && $dateMd !== '''') {'
+  - '            return ''请在'' . $dateMd . ''前自提'';'
+  - '        }'
+  - '        if ($this->isCabinet($orderTypes) && $dateMd !== '''') {'
+  - '            return ''预计'' . $dateMd . ''到柜自提'';'
+  - '        }'
+  - '        if ($this->isDoorPickup($orderTypes) && $dateMd !== '''') {'
+  - '            return ''预计'' . $dateMd . ''上门自提'';'
+  - '        }'
+  - ''
+  - '        $flashText = $this->flashText($order, $orderTypes);'
+  - '        if ($flashText !== '''') {'
+  - '            return $flashText;'
+  - '        }'
+  - ''
+  - '        if ((int)$subStatus === DicOrderConfigModuleStatusInfo::OrderSubStatusWaitReceive)
+    {'
+  - '            return $this->arriveText($order);'
+  - '        }'
+  - ''
+  - '        return $this->shipText($order);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 待归还倒计时'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function waitReturnText(array $order)'
+  - '    {'
+  - '        $timeEnd = (int)($order[''time_end''] ?? 0);'
+  - '        if ($timeEnd <= 0) {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        $remain = max(0, $timeEnd - time());'
+  - '        $hour = (int)floor($remain / 3600);'
+  - '        $minute = (int)floor(($remain % 3600) / 60);'
+  - '        $second = $remain % 60;'
+  - ''
+  - '        return sprintf(''剩余%02d:%02d:%02d要还'', $hour, $minute, $second);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 上门交付预约'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @param array $orderTypes'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function faceAuditText(array $order, array $orderTypes)'
+  - '    {'
+  - '        if (!in_array(DicV3OrderType::ORDER_TYPE_FACE_AUDIT_DOOR_SERVICE, $orderTypes))
+    {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        $row = FaceAuditOrderDao::queryOne([''order_id'' => $order[''order_id'']
+    ?? 0], ''appointment_time'', ''id desc'');'
+  - '        if (empty($row[''appointment_time''])) {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        $appointment = is_array($row[''appointment_time''])'
+  - '            ? $row[''appointment_time'']'
+  - '            : (json_decode($row[''appointment_time''], true) ?: []);'
+  - '        $date = $appointment[''date''] ?? '''';'
+  - '        $start = $appointment[''start_time''] ?? ($appointment[''start''] ??
+    '''');'
+  - '        $end = $appointment[''end_time''] ?? ($appointment[''end''] ?? '''');'
+  - '        if ($date === '''' || $start === '''' || $end === '''') {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        $dateTs = strtotime($date);'
+  - '        if ($dateTs === false) {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        return ''预计'' . date(''m.d'', $dateTs) . '' '' . (int)$start . ''-''
+    . (int)$end . ''点上门'';'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 同城闪送'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @param array $orderTypes'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function flashText(array $order, array $orderTypes)'
+  - '    {'
+  - '        if (!in_array(DicV3OrderType::OrderTypeSameCityExpress, $orderTypes))
+    {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        $detail = $this->deliveryDetail($order);'
+  - '        $text = str_replace(''现在下单付款，'', '''', $detail[''time_marketing_text'']
+    ?? '''');'
+  - '        $text = trim($text);'
+  - '        if ($text === '''') {'
+  - '            return '''';'
+  - '        }'
+  - '        if (mb_strpos($text, ''预计'') === 0) {'
+  - '            return $text;'
+  - '        }'
+  - ''
+  - '        return ''预计'' . $text;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 常规快递发货'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function shipText(array $order)'
+  - '    {'
+  - '        $md = $this->formatMd($this->expectShipTs($order));'
+  - '        if ($md === '''') {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        return ''预计'' . $md . ''发货'';'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 常规快递送达'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function arriveText(array $order)'
+  - '    {'
+  - '        $md = $this->formatMd($this->expectArriveTs($order));'
+  - '        if ($md === '''') {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        return ''预计'' . $md . ''送达'';'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 自提日。到柜单用下单时写入的 self_pickup_day（起租日前一天），不用起租日。'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @param array $orderTypes'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function pickupDateMd(array $order, array $orderTypes)'
+  - '    {'
+  - '        $ts = (int)($order[''time_start''] ?? 0);'
+  - '        if ($this->isCabinet($orderTypes) || $this->isCabinetHourly($orderTypes))
+    {'
+  - '            $pickupDay = $this->selfPickupDay($order);'
+  - '            if ($pickupDay > 0) {'
+  - '                $ts = $pickupDay;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        return $this->formatMd($ts);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $order'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/11/07 14:40'
+  - '     */'
+  - '    private function selfPickupDay(array $order)'
+  - '    {'
+  - '        $orderId = (int)($order[''order_id''] ?? 0);'
+  - '        if ($orderId <= 0) {'
+  - '            return 0;'
+  - '        }'
+  - ''
+  - '        $ext = V3OrderExtDao::getOrderDetail($orderId, ''self_pickup_day'') ?:
+    [];'
+  - ''
+  - '        return (int)($ext[''self_pickup_day''] ?? 0);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $orderTypes'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function isDoorPickup(array $orderTypes)'
+  - '    {'
+  - '        $types = ['
+  - '            DicV3OrderType::OrderTypeSelfPickup,'
+  - '            DicV3OrderType::OrderTypeActivitySelfPickup,'
+  - '            DicV3OrderType::SELF_PICKUP_RENTAL_ORDER,'
+  - '        ];'
+  - ''
+  - '        return !empty(array_intersect($orderTypes, $types));'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $orderTypes'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function isCabinet(array $orderTypes)'
+  - '    {'
+  - '        $types = ['
+  - '            DicV3OrderType::ORDER_TYPE_SELF_PICKUP_CABINET_SCAN,'
+  - '            DicV3OrderType::ORDER_TYPE_SELF_PICKUP_CABINET_ONLINE,'
+  - '            DicV3OrderType::ORDER_TYPE_CONTAINER_SMALL,'
+  - '            DicV3OrderType::ORDER_TYPE_CONTAINER_ORDER_V2,'
+  - '            DicV3OrderType::ORDER_TYPE_SHARED_RENTAL_CABINET_V1,'
+  - '            DicV3OrderType::ORDER_TYPE_SHARED_RENTAL_CABINET_SCAN,'
+  - '            DicV3OrderType::ORDER_TYPE_SHARED_RENTAL_CABINET_ONLINE,'
+  - '        ];'
+  - ''
+  - '        return !empty(array_intersect($orderTypes, $types));'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $orderTypes'
+  - '     * @return bool'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function isCabinetHourly(array $orderTypes)'
+  - '    {'
+  - '        return in_array(DicV3OrderType::ORDER_TYPE_CONTAINER_MINI_HOURLY, $orderTypes);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 预计发货时间戳。口径与 OrderFlowV2BatchService 一致。'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function expectShipTs(array $order)'
+  - '    {'
+  - '        $detail = $this->deliveryDetail($order);'
+  - '        $transitSeconds = (int)($detail[''delivery_start''] ?? 0);'
+  - '        $timeStart = (int)($order[''time_start''] ?? 0);'
+  - '        if ($timeStart > 0 && $transitSeconds > 0) {'
+  - '            return strtotime(date(''Y-m-d'', $timeStart)) - 86400 - $transitSeconds;'
+  - '        }'
+  - ''
+  - '        $text = $detail[''time_marketing_text''] ?? '''';'
+  - '        $orderTime = $this->orderCreatedTs($order);'
+  - '        if ($text !== '''' && preg_match(''/预计(\d{1,2})\.(\d{1,2})发货/u'', $text,
+    $match)) {'
+  - '            $year = (int)date(''Y'', $orderTime);'
+  - '            if (checkdate((int)$match[1], (int)$match[2], $year)) {'
+  - '                $ts = mktime(0, 0, 0, (int)$match[1], (int)$match[2], $year);'
+  - '                if ($ts < $orderTime) {'
+  - '                    $ts = mktime(0, 0, 0, (int)$match[1], (int)$match[2], $year
+    + 1);'
+  - '                }'
+  - ''
+  - '                return $ts;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        return $orderTime + (int)($detail[''logistics_start''] ?? 0);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * 预计送达时间戳'
+  - '     *'
+  - '     * @param array $order'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function expectArriveTs(array $order)'
+  - '    {'
+  - '        $detail = $this->deliveryDetail($order);'
+  - '        $transitSeconds = (int)($detail[''delivery_start''] ?? 0);'
+  - '        $orderStatus = (int)($order[''order_status''] ?? 0);'
+  - '        if ($orderStatus === DicV2Order::ORDER_STATUS_WAIT_RECEIVE && $transitSeconds
+    > 0) {'
+  - '            $sentAt = (int)(TblOrderLogisticDao::queryOne('
+  - '                [''order_id'' => $order[''order_id''] ?? 0, ''type'' => DicTblOrderLogistic::TYPE_SEND],'
+  - '                ''sent_at'','
+  - '                ''id desc'''
+  - '            )[''sent_at''] ?? 0);'
+  - '            if ($sentAt > 0) {'
+  - '                return $sentAt + $transitSeconds;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        $timeStart = (int)($order[''time_start''] ?? 0);'
+  - '        if ($timeStart > 0) {'
+  - '            return strtotime(date(''Y-m-d'', $timeStart)) - 86400;'
+  - '        }'
+  - ''
+  - '        $shipTs = $this->expectShipTs($order);'
+  - '        if ($shipTs > 0 && $transitSeconds > 0) {'
+  - '            return $shipTs + $transitSeconds;'
+  - '        }'
+  - ''
+  - '        return $shipTs;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $order'
+  - '     * @return array'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function deliveryDetail(array $order)'
+  - '    {'
+  - '        $orderData = $order[''order_data''] ?? [];'
+  - '        if (!is_array($orderData)) {'
+  - '            $orderData = json_decode($orderData, true) ?: [];'
+  - '        }'
+  - ''
+  - '        return $orderData[''delivery_marketing_detail''] ?? [];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $order'
+  - '     * @return int'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function orderCreatedTs(array $order)'
+  - '    {'
+  - '        $createdAt = (int)($order[''created_at''] ?? 0);'
+  - '        if ($createdAt > 0) {'
+  - '            return $createdAt;'
+  - '        }'
+  - ''
+  - '        $orderId = (string)($order[''order_id''] ?? '''');'
+  - '        if (strlen($orderId) >= 8) {'
+  - '            return (int)strtotime(substr($orderId, 0, 8));'
+  - '        }'
+  - ''
+  - '        return time();'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param int $ts'
+  - '     * @return string'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    private function formatMd($ts)'
+  - '    {'
+  - '        if ($ts <= 0) {'
+  - '            return '''';'
+  - '        }'
+  - ''
+  - '        return date(''m.d'', $ts);'
+  - '    }'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: getText
+    changedLines: 8
+    span:
+    - 30
+    - 37
+  - symbol: if
+    changedLines: 16
+    span:
+    - 38
+    - 53
+  - symbol: if
+    changedLines: 19
+    span:
+    - 54
+    - 72
+  - symbol: waitReturnText
+    changedLines: 3
+    span:
+    - 73
+    - 75
+  - symbol: if
+    changedLines: 21
+    span:
+    - 76
+    - 96
+  - symbol: faceAuditText
+    changedLines: 17
+    span:
+    - 97
+    - 113
+  - symbol: if
+    changedLines: 5
+    span:
+    - 114
+    - 118
+  - symbol: if
+    changedLines: 16
+    span:
+    - 119
+    - 134
+  - symbol: flashText
+    changedLines: 9
+    span:
+    - 135
+    - 143
+  - symbol: if
+    changedLines: 18
+    span:
+    - 144
+    - 161
+  - symbol: shipText
+    changedLines: 3
+    span:
+    - 162
+    - 164
+  - symbol: if
+    changedLines: 15
+    span:
+    - 165
+    - 179
+  - symbol: arriveText
+    changedLines: 3
+    span:
+    - 180
+    - 182
+  - symbol: if
+    changedLines: 16
+    span:
+    - 183
+    - 198
+  - symbol: pickupDateMd
+    changedLines: 5
+    span:
+    - 199
+    - 203
+  - symbol: if
+    changedLines: 14
+    span:
+    - 204
+    - 217
+  - symbol: selfPickupDay
+    changedLines: 3
+    span:
+    - 218
+    - 220
+  - symbol: if
+    changedLines: 15
+    span:
+    - 221
+    - 235
+  - symbol: isDoorPickup
+    changedLines: 17
+    span:
+    - 236
+    - 252
+  - symbol: isCabinet
+    changedLines: 21
+    span:
+    - 253
+    - 273
+  - symbol: isCabinetHourly
+    changedLines: 13
+    span:
+    - 274
+    - 286
+  - symbol: expectShipTs
+    changedLines: 5
+    span:
+    - 287
+    - 291
+  - symbol: if
+    changedLines: 10
+    span:
+    - 292
+    - 301
+  - symbol: if
+    changedLines: 19
+    span:
+    - 302
+    - 320
+  - symbol: expectArriveTs
+    changedLines: 5
+    span:
+    - 321
+    - 325
+  - symbol: if
+    changedLines: 6
+    span:
+    - 326
+    - 331
+  - symbol: if
+    changedLines: 6
+    span:
+    - 332
+    - 337
+  - symbol: if
+    changedLines: 5
+    span:
+    - 338
+    - 342
+  - symbol: if
+    changedLines: 13
+    span:
+    - 343
+    - 355
+  - symbol: deliveryDetail
+    changedLines: 16
+    span:
+    - 356
+    - 371
+  - symbol: orderCreatedTs
+    changedLines: 3
+    span:
+    - 372
+    - 374
+  - symbol: if
+    changedLines: 18
+    span:
+    - 375
+    - 392
+  - symbol: formatMd
+    changedLines: 2
+    span:
+    - 393
+    - 394
+  - symbol: if
+    changedLines: 7
+    span:
+    - 395
+    - 401
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: App/Service/Order/OrderConfig/StatusInfoService.php
+  added:
+  - use App\DIC\Sql\Order\DicOrderBuyout;
+  - '        $buyoutRow = $buyoutMap[(string)$this->orderId] ?? [];'
+  - '        $buyoutApplyStatus = $buyoutRow[''status''] ?? DicV2OrderApply::STATUS_NULL;'
+  - '        $buttonEvent = (int)($buyoutRow[''button_event''] ?? 0);'
+  - '        // 申请购买中：buyout_type=申请中，或与购买按钮同一组 button_event'
+  - '        if ($buyoutApplyStatus == DicV2OrderApply::STATUS_WAIT'
+  - '            || DicOrderBuyout::isApplyingBuyoutButtonEvent($buttonEvent)) {'
+  - '        // 在租期内，含租期最后一天。已到期子状态已删除，最后一天仍是租用中'
+  - '        if ($currTime >= $timeStart && $currDate <= $timeEndDate) {'
+  - '        // 逾期中：超过租期最后一天'
+  removed:
+  - '        $buyoutApplyStatus = $buyoutMap[(string)$this->orderId][''status''] ??
+    DicV2OrderApply::STATUS_NULL;'
+  - '        // 申请买断中（含续租链路原单申请）'
+  - '        if ($buyoutApplyStatus == DicV2OrderApply::STATUS_WAIT) {'
+  - '        // 在租期内'
+  - '        if ($currTime >= $timeStart && $currDate < $timeEndDate) {'
+  - '        // 已到期：租期最后一天和租期后第一天都复用402子状态'
+  - '        if (self::isWaitReturnExpiredDate($currTime, $timeEnd)) {'
+  - '            return DicOrderConfigModuleStatusInfo::OrderSubStatusWaitReturn;'
+  - '        }'
+  - ''
+  - '        // 逾期中'
+  changedSymbols:
+  - symbol: getWaitReturnSubStatus
+    changedLines: 7
+    span:
+    - 136
+    - 167
+  - symbol: if
+    changedLines: 2
+    span:
+    - 168
+    - 172
+  status: M
+  inBase: true
+  mergeArtifact: false
+  changeType: behavior
+- file: App/Validation/OrderConfig/OrderConfigRegionValidation.php
+  added:
+  - <?php
+  - /**
+  - ' * 订单详情页区域配置校验'
+  - ' *'
+  - ' * @author 李灿锴'
+  - ' * @time 2026/10/15 17:31'
+  - ' */'
+  - ''
+  - namespace App\Validation\OrderConfig;
+  - ''
+  - use App\Validation\Validator\Validation;
+  - ''
+  - class OrderConfigRegionValidation extends Validation
+  - '{'
+  - '    /**'
+  - '     *'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public static function create()'
+  - '    {'
+  - '        return new self;'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     *'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function rulesWhenPageInfo()'
+  - '    {'
+  - '        return ['
+  - '            ''rules'' => ['
+  - '                ''order_id'' => ''required|integer'','
+  - '                ''terminal'' => ''string'','
+  - '            ],'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     *'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function messages(): array'
+  - '    {'
+  - '        return [];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     *'
+  - '     * @author 李灿锴'
+  - '     * @time 2026/10/15 17:31'
+  - '     */'
+  - '    public function attributes(): array'
+  - '    {'
+  - '        return [];'
+  - '    }'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: create
+    changedLines: 10
+    span:
+    - 20
+    - 29
+  - symbol: rulesWhenPageInfo
+    changedLines: 15
+    span:
+    - 30
+    - 44
+  - symbol: messages
+    changedLines: 10
+    span:
+    - 45
+    - 54
+  - symbol: attributes
+    changedLines: 5
+    span:
+    - 55
+    - 59
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+- file: tests/unit/Service/Order/OrderConfig/OrderConfigRegionProgressServiceTest.php
+  added:
+  - <?php
+  - ''
+  - declare(strict_types=1);
+  - ''
+  - namespace Tests\Unit\Service\Order\OrderConfig;
+  - ''
+  - use App\DIC\Sql\Order\DicV2Order;
+  - use App\DIC\Sql\Order\DicV3OrderType;
+  - use App\DIC\Sql\OrderConfig\DicOrderConfigRegion;
+  - use App\Service\Order\OrderConfig\OrderConfigRegionProgressService;
+  - use PHPUnit\Framework\TestCase;
+  - ''
+  - final class OrderConfigRegionProgressServiceTest extends TestCase
+  - '{'
+  - '    public function testWaitPayKeepsNodesGrayAndHidesBar(): void'
+  - '    {'
+  - '        $resp = $this->format('
+  - '            $this->generalNodes(),'
+  - '            [''order_status'' => DicV2Order::ORDER_STATUS_NO_PAY]'
+  - '        );'
+  - ''
+  - '        $this->assertSame(0, $resp[''current_node_type'']);'
+  - '        $this->assertSame(0, $resp[''show_bar'']);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeSubmitSuccess,
+    0, 0);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeOrderAudit,
+    0, 0);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeTradeComplete,
+    0, 0);'
+  - '    }'
+  - ''
+  - '    public function testWaitRiskLightsOrderAuditAsCurrent(): void'
+  - '    {'
+  - '        $resp = $this->format('
+  - '            $this->generalNodes(),'
+  - '            [''order_status'' => DicV2Order::ORDER_STATUS_WAIT_RISK]'
+  - '        );'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeOrderAudit, $resp[''current_node_type'']);'
+  - '        $this->assertSame(1, $resp[''show_bar'']);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeSubmitSuccess,
+    1, 0);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeOrderAudit,
+    1, 1);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodePayRent, 0,
+    0);'
+  - '    }'
+  - ''
+  - '    public function testWaitSendLightsPayRentAsCurrent(): void'
+  - '    {'
+  - '        $resp = $this->format('
+  - '            $this->generalNodes(),'
+  - '            [''order_status'' => DicV2Order::ORDER_STATUS_WAIT_SEND]'
+  - '        );'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodePayRent, $resp[''current_node_type'']);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodePayRent, 1,
+    1);'
+  - '    }'
+  - ''
+  - '    public function testWaitReceiveLightsOrderShipAsCurrent(): void'
+  - '    {'
+  - '        $resp = $this->format('
+  - '            $this->generalNodes(),'
+  - '            [''order_status'' => DicV2Order::ORDER_STATUS_WAIT_RECEIVE]'
+  - '        );'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeOrderShip, $resp[''current_node_type'']);'
+  - '    }'
+  - ''
+  - '    public function testWaitReturnLightsStartRentWhenNotOverdue(): void'
+  - '    {'
+  - '        $resp = $this->format($this->generalNodes(), ['
+  - '            ''order_status'' => DicV2Order::ORDER_STATUS_WAIT_RETURN,'
+  - '            ''time_end'' => time() + 86400 * 10,'
+  - '        ]);'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeStartRent, $resp[''current_node_type'']);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeLatestReturn,
+    0, 0);'
+  - '    }'
+  - ''
+  - '    public function testWaitReturnLightsLatestReturnWhenOverdueAndRewritesName():
+    void'
+  - '    {'
+  - '        $timeEnd = strtotime(date(''Y-m-d'') . '' -2 days'');'
+  - '        $latestAt = strtotime(date(''Y-m-d'', $timeEnd) . '' +1 day'');'
+  - '        $resp = $this->format($this->generalNodes(), ['
+  - '            ''order_status'' => DicV2Order::ORDER_STATUS_WAIT_RETURN,'
+  - '            ''time_end'' => $timeEnd,'
+  - '        ]);'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeLatestReturn, $resp[''current_node_type'']);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeStartRent,
+    1, 0);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeLatestReturn,
+    1, 1);'
+  - '        $this->assertSame(''最晚'' . date(''n.j'', $latestAt) . ''归还'', $this->node($resp,
+    DicOrderConfigRegion::ProgressNodeLatestReturn)[''name'']);'
+  - '    }'
+  - ''
+  - '    public function testReturningLightsInspectConfirm(): void'
+  - '    {'
+  - '        $resp = $this->format('
+  - '            $this->generalNodes(),'
+  - '            [''order_status'' => DicV2Order::ORDER_STATUS_RETURNING]'
+  - '        );'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeInspectConfirm, $resp[''current_node_type'']);'
+  - '    }'
+  - ''
+  - '    public function testCompleteLightsTradeComplete(): void'
+  - '    {'
+  - '        $resp = $this->format('
+  - '            $this->generalNodes(),'
+  - '            [''order_status'' => DicV2Order::ORDER_STATUS_COMPLETE]'
+  - '        );'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeTradeComplete, $resp[''current_node_type'']);'
+  - '    }'
+  - ''
+  - '    public function testFlashDeliverIsCurrentWhenRiderStarted(): void'
+  - '    {'
+  - '        $nodes = ['
+  - '            DicOrderConfigRegion::ProgressNodeSubmitSuccess,'
+  - '            DicOrderConfigRegion::ProgressNodePayRent,'
+  - '            DicOrderConfigRegion::ProgressNodeFlashAccept,'
+  - '            DicOrderConfigRegion::ProgressNodeFlashDeliver,'
+  - '            DicOrderConfigRegion::ProgressNodeStartRent,'
+  - '        ];'
+  - '        $resp = $this->format($nodes, ['
+  - '            ''order_status'' => DicV2Order::ORDER_STATUS_WAIT_RECEIVE,'
+  - '            ''order_types'' => [DicV3OrderType::OrderTypeSameCityExpress],'
+  - '            ''iss_order_accepted'' => 1,'
+  - '            ''iss_order_delivery'' => 1,'
+  - '        ]);'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeFlashDeliver, $resp[''current_node_type'']);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeFlashAccept,
+    1, 0);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeFlashDeliver,
+    1, 1);'
+  - '    }'
+  - ''
+  - '    public function testDoorPickupIsCurrentOnSelfPickupWaitReceive(): void'
+  - '    {'
+  - '        $nodes = ['
+  - '            DicOrderConfigRegion::ProgressNodeSubmitSuccess,'
+  - '            DicOrderConfigRegion::ProgressNodeGenPickupCode,'
+  - '            DicOrderConfigRegion::ProgressNodeDoorPickup,'
+  - '            DicOrderConfigRegion::ProgressNodeStartRent,'
+  - '        ];'
+  - '        $resp = $this->format($nodes, ['
+  - '            ''order_status'' => DicV2Order::ORDER_STATUS_WAIT_RECEIVE,'
+  - '            ''order_types'' => [DicV3OrderType::OrderTypeSelfPickup],'
+  - '            ''gen_qr_code'' => 1,'
+  - '        ]);'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeDoorPickup, $resp[''current_node_type'']);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeGenPickupCode,
+    1, 0);'
+  - '    }'
+  - ''
+  - '    public function testCabinetV2RentDeductIsCurrentAfterPaid(): void'
+  - '    {'
+  - '        $nodes = ['
+  - '            DicOrderConfigRegion::ProgressNodeSubmitSuccess,'
+  - '            DicOrderConfigRegion::ProgressNodeFaceOpenCabinet,'
+  - '            DicOrderConfigRegion::ProgressNodeCabinetReturn,'
+  - '            DicOrderConfigRegion::ProgressNodeRentDeduct,'
+  - '            DicOrderConfigRegion::ProgressNodeTradeComplete,'
+  - '        ];'
+  - '        $resp = $this->format($nodes, ['
+  - '            ''order_status'' => DicV2Order::ORDER_STATUS_WAIT_RETURN,'
+  - '            ''order_types'' => [DicV3OrderType::ORDER_TYPE_CONTAINER_ORDER_V2],'
+  - '            ''is_self_pickup_v2'' => 1,'
+  - '            ''face_open_cabinet'' => 1,'
+  - '            ''return_cabinet_at'' => time() - 100,'
+  - '            ''rent_deducted'' => 1,'
+  - '        ]);'
+  - ''
+  - '        $this->assertSame(DicOrderConfigRegion::ProgressNodeRentDeduct, $resp[''current_node_type'']);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeFaceOpenCabinet,
+    1, 0);'
+  - '        $this->assertNode($resp, DicOrderConfigRegion::ProgressNodeCabinetReturn,
+    1, 0);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $nodeTypes'
+  - '     * @param array $order'
+  - '     * @return array'
+  - '     */'
+  - '    private function format(array $nodeTypes, array $order): array'
+  - '    {'
+  - '        return (new OrderConfigRegionProgressService())->format($nodeTypes, $order);'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @return array'
+  - '     */'
+  - '    private function generalNodes(): array'
+  - '    {'
+  - '        return ['
+  - '            DicOrderConfigRegion::ProgressNodeSubmitSuccess,'
+  - '            DicOrderConfigRegion::ProgressNodeOrderAudit,'
+  - '            DicOrderConfigRegion::ProgressNodePayRent,'
+  - '            DicOrderConfigRegion::ProgressNodeOrderShip,'
+  - '            DicOrderConfigRegion::ProgressNodeStartRent,'
+  - '            DicOrderConfigRegion::ProgressNodeLatestReturn,'
+  - '            DicOrderConfigRegion::ProgressNodeInspectConfirm,'
+  - '            DicOrderConfigRegion::ProgressNodeTradeComplete,'
+  - '        ];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $resp'
+  - '     * @param int $nodeType'
+  - '     * @return array'
+  - '     */'
+  - '    private function node(array $resp, $nodeType): array'
+  - '    {'
+  - '        foreach ($resp[''nodes''] as $node) {'
+  - '            if ((int)$node[''node_type''] === $nodeType) {'
+  - '                return $node;'
+  - '            }'
+  - '        }'
+  - ''
+  - '        $this->fail(''missing node '' . $nodeType);'
+  - '        return [];'
+  - '    }'
+  - ''
+  - '    /**'
+  - '     * @param array $resp'
+  - '     * @param int $nodeType'
+  - '     * @param int $isLit'
+  - '     * @param int $isCurrent'
+  - '     * @return void'
+  - '     */'
+  - '    private function assertNode(array $resp, $nodeType, $isLit, $isCurrent)'
+  - '    {'
+  - '        $node = $this->node($resp, $nodeType);'
+  - '        $this->assertSame($isLit, (int)$node[''is_lit'']);'
+  - '        $this->assertSame($isCurrent, (int)$node[''is_current'']);'
+  - '    }'
+  - '}'
+  removed: []
+  changedSymbols:
+  - symbol: testWaitPayKeepsNodesGrayAndHidesBar
+    changedLines: 14
+    span:
+    - 15
+    - 28
+  - symbol: testWaitRiskLightsOrderAuditAsCurrent
+    changedLines: 14
+    span:
+    - 29
+    - 42
+  - symbol: testWaitSendLightsPayRentAsCurrent
+    changedLines: 11
+    span:
+    - 43
+    - 53
+  - symbol: testWaitReceiveLightsOrderShipAsCurrent
+    changedLines: 10
+    span:
+    - 54
+    - 63
+  - symbol: testWaitReturnLightsStartRentWhenNotOverdue
+    changedLines: 11
+    span:
+    - 64
+    - 74
+  - symbol: testWaitReturnLightsLatestReturnWhenOverdueAndRewritesName
+    changedLines: 15
+    span:
+    - 75
+    - 89
+  - symbol: testReturningLightsInspectConfirm
+    changedLines: 10
+    span:
+    - 90
+    - 99
+  - symbol: testCompleteLightsTradeComplete
+    changedLines: 10
+    span:
+    - 100
+    - 109
+  - symbol: testFlashDeliverIsCurrentWhenRiderStarted
+    changedLines: 21
+    span:
+    - 110
+    - 130
+  - symbol: testDoorPickupIsCurrentOnSelfPickupWaitReceive
+    changedLines: 18
+    span:
+    - 131
+    - 148
+  - symbol: testCabinetV2RentDeductIsCurrentAfterPaid
+    changedLines: 28
+    span:
+    - 149
+    - 176
+  - symbol: format
+    changedLines: 8
+    span:
+    - 177
+    - 184
+  - symbol: generalNodes
+    changedLines: 19
+    span:
+    - 185
+    - 203
+  - symbol: node
+    changedLines: 2
+    span:
+    - 204
+    - 205
+  - symbol: foreach
+    changedLines: 17
+    span:
+    - 206
+    - 222
+  - symbol: assertNode
+    changedLines: 7
+    span:
+    - 223
+    - 229
+  status: A
+  inBase: false
+  mergeArtifact: false
+  changeType: behavior
+changes:
+- area: 区域配置服务
+  files:
+  - App/Service/Order/OrderConfig/OrderConfigRegionExtraService.php
+  - App/Service/Order/OrderConfig/OrderConfigRegionService.php
+  logic: 新增区域配置服务（704/653 行）：按端口+计划读取三区域模块并组装返回结构，Extra 承载附加模块。
+  business: C 端与后台读取的三区域配置由这两个服务组装。
+- area: 时效文案服务
+  files:
+  - App/Service/Order/OrderConfig/OrderConfigRegionTimeEffectService.php
+  logic: getText 按子状态分派 waitReturnText/faceAuditText/flashText/shipText/arriveText，并用
+    pickupDateMd、selfPickupDay、isDoorPickup、isCabinet、isCabinetHourly、expectShipTs
+    判断交付方式与预计时间。
+  business: 对应时效展示：状态后拼接时效、上门交付时段改写、到柜/分时差异化。
+- area: 进度配置服务
+  files:
+  - App/Service/Order/OrderConfig/OrderConfigRegionProgressService.php
+  logic: 按业务类型返回进度节点配置，供 C 端渲染进度条。
+  business: 对应六类业务的节点顺序与亮起条件。
+- area: 控制器、校验与数据字典
+  files:
+  - App/DAO/OrderConfig/OrderConfigRegionModuleAdvertisementDao.php
+  - App/DAO/OrderConfig/OrderConfigRegionModuleDao.php
+  - App/DAO/OrderConfig/OrderConfigRegionModuleGuaranteeDao.php
+  - App/DAO/OrderConfig/OrderConfigRegionModuleMarketingDao.php
+  - App/DAO/OrderConfig/OrderConfigRegionModuleProgressDao.php
+  - App/DAO/OrderConfig/OrderConfigRegionModuleStatusDao.php
+  - App/DAO/OrderConfig/OrderConfigRegionModuleTodoDao.php
+  - App/DIC/Sql/Order/DicOrderBuyout.php
+  - App/DIC/Sql/OrderConfig/DicOrderConfigModuleStatusInfo.php
+  - App/DIC/Sql/OrderConfig/DicOrderConfigRegion.php
+  - App/HttpController/Individual/OrderConfigRegion.php
+  - App/Validation/OrderConfig/OrderConfigRegionValidation.php
+  logic: 新增 OrderConfigRegion 控制器（仅 pageInfo 一个动作，阈值 APP 3.18.79 / MINI 3.8.48）；pageInfo
+    校验规则只有 order_id 与 terminal，版本号从请求参数 mini_version/app_wgt_version 原样读取。
+  business: C 端拉配置的入口；版本阈值决定新旧结构分支。
+- area: 单元测试
+  files:
+  - tests/unit/Service/Order/OrderConfig/OrderConfigRegionProgressServiceTest.php
+  logic: 新增 OrderConfigRegionProgressServiceTest（229 行）。
+  business: 进度服务有单测；区域/时效/附加服务暂无测试。
+- area: 配套类型、样式与注册文件
+  files:
+  - App/Service/Order/OrderConfig/StatusInfoService.php
+  logic: 上述能力的配套文件（类型定义、样式、入口注册与测试），不承载独立业务行为。
+  business: 不单独构成业务能力变化，随主链路回归。
+affected:
+- entry: C 端接口 → 订单详情页配置 pageInfo（App 3.18.79 / 小程序 3.8.48 及以上）
+  testcaseIds:
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-001
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-002
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-003
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-004
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-005
+  - asset-tc-req-20261112-order-detail-youhua-status-timing-006
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-001
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-002
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-003
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-004
+  - asset-tc-req-20261112-order-detail-youhua-status-copywrite-005
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-001
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-002
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-003
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-004
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-005
+  - asset-tc-req-20261112-order-detail-youhua-order-progress-006
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-001
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-002
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-003
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-004
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-005
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-006
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-007
+  - asset-tc-req-20261112-order-detail-youhua-c-firstscreen-008
+risks:
+- risk: pageInfo 的版本号来自客户端上报参数（mini_version/app_wgt_version），校验规则只有 order_id 与 terminal
+  trigger: 客户端不传或伪造高版本号
+  consequence: 低版本客户端拿到新结构却按旧渲染，或旧结构被前端按新结构解析，页面模块错位
+  level: high
+- risk: TimeEffectService 按交付方式分支（isDoorPickup/isCabinet/isCabinetHourly/闪送）拼文案
+  trigger: 到柜自提或分时租赁订单进入待归还/待收货
+  consequence: 时效文案串用，用户按错误时间等待
+  level: medium
+- risk: pageInfo 是 C 端高频接口，差分内未出现缓存相关代码
+  trigger: 下单高峰并发请求
+  consequence: 数据库压力上升，配置读取抖动
+  level: medium
+- risk: regions 为空时 pageInfo 的返回语义（空数组 vs 报错）未在契约中固定
+  trigger: 新端口未配置任何模块
+  consequence: C 端可能拿到空结构（前端不兜底）或直接报错
+  level: medium
+testSuggestions:
+- 【必测主流程】pageInfo 在 App 3.18.79+ / 小程序 3.8.48+ 返回新结构，三区域模块完整。
+- 【必测主流程】时效文案覆盖快递、同城闪送、上门自提、活动自提、租物自提、到柜自提 1.0/2.0、分时租赁。
+- 【影响范围回归】低于版本阈值的客户端请求 pageInfo，核对返回旧结构且页面可用。
+- 【边界与异常】不传/伪造 mini_version、app_wgt_version 时的分支走向。
+- 【边界与异常】空 regions、未配置模块、配置表缺失时的返回与错误码。
+- 【验证缺口】pageInfo 的并发与缓存表现需压测，差分内无缓存证据。
+verification: 静态推断
+analysisWarnings:
+- 仓库为部分克隆（promisor），已跳过跨文件消费者搜索：调用链结论来自接口/组件名推断，需全量克隆或本地检出后重跑才能拿到搜索证据。
+summary: api 侧新增区域/附加/时效/进度四个配置服务与 pageInfo 控制器，按 App 3.18.79 / 小程序 3.8.48 阈值返回新旧结构。风险集中在版本号由客户端上报且未校验（可伪造或缺失）、时效文案的交付方式分支多、以及高频接口未见缓存策略。
+analysisStatus: agent_authored
+pendingAgent: []
+id: asset-9d9fecec82
+type: code_review
+requirementId: REQ-20261112-order_detail_youhua
+title: api 订单详情区域配置接口
+verificationGaps:
+- 未调用真实接口，版本分支与返回结构为静态推断。
+- 未取真实 DB/缓存指标，性能结论未验证。
+- 部分克隆下跳过消费者搜索。
+changeTypeSummary:
+  behavior: 15
+  config: 3
+mergeArtifactCount: 0
+reviewNotes:
+- 结论为静态推断：仅读分支差异与关键文件，未运行服务、未做真实环境验证。
+relatedTestcaseCount: 25

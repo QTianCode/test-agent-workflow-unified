@@ -1,0 +1,44 @@
+id: asset-tc-req-20261112-order-detail-youhua-status-timing-004
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-status-timing
+title: 订单状态时效展示与逾期判定-验收04
+scenarioType: boundary
+priority: P0
+expectedResult: 当前时间等于租期最后一天加一时展示待归还副文案，超过一天后才切换为逾期中副文案
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单状态编辑页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 编辑
+- step: 3
+  action: wait
+  target:
+    kind: text
+    text: 逾期中
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 待归还的判断条件为当前时间=租期最后一天+1，逾期中为大于租期最后一天+1
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」，存在租期最后一天为当天的订单
+acceptanceIndex: 3
+acceptanceText: 逾期中副文案的追加判断条件必须为当前时间大于租期最后一天加一，不得与待归还的判断条件混用
+acceptanceRefs:
+- C-428
+sourceClaimIds:
+- C-428
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 待归还与逾期中的判断条件相差一天
+confidence: confirmed

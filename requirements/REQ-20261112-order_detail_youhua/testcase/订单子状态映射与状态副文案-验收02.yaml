@@ -1,0 +1,50 @@
+id: asset-tc-req-20261112-order-detail-youhua-status-copywrite-002
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-status-copywrite
+title: 订单子状态映射与状态副文案-验收02
+scenarioType: functional
+priority: P1
+expectedResult: 状态副文案必须区分共享租用柜 1.0 与 2.0 两套配置，2.0 按列表顺序逐条生效
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单状态编辑页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 编辑
+- step: 3
+  action: wait
+  target:
+    kind: nl
+    description: 状态副文案配置区已展开
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 状态副文案
+- kind: exists
+  locator:
+    kind: nl
+    description: 共享租用柜 1.0 与 2.0 两套副文案分别可配置，2.0 按列表顺序写入
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 1
+acceptanceText: 状态副文案必须区分共享租用柜 1.0 与 2.0 两套配置
+acceptanceRefs:
+- C-429
+- C-433
+sourceClaimIds:
+- C-429
+- C-433
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 两套副文案分别配置
+confidence: confirmed

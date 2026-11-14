@@ -1,0 +1,47 @@
+id: asset-tc-req-20261112-order-detail-youhua-service-guard-003
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-service-guard
+title: 订单详情页服务保障配置-验收03
+scenarioType: functional
+priority: P1
+expectedResult: 服务保障必须支持样式一、样式二、样式三三种样式配置
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 服务保障编辑页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 服务保障编辑
+expected:
+- kind: exists
+  locator:
+    kind: text
+    text: 样式一
+- kind: exists
+  locator:
+    kind: text
+    text: 样式二
+- kind: exists
+  locator:
+    kind: text
+    text: 样式三
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 2
+acceptanceText: 服务保障必须支持样式一、样式二、样式三三种样式
+acceptanceRefs:
+- C-158
+sourceClaimIds:
+- C-158
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 服务保障三种样式
+confidence: confirmed

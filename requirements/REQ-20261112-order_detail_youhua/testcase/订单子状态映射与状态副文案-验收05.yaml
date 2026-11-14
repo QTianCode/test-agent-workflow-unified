@@ -1,0 +1,40 @@
+id: asset-tc-req-20261112-order-detail-youhua-status-copywrite-005
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-status-copywrite
+title: 订单子状态映射与状态副文案-验收05
+scenarioType: functional
+priority: P2
+expectedResult: 归还中与已归还类子状态的副文案必须包含押金冻结将在 3 个工作日内原路退还的说明
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: C 端订单详情页已加载
+expected:
+- kind: exists
+  locator:
+    kind: text
+    text: 3个工作日
+- kind: exists
+  locator:
+    kind: nl
+    description: 副文案包含押金冻结原路退还的说明
+preconditions:
+- C 端测试账号存在一笔进行中的租赁订单，可进入订单详情页，订单处于归还中状态
+acceptanceIndex: 4
+acceptanceText: 归还中与已归还类子状态的副文案必须包含押金冻结将在 3 个工作日内原路退还的说明
+acceptanceRefs:
+- C-449
+- C-453
+sourceClaimIds:
+- C-449
+- C-453
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 归还类副文案含押金退还说明
+confidence: confirmed

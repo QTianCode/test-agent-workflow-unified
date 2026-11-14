@@ -1,0 +1,43 @@
+id: asset-tc-req-20261112-order-detail-youhua-detail-regions-006
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-detail-regions
+title: 订单详情页三区域划分与模块归属-验收06
+scenarioType: functional
+priority: P2
+expectedResult: 第三区域中不在内置列表的模块必须按已弃用处理：后台隐藏、小程序堆到最后展示
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 第三区域模块列表已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 第三区域
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 列表外模块在后台不展示且不阻断保存
+- kind: exists
+  locator:
+    kind: nl
+    description: 小程序侧列表外模块堆在列表最后展示
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 5
+acceptanceText: 第三区域中不在内置列表的模块必须按已弃用处理，后台不展示、小程序堆到最后展示
+acceptanceRefs:
+- C-276
+sourceClaimIds:
+- C-276
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 第三区域列表外模块按已弃用处理
+confidence: confirmed

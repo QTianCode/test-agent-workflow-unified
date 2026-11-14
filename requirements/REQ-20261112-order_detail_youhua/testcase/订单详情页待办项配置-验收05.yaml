@@ -1,0 +1,40 @@
+id: asset-tc-req-20261112-order-detail-youhua-todo-005
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-todo
+title: 订单详情页待办项配置-验收05
+scenarioType: functional
+priority: P2
+expectedResult: 待办项必须内置 18 项，且高、中、低三档优先级各 6 项
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 待办项列表页已加载
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 列表共 18 项，高、中、低三档各 6 项
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 4
+acceptanceText: 待办项必须内置 18 项，且高、中、低三档优先级各 6 项
+acceptanceRefs:
+- C-096
+- C-113
+- C-120
+- C-122
+sourceClaimIds:
+- C-096
+- C-113
+- C-120
+- C-122
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 待办项 18 项与三档分布
+confidence: confirmed

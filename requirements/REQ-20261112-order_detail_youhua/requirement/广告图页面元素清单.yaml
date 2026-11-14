@@ -1,0 +1,442 @@
+id: asset-ui-009
+type: ui_inventory
+requirementId: REQ-20261112-order_detail_youhua
+title: 广告图页面元素清单
+page: 广告图
+source:
+  kind: axure-yuque
+  image: source/prd/广告图.html
+  pages:
+  - 广告图
+  offCanvasImages: []
+elements:
+- name: 广告图编辑
+  type: text
+  text: 广告图编辑
+  status: ready
+  evidence: &id001
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 广告图编辑
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：请输入图片地址，需为https开头】
+  type: dialog
+  text: 【弹窗：请输入图片地址，需为https开头】
+  status: ready
+  evidence: &id002
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 【弹窗：请输入图片地址，需为https开头】
+    confidence: 1.0
+  confidence: 1.0
+- name: 请输入图片地址，需为https开头
+  type: text
+  text: 请输入图片地址，需为https开头
+  status: ready
+  evidence: &id003
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 请输入图片地址，需为https开头
+    confidence: 1.0
+  confidence: 1.0
+- name: '* 图片地址：'
+  type: text
+  text: '* 图片地址：'
+  status: ready
+  evidence: &id004
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: '* 图片地址：'
+    confidence: 1.0
+  confidence: 1.0
+- name: 跳转方式：
+  type: text
+  text: 跳转方式：
+  status: ready
+  evidence: &id005
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 跳转方式：
+    confidence: 1.0
+  confidence: 1.0
+- name: 商品详情
+  type: text
+  text: 商品详情
+  status: ready
+  evidence: &id006
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 商品详情
+    confidence: 1.0
+  confidence: 1.0
+- name: 指定页面
+  type: text
+  text: 指定页面
+  status: ready
+  evidence: &id007
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 指定页面
+    confidence: 1.0
+  confidence: 1.0
+- name: 域外特殊url
+  type: text
+  text: 域外特殊url
+  status: ready
+  evidence: &id008
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 域外特殊url
+    confidence: 1.0
+  confidence: 1.0
+- name: 小程序链接
+  type: text
+  text: 小程序链接
+  status: ready
+  evidence: &id009
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 小程序链接
+    confidence: 1.0
+  confidence: 1.0
+- name: 会员开卡
+  type: text
+  text: 会员开卡
+  status: ready
+  evidence: &id010
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 会员开卡
+    confidence: 1.0
+  confidence: 1.0
+- name: 小程序页面链接或者商品id
+  type: text
+  text: 小程序页面链接或者商品id
+  status: ready
+  evidence: &id011
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 小程序页面链接或者商品id
+    confidence: 1.0
+  confidence: 1.0
+- name: 跳转链接：
+  type: text
+  text: 跳转链接：
+  status: ready
+  evidence: &id012
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 跳转链接：
+    confidence: 1.0
+  confidence: 1.0
+- name: 跳转方式选择【小程序链接】时需填写
+  type: text
+  text: 跳转方式选择【小程序链接】时需填写
+  status: ready
+  evidence: &id013
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 跳转方式选择【小程序链接】时需填写
+    confidence: 1.0
+  confidence: 1.0
+- name: path：
+  type: text
+  text: path：
+  status: ready
+  evidence: &id014
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: path：
+    confidence: 1.0
+  confidence: 1.0
+- name: appid：
+  type: text
+  text: appid：
+  status: ready
+  evidence: &id015
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: appid：
+    confidence: 1.0
+  confidence: 1.0
+- name: 额外参数：
+  type: text
+  text: 额外参数：
+  status: ready
+  evidence: &id016
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 额外参数：
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：取消】
+  type: dialog
+  text: 【弹窗：取消】
+  status: ready
+  evidence: &id017
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 【弹窗：取消】
+    confidence: 1.0
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：取消】
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 【弹窗：取消】
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 【弹窗：取消】
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 【弹窗：取消】
+    confidence: 1.0
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 【弹窗：取消】
+    confidence: 1.0
+  - type: text
+    page: 订单详情页配置
+    source: source/prd/订单详情页配置.normalized.md
+    quote: 【弹窗：取消】
+    confidence: 1.0
+  confidence: 1.0
+- name: 按钮：取消
+  type: button
+  text: 取消
+  status: ready
+  evidence: &id018
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 服务保障
+    source: source/prd/服务保障.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 订单详情页配置
+    source: source/prd/订单详情页配置.normalized.md
+    quote: 取消
+    confidence: 1.0
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 取消
+    confidence: 1.0
+  confidence: 1.0
+- name: 保存
+  type: text
+  text: 保存
+  status: ready
+  evidence: &id019
+  - type: text
+    page: 广告图
+    source: source/prd/广告图.normalized.md
+    quote: 保存
+    confidence: 1.0
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 保存
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 保存
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 保存
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 保存
+    confidence: 1.0
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 保存
+    confidence: 1.0
+  - type: text
+    page: 订单详情页配置
+    source: source/prd/订单详情页配置.normalized.md
+    quote: 保存
+    confidence: 1.0
+  confidence: 1.0
+claims:
+- id: C-062
+  text: 广告图编辑
+  classification: fact
+  evidence: *id001
+  conflicts_with: []
+  page: 广告图
+- id: C-063
+  text: 【弹窗：请输入图片地址，需为https开头】
+  classification: fact
+  evidence: *id002
+  conflicts_with: []
+  page: 广告图
+- id: C-064
+  text: 请输入图片地址，需为https开头
+  classification: fact
+  evidence: *id003
+  conflicts_with: []
+  page: 广告图
+- id: C-065
+  text: '* 图片地址：'
+  classification: fact
+  evidence: *id004
+  conflicts_with: []
+  page: 广告图
+- id: C-066
+  text: 跳转方式：
+  classification: fact
+  evidence: *id005
+  conflicts_with: []
+  page: 广告图
+- id: C-067
+  text: 商品详情
+  classification: fact
+  evidence: *id006
+  conflicts_with: []
+  page: 广告图
+- id: C-068
+  text: 指定页面
+  classification: fact
+  evidence: *id007
+  conflicts_with: []
+  page: 广告图
+- id: C-069
+  text: 域外特殊url
+  classification: fact
+  evidence: *id008
+  conflicts_with: []
+  page: 广告图
+- id: C-070
+  text: 小程序链接
+  classification: fact
+  evidence: *id009
+  conflicts_with: []
+  page: 广告图
+- id: C-071
+  text: 会员开卡
+  classification: fact
+  evidence: *id010
+  conflicts_with: []
+  page: 广告图
+- id: C-072
+  text: 小程序页面链接或者商品id
+  classification: fact
+  evidence: *id011
+  conflicts_with: []
+  page: 广告图
+- id: C-073
+  text: 跳转链接：
+  classification: fact
+  evidence: *id012
+  conflicts_with: []
+  page: 广告图
+- id: C-074
+  text: 跳转方式选择【小程序链接】时需填写
+  classification: fact
+  evidence: *id013
+  conflicts_with: []
+  page: 广告图
+- id: C-075
+  text: path：
+  classification: fact
+  evidence: *id014
+  conflicts_with: []
+  page: 广告图
+- id: C-076
+  text: appid：
+  classification: fact
+  evidence: *id015
+  conflicts_with: []
+  page: 广告图
+- id: C-077
+  text: 额外参数：
+  classification: fact
+  evidence: *id016
+  conflicts_with: []
+  page: 广告图
+- id: C-078
+  text: 【弹窗：取消】
+  classification: fact
+  evidence: *id017
+  conflicts_with: []
+  page: 广告图
+- id: C-079
+  text: 取消
+  classification: fact
+  evidence: *id018
+  conflicts_with: []
+  page: 广告图
+- id: C-080
+  text: 保存
+  classification: fact
+  evidence: *id019
+  conflicts_with: []
+  page: 广告图
+analysisStatus: needs_agent_review

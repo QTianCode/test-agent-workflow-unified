@@ -1,0 +1,59 @@
+id: asset-tc-req-20261112-order-detail-youhua-detail-regions-001
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-detail-regions
+title: 订单详情页三区域划分与模块归属-验收01
+scenarioType: functional
+priority: P1
+expectedResult: 后台必须能在第一、第二、第三区域之间切换，并分别展示该区域内置的模块列表
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单详情页配置页已加载，端口为「人人租小程序-通用」
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 第一区域
+- step: 3
+  action: click
+  target:
+    kind: text
+    text: 第二区域
+- step: 4
+  action: click
+  target:
+    kind: text
+    text: 第三区域
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 订单状态
+- kind: exists
+  locator:
+    kind: text
+    text: 订单进度
+- kind: exists
+  locator:
+    kind: text
+    text: 服务保障
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 0
+acceptanceText: 后台订单详情页配置必须划分第一、第二、第三三个区域，第一区域与第三区域的模块列表由系统内置
+acceptanceRefs:
+- C-172
+- C-264
+sourceClaimIds:
+- C-172
+- C-264
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 后台三个区域可分别进入且模块归属正确
+confidence: confirmed

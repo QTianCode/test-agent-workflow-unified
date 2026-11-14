@@ -1,0 +1,218 @@
+id: asset-req-status-timing
+type: requirement
+requirementId: REQ-20261112-order_detail_youhua
+title: 订单状态时效展示与逾期判定
+page: 订单状态
+source:
+  kind: axure-yuque
+  path: source/prd.normalized.md
+  pages:
+  - 订单状态
+claims:
+- id: C-397
+  text: 编辑
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: 编辑
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-398
+  text: 订单状态编辑
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: 订单状态编辑
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-399
+  text: 增加时效展示的开关，开启前端就拼接时效
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: 增加时效展示的开关，开启前端就拼接时效
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-400
+  text: 待风控
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: 待风控
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-401
+  text: '* 状态名称：'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: '* 状态名称：'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-424
+  text: '* 状态副文案：'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: '* 状态副文案：'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-425
+  text: 0/50
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: 0/50
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-426
+  text: '| 订单子状态 | 后台订单状态 | 追加判断条件 | 默认副文案 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: '| 订单子状态 | 后台订单状态 | 追加判断条件 | 默认副文案 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-427
+  text: '| 待收货 | 待收货 | / | 自动获取 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: '| 待收货 | 待收货 | / | 自动获取 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-428
+  text: '| 逾期中 | 待归还 | 当前时间>租期最后一天+1 | 自动获取 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: '| 逾期中 | 待归还 | 当前时间>租期最后一天+1 | 自动获取 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-446
+  text: '| 已到期（删掉） | | | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: '| 已到期（删掉） | | | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-447
+  text: '| 待归还 | 待归还 | 当前时间=租期最后一天+1 | 您的订单已到期，记得按时归还哦 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: '| 待归还 | 待归还 | 当前时间=租期最后一天+1 | 您的订单已到期，记得按时归还哦 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+- id: C-448
+  text: '| 逾期中 | 待归还 | 当前时间>租期最后一天+1 | 您的订单已逾期，请尽快归还 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: '| 逾期中 | 待归还 | 当前时间>租期最后一天+1 | 您的订单已逾期，请尽快归还 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单状态
+acceptance:
+- 订单状态编辑页必须提供「时效展示」开关，开启后 C 端在订单状态文案后直接拼接时效
+- 时效展示开关关闭时，C 端不得展示预计发货时间文案
+- 状态副文案长度不得超过 50 个字符，按字符计数，超出上限时不允许保存
+- 逾期中副文案的追加判断条件必须为当前时间大于租期最后一天加一，不得与待归还的判断条件混用
+- 待归还副文案的追加判断条件必须为当前时间等于租期最后一天加一
+- 已删除的「已到期」子状态不得出现在后台状态列表与 C 端展示中
+acceptanceTypes:
+- fact
+- confirmed
+- confirmed
+- fact
+- fact
+- fact
+acceptanceRefs:
+- - C-399
+- - C-399
+  - C-006
+- - C-424
+  - C-425
+- - C-428
+- - C-447
+- - C-446
+scenarios:
+- type: functional
+  description: 订单进入审核中且开关开启时，C 端必须展示「审核中，预计 X 发货」
+  refs:
+  - C-436
+  - C-006
+- type: negative
+  description: 时效展示开关关闭时，C 端状态文案后不得拼出任何预计发货时间
+  refs:
+  - C-399
+- type: boundary
+  description: 当前时间等于租期最后一天加一时必须展示待归还副文案，超过一天后才切换为逾期中副文案
+  refs:
+  - C-447
+  - C-448
+- type: degradation
+  description: 共享租用柜 1.0 订单副文案取自动获取值，人工未配置时不得复用 2.0 的默认文案
+  refs:
+  - C-427
+  - C-434
+risk:
+  businessImpact: high
+  failureProbability: high
+  changeSensitivity: high
+  dataSensitivity: medium
+  rationale:
+  - 待归还与逾期中的判断条件只差一天边界，条件写反会让逾期提醒提前或延后一天触发。
+  - 时效展示开关同时影响状态文案与副文案拼接，开关语义误解会让整屏文案错位。
+  score: 11
+openQuestions:
+- 状态区「预计 X 发货」的时间来源（商家发货时效还是平台承诺时效）未最终确认；当前按假设取值，见 A-1。
+- 时效文案与状态文案拼接时的分隔符、空格与截断规则未最终确认；当前按空格分隔假设设计用例。
+- 时效展示开关关闭后，副文案是否需要同步调整措辞未写清。
+assumptions:
+- id: A-1
+  status: pending_confirmation
+  text: 时效文案取订单上的「预计发货时间」字段（形如 预计 MM.DD 发货），时效展示开关只控制是否拼接，不改变取值来源。
+  clarificationIds:
+  - CLR-001
+  - CLR-003
+analysisStatus: agent_authored

@@ -1,0 +1,55 @@
+id: asset-tc-req-20261112-order-detail-youhua-marketing-ad-005
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-marketing-ad
+title: 营销建议与广告图配置-验收05
+scenarioType: functional
+priority: P2
+expectedResult: 广告图跳转方式必须为商品详情、指定页面、域外特殊url、小程序链接、会员开卡五种之一
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 广告图编辑弹窗已打开
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 跳转方式
+expected:
+- kind: exists
+  locator:
+    kind: text
+    text: 商品详情
+- kind: exists
+  locator:
+    kind: text
+    text: 指定页面
+- kind: exists
+  locator:
+    kind: text
+    text: 小程序链接
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」，广告图编辑弹窗已打开
+acceptanceIndex: 4
+acceptanceText: 广告图跳转方式必须为商品详情、指定页面、域外特殊url、小程序链接、会员开卡五种之一
+acceptanceRefs:
+- C-067
+- C-068
+- C-069
+- C-070
+- C-071
+sourceClaimIds:
+- C-067
+- C-068
+- C-069
+- C-070
+- C-071
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 广告图五种跳转方式
+confidence: confirmed

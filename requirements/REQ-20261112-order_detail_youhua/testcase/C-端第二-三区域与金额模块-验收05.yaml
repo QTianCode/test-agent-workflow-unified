@@ -1,0 +1,51 @@
+id: asset-tc-req-20261112-order-detail-youhua-c-regions-005
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-c-regions
+title: C 端第二、三区域与金额模块-验收05
+scenarioType: regression
+priority: P1
+expectedResult: 金额模块必须合并租金、购买价与押金，顺序为 首期租金 → 总租金（含租金计划入口）→ 押金 → 到期购买价 → 配送/其他，押金与购买价默认展开（假设口径，待产品确认）
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: C 端订单详情页金额区已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 租金计划
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 首期租金
+- kind: visible
+  locator:
+    kind: text
+    text: 总租金
+- kind: exists
+  locator:
+    kind: nl
+    description: 押金与购买价并入同一金额模块，点击租金计划拉起各期租金抽屉
+preconditions:
+- C 端测试账号存在一笔进行中的租赁订单，可进入订单详情页，订单已生成租金计划与押金信息
+- 订单已生成租金计划、押金与到期购买价
+acceptanceIndex: 4
+acceptanceText: 金额模块必须合并租金、购买价与押金
+acceptanceRefs:
+- C-296
+sourceClaimIds:
+- C-296
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+- 本用例依赖未确认口径（CLR-016），产品确认后需复核预期。
+caseGoal: 金额模块合并与租金计划入口
+confidence: pending_confirmation
+pendingClarificationIds:
+- CLR-016

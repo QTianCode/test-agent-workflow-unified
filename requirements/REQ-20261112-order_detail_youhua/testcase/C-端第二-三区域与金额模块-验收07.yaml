@@ -1,0 +1,34 @@
+id: asset-tc-req-20261112-order-detail-youhua-c-regions-007
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-c-regions
+title: C 端第二、三区域与金额模块-验收07
+scenarioType: regression
+priority: P2
+expectedResult: 第二、三区域除待办项、营销建议、金额模块外的其他模块不得改动
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: C 端第三区域已加载
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 订单卡片、配件清单、协议与交易快照的展示与改版前一致
+preconditions:
+- C 端测试账号存在一笔进行中的租赁订单，可进入订单详情页
+acceptanceIndex: 6
+acceptanceText: 第二、三区域除待办项、营销建议、金额模块外的其他模块不得改动
+acceptanceRefs:
+- C-385
+sourceClaimIds:
+- C-385
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 其余模块保持不动
+confidence: confirmed

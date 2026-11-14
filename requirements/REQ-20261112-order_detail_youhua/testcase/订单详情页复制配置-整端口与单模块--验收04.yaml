@@ -1,0 +1,45 @@
+id: asset-tc-req-20261112-order-detail-youhua-detail-copy-004
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-detail-copy
+title: 订单详情页复制配置（整端口与单模块）-验收04
+scenarioType: negative
+priority: P1
+expectedResult: 复制配置必须填写当前端口、需要覆盖的端口与需要覆盖的计划三项，且均为多选，缺项不允许保存
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 复制配置弹窗已打开
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 保存
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 当前端口、需要覆盖的端口、需要覆盖的计划缺任一项时保存被拦截并逐项提示
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」，复制配置弹窗已打开
+acceptanceIndex: 3
+acceptanceText: 复制配置必须要求填写当前端口、需要覆盖的端口与需要覆盖的计划三项，且均为多选
+acceptanceRefs:
+- C-217
+- C-218
+- C-219
+- C-220
+sourceClaimIds:
+- C-217
+- C-218
+- C-219
+- C-220
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 复制配置三项必填
+confidence: confirmed

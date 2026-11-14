@@ -1,0 +1,34 @@
+id: asset-tc-req-20261112-order-detail-youhua-c-regions-004
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-c-regions
+title: C 端第二、三区域与金额模块-验收04
+scenarioType: boundary
+priority: P2
+expectedResult: 增值服务有多个金额档位时必须取最低价展示
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: C 端增值服务卡片已加载
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 卡片展示多个档位中的最低价
+preconditions:
+- C 端测试账号存在一笔进行中的租赁订单，可进入订单详情页，增值服务存在多个价格档位
+acceptanceIndex: 3
+acceptanceText: 增值服务有多个金额档位时必须取最低价展示
+acceptanceRefs:
+- C-383
+sourceClaimIds:
+- C-383
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 增值服务取最低价
+confidence: confirmed

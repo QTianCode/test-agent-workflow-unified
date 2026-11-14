@@ -1,0 +1,1327 @@
+id: asset-ui-007
+type: ui_inventory
+requirementId: REQ-20261112-order_detail_youhua
+title: 待办项页面元素清单
+page: 待办项
+source:
+  kind: axure-yuque
+  image: source/prd/待办项.html
+  pages:
+  - 待办项
+  offCanvasImages: []
+elements:
+- name: 添加待办项
+  type: text
+  text: 添加待办项
+  status: ready
+  evidence: &id001
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 添加待办项
+    confidence: 1.0
+  confidence: 1.0
+- name: 编辑待办项
+  type: text
+  text: 编辑待办项
+  status: ready
+  evidence: &id002
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 编辑待办项
+    confidence: 1.0
+  confidence: 1.0
+- name: 待办项编辑
+  type: text
+  text: 待办项编辑
+  status: ready
+  evidence: &id003
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 待办项编辑
+    confidence: 1.0
+  confidence: 1.0
+- name: 请选择
+  type: text
+  text: 请选择
+  status: ready
+  evidence: &id004
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 请选择
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 请选择
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 请选择
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 请选择
+    confidence: 1.0
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 请选择
+    confidence: 1.0
+  confidence: 1.0
+- name: 自助风控
+  type: text
+  text: 自助风控
+  status: ready
+  evidence: &id005
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 自助风控
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 自助风控
+    confidence: 1.0
+  confidence: 1.0
+- name: '* 待办项：'
+  type: text
+  text: '* 待办项：'
+  status: ready
+  evidence: &id006
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '* 待办项：'
+    confidence: 1.0
+  confidence: 1.0
+- name: 去掉了总结的文案
+  type: text
+  text: 去掉了总结的文案
+  status: ready
+  evidence: &id007
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 去掉了总结的文案
+    confidence: 1.0
+  confidence: 1.0
+- name: 添加
+  type: text
+  text: 添加
+  status: ready
+  evidence: &id008
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 添加
+    confidence: 1.0
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 添加
+    confidence: 1.0
+  confidence: 1.0
+- name: 修改排序
+  type: text
+  text: 修改排序
+  status: ready
+  evidence: &id009
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 修改排序
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 修改排序
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 修改排序
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 修改排序
+    confidence: 1.0
+  - type: text
+    page: 营销建议
+    source: source/prd/营销建议.normalized.md
+    quote: 修改排序
+    confidence: 1.0
+  confidence: 1.0
+- name: 请选择，高/中/低
+  type: text
+  text: 请选择，高/中/低
+  status: ready
+  evidence: &id010
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 请选择，高/中/低
+    confidence: 1.0
+  confidence: 1.0
+- name: '* 优先级：'
+  type: text
+  text: '* 优先级：'
+  status: ready
+  evidence: &id011
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '* 优先级：'
+    confidence: 1.0
+  confidence: 1.0
+- name: 添加流程和文案配置合并，需要填完才能添加
+  type: text
+  text: 添加流程和文案配置合并，需要填完才能添加
+  status: ready
+  evidence: &id012
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 添加流程和文案配置合并，需要填完才能添加
+    confidence: 1.0
+  confidence: 1.0
+- name: 请输入
+  type: text
+  text: 请输入
+  status: ready
+  evidence: &id013
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 请输入
+    confidence: 1.0
+  - type: text
+    page: 订单状态
+    source: source/prd/订单状态.normalized.md
+    quote: 请输入
+    confidence: 1.0
+  confidence: 1.0
+- name: '* 主文案：'
+  type: text
+  text: '* 主文案：'
+  status: ready
+  evidence: &id014
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '* 主文案：'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 排序 | 待办项 | 优先级 | 状态 | 修改时间 | 修改人 | 操作 |'
+  type: text
+  text: '| 排序 | 待办项 | 优先级 | 状态 | 修改时间 | 修改人 | 操作 |'
+  status: ready
+  evidence: &id015
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 排序 | 待办项 | 优先级 | 状态 | 修改时间 | 修改人 | 操作 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 1 | 拼团邀请 | 高 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 删除 |'
+  type: text
+  text: '| 1 | 拼团邀请 | 高 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 删除 |'
+  status: ready
+  evidence: &id016
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 1 | 拼团邀请 | 高 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 删除 |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 2 | 逾期支付 | 高 | | | | |'
+  type: text
+  text: '| 2 | 逾期支付 | 高 | | | | |'
+  status: ready
+  evidence: &id017
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 2 | 逾期支付 | 高 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 3 | 售后赔付单 | 高 | | | | |'
+  type: text
+  text: '| 3 | 售后赔付单 | 高 | | | | |'
+  status: ready
+  evidence: &id018
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 3 | 售后赔付单 | 高 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 4 | 拦截运费支付 | 高 | | | | |'
+  type: text
+  text: '| 4 | 拦截运费支付 | 高 | | | | |'
+  status: ready
+  evidence: &id019
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 4 | 拦截运费支付 | 高 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 5 | 漏寄配件 | 高 | | | | |'
+  type: text
+  text: '| 5 | 漏寄配件 | 高 | | | | |'
+  status: ready
+  evidence: &id020
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 5 | 漏寄配件 | 高 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 6 | 质检缺少信息 | 高 | | | | |'
+  type: text
+  text: '| 6 | 质检缺少信息 | 高 | | | | |'
+  status: ready
+  evidence: &id021
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 6 | 质检缺少信息 | 高 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 7 | 自助风控 | 中 | | | | |'
+  type: text
+  text: '| 7 | 自助风控 | 中 | | | | |'
+  status: ready
+  evidence: &id022
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 7 | 自助风控 | 中 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 8 | 主动交租 | 中 | | | | |'
+  type: text
+  text: '| 8 | 主动交租 | 中 | | | | |'
+  status: ready
+  evidence: &id023
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 8 | 主动交租 | 中 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 9 | 增值服务支付 | 中 | | | | |'
+  type: text
+  text: '| 9 | 增值服务支付 | 中 | | | | |'
+  status: ready
+  evidence: &id024
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 9 | 增值服务支付 | 中 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 10 | 主动付押 | 中 | | | | |'
+  type: text
+  text: '| 10 | 主动付押 | 中 | | | | |'
+  status: ready
+  evidence: &id025
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 10 | 主动付押 | 中 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 11 | 协议公证 | 中 | | | | |'
+  type: text
+  text: '| 11 | 协议公证 | 中 | | | | |'
+  status: ready
+  evidence: &id026
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 11 | 协议公证 | 中 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 12 | 当面激活 | 中 | | | | |'
+  type: text
+  text: '| 12 | 当面激活 | 中 | | | | |'
+  status: ready
+  evidence: &id027
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 12 | 当面激活 | 中 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 13 | 上传身份证 | 低 | | | | |'
+  type: text
+  text: '| 13 | 上传身份证 | 低 | | | | |'
+  status: ready
+  evidence: &id028
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 13 | 上传身份证 | 低 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 14 | 用户锁单入口 | 低 | | | | |'
+  type: text
+  text: '| 14 | 用户锁单入口 | 低 | | | | |'
+  status: ready
+  evidence: &id029
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 14 | 用户锁单入口 | 低 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 15 | 修改租期确认 | 低 | | | | |'
+  type: text
+  text: '| 15 | 修改租期确认 | 低 | | | | |'
+  status: ready
+  evidence: &id030
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 15 | 修改租期确认 | 低 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 16 | 免押申请 | 低 | | | | |'
+  type: text
+  text: '| 16 | 免押申请 | 低 | | | | |'
+  status: ready
+  evidence: &id031
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 16 | 免押申请 | 低 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 17 | 增信资料 | 低 | | | | |'
+  type: text
+  text: '| 17 | 增信资料 | 低 | | | | |'
+  status: ready
+  evidence: &id032
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 17 | 增信资料 | 低 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: '| 18 | 上传凭证 | 低 | | | | |'
+  type: text
+  text: '| 18 | 上传凭证 | 低 | | | | |'
+  status: ready
+  evidence: &id033
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '| 18 | 上传凭证 | 低 | | | | |'
+    confidence: 1.0
+  confidence: 1.0
+- name: 0/20
+  type: text
+  text: 0/20
+  status: ready
+  evidence: &id034
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 0/20
+    confidence: 1.0
+  confidence: 1.0
+- name: '* 副文案：'
+  type: text
+  text: '* 副文案：'
+  status: ready
+  evidence: &id035
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '* 副文案：'
+    confidence: 1.0
+  confidence: 1.0
+- name: 增加优先级，高中低三个
+  type: text
+  text: 增加优先级，高中低三个
+  status: ready
+  evidence: &id036
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 增加优先级，高中低三个
+    confidence: 1.0
+  confidence: 1.0
+- name: 去掉预览
+  type: text
+  text: 去掉预览
+  status: ready
+  evidence: &id037
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 去掉预览
+    confidence: 1.0
+  confidence: 1.0
+- name: '* 按钮文案：'
+  type: text
+  text: '* 按钮文案：'
+  status: ready
+  evidence: &id038
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: '* 按钮文案：'
+    confidence: 1.0
+  confidence: 1.0
+- name: 0/5
+  type: text
+  text: 0/5
+  status: ready
+  evidence: &id039
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 0/5
+    confidence: 1.0
+  confidence: 1.0
+- name: 优先级：高
+  type: text
+  text: 优先级：高
+  status: ready
+  evidence: &id040
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 优先级：高
+    confidence: 1.0
+  confidence: 1.0
+- name: 优先级：中
+  type: text
+  text: 优先级：中
+  status: ready
+  evidence: &id041
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 优先级：中
+    confidence: 1.0
+  confidence: 1.0
+- name: 优先级：低
+  type: text
+  text: 优先级：低
+  status: ready
+  evidence: &id042
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 优先级：低
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：拼团邀请】
+  type: dialog
+  text: 【弹窗：拼团邀请】
+  status: ready
+  evidence: &id043
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：拼团邀请】
+    confidence: 1.0
+  confidence: 1.0
+- name: 拼团邀请
+  type: text
+  text: 拼团邀请
+  status: ready
+  evidence: &id044
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 拼团邀请
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：自助风控】
+  type: dialog
+  text: 【弹窗：自助风控】
+  status: ready
+  evidence: &id045
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：自助风控】
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：上传身份证】
+  type: dialog
+  text: 【弹窗：上传身份证】
+  status: ready
+  evidence: &id046
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：上传身份证】
+    confidence: 1.0
+  confidence: 1.0
+- name: 上传身份证
+  type: text
+  text: 上传身份证
+  status: ready
+  evidence: &id047
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 上传身份证
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：逾期支付】
+  type: dialog
+  text: 【弹窗：逾期支付】
+  status: ready
+  evidence: &id048
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：逾期支付】
+    confidence: 1.0
+  confidence: 1.0
+- name: 逾期支付
+  type: text
+  text: 逾期支付
+  status: ready
+  evidence: &id049
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 逾期支付
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：主动交租】
+  type: dialog
+  text: 【弹窗：主动交租】
+  status: ready
+  evidence: &id050
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：主动交租】
+    confidence: 1.0
+  confidence: 1.0
+- name: 主动交租
+  type: text
+  text: 主动交租
+  status: ready
+  evidence: &id051
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 主动交租
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：用户锁单入口】
+  type: dialog
+  text: 【弹窗：用户锁单入口】
+  status: ready
+  evidence: &id052
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：用户锁单入口】
+    confidence: 1.0
+  confidence: 1.0
+- name: 用户锁单入口
+  type: text
+  text: 用户锁单入口
+  status: ready
+  evidence: &id053
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 用户锁单入口
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：售后赔付单】
+  type: dialog
+  text: 【弹窗：售后赔付单】
+  status: ready
+  evidence: &id054
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：售后赔付单】
+    confidence: 1.0
+  confidence: 1.0
+- name: 售后赔付单
+  type: text
+  text: 售后赔付单
+  status: ready
+  evidence: &id055
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 售后赔付单
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：协议公证】
+  type: dialog
+  text: 【弹窗：协议公证】
+  status: ready
+  evidence: &id056
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：协议公证】
+    confidence: 1.0
+  confidence: 1.0
+- name: 协议公证
+  type: text
+  text: 协议公证
+  status: ready
+  evidence: &id057
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 协议公证
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：修改租期确认】
+  type: dialog
+  text: 【弹窗：修改租期确认】
+  status: ready
+  evidence: &id058
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：修改租期确认】
+    confidence: 1.0
+  confidence: 1.0
+- name: 修改租期确认
+  type: text
+  text: 修改租期确认
+  status: ready
+  evidence: &id059
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 修改租期确认
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：免押申请】
+  type: dialog
+  text: 【弹窗：免押申请】
+  status: ready
+  evidence: &id060
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：免押申请】
+    confidence: 1.0
+  confidence: 1.0
+- name: 免押申请
+  type: text
+  text: 免押申请
+  status: ready
+  evidence: &id061
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 免押申请
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：当面激活】
+  type: dialog
+  text: 【弹窗：当面激活】
+  status: ready
+  evidence: &id062
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：当面激活】
+    confidence: 1.0
+  confidence: 1.0
+- name: 当面激活
+  type: text
+  text: 当面激活
+  status: ready
+  evidence: &id063
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 当面激活
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：拦截运费支付】
+  type: dialog
+  text: 【弹窗：拦截运费支付】
+  status: ready
+  evidence: &id064
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：拦截运费支付】
+    confidence: 1.0
+  confidence: 1.0
+- name: 拦截运费支付
+  type: text
+  text: 拦截运费支付
+  status: ready
+  evidence: &id065
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 拦截运费支付
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：增信资料】
+  type: dialog
+  text: 【弹窗：增信资料】
+  status: ready
+  evidence: &id066
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：增信资料】
+    confidence: 1.0
+  confidence: 1.0
+- name: 增信资料
+  type: text
+  text: 增信资料
+  status: ready
+  evidence: &id067
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 增信资料
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：漏寄配件】
+  type: dialog
+  text: 【弹窗：漏寄配件】
+  status: ready
+  evidence: &id068
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：漏寄配件】
+    confidence: 1.0
+  confidence: 1.0
+- name: 漏寄配件
+  type: text
+  text: 漏寄配件
+  status: ready
+  evidence: &id069
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 漏寄配件
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：上传凭证】
+  type: dialog
+  text: 【弹窗：上传凭证】
+  status: ready
+  evidence: &id070
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：上传凭证】
+    confidence: 1.0
+  confidence: 1.0
+- name: 上传凭证
+  type: text
+  text: 上传凭证
+  status: ready
+  evidence: &id071
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 上传凭证
+    confidence: 1.0
+  confidence: 1.0
+- name: 弹窗：【弹窗：质检缺少信息】
+  type: dialog
+  text: 【弹窗：质检缺少信息】
+  status: ready
+  evidence: &id072
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 【弹窗：质检缺少信息】
+    confidence: 1.0
+  confidence: 1.0
+- name: 质检缺少信息
+  type: text
+  text: 质检缺少信息
+  status: ready
+  evidence: &id073
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 质检缺少信息
+    confidence: 1.0
+  confidence: 1.0
+- name: 修改排序只能修改同个优先级里的顺序
+  type: text
+  text: 修改排序只能修改同个优先级里的顺序
+  status: ready
+  evidence: &id074
+  - type: text
+    page: 待办项
+    source: source/prd/待办项.normalized.md
+    quote: 修改排序只能修改同个优先级里的顺序
+    confidence: 1.0
+  confidence: 1.0
+claims:
+- id: C-081
+  text: 添加待办项
+  classification: fact
+  evidence: *id001
+  conflicts_with: []
+  page: 待办项
+- id: C-082
+  text: 编辑待办项
+  classification: fact
+  evidence: *id002
+  conflicts_with: []
+  page: 待办项
+- id: C-083
+  text: 待办项编辑
+  classification: fact
+  evidence: *id003
+  conflicts_with: []
+  page: 待办项
+- id: C-084
+  text: 请选择
+  classification: fact
+  evidence: *id004
+  conflicts_with: []
+  page: 待办项
+- id: C-085
+  text: 自助风控
+  classification: fact
+  evidence: *id005
+  conflicts_with: []
+  page: 待办项
+- id: C-086
+  text: '* 待办项：'
+  classification: fact
+  evidence: *id006
+  conflicts_with: []
+  page: 待办项
+- id: C-087
+  text: 去掉了总结的文案
+  classification: fact
+  evidence: *id007
+  conflicts_with: []
+  page: 待办项
+- id: C-088
+  text: 添加
+  classification: fact
+  evidence: *id008
+  conflicts_with: []
+  page: 待办项
+- id: C-089
+  text: 修改排序
+  classification: fact
+  evidence: *id009
+  conflicts_with: []
+  page: 待办项
+- id: C-090
+  text: 请选择，高/中/低
+  classification: fact
+  evidence: *id010
+  conflicts_with: []
+  page: 待办项
+- id: C-091
+  text: '* 优先级：'
+  classification: fact
+  evidence: *id011
+  conflicts_with: []
+  page: 待办项
+- id: C-092
+  text: 添加流程和文案配置合并，需要填完才能添加
+  classification: fact
+  evidence: *id012
+  conflicts_with: []
+  page: 待办项
+- id: C-093
+  text: 请输入
+  classification: fact
+  evidence: *id013
+  conflicts_with: []
+  page: 待办项
+- id: C-094
+  text: '* 主文案：'
+  classification: fact
+  evidence: *id014
+  conflicts_with: []
+  page: 待办项
+- id: C-095
+  text: '| 排序 | 待办项 | 优先级 | 状态 | 修改时间 | 修改人 | 操作 |'
+  classification: fact
+  evidence: *id015
+  conflicts_with: []
+  page: 待办项
+- id: C-096
+  text: '| 1 | 拼团邀请 | 高 | | 2025-07-18 17:30:08 | 游瑞岚 | 编辑 删除 |'
+  classification: fact
+  evidence: *id016
+  conflicts_with: []
+  page: 待办项
+- id: C-097
+  text: '| 2 | 逾期支付 | 高 | | | | |'
+  classification: fact
+  evidence: *id017
+  conflicts_with: []
+  page: 待办项
+- id: C-098
+  text: '| 3 | 售后赔付单 | 高 | | | | |'
+  classification: fact
+  evidence: *id018
+  conflicts_with: []
+  page: 待办项
+- id: C-099
+  text: '| 4 | 拦截运费支付 | 高 | | | | |'
+  classification: fact
+  evidence: *id019
+  conflicts_with: []
+  page: 待办项
+- id: C-100
+  text: '| 5 | 漏寄配件 | 高 | | | | |'
+  classification: fact
+  evidence: *id020
+  conflicts_with: []
+  page: 待办项
+- id: C-101
+  text: '| 6 | 质检缺少信息 | 高 | | | | |'
+  classification: fact
+  evidence: *id021
+  conflicts_with: []
+  page: 待办项
+- id: C-102
+  text: '| 7 | 自助风控 | 中 | | | | |'
+  classification: fact
+  evidence: *id022
+  conflicts_with: []
+  page: 待办项
+- id: C-103
+  text: '| 8 | 主动交租 | 中 | | | | |'
+  classification: fact
+  evidence: *id023
+  conflicts_with: []
+  page: 待办项
+- id: C-104
+  text: '| 9 | 增值服务支付 | 中 | | | | |'
+  classification: fact
+  evidence: *id024
+  conflicts_with: []
+  page: 待办项
+- id: C-105
+  text: '| 10 | 主动付押 | 中 | | | | |'
+  classification: fact
+  evidence: *id025
+  conflicts_with: []
+  page: 待办项
+- id: C-106
+  text: '| 11 | 协议公证 | 中 | | | | |'
+  classification: fact
+  evidence: *id026
+  conflicts_with: []
+  page: 待办项
+- id: C-107
+  text: '| 12 | 当面激活 | 中 | | | | |'
+  classification: fact
+  evidence: *id027
+  conflicts_with: []
+  page: 待办项
+- id: C-108
+  text: '| 13 | 上传身份证 | 低 | | | | |'
+  classification: fact
+  evidence: *id028
+  conflicts_with: []
+  page: 待办项
+- id: C-109
+  text: '| 14 | 用户锁单入口 | 低 | | | | |'
+  classification: fact
+  evidence: *id029
+  conflicts_with: []
+  page: 待办项
+- id: C-110
+  text: '| 15 | 修改租期确认 | 低 | | | | |'
+  classification: fact
+  evidence: *id030
+  conflicts_with: []
+  page: 待办项
+- id: C-111
+  text: '| 16 | 免押申请 | 低 | | | | |'
+  classification: fact
+  evidence: *id031
+  conflicts_with: []
+  page: 待办项
+- id: C-112
+  text: '| 17 | 增信资料 | 低 | | | | |'
+  classification: fact
+  evidence: *id032
+  conflicts_with: []
+  page: 待办项
+- id: C-113
+  text: '| 18 | 上传凭证 | 低 | | | | |'
+  classification: fact
+  evidence: *id033
+  conflicts_with: []
+  page: 待办项
+- id: C-114
+  text: 0/20
+  classification: fact
+  evidence: *id034
+  conflicts_with: []
+  page: 待办项
+- id: C-115
+  text: '* 副文案：'
+  classification: fact
+  evidence: *id035
+  conflicts_with: []
+  page: 待办项
+- id: C-116
+  text: 增加优先级，高中低三个
+  classification: fact
+  evidence: *id036
+  conflicts_with: []
+  page: 待办项
+- id: C-117
+  text: 去掉预览
+  classification: fact
+  evidence: *id037
+  conflicts_with: []
+  page: 待办项
+- id: C-118
+  text: '* 按钮文案：'
+  classification: fact
+  evidence: *id038
+  conflicts_with: []
+  page: 待办项
+- id: C-119
+  text: 0/5
+  classification: fact
+  evidence: *id039
+  conflicts_with: []
+  page: 待办项
+- id: C-120
+  text: 优先级：高
+  classification: fact
+  evidence: *id040
+  conflicts_with: []
+  page: 待办项
+- id: C-121
+  text: 优先级：中
+  classification: fact
+  evidence: *id041
+  conflicts_with: []
+  page: 待办项
+- id: C-122
+  text: 优先级：低
+  classification: fact
+  evidence: *id042
+  conflicts_with: []
+  page: 待办项
+- id: C-123
+  text: 【弹窗：拼团邀请】
+  classification: fact
+  evidence: *id043
+  conflicts_with: []
+  page: 待办项
+- id: C-124
+  text: 拼团邀请
+  classification: fact
+  evidence: *id044
+  conflicts_with: []
+  page: 待办项
+- id: C-125
+  text: 【弹窗：自助风控】
+  classification: fact
+  evidence: *id045
+  conflicts_with: []
+  page: 待办项
+- id: C-126
+  text: 【弹窗：上传身份证】
+  classification: fact
+  evidence: *id046
+  conflicts_with: []
+  page: 待办项
+- id: C-127
+  text: 上传身份证
+  classification: fact
+  evidence: *id047
+  conflicts_with: []
+  page: 待办项
+- id: C-128
+  text: 【弹窗：逾期支付】
+  classification: fact
+  evidence: *id048
+  conflicts_with: []
+  page: 待办项
+- id: C-129
+  text: 逾期支付
+  classification: fact
+  evidence: *id049
+  conflicts_with: []
+  page: 待办项
+- id: C-130
+  text: 【弹窗：主动交租】
+  classification: fact
+  evidence: *id050
+  conflicts_with: []
+  page: 待办项
+- id: C-131
+  text: 主动交租
+  classification: fact
+  evidence: *id051
+  conflicts_with: []
+  page: 待办项
+- id: C-132
+  text: 【弹窗：用户锁单入口】
+  classification: fact
+  evidence: *id052
+  conflicts_with: []
+  page: 待办项
+- id: C-133
+  text: 用户锁单入口
+  classification: fact
+  evidence: *id053
+  conflicts_with: []
+  page: 待办项
+- id: C-134
+  text: 【弹窗：售后赔付单】
+  classification: fact
+  evidence: *id054
+  conflicts_with: []
+  page: 待办项
+- id: C-135
+  text: 售后赔付单
+  classification: fact
+  evidence: *id055
+  conflicts_with: []
+  page: 待办项
+- id: C-136
+  text: 【弹窗：协议公证】
+  classification: fact
+  evidence: *id056
+  conflicts_with: []
+  page: 待办项
+- id: C-137
+  text: 协议公证
+  classification: fact
+  evidence: *id057
+  conflicts_with: []
+  page: 待办项
+- id: C-138
+  text: 【弹窗：修改租期确认】
+  classification: fact
+  evidence: *id058
+  conflicts_with: []
+  page: 待办项
+- id: C-139
+  text: 修改租期确认
+  classification: fact
+  evidence: *id059
+  conflicts_with: []
+  page: 待办项
+- id: C-140
+  text: 【弹窗：免押申请】
+  classification: fact
+  evidence: *id060
+  conflicts_with: []
+  page: 待办项
+- id: C-141
+  text: 免押申请
+  classification: fact
+  evidence: *id061
+  conflicts_with: []
+  page: 待办项
+- id: C-142
+  text: 【弹窗：当面激活】
+  classification: fact
+  evidence: *id062
+  conflicts_with: []
+  page: 待办项
+- id: C-143
+  text: 当面激活
+  classification: fact
+  evidence: *id063
+  conflicts_with: []
+  page: 待办项
+- id: C-144
+  text: 【弹窗：拦截运费支付】
+  classification: fact
+  evidence: *id064
+  conflicts_with: []
+  page: 待办项
+- id: C-145
+  text: 拦截运费支付
+  classification: fact
+  evidence: *id065
+  conflicts_with: []
+  page: 待办项
+- id: C-146
+  text: 【弹窗：增信资料】
+  classification: fact
+  evidence: *id066
+  conflicts_with: []
+  page: 待办项
+- id: C-147
+  text: 增信资料
+  classification: fact
+  evidence: *id067
+  conflicts_with: []
+  page: 待办项
+- id: C-148
+  text: 【弹窗：漏寄配件】
+  classification: fact
+  evidence: *id068
+  conflicts_with: []
+  page: 待办项
+- id: C-149
+  text: 漏寄配件
+  classification: fact
+  evidence: *id069
+  conflicts_with: []
+  page: 待办项
+- id: C-150
+  text: 【弹窗：上传凭证】
+  classification: fact
+  evidence: *id070
+  conflicts_with: []
+  page: 待办项
+- id: C-151
+  text: 上传凭证
+  classification: fact
+  evidence: *id071
+  conflicts_with: []
+  page: 待办项
+- id: C-152
+  text: 【弹窗：质检缺少信息】
+  classification: fact
+  evidence: *id072
+  conflicts_with: []
+  page: 待办项
+- id: C-153
+  text: 质检缺少信息
+  classification: fact
+  evidence: *id073
+  conflicts_with: []
+  page: 待办项
+- id: C-154
+  text: 修改排序只能修改同个优先级里的顺序
+  classification: fact
+  evidence: *id074
+  conflicts_with: []
+  page: 待办项
+analysisStatus: needs_agent_review

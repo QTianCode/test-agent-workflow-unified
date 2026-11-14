@@ -1,0 +1,49 @@
+id: asset-tc-req-20261112-order-detail-youhua-order-progress-003
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-order-progress
+title: 订单进度节点与业务类型编排-验收03
+scenarioType: functional
+priority: P0
+expectedResult: 同城闪送与到柜自提 2.0 等六类业务必须按各自节点顺序渲染，不得共用同一序列
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单进度编辑页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 订单进度编辑
+expected:
+- kind: visible
+  locator:
+    kind: text
+    text: 同城闪送
+- kind: exists
+  locator:
+    kind: text
+    text: 到柜自提2.0
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」，存在同城闪送与到柜自提 2.0 两类订单
+acceptanceIndex: 2
+acceptanceText: 同城闪送、上门自提、活动自提、租物自提、到柜自提 1.0、到柜自提 2.0 六类业务必须按各自节点顺序渲染，不得共用同一套顺序
+acceptanceRefs:
+- C-481
+- C-482
+- C-485
+- C-486
+sourceClaimIds:
+- C-481
+- C-482
+- C-485
+- C-486
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 六类业务使用各自的节点顺序
+confidence: confirmed

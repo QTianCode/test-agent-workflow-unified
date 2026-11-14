@@ -1,0 +1,462 @@
+id: asset-req-order-progress
+type: requirement
+requirementId: REQ-20261112-order_detail_youhua
+title: 订单进度节点与业务类型编排
+page: 订单进度
+source:
+  kind: axure-yuque
+  path: source/prd.normalized.md
+  pages:
+  - 订单进度
+claims:
+- id: C-457
+  text: 常规节点
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 常规节点
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-458
+  text: '| 节点 | 判断条件（满足以下条件节点可亮起） | 备注 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 节点 | 判断条件（满足以下条件节点可亮起） | 备注 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-459
+  text: '| 提交成功 | / | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 提交成功 | / | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-460
+  text: '| 订单审核 | 订单状态为待风控 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 订单审核 | 订单状态为待风控 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-461
+  text: '| 支付租金 | 订单状态为待发货 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 支付租金 | 订单状态为待发货 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-462
+  text: '| 订单发货 | 订单状态为待收货 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 订单发货 | 订单状态为待收货 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-463
+  text: '| 开始租用 | 订单状态为待归还 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 开始租用 | 订单状态为待归还 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-464
+  text: '| 最晚x.x归还 | 订单状态为待归还，且当前时间≥到期日+1 | x.x为到期日+1，仅保留月日 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 最晚x.x归还 | 订单状态为待归还，且当前时间≥到期日+1 | x.x为到期日+1，仅保留月日 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-465
+  text: '| 检测确认 | 订单状态为归还中 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 检测确认 | 订单状态为归还中 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-466
+  text: '| 交易完成 | 订单状态为交易完成 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 交易完成 | 订单状态为交易完成 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-467
+  text: 订单进度编辑
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 订单进度编辑
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-468
+  text: 提交成功/交易完成
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 提交成功/交易完成
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-469
+  text: 固定头和尾，不可以调序和删除
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 固定头和尾，不可以调序和删除
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-470
+  text: 特殊业务节点
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 特殊业务节点
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-471
+  text: 上线拟配置
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 上线拟配置
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-472
+  text: 最晚x.x归还
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 最晚x.x归还
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-473
+  text: '| 闪送接单 | （闪送订单）闪送员已接单 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 闪送接单 | （闪送订单）闪送员已接单 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-474
+  text: '| 闪送配送 | （闪送订单）闪送员开始配送 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 闪送配送 | （闪送订单）闪送员开始配送 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-475
+  text: '| 生成取货码 | （上门/活动/租物自提）取货码已生成 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 生成取货码 | （上门/活动/租物自提）取货码已生成 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-476
+  text: '| 上门自提 | （上门/活动/租物自提）订单状态为待收货 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 上门自提 | （上门/活动/租物自提）订单状态为待收货 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-477
+  text: '| 开柜验货 | （到柜自提）首次开柜成功 | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 开柜验货 | （到柜自提）首次开柜成功 | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-478
+  text: '| 到柜归还 | （到柜自提-2.0） | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 到柜归还 | （到柜自提-2.0） | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-479
+  text: '| 租金扣款 | （到柜自提-2.0） | |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 租金扣款 | （到柜自提-2.0） | |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-480
+  text: '| 类型 | 节点顺序 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 类型 | 节点顺序 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-481
+  text: '| 同城闪送 | 提交成功-订单审核-支付租金-订单发货 -闪送接单-闪送配送 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 同城闪送 | 提交成功-订单审核-支付租金-订单发货 -闪送接单-闪送配送 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-482
+  text: '| 上门自提 | 提交成功-订单审核-支付租金 -生成取货码-上门自提 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 上门自提 | 提交成功-订单审核-支付租金 -生成取货码-上门自提 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-483
+  text: '| 活动自提 | 提交成功-订单审核-支付租金 -生成取货码-上门自提 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 活动自提 | 提交成功-订单审核-支付租金 -生成取货码-上门自提 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-484
+  text: '| 租物自提 | 提交成功-订单审核-支付租金 -生成取货码-上门自提 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 租物自提 | 提交成功-订单审核-支付租金 -生成取货码-上门自提 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-485
+  text: '| 到柜自提1.0 | 提交成功-订单审核-支付租金 -刷脸开柜并验货 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 到柜自提1.0 | 提交成功-订单审核-支付租金 -刷脸开柜并验货 -开始租用-最晚x.x归还-检测确认-交易完成 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-486
+  text: '| 到柜自提2.0 | 提交成功-订单审核 -刷脸开柜并验货 -开始租用 -到柜归还-租金扣款 -检测确认-交易完成 |'
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: '| 到柜自提2.0 | 提交成功-订单审核 -刷脸开柜并验货 -开始租用 -到柜归还-租金扣款 -检测确认-交易完成 |'
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-487
+  text: + 添加节点
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: + 添加节点
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-488
+  text: 中间节点可以添加/调序/删除
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 中间节点可以添加/调序/删除
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-489
+  text: 节点可选右侧两个表的节点
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 节点可选右侧两个表的节点
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-490
+  text: 共享租用柜1.0：
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 共享租用柜1.0：
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+- id: C-491
+  text: 共享租用柜2.0：
+  classification: fact
+  evidence:
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 共享租用柜2.0：
+    confidence: 1.0
+  conflicts_with: []
+  page: 订单进度
+acceptance:
+- 订单进度首节点「提交成功」与末节点「交易完成」必须固定，不可调序也不可删除
+- 常规节点必须按后台订单状态亮起，例如订单审核仅在订单状态为待风控时亮起
+- 同城闪送、上门自提、活动自提、租物自提、到柜自提 1.0、到柜自提 2.0 六类业务必须按各自节点顺序渲染，不得共用同一套顺序
+- 「最晚x.x归还」节点仅在订单状态为待归还且当前时间大于等于到期日加一时亮起，文案只保留月日
+- 中间节点必须支持添加、调序与删除，且只能从常规节点与特殊业务节点两个列表中选取
+- 中间节点不得添加与已有节点同名的节点
+acceptanceTypes:
+- fact
+- fact
+- fact
+- fact
+- fact
+- confirmed
+acceptanceRefs:
+- - C-469
+- - C-460
+- - C-481
+  - C-482
+  - C-485
+  - C-486
+- - C-464
+- - C-488
+  - C-489
+- - C-488
+  - C-489
+scenarios:
+- type: functional
+  description: 同城闪送订单的进度条必须按提交成功、订单审核、支付租金、订单发货、闪送接单、闪送配送、开始租用、最晚x.x归还、检测确认、交易完成渲染
+  refs:
+  - C-481
+- type: negative
+  description: 添加与已有节点同名的中间节点时，系统应拒绝保存并保持原有节点列表不变
+  refs:
+  - C-488
+  - C-489
+- type: negative
+  description: 尝试拖动「提交成功」或「交易完成」时，排序与删除操作应被禁止
+  refs:
+  - C-469
+- type: boundary
+  description: 订单跨过到期日后「最晚x.x归还」节点仍需亮起，且文案随到期日加一同步更新
+  refs:
+  - C-464
+- type: degradation
+  description: 到柜自提 2.0 订单缺少到柜归还或租金扣款节点时，进度条应跳过缺失节点且不报错
+  refs:
+  - C-478
+  - C-479
+  - C-486
+risk:
+  businessImpact: medium
+  failureProbability: medium
+  changeSensitivity: high
+  dataSensitivity: low
+  rationale:
+  - 六类业务的节点序列不同，共用模板会把闪送或到柜特有节点错配到其它业务。
+  - 节点亮起条件依赖后台订单状态，状态枚举调整后进度条会静默少亮或多亮。
+  - 节点命名在清单与顺序表中不一致（CONFLICT-001），配置名与展示名可能错位。
+  score: 8
+openQuestions:
+- 「最晚x.x归还」在跨年场景下是否仍只保留月日，展示口径未写清。
+- 「上线拟配置」与共享租用柜 1.0 / 2.0 两套进度模板与六类业务的对应关系未写清。
+- 后台订单状态枚举调整后，已配置节点是否需要重新校验未写清。
+assumptions: []
+analysisStatus: agent_authored

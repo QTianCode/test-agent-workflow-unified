@@ -1,0 +1,44 @@
+id: asset-tc-req-20261112-order-detail-youhua-status-copywrite-003
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-status-copywrite
+title: 订单子状态映射与状态副文案-验收03
+scenarioType: functional
+priority: P1
+expectedResult: 共享租用柜 2.0 状态的副文案必须按后台列表顺序逐条写入
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单状态编辑页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 编辑
+- step: 3
+  action: wait
+  target:
+    kind: nl
+    description: 共享租用柜 2.0 副文案区已展开
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 2.0 副文案按列表行顺序逐条写入，顺序与后台列表一致
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 2
+acceptanceText: 共享租用柜 2.0 状态的副文案必须按后台列表顺序逐条写入
+acceptanceRefs:
+- C-432
+sourceClaimIds:
+- C-432
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 2.0 副文案按列表顺序写入
+confidence: confirmed

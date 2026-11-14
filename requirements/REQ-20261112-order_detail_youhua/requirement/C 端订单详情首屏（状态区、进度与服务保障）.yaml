@@ -1,0 +1,1610 @@
+id: asset-req-c-firstscreen
+type: requirement
+requirementId: REQ-20261112-order_detail_youhua
+title: C 端订单详情首屏（状态区、进度与服务保障）
+page: c端总览图
+source:
+  kind: axure-yuque
+  path: source/prd.normalized.md
+  pages:
+  - c端总览图
+  - 第一区域 1
+claims:
+- id: C-001
+  text: '[图片·画布外] images/c端总览图/u1317.png'
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: '[图片·画布外] images/c端总览图/u1317.png'
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-002
+  text: '[图片·画布外] images/c端总览图/u1314.png'
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: '[图片·画布外] images/c端总览图/u1314.png'
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-003
+  text: '[图片·画布外] images/c端总览图/u1316.png'
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: '[图片·画布外] images/c端总览图/u1316.png'
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-004
+  text: '[图片·画布外] images/c端总览图/u1318.png'
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: '[图片·画布外] images/c端总览图/u1318.png'
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-005
+  text: < 订单详情
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: < 订单详情
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: < 订单详情
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: < 订单详情
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: < 订单详情
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-006
+  text: 审核中，预计 10.01 发货
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 审核中，预计 10.01 发货
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 审核中，预计 10.01 发货
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-007
+  text: 【弹窗：反馈】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 【弹窗：反馈】
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 【弹窗：反馈】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-008
+  text: 反馈
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 反馈
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 反馈
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-009
+  text: 您的订单正在审核，请耐心等候
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 您的订单正在审核，请耐心等候
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-010
+  text: 详情 >
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 详情 >
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 详情 >
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-011
+  text: 【弹窗：提交成功】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 【弹窗：提交成功】
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 【弹窗：提交成功】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-012
+  text: 提交成功
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 提交成功
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 提交成功
+    confidence: 1.0
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 提交成功
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-013
+  text: 订单发货
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 订单发货
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 订单发货
+    confidence: 1.0
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 订单发货
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-014
+  text: 开始租用
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 开始租用
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 开始租用
+    confidence: 1.0
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 开始租用
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-015
+  text: 订单审核
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 订单审核
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 订单审核
+    confidence: 1.0
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 订单审核
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-016
+  text: 支付租金
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 支付租金
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 支付租金
+    confidence: 1.0
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 支付租金
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-017
+  text: 【弹窗：平台担保 敢租敢赔】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 【弹窗：平台担保 敢租敢赔】
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 【弹窗：平台担保 敢租敢赔】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-018
+  text: 平台担保 敢租敢赔
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 平台担保 敢租敢赔
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 平台担保 敢租敢赔
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-019
+  text: 10项服务保障中 >
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 10项服务保障中 >
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 10项服务保障中 >
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-020
+  text: 晚发必赔
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 晚发必赔
+    confidence: 1.0
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 晚发必赔
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-021
+  text: 【弹窗：逾期应支付 ¥30.00
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 【弹窗：逾期应支付 ¥30.00
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 【弹窗：逾期应支付 ¥30.00
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-022
+  text: 严重逾期会…】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 严重逾期会…】
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 严重逾期会…】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-023
+  text: 逾期应支付 ¥30.00
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 逾期应支付 ¥30.00
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 逾期应支付 ¥30.00
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-024
+  text: 严重逾期会有被起诉风险，请尽快支付
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 严重逾期会有被起诉风险，请尽快支付
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 严重逾期会有被起诉风险，请尽快支付
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-025
+  text: 去交租
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 去交租
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 去交租
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-026
+  text: 待支付运费 ¥10.00
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 待支付运费 ¥10.00
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 待支付运费 ¥10.00
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-027
+  text: 您有一笔待支付的运费，请尽快处理
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 您有一笔待支付的运费，请尽快处理
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 您有一笔待支付的运费，请尽快处理
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-028
+  text: 去支付
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 去支付
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 去支付
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-029
+  text: 更多2项待处理 >
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 更多2项待处理 >
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 更多2项待处理 >
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-030
+  text: 【弹窗：起租日前专享续租券】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 【弹窗：起租日前专享续租券】
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 【弹窗：起租日前专享续租券】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-031
+  text: 起租日前专享续租券
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 起租日前专享续租券
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 起租日前专享续租券
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-032
+  text: 最高省¥100.99
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 最高省¥100.99
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 最高省¥100.99
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-033
+  text: 优惠仅限起租日前有效，过期后将按正常日租金续租
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 优惠仅限起租日前有效，过期后将按正常日租金续租
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 优惠仅限起租日前有效，过期后将按正常日租金续租
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-034
+  text: 去续租
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 去续租
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 去续租
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-035
+  text: 续3天仅需 ¥65.50
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 续3天仅需 ¥65.50
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 续3天仅需 ¥65.50
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-036
+  text: ¥110.60
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: ¥110.60
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: ¥110.60
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-037
+  text: 追加服务
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 追加服务
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 追加服务
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-038
+  text: 限时加购
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 限时加购
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 限时加购
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-039
+  text: 限时加购增值服务，立享租期全程护航
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 限时加购增值服务，立享租期全程护航
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 限时加购增值服务，立享租期全程护航
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-040
+  text: 去追加
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 去追加
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 去追加
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-041
+  text: 最低仅需 ¥49.90
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 最低仅需 ¥49.90
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 最低仅需 ¥49.90
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-042
+  text: 线下面审信息
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 线下面审信息
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 线下面审信息
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 线下面审信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 线下面审信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 线下面审信息
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-043
+  text: 闪送信息
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 闪送信息
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 闪送信息
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 闪送信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 闪送信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 闪送信息
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-044
+  text: 门店自提信息
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 门店自提信息
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 门店自提信息
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 门店自提信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 门店自提信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 门店自提信息
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-045
+  text: 到柜自提信息
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 到柜自提信息
+    confidence: 1.0
+  - type: text
+    page: 第一区域
+    source: source/prd/第一区域.normalized.md
+    quote: 到柜自提信息
+    confidence: 1.0
+  - type: text
+    page: 第三区域
+    source: source/prd/第三区域.normalized.md
+    quote: 到柜自提信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域
+    source: source/prd/第二区域.normalized.md
+    quote: 到柜自提信息
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 到柜自提信息
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-046
+  text: 【弹窗：天河大厦主写字楼9999999999…】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 【弹窗：天河大厦主写字楼9999999999…】
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 【弹窗：天河大厦主写字楼9999999999…】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-047
+  text: 天河大厦主写字楼99999999999999999楼
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 天河大厦主写字楼99999999999999999楼
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 天河大厦主写字楼99999999999999999楼
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-048
+  text: 修改 >
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 修改 >
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 修改 >
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-049
+  text: 游泳池 13355555555
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 游泳池 13355555555
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 游泳池 13355555555
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-050
+  text: 号码保护中
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 号码保护中
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 号码保护中
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-051
+  text: 恐龙租赁 >
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 恐龙租赁 >
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 恐龙租赁 >
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-052
+  text: 认证商家
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 认证商家
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 认证商家
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-053
+  text: 全新国行 苹果iPhone 17送壳膜
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 全新国行 苹果iPhone 17送壳膜
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 全新国行 苹果iPhone 17送壳膜
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-054
+  text: 可续租
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 可续租
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 可续租
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-055
+  text: 到期可购买
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 到期可购买
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 到期可购买
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-056
+  text: 套餐：到期可归还/续租；128GB
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 套餐：到期可归还/续租；128GB
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 套餐：到期可归还/续租；128GB
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-057
+  text: 租期：2025.08.18-2025.09.16
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 租期：2025.08.18-2025.09.16
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 租期：2025.08.18-2025.09.16
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-058
+  text: 数量：1
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 数量：1
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 数量：1
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-059
+  text: 【弹窗：更多】
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 【弹窗：更多】
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 【弹窗：更多】
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 【弹窗：更多】
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-060
+  text: 更多
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 更多
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 更多
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 更多
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-061
+  text: 按钮按钮
+  classification: fact
+  evidence:
+  - type: text
+    page: c端总览图
+    source: source/prd/c端总览图.normalized.md
+    quote: 按钮按钮
+    confidence: 1.0
+  - type: text
+    page: 第三区域_1
+    source: source/prd/第三区域_1.normalized.md
+    quote: 按钮按钮
+    confidence: 1.0
+  - type: text
+    page: 第二区域_1
+    source: source/prd/第二区域_1.normalized.md
+    quote: 按钮按钮
+    confidence: 1.0
+  conflicts_with: []
+  page: c端总览图
+- id: C-222
+  text: 可锁定库存>
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 可锁定库存>
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-223
+  text: 上门交付
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 上门交付
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-224
+  text: 极速发货
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 极速发货
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-225
+  text: 您的订单正在审核
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 您的订单正在审核
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-226
+  text: 最晚10.8归还
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 最晚10.8归还
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-227
+  text: 检测确认
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 检测确认
+    confidence: 1.0
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 检测确认
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-228
+  text: 交易完成
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 交易完成
+    confidence: 1.0
+  - type: text
+    page: 订单进度
+    source: source/prd/订单进度.normalized.md
+    quote: 交易完成
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-229
+  text: 晚发必赔 支付租金48小时后不发货可获赔
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 晚发必赔 支付租金48小时后不发货可获赔
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-230
+  text: 待生效 >
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 待生效 >
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-231
+  text: 审核完成，预计 10.01 发货
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 审核完成，预计 10.01 发货
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-232
+  text: 更换商家中，预计 10.01 发货
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 更换商家中，预计 10.01 发货
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-233
+  text: 常规 快递
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 常规 快递
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-234
+  text: 备货中，预计 10.01 发货
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 备货中，预计 10.01 发货
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-235
+  text: 待收货，预计 10.03 送达
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 待收货，预计 10.03 送达
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-236
+  text: 审核中，预计 6小时 送达
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 审核中，预计 6小时 送达
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-237
+  text: 同城闪送
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 同城闪送
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-238
+  text: 审核中，预计 10.01 上门自提
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 审核中，预计 10.01 上门自提
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-239
+  text: 上门自提/活动自提
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 上门自提/活动自提
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-240
+  text: 审核中，预计 10.01 到柜自提
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 审核中，预计 10.01 到柜自提
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-241
+  text: 到柜自提-非分时租赁
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 到柜自提-非分时租赁
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-242
+  text: 待收货，请在 10.01 前自提
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 待收货，请在 10.01 前自提
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-243
+  text: 到柜自提-分时租赁
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 到柜自提-分时租赁
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-244
+  text: 审核完成，预计 10.01 16-18点 上门
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 审核完成，预计 10.01 16-18点 上门
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-245
+  text: 【弹窗：待归还，剩余 23:59:59】
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 【弹窗：待归还，剩余 23:59:59】
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-246
+  text: 待归还，剩余 23:59:59
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 待归还，剩余 23:59:59
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-247
+  text: 去归还
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 去归还
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-248
+  text: 1、订单状态
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 1、订单状态
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-249
+  text: 时效直接拼接在订单状态后
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 时效直接拼接在订单状态后
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-250
+  text: 时效文案，仅上门交付有改动，16:00-18:00改为16-18点）
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 时效文案，仅上门交付有改动，16:00-18:00改为16-18点）
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-251
+  text: 待归还增加一个24小时的倒计时+去归还按钮
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 待归还增加一个24小时的倒计时+去归还按钮
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-252
+  text: 不可交互的标签（上门交付、极速发货），全部移动至副文案处
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 不可交互的标签（上门交付、极速发货），全部移动至副文案处
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-253
+  text: 可交互的标签（锁单），保留在订单状态旁，如果换行了，则标签一起合并到副文案
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 可交互的标签（锁单），保留在订单状态旁，如果换行了，则标签一起合并到副文案
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-254
+  text: 2、订单进度
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 2、订单进度
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-255
+  text: 全部节点均展示出来
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 全部节点均展示出来
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-256
+  text: 需要定位当前所在的节点在最前，不够长时则不需要定位在最前
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 需要定位当前所在的节点在最前，不够长时则不需要定位在最前
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-257
+  text: 3、服务保障
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 3、服务保障
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-258
+  text: 有三种样式
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 有三种样式
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-259
+  text: 一二样式需要展示具体的服务和icon
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 一二样式需要展示具体的服务和icon
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-260
+  text: 点击后打开服务抽屉（原有）
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 点击后打开服务抽屉（原有）
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-261
+  text: 服务履约合并到此处，点击后打开服务履约弹窗（原有，后台配置在“运营/服务管理/服务履约列表/置顶展示”）
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 服务履约合并到此处，点击后打开服务履约弹窗（原有，后台配置在“运营/服务管理/服务履约列表/置顶展示”）
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-262
+  text: 上滑需要固定订单状态，第二区域往上覆盖
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 上滑需要固定订单状态，第二区域往上覆盖
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+- id: C-263
+  text: 原下方的服务删除（已全部移动到第一区域）
+  classification: fact
+  evidence:
+  - type: text
+    page: 第一区域_1
+    source: source/prd/第一区域_1.normalized.md
+    quote: 原下方的服务删除（已全部移动到第一区域）
+    confidence: 1.0
+  conflicts_with: []
+  page: 第一区域_1
+acceptance:
+- C 端订单状态区必须把时效文案拼接在订单状态之后，仅上门交付的 16:00-18:00 改写为 16-18 点
+- 不可交互标签（上门交付、极速发货）必须移到副文案处，可交互标签（锁单）保留在状态旁，换行时随状态并入副文案
+- 待归还状态必须展示 24 小时倒计时并提供「去归还」按钮
+- 订单进度必须展示全部节点，并把当前节点定位到最前
+- 进度节点不足一屏时不得把当前节点定位到最前
+- 服务保障必须支持三种样式，点击后打开服务抽屉，并合并服务履约入口
+- 页面上滑时订单状态必须固定，第二区域向上覆盖
+- 原页面下方的服务入口必须删除
+acceptanceTypes:
+- fact
+- fact
+- fact
+- fact
+- fact
+- fact
+- fact
+- fact
+acceptanceRefs:
+- - C-249
+  - C-250
+- - C-252
+  - C-253
+- - C-251
+- - C-255
+  - C-256
+- - C-256
+- - C-258
+  - C-260
+  - C-261
+- - C-262
+- - C-263
+scenarios:
+- type: functional
+  description: 订单进入待收货后，状态区必须展示「待收货，预计 X 送达」，进度条把订单发货节点定位在最前
+  refs:
+  - C-235
+  - C-256
+- type: negative
+  description: 可交互的锁单标签换行时不得独占一行，必须与状态文案合并到副文案区
+  refs:
+  - C-253
+- type: boundary
+  description: 进度节点不足一屏时保持原始顺序展示，不得做当前节点前置定位
+  refs:
+  - C-256
+- type: degradation
+  description: 服务保障图标缺失时应文本兜底且不得展示空占位
+  refs:
+  - C-259
+risk:
+  businessImpact: high
+  failureProbability: medium
+  changeSensitivity: high
+  dataSensitivity: medium
+  rationale:
+  - 首屏由状态区、进度条、服务保障三段拼接，任一模块高度变化都会影响吸顶与第二区域覆盖效果。
+  - 状态区承担标签归位与倒计时，规则错位会让用户看不到锁单或归还入口。
+  score: 10
+openQuestions:
+- 状态区时效「预计 X 发货」的计算口径是商家时效还是平台承诺时效应待确认。
+- 第二区域上滑覆盖第一区域时的吸顶高度、阴影与动画规范未写清。
+- 服务保障「10 项服务保障中」的条数是否随后台配置动态变化未写清。
+assumptions: []
+analysisStatus: agent_authored

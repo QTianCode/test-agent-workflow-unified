@@ -1,0 +1,34 @@
+id: asset-tc-req-20261112-order-detail-youhua-c-regions-002
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-c-regions
+title: C 端第二、三区域与金额模块-验收02
+scenarioType: boundary
+priority: P1
+expectedResult: 只存在低优先级待办项时最多展示两个，更多收起且可手动展开
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: C 端待办项区已加载
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 默认最多展示两个低优先级待办项，其余收进可展开区域
+preconditions:
+- C 端测试账号存在一笔进行中的租赁订单，可进入订单详情页，订单仅有低优先级待办项且数量大于两个
+acceptanceIndex: 1
+acceptanceText: 只存在低优先级待办项时最多展示两个，更多收起且可手动展开
+acceptanceRefs:
+- C-380
+sourceClaimIds:
+- C-380
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 仅低优先级最多展示两个
+confidence: confirmed

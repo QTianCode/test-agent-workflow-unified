@@ -1,0 +1,36 @@
+id: asset-tc-req-20261112-order-detail-youhua-service-guard-004
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-service-guard
+title: 订单详情页服务保障配置-验收04
+scenarioType: functional
+priority: P2
+expectedResult: 样式一与样式二必须展示具体服务与图标，版式细节由 UI 提供
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: C 端服务保障区已加载
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 样式一二展示具体服务名称与图标，版式按 UI 稿
+preconditions:
+- C 端测试账号存在一笔进行中的租赁订单，可进入订单详情页，服务保障配置为样式一
+acceptanceIndex: 3
+acceptanceText: 样式一与样式二必须展示具体服务与图标，版式细节由 UI 提供
+acceptanceRefs:
+- C-159
+- C-163
+sourceClaimIds:
+- C-159
+- C-163
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 样式一二展示服务与图标
+confidence: confirmed

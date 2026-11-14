@@ -1,0 +1,41 @@
+id: asset-tc-req-20261112-order-detail-youhua-status-copywrite-001
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-status-copywrite
+title: 订单子状态映射与状态副文案-验收01
+scenarioType: functional
+priority: P1
+expectedResult: 每个订单子状态必须映射到唯一一个后台订单状态，映射按后台列表顺序生效
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单状态编辑页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 编辑
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 每个子状态行只归属一个后台订单状态，映射按列表录入顺序生效
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 0
+acceptanceText: 每个订单子状态必须映射到唯一一个后台订单状态，映射关系按后台列表的录入顺序生效
+acceptanceRefs:
+- C-402
+- C-403
+sourceClaimIds:
+- C-402
+- C-403
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 子状态唯一映射后台状态
+confidence: confirmed

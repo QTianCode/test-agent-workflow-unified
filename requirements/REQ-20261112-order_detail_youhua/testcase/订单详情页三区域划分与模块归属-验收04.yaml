@@ -1,0 +1,50 @@
+id: asset-tc-req-20261112-order-detail-youhua-detail-regions-004
+type: testcase
+requirementId: REQ-20261112-order_detail_youhua
+requirementAssetId: asset-req-detail-regions
+title: 订单详情页三区域划分与模块归属-验收04
+scenarioType: functional
+priority: P1
+expectedResult: 第一区域必须固定包含订单状态、订单进度、服务保障，整块不可调序也不可删除
+steps:
+- step: 1
+  action: wait
+  target:
+    kind: nl
+    description: 订单详情页配置页已加载
+- step: 2
+  action: click
+  target:
+    kind: text
+    text: 第一区域
+- step: 3
+  action: click
+  target:
+    kind: text
+    text: 修改排序
+expected:
+- kind: exists
+  locator:
+    kind: nl
+    description: 第一区域订单状态、订单进度、服务保障三个模块不可拖动且无删除入口
+preconditions:
+- 已登录运营后台并具备「运营/策略管理」权限，端口选择「人人租小程序-通用」
+acceptanceIndex: 3
+acceptanceText: 第一区域必须固定包含订单状态、订单进度、服务保障三个模块，且不可调整顺序
+acceptanceRefs:
+- C-178
+- C-179
+- C-180
+- C-201
+sourceClaimIds:
+- C-178
+- C-179
+- C-180
+- C-201
+analysisStatus: agent_authored
+pendingAgent: []
+reviewNotes:
+- 骨架由代码按验收标准生成，需 Agent 补充可执行步骤与机读断言。
+- scenarioType 与 priority 为初值，必须由 Agent 按场景拆解表复核。
+caseGoal: 第一区域三模块固定且不可调序
+confidence: confirmed
