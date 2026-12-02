@@ -117,3 +117,44 @@ def test_evidence_pack_writes_draft_artifacts_without_business_copy(tmp_path: Pa
     assert "C-001" in draft
     assert "锁单保障" not in draft
     assert not (req_dir / "requirement" / "需求分析汇总.md").exists()
+
+
+def test_page_claim_count_matches_underscored_stem_against_spaced_title(tmp_path: Path) -> None:
+    """Axure keeps ``_`` in the file stem but a space in the display title.
+
+    Claim attribution uses the stem, so a raw string comparison reports 0
+    claims for such pages even though every claim exists.
+    """
+    req_dir = tmp_path / "REQ-T"
+    source = req_dir / "source" / "prd"
+    source.mkdir(parents=True)
+    (req_dir / "source" / "prd.pages.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "reqId": "REQ-T",
+                "pages": [
+                    {
+                        "page": "商品搭配设置_搭配计划.html",
+                        "title": "商品搭配设置 搭配计划",
+                        "images": [],
+                        "offCanvasImages": [],
+                    }
+                ],
+            },
+            allow_unicode=True,
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (source / "商品搭配设置_搭配计划.normalized.md").write_text(
+        "计划名称必填，最多30字", encoding="utf-8"
+    )
+    (req_dir / "manifest.yaml").write_text("reqId: REQ-T\nassets: {}\n", encoding="utf-8")
+
+    pack = build_evidence_pack(req_dir)
+
+    assert pack["pages"][0]["title"] == "商品搭配设置 搭配计划"
+    assert pack["pages"][0]["claimCount"] == sum(
+        1 for claim in pack["claims"] if claim["page"] == "商品搭配设置_搭配计划"
+    )
+    assert pack["pages"][0]["claimCount"] >= 1

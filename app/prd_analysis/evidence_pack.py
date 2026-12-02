@@ -111,11 +111,31 @@ def _claim_entry(claim: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _page_key(value: str) -> str:
+    """Normalize a page title or claim page so both spellings resolve to one key.
+
+    ``prd.pages.yaml`` keeps the Axure display title (``商品搭配设置 搭配计划``)
+    while claims are attributed with the normalized file stem
+    (``商品搭配设置_搭配计划``). Matching on the raw string drops every claim of
+    such pages, so compare on a key that ignores ``.html``, underscores and
+    whitespace width.
+    """
+    text = str(value or "").strip()
+    if text.lower().endswith(".html"):
+        text = text[: -len(".html")]
+    return " ".join(text.replace("_", " ").replace("\u3000", " ").split())
+
+
 def _page_entry(page: dict[str, Any], entries: list[dict[str, Any]]) -> dict[str, Any]:
     title = str(page.get("title") or page.get("page") or "")
+    keys = {
+        key
+        for key in (_page_key(title), _page_key(str(page.get("page") or "")))
+        if key
+    }
     return {
         "title": title,
-        "claimCount": sum(1 for entry in entries if entry["page"] == title),
+        "claimCount": sum(1 for entry in entries if _page_key(entry["page"]) in keys),
         "imageRefs": [str(item) for item in page.get("images") or []],
         "offCanvasImages": [str(item) for item in page.get("offCanvasImages") or []],
     }

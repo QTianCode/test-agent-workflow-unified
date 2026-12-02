@@ -87,6 +87,64 @@ def test_semantic_assets_are_shells_awaiting_agent(tmp_path: Path) -> None:
     assert not (req_dir / "requirement" / "需求分析汇总.md").exists()
 
 
+def test_unrelated_prd_gets_no_builtin_topic_shells(tmp_path: Path) -> None:
+    """与本仓库内置主题无关的 PRD 不得被塞进锁单主题的空壳资产。"""
+    req_dir = tmp_path / "REQ-PAIRING"
+    source = req_dir / "source" / "prd"
+    source.mkdir(parents=True)
+    (req_dir / "source" / "prd.pages.yaml").write_text(
+        "pages:\n"
+        "  - page: 写在前面.html\n    title: 写在前面\n    images: []\n"
+        "  - page: 下单链路.html\n    title: 下单链路\n    images: []\n",
+        encoding="utf-8",
+    )
+    claims = [
+        ("C-001", "APP、品牌、闲鱼、新生活号", "写在前面"),
+        ("C-002", "商品押金的最高的为母订单，走下单链路", "写在前面"),
+        ("C-003", "子订单不走下单链路，写死旧链路ID：111", "写在前面"),
+        ("C-004", "样式异常，一起优化", "下单链路"),
+    ]
+    for page in ("写在前面", "下单链路"):
+        page_claims = [
+            {
+                "id": claim_id,
+                "text": text,
+                "classification": "fact",
+                "evidence": [
+                    {
+                        "type": "text",
+                        "page": claim_page,
+                        "source": f"source/prd/{claim_page}.normalized.md",
+                        "quote": text,
+                        "confidence": 1.0,
+                    }
+                ],
+                "conflicts_with": [],
+            }
+            for claim_id, text, claim_page in claims
+            if claim_page == page
+        ]
+        (source / f"{page}.facts.yaml").write_text(
+            yaml.safe_dump({"claims": page_claims}, allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
+        (source / f"{page}.normalized.md").write_text(
+            "\n".join(item[1] for item in claims if item[2] == page),
+            encoding="utf-8",
+        )
+    (req_dir / "manifest.yaml").write_text("reqId: REQ-PAIRING\nassets: {}\n", encoding="utf-8")
+
+    result = build_semantic_assets(req_dir)
+    requirement_assets = [
+        asset for asset in result["assets"] if asset["type"] == "requirement"
+    ]
+
+    assert [asset["id"] for asset in requirement_assets] == ["asset-req-general"]
+    assert requirement_assets[0]["claims"], "未归类兜底仍需保留全部 claim"
+    titles = {asset["title"] for asset in result["assets"]}
+    assert not any("锁单" in title or "违约金" in title for title in titles)
+
+
 def test_unmatched_claims_fall_back_to_general_asset(tmp_path: Path) -> None:
     req_dir = tmp_path / "REQ-TEST"
     _write_fixture(req_dir)

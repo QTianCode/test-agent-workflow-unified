@@ -38,6 +38,44 @@ def _normalise_image_ref(image: str) -> str:
     return value
 
 
+_MAGIC_PREFIXES = (
+    (b"\xff\xd8\xff", "jpeg"),
+    (b"\x89PNG\r\n\x1a\n", "png"),
+    (b"GIF87a", "gif"),
+    (b"GIF89a", "gif"),
+)
+_EXT_MIME_FALLBACK = {
+    "jpg": "jpeg",
+    "jpeg": "jpeg",
+    "png": "png",
+    "webp": "webp",
+    "gif": "gif",
+}
+
+
+def image_mime(path: str | Path) -> str:
+    """Detect the real image format, ignoring a misleading file extension.
+
+    Axure mirrors save assets under the extension used in the prototype, and that
+    extension is unreliable: JPEG and WebP payloads routinely land as ``.png``.
+    Sending the extension-derived type makes the API decode a body that does not
+    match its declared type, so sniff the magic bytes first.
+    """
+    target = Path(path)
+    try:
+        with target.open("rb") as handle:
+            head = handle.read(16)
+    except OSError:
+        head = b""
+    for magic, format_name in _MAGIC_PREFIXES:
+        if head.startswith(magic):
+            return format_name
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "webp"
+    suffix = target.suffix.lower().lstrip(".")
+    return _EXT_MIME_FALLBACK.get(suffix, "png")
+
+
 def _valid_box(value: Any) -> list[float] | None:
     if not isinstance(value, list) or len(value) != 4:
         return None
@@ -141,7 +179,7 @@ def normalize_vision_response(
 
 def _request_openai_compatible(*, endpoint: str, model: str, api_key: str, image_path: str, prompt: str, timeout: float) -> str:
     encoded = base64.b64encode(Path(image_path).read_bytes()).decode("ascii")
-    suffix = Path(image_path).suffix.lower().lstrip(".") or "png"
+    suffix = image_mime(image_path)
     body = {
         "model": model,
         "temperature": 0,

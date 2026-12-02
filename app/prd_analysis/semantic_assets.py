@@ -7,6 +7,10 @@ import yaml
 
 
 TOPIC_SPECS = {
+    # 内置主题分类样例（来源：锁单需求）。它只做「按页面 + 关键词」把已抽取的 claim
+    # 分组，本身不产出任何业务结论；关键词一个都不命中时不会生成资产（见
+    # build_semantic_assets 的空命中跳过），所以无关 PRD 不会被塞进这些标题。
+    # 新需求有自己的主题时，由 Agent 在 requirement/ 下按业务重组资产，不在此处硬加。
     "asset-req-fulfillment-status": {
         "title": "履约中状态与锁单履约生命周期",
         "keywords": (
@@ -182,6 +186,11 @@ def build_semantic_assets(req_dir: str | Path) -> dict[str, Any]:
             and any(keyword in str(claim.get("text")) for keyword in spec["keywords"])
         ]
         claims = _dedupe_claims(claims)
+        if not claims:
+            # 主题只是「内置样例分类」，关键词一个都没命中时必须直接跳过：
+            # 否则任何与本主题无关的 PRD 都会拿到一份同名空壳资产，
+            # 标题把别人的业务写进自己的需求，Agent 还得先删除才能继续。
+            continue
         asset = _shell_asset(
             asset_id=asset_id,
             title=spec["title"],
