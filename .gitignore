@@ -24,7 +24,6 @@ app/ui_automation/**/coverage/
 .playwright/
 .auth/
 ui-automation/
-requirements/_verification/
 
 # 离线 Demo 的机器相关运行记录（绝对路径 + 时间戳）；
 # Demo 的资产与 DELIVERY.md 本身入库，便于不跑命令也能读到产物形态。
@@ -36,11 +35,22 @@ demo/.run/
 Thumbs.db
 Desktop.ini
 
-# 工具① 的瞬态草稿（证据包与骨架，不交付）
-requirements/**/.draft/
+# 需求产物一律不入库：仓库只承载工具本身的代码与规则，业务产物留在本机。
+# 一个需求一个目录，里面全是运行结果（PRD 镜像、证据锚点、资产、报告、运行记录），
+# 换机器重新抓取即可重建；依赖真实需求目录的回归测试自带 skipif 守卫。
+requirements/*
+!requirements/README.md
 
-# 需求运行产物不入库：运行记录与 PRD 镜像均可重新生成；
-# 保留交付物与证据锚点（normalized / facts / fields），claim 的 sourceRef 依赖它们。
+# 例外：两个需求目录是测试基线，属于工具自身的一部分，必须随仓库分发。
+#   REQ-20261110-lock_order_test        反例样本（legacy 目录：碎片结论，门禁只出 advisory）
+#   REQ-20261110-order_lock_dsv4_1flash 正向样本（五道门禁串联全部 ready）
+# 分别被 tests/integration/test_legacy_baseline_gate.py 与 test_full_chain_gates.py 读取。
+!requirements/REQ-20261110-lock_order_test/
+!requirements/REQ-20261110-order_lock_dsv4_1flash/
+
+# 白名单只放行「交付物与证据锚点」；草稿、运行记录、PRD 镜像仍不入库，
+# 否则基线目录里能重现生成物的部分会整批变成未跟踪文件。
+requirements/**/.draft/
 requirements/**/runs/
 requirements/**/source/prd/**
 !requirements/**/source/prd/*.normalized.md
